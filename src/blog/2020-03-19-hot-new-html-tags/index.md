@@ -1,6 +1,7 @@
 ---
 layout: post
 title: Hot new HTML tags
+# slug: todo-remove-this
 date: 2020-03-19 12:00:00
 image: 2020-03-19-hot-new-html-tags/hot-new-html-tags-cover.jpg
 thumbnail: 2020-03-19-hot-new-html-tags/hot-new-html-tags-cover-sm.jpg

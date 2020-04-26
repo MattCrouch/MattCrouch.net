@@ -12,19 +12,25 @@ exports.onCreateNode = ({ actions, node, getNode }) => {
   if (node.internal.type === "MarkdownRemark") {
     // Generate a path based on filename and publish date
     const { createNodeField } = actions
-    const date = new Date(node.frontmatter.date)
+    const { date: postDate, slug: postSlug } = node.frontmatter
+    const date = new Date(postDate)
+
+    console.log(postDate, postSlug)
 
     // Create `year/month` prefix
     const prefix = `blog/${date.getFullYear()}/${(date.getMonth() + 1)
       .toString()
       .padStart(2, "0")}`
 
-    // Pull post slug title from filename
-    const generatedSlug = createFilePath({ node, getNode, basePath: "blog" })
+    // Use defined slug if one was supplied
+    let title = postSlug
 
-    const title = generatedSlug.match(
-      /^\/([\d]{4}-[\d]{2}-[\d]{2})-{1}(.+)\/$/
-    )[2]
+    if (!title) {
+      // Pull post slug title from filename
+      const generatedSlug = createFilePath({ node, getNode, basePath: "blog" })
+
+      title = generatedSlug.match(/^\/([\d]{4}-[\d]{2}-[\d]{2})-{1}(.+)\/$/)[2]
+    }
 
     const path = `/${prefix}/${title}`
 
