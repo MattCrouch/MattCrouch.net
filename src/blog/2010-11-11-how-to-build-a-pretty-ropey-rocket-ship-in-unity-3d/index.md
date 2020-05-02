@@ -4,21 +4,22 @@ title: How to build a (pretty ropey) rocket ship in Unity 3D
 date: 2010-11-11 15:22:59
 image: 2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket-diagram.png
 tags:
-- particle
-- rigidbody
-- skinning
-- spaceship
-- Unity
+  - particle
+  - rigidbody
+  - skinning
+  - spaceship
+  - Unity
 ---
+
 **As per usual, this is a development blog. It's supposed to be filled with noob-like ways of which to achieve things. Feel free to comment on better ways to do what I've done. xthxbai**
 
-During the making of *Spaced* one thing was constantly worrying me – how on Earth (pun intended) am I supposed to make a spaceship in this program without learning some complex 3D modelling program? I was looking all over for free premade ones I could use but I settled on just joining a few things together as one to make something that looks vaguely like a spaceship.
+During the making of _Spaced_ one thing was constantly worrying me – how on Earth (pun intended) am I supposed to make a spaceship in this program without learning some complex 3D modelling program? I was looking all over for free premade ones I could use but I settled on just joining a few things together as one to make something that looks vaguely like a spaceship.
 
-[![Rocket][Rocket]][Rocket]
+[![Rocket][rocket]][rocket]
 
 The ship is essentially a bunch of primitive shapes all parent-and-child-ed up. It looks like this in my hierarchy:
 
-[![Rocket Diagram][Rocket Diagram]][Rocket Diagram]
+[![Rocket Diagram][rocket diagram]][rocket diagram]
 
 It's a bit of a messy diagram, but the message gets across. The parent object is an empty gameObject I've called 'shipHolder'. It's on this the 'moveShip' script lives which – you guessed it – makes the ship move. Because it's the parent, everything else will move with it, including the camera.
 
@@ -30,7 +31,7 @@ The particle systems are just normal, bog standard particle systems with a few s
 
 That's it for it's construction. Now to see how it moves.
 
-{% highlight csharp %}
+````csharp
 var speed : float = 100;
 var isPlaying : boolean = false;
 
@@ -56,7 +57,7 @@ function Update () {
 		transform.Translate(Vector3(speed,0,0) * Time.deltaTime);
 	}
 }
-{% endhighlight %}
+```
 
 It's speed is set as a variable as it means it can be made to go slower or faster easily from a build point of view, and it also allows the game to change it if there's a need for that (for example a power up). The other variable 'isPlaying' is what it sounds like. It's set when the game is actually being played i.e. not on the splash screen or the player ran out of time. When it's false, it will just stop the game in it's tracks.
 
@@ -70,7 +71,7 @@ The forwards movement section is exactly that, it will move it forward by whatev
 
 The only other code on the ship is the 'stayNearCoins' script which, believe it or not, makes sure you stay near the coins.
 
-{% highlight csharp %}
+```csharp
 var justTeleported : boolean = false;
 function Update () {
 	if (transform.position.x > 1000 || transform.position.x < -1000 || transform.position.z > 1000 || transform.position.z < -1000) {
@@ -126,7 +127,7 @@ function tooLowWarning() {
 	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
 	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “PULL UP! \n You’re about to crash”;
 }
-{% endhighlight %}
+```
 
 It might look a bit complex, but it's pretty straight forward.
 
@@ -140,3 +141,4 @@ And that's it. That's how the spaceship works in Unity. If it gets updated, so w
 
 [Rocket]:{{ site.baseurl }}/assets/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket.png
 [Rocket Diagram]:{{ site.baseurl }}/assets/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket-diagram.png
+````

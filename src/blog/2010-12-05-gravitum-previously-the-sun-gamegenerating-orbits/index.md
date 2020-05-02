@@ -4,18 +4,19 @@ title: Gravitum (Previously The Sun Game) - Generating Orbits
 date: 2010-12-05 01:21:08
 image: 2010-12-05-gravitum-previously-the-sun-gamegenerating-orbits/mc-orbital-mc-ring.png
 tags:
-- AS3
-- development
-- Flash
-- game
-- Gravitum
-- The Sun Game
+  - AS3
+  - development
+  - Flash
+  - game
+  - Gravitum
+  - The Sun Game
 ---
-If you haven't already noticed, there's now a working version of Gravitum out in the ether. It's evolved from what was codenamed *The Sun Game* (back when it well, involved a sun…) into an atom-based game where you collect the good electrons and avoid the bad ones.
+
+If you haven't already noticed, there's now a working version of Gravitum out in the ether. It's evolved from what was codenamed _The Sun Game_ (back when it well, involved a sun…) into an atom-based game where you collect the good electrons and avoid the bad ones.
 
 But I've had a couple of people ask me how the orbits work. Seeing as they're a core part of the game and aren't likely to change any time soon, I'm sure I could show you.
 
-[![mcOrbital mcRing][mcOrbital mcRing]][mcOrbital mcRing]
+[![mcOrbital mcRing][mcorbital mcring]][mcorbital mcring]
 
 In the Library there's a movieclip called <code>mcOrbit</code>. In it, sit two other movieclips – <code>mcOrbital</code> and <code>mcRing</code>. Their instance names within the movieclip are <code>mcOrbitalOrbit</code> and <code>mcRingOrbit</code>. That's not really important, just so you'll understand the mass of code later on…
 
@@ -23,7 +24,7 @@ In the Library there's a movieclip called <code>mcOrbit</code>. In it, sit two o
 
 Jump back to our <code>main.as</code> ActionScript (which holds the class for the main timeline), we've got a lot of variables, but let's just jump to an important section first…
 
-{% highlight actionscript %}
+````as3
 private function releaseOrbit():void {
 	var orbit:MovieClip;
 	orbit=new mcOrbit(this);
@@ -38,11 +39,11 @@ private function releaseOrbit():void {
 	countdownToOrbit.start();
 	stage.addEventListener(Event.ENTER_FRAME,hitTester);
 }
-{% endhighlight %}
+```
 
 This function is called every time the timer ticks a specific number of times (depending on the level) but that'll be covered in another post. You'll just have to keep tuning in for that one, I'm afraid.  What this is doing is creating a blank movieclip, loading into that an instance of <code>mcOrbit</code> (which is defined earlier on in the script), gives it a unique name based on it's position in the array (which is used for hittesting, which we'll come to), places it and positions it in the centre of the stage, puts it into the array, does a couple of traces (to show it's done it all) resets the timer and adds an event listener which runs every frame to make sure it tests hits on it.  Phew, that's a lot of stuff it's doing at once, but it's necessary to get that all out the way so we can generate countless orbits when the game gets harder with more than one orbital.  So now we've got an orbit on the stage. But it's not going to move unless we tell it to. This is where <code>mcOrbit.as</code> comes into play, which loads every time <code>mcOrbit</code> does.
 
-{% highlight actionscript %}
+```as3
 package {
  	import flash.display.MovieClip;
  	import flash.events.*;
@@ -97,7 +98,7 @@ package {
  		}
  	}
 }
-{% endhighlight %}
+```
 
 (It's in a scroll box to save your sanity, but it's there. All of it.)
 
@@ -110,3 +111,4 @@ That's pretty much it. When the user pushes the left and right arrow keys it's n
 And that's how they work. Nothing exciting, just how it works if anyone ever needs to make one.
 
 [mcOrbital mcRing]:{{ site.baseurl }}/assets/2010-12-05-gravitum-previously-the-sun-gamegenerating-orbits/mc-orbital-mc-ring.png
+````

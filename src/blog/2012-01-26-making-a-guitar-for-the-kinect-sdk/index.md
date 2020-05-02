@@ -4,21 +4,22 @@ title: Making a guitar for the Kinect SDK
 date: 2012-01-26 16:32:19
 image: 2012-01-26-making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-1.png
 tags:
-- C#
-- guitar
-- instrument
-- Kinect
-- moto
-- SDK
-- WPF
+  - C#
+  - guitar
+  - instrument
+  - Kinect
+  - moto
+  - SDK
+  - WPF
 ---
-[Moto][Moto] is my graduate project on my university course. It involves playing air instruments on the Kinect by mapping them to your body. But of course no band would be complete without at least one guitarist, so that’s what I’ll show you now.
+
+[Moto][moto] is my graduate project on my university course. It involves playing air instruments on the Kinect by mapping them to your body. But of course no band would be complete without at least one guitarist, so that’s what I’ll show you now.
 
 ## How it functions
 
-[![Guitar Hero Controllers][Guitar Hero Controllers]][Guitar Hero Controllers]
+[![Guitar Hero Controllers][guitar hero controllers]][guitar hero controllers]
 
-Now, the way a guitar works in Moto is much like how they work in other music games like *Guitar Hero* – You’ve got five zones which, when hit, produce a different sound. It’s like a dumbed down version of a real guitar. Trying to emulate a guitar would be ridiculous of course as, well, you might as well just play a guitar.
+Now, the way a guitar works in Moto is much like how they work in other music games like _Guitar Hero_ – You’ve got five zones which, when hit, produce a different sound. It’s like a dumbed down version of a real guitar. Trying to emulate a guitar would be ridiculous of course as, well, you might as well just play a guitar.
 
 In principle the further away your hand is from where you strum the lower the note. So, in Moto, five zones will be set up exactly for that. But the problem is this – How do you know where their hand is without any physical buttons to push? The answer? Pythagoras.
 
@@ -30,7 +31,7 @@ You remember that from school, right? The length of the hypotenuse squared is eq
 
 Here’s me demonstrating what I mean. Hello.
 
-[![Guitar Mechanism Overview 1][Guitar Mechanism Overview 1]][Guitar Mechanism Overview 1]
+[![Guitar Mechanism Overview 1][guitar mechanism overview 1]][guitar mechanism overview 1]
 
 Just to confuse you, I’m using x, y and z. It still means the same thing. x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup>
 
@@ -38,8 +39,8 @@ So, for arguments sake, say x is 40cm long and y is 30cm long.  30<sup>2</sup> 
 
 Taking that with more of a view of the Kinect SDK, say I’m strumming at a point where x = 0 and y = 0 – the co-ordinate (0,0) – and my other hand is at the point (-30, -40). The same thing still applies. –30<sup>2</sup> x –40<sup>2</sup> = 50<sup>2</sup>. When you square a negative number, it becomes positive. The length is still 50cm, regardless of direction.
 
-[![Guitar Mechanism Overview 2][Guitar Mechanism Overview 2]][Guitar Mechanism Overview 2]
-[![Guitar Mechanism Overview 3][Guitar Mechanism Overview 3]][Guitar Mechanism Overview 3]
+[![Guitar Mechanism Overview 2][guitar mechanism overview 2]][guitar mechanism overview 2]
+[![Guitar Mechanism Overview 3][guitar mechanism overview 3]][guitar mechanism overview 3]
 
 This rule still works whether I’m close or far away from the point where I strum. Z – the line – gets shorter and longer. It’s from that I can work out exactly where my other hand is in relation to the strumming hand.
 
@@ -47,7 +48,7 @@ However, what happens if the player rocks out too hard? They’re not always goi
 
 Yeah. I know. It gets confusing. This diagram doesn’t really help much either, but hear me out.
 
-[![Guitar Mechanism Overview 4][Guitar Mechanism Overview 4]][Guitar Mechanism Overview 4]
+[![Guitar Mechanism Overview 4][guitar mechanism overview 4]][guitar mechanism overview 4]
 
 True, more working out is needed, but instead we’re going to get a better handle on how far the two are apart. All we need to do, though, is do Pythagoras twice. Once to get the length of x in a bigger triangle, which then gives us the z we are looking for.
 
@@ -55,7 +56,7 @@ Consider the picture example above. Our strumming hand is closer to the Kinect t
 
 When we’ve worked out z<sub>1</sub>, this gives us the base of our second triangle, which we’ve labeled x<sub>2</sub>. y<sub>2</sub> is the difference in height from the strumming hand and the other hand. Doing Pythagoras’ theorem on this gives us z<sub>2</sub> – the length we want.
 
-I know it’s not straight forward, but it could be a *whole lot* worse. But let’s work out an example. The strumming hand is at (0, 0, 1) and the other hand is at (40, 60, 1.5).
+I know it’s not straight forward, but it could be a _whole lot_ worse. But let’s work out an example. The strumming hand is at (0, 0, 1) and the other hand is at (40, 60, 1.5).
 
 (0 – 40)<sup>2</sup> + (1 – 1.5)<sup>2</sup> = –40<sup>2</sup> + –2.5<sup>2</sup> = sqrt(1600 + 6.25) = sqrt(1606.25) ≈ 40.08
 
@@ -69,27 +70,27 @@ It seems a whole lot of effort to get that tiny bit of information, but from the
 
 ## C-sharpen up
 
-Within *Moto* I’ve already got a few functions predefined so I can use them for many things like hand tracking. We’re just going to set one up to work out Pythagoras so, if we need it again, we can use it.
+Within _Moto_ I’ve already got a few functions predefined so I can use them for many things like hand tracking. We’re just going to set one up to work out Pythagoras so, if we need it again, we can use it.
 
-{% highlight csharp %}
+````csharp
 private double doPythag(double a, double b)
 {
 	double c = Math.Sqrt(Math.Pow(a, 2) + Math.Pow(b, 2));
 	returnc;
 }
-{% endhighlight %}
+```
 
 So now doing two lots of Pythagoras isn’t really a problem. You give it a and b (without squaring them first) and it’ll pump out the square root of c<sup>2</sup> – c. Sweet.
 
 The rest of the guitar essentially borrows code from the drums side of things – it defines an area that it waits for either hand to enter and, when it does, play a sound. But we’ve only got one box, the strumming area called <code>strumArea</code> which, you guessed it, is where we strum with our right hand by default.
 
-{% highlight csharp %}
+```csharp
 double[] strumAreaStart = new double[3];
 double[] strumAreaEnd = new double[3];
 bool insideStrumArea = false;
 
 internal void defineStrumArea() {
-	double strumSize = 0.4; //Size of strum area edges (in metres) 
+	double strumSize = 0.4; //Size of strum area edges (in metres)
 
 	strumAreaStart = new double[] { Convert.ToDouble(skeleton.Joints[JointType.HipCenter].Position.X) - (strumSize / 2), Convert.ToDouble(skeleton.Joints[JointType.HipCenter].Position.Y) - (strumSize / 2),Convert.ToDouble(skeleton.Joints[JointType.HipCenter].Position.Z) - strumSize };
 
@@ -97,13 +98,13 @@ internal void defineStrumArea() {
 
 	SetStrumPosition(strum1);
 }
-{% endhighlight %}
+```
 
 We’re setting up our strum area at the moment. This function needs to run on every new frame as it’s based on the player’s hip position and so needs to constantly know where it should be checking. It’s just defining numbers which the X, Y and Z values of the hand will need to fall into. <code>setStrumPosition()</code> is positioning a graphic on screen. It’s not all that important really.
 
 Next comes the number crunching – the stuff we work out at the start, but now in glorious code! We’re separating that into its own little function for the sake of clean looking code.
 
-{% highlight csharp %}
+```csharp
 internal double checkNeckDist(Joint hand)
 {
 	Joint hip = skeleton.Joints[JointType.HipCenter];
@@ -113,13 +114,13 @@ internal double checkNeckDist(Joint hand)
 
 	return neckDist;
 }
-{% endhighlight %}
+```
 
 All this is doing is doing what we worked out earlier. If you need a refresher, hit it up above. :)
 
 Lastly, tieing it all together, is another function we are running on every frame. This is checking whether the supplied Joint lies between the X, Y and Z values that we’ve outlined earlier.
 
-{% highlight csharp %}
+```csharp
 internal void checkStrum(Joint joint)
 {
 	//Did the player strum just then?
@@ -150,7 +151,7 @@ internal void checkStrum(Joint joint)
 			insideStrumArea = false;
 		}
 }
-{% endhighlight %}
+```
 
 <code>instrumentsInUse</code> is a variable within *Moto* which, funnily enough, tells the program which instrument the player is currently playing. 1 is Guitar and 2 is Lefty Guitar, where the player strums with their left hand instead. We are passing <code>strumGuitar</code> the value we’re generating in terms of distance from the hip to the hand. The bigger the number, the lower the sound should be. That’s all <code>strumGuitar</code> is doing.
 
@@ -163,3 +164,4 @@ That’s it really. Not *all* that complex. That’s how it works! :)
 [Guitar Mechanism Overview 4]:{{ site.baseurl }}/assets/2012-01-26-making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-4.png
 
 [Moto]:http://www.mattcrouch.net/moto
+````

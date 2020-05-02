@@ -4,14 +4,14 @@ title: Introduction to the Kinect for Windows SDK (v1)
 date: 2012-03-27 16:53:48
 image: 2012-02-01-kinect-for-windows-sdk-v1-is-released/kinect-for-windows-1.jpg
 tags:
-- development
-- Kinect
-- SDK
-- v1
-- Visual Studio
+  - development
+  - Kinect
+  - SDK
+  - v1
+  - Visual Studio
 ---
 
-So. You’re new to the Kinect for Windows SDK, or you tried out the beta and are ready for the big time? Awesome. While I’d love to do a walkthrough video like I did for [Beta 2][Beta 2] but since the update my screen recorder software doesn’t get on with the Kinect. Bummer. So text it is.
+So. You’re new to the Kinect for Windows SDK, or you tried out the beta and are ready for the big time? Awesome. While I’d love to do a walkthrough video like I did for [Beta 2][beta 2] but since the update my screen recorder software doesn’t get on with the Kinect. Bummer. So text it is.
 
 ## What you need
 
@@ -19,12 +19,12 @@ Not a lot is changed in terms of requirements since Beta 2, but if you never tri
 
 - A Kinect, obviously.
 - A Windows PC. A standard set up will run it, but for better performance more than the minimum 2GB of RAM and an i5 processor seem to do the job.
-- Visual Studio 2010. But the Express versions work just as well but just aren’t as flashy. I recommend [Visual C# Express][Visual C# Express].
-- [.NET Framework 4.0][.NET Framework 4.0]. If you’re up to date with Windows, though, this shouldn’t be a problem.
+- Visual Studio 2010. But the Express versions work just as well but just aren’t as flashy. I recommend [Visual C# Express][visual c# express].
+- [.NET Framework 4.0][.net framework 4.0]. If you’re up to date with Windows, though, this shouldn’t be a problem.
 
-Then all that remains is to download and install the latest [Kinect for Windows SDK][Kinect for Windows SDK]. As of writing, the latest version is 1.0.3.190 if that helps. Inside the install lays everything you need to get your project up and running, including the latest Speech APIs, which are a godsend with Kinect. But that’s for another post.
+Then all that remains is to download and install the latest [Kinect for Windows SDK][kinect for windows sdk]. As of writing, the latest version is 1.0.3.190 if that helps. Inside the install lays everything you need to get your project up and running, including the latest Speech APIs, which are a godsend with Kinect. But that’s for another post.
 
-I would also recommend downloading the [Coding4Fun Kinect Toolkit][Coding4Fun Kinect Toolkit] which, as the name suggests, makes coding ever so slightly more fun (which, to be fair, isn’t particularly difficult). Download and save the files somewhere relevant. You only reference them rather than install them so make sure you don’t delete them. Believe me, I’ve done that.
+I would also recommend downloading the [Coding4Fun Kinect Toolkit][coding4fun kinect toolkit] which, as the name suggests, makes coding ever so slightly more fun (which, to be fair, isn’t particularly difficult). Download and save the files somewhere relevant. You only reference them rather than install them so make sure you don’t delete them. Believe me, I’ve done that.
 
 So, with your downloads downloaded and installs installed, plug in your Kinect to a dedicated USB port on your machine and fire up Visual Studio/Visual C# Express and let’s get to it.
 
@@ -32,7 +32,7 @@ So, with your downloads downloaded and installs installed, plug in your Kinect t
 
 If you’re new to Visual Studio, no worries. You just need to create a new project by clicking "New Project…" and going to Visual C# and a WPF Application.
 
-[![Visual Studio New Project][Visual Studio New Project]][Visual Studio New Project]
+[![Visual Studio New Project][visual studio new project]][visual studio new project]
 
 Click OK and go to File -> Save All straight away. So you don’t forget to save the entire project.
 
@@ -40,7 +40,7 @@ Next you need to add the references to the Kinect SDK and the Coding4Fun Toolkit
 
 In here there’s a lot of stuff you don’t need, but there’s a couple of things you do. First off under the .NET tab there will be a reference component called "Microsoft.Kinect". Select that and click OK. (If you see "Microsoft.Research.Kinect", that’s left over from when the SDK was in Beta and make sure you don’t click that one otherwise bad stuff’s going to happen…
 
-[![Visual Studio Add Reference][Visual Studio Add Reference]][Visual Studio Add Reference]
+[![Visual Studio Add Reference][visual studio add reference]][visual studio add reference]
 
 Do the same for Coding4Fun if you got it, but use the Browse tab and find where you saved it. Simple.
 
@@ -52,7 +52,7 @@ In the Properties window (Ctrl + W, P), make sure it says Window (and then possi
 
 From the Toolbox on the left (Ctrl + W, X), under "Common WPF Controls", click and drag a couple of Images from there onto your Window.
 
-[![Visual Studio Toolbox Image][Visual Studio Toolbox Image]][Visual Studio Toolbox Image]
+[![Visual Studio Toolbox Image][visual studio toolbox image]][visual studio toolbox image]
 
 Resize both Image controls to be 320x240 and move one to the far left and the other to the far right of the Window.
 
@@ -62,13 +62,13 @@ Name the one on the left ‘imgColor’ and the other ‘imgDepth’ by clicking
 
 Click anywhere in the grey area on the MainWindow.xaml view and, inside the Properties panel (Ctrl + W, P) click the Events tab. It should default to showing "Loaded" but if not find it in the list. Double-click it and it will take you into MainWindow.cs, where the magic happens.
 
-[![Visual Studio Loaded Event][Visual Studio Loaded Event]][Visual Studio Loaded Event]
+[![Visual Studio Loaded Event][visual studio loaded event]][visual studio loaded event]
 
 Your cursor should jump inside the method it just created, but if not click inside <code>Window_Loaded</code> and type inside it <code>setupKinect()</code>. It’s a function we’re about to make to… well… set the Kinect up.
 
 After doing that, outside the method, write out this lovely bit of code:
 
-{% highlight csharp %}
+````csharp
 private void SetupKinect()
 {
     if (KinectSensor.KinectSensors.Count <= 0)
@@ -100,17 +100,17 @@ private void SetupKinect()
         }
     }
 }
-{% endhighlight %}
+```
 
 Make sure somewhere in your code you have defined what sensor is. It’s a KinectSensor, and you can put that code wherever. I would suggest putting it just above your definition of SetupKinect(). It looks like this:
 
-{% highlight csharp %}
+```csharp
 KinectSensor sensor;
-{% endhighlight %}
+```
 
 What all this code does is looks for a Kinect, hooks it up and brings in the RGB and Depth data. All we’re doing is listening for when these things are ready and letting that act on it. That’s <code>sensor_AllFramesReady</code>, and we’re coding that now...
 
-{% highlight csharp %}
+```csharp
 void sensor_AllFramesReady(object sender, AllFramesReadyEventArgs e)
 {
     using(ColorImageFrame colorFrame = e.OpenColorImageFrame())
@@ -135,13 +135,13 @@ void sensor_AllFramesReady(object sender, AllFramesReadyEventArgs e)
         imgDepth.Source = depthFrame.ToBitmapSource();
     }
 }
-{% endhighlight %}
+```
 
 When the event fires, it’s sending information about what’s coming from the Kinect to it through <code>e</code>. First we’re using the specific data we need at that time, checking if there’s anything new and, if there is, pushing it to the image controls we created. This is using a Coding4Fun method <code>ToBitmapSource()</code> which, you guessed it, converts the 0s and 1s to a <code>BitmapSource</code> – the type of thing the image control likes – and saves you the hassle. Sweet.
 
 Finally, flip over to your .xaml file and double-click on the Unloaded event and put <code>stopKinect(sensor)</code> inside it. We’re defining this function as:
 
-{% highlight csharp %}
+```csharp
 void stopKinect(KinectSensor theSensor)
 {
     if (theSensor != null)
@@ -149,7 +149,7 @@ void stopKinect(KinectSensor theSensor)
         theSensor.Stop();
     }
 }
-{% endhighlight %}
+```
 
 This just stops the Kinect and makes sure it’s not sending data to an application you don’t have open now. Tying it off and all that.
 
@@ -164,3 +164,4 @@ You’ve made your first Kinect app. Woo!
 [.NET Framework 4.0]:http://www.microsoft.com/download/en/details.aspx?id=17851
 [Kinect for Windows SDK]:http://www.microsoft.com/en-us/kinectforwindows/develop/overview.aspx
 [Coding4Fun Kinect Toolkit]:http://c4fkinect.codeplex.com/
+````

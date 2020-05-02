@@ -4,43 +4,40 @@ title: Converting URLs into links and YouTube videos
 date: 2011-01-14 23:58:48
 image: 2011-01-14-converting-urls-into-links-and-youtube-videos/1000words-YouTube-embed.png
 tags:
-- development
-- PHP
-- video
+  - development
+  - PHP
+  - video
 ---
 
-If you've played around with *1000words* at all recently, you'll notice a neat little trick happens when you post a text message containing a YouTube URL:
+If you've played around with _1000words_ at all recently, you'll notice a neat little trick happens when you post a text message containing a YouTube URL:
 
-[![1000words YouTube Embed][1000words YouTube Embed]][1000Words YouTube Embed]
+[![1000words YouTube Embed][1000words youtube embed]][1000words youtube embed]
 
-It creates an embedded player that plays in the post, links back to the video and can even connect through to their YouTube account if they're logged in. It uses an embed code currently in beta from YouTube itself (well, strictly speaking, it's an <code>iframe</code> but who's keeping score…). The code will substitute in a HTML5 player when it's needed and there's a HTML5 standard video format available to them, so it's great for using on a site that may be visited on mobile such as *1000words*.
+It creates an embedded player that plays in the post, links back to the video and can even connect through to their YouTube account if they're logged in. It uses an embed code currently in beta from YouTube itself (well, strictly speaking, it's an <code>iframe</code> but who's keeping score…). The code will substitute in a HTML5 player when it's needed and there's a HTML5 standard video format available to them, so it's great for using on a site that may be visited on mobile such as _1000words_.
 
 ## Grabbing the code
 
 [![iframe embed code][iframe embed code]][iframe embed code]
 
-
 Obviously, it's currently in beta, so you'll want to grab the most up to date code you can from YouTube themselves. Go on to any video, click 'Embed' and make sure the "Use iframe embed code" box is checked. It'll generate something not too different to this:
 
-{% highlight html %}
-	<iframe title="YouTube video player" class="youtube-player" type="text/html" width="480" height="390" src="http://www.youtube.com/embed/l-DcYZZQlJw" frameborder="0"></iframe>
-{% endhighlight %}
+`````html
+<iframe title="YouTube video player" class="youtube-player" type="text/html" width="480" height="390" src="http://www.youtube.com/embed/l-DcYZZQlJw" frameborder="0"></iframe>
+```
 
 It's not the best of code seeing as out of the box we've got frameborder which doesn't validate, but hey ho, worser things have happened. That's what CSS is for. But anyway.
 
-
-You'll see YouTube have kindly given us an <code>src</code> attribute. That's a URL to what is essentially a [pre-made player][YouTube - Pre-made Player]. It's an iframe, so will just show up how it would in a browser, only smaller. Give it some height and width attributes and you're good to go.
-
+You'll see YouTube have kindly given us an <code>src</code> attribute. That's a URL to what is essentially a [pre-made player][youtube - pre-made player]. It's an iframe, so will just show up how it would in a browser, only smaller. Give it some height and width attributes and you're good to go.
 
 Our job now is to take a link posted and grab the video ID – the bit after the "v=…" bit in a YouTube URL – and place it into the bit just after the '/embed/' in the <code>src</code> of the iframe code. How did I go about doing that?
 
 ## Grabbing the video ID
 
-When the user posts a text comment on *1000words* it goes through a PHP script called 'comment-do.php'. Here it will do all the connection to the database, make sure everything's all filled out and if everything's hunky dory, it's posted to the database. 
+When the user posts a text comment on _1000words_ it goes through a PHP script called 'comment-do.php'. Here it will do all the connection to the database, make sure everything's all filled out and if everything's hunky dory, it's posted to the database.
 
 Here's the code where it jiggles about with the code:
 
-{% highlight php %}
+````php
 	<?php
 		//REPLACE YOUTUBE VIDEO WITH IFRAME HTML5 EMBED
 		if (preg_match("#(http://www.youtube.com)?/(v/([-|~_0-9A-Za-z]+)|watch\?v\=([-|~_0-9A-Za-z]+)&?.*?)#i", $newContent)) {
@@ -53,7 +50,7 @@ Here's the code where it jiggles about with the code:
 			$newContent = preg_replace("#(http://www.youtube.com)?/(v/([-|~_0-9A-Za-z]+)|watch\?v\=([-|~_0-9A-Za-z]+)&?.*?)#i",$viewVideo, $newContent);
 		}
 	?>
-{% endhighlight %}
+```
 
 When 'comment-do.php' is ran, it checks whether there's something that resembles a YouTube URL in it somewhere and if there is, it goes through a series of processes to remove everything but the video ID, places it in the relevant place in the iframe code, then puts that in place of the link in whatever was submitted.
 
@@ -71,27 +68,28 @@ Now $newContent holds the user's message, but now with an iframe code in it, whi
 
 ## Wait, what about links?
 
-Links are done in a pretty similar way, just shorter. 
+Links are done in a pretty similar way, just shorter.
 
-{% highlight php %}
+```php
 <?php
 	//REPLACE 'WWW.' LINKS WITH 'HTTP://WWW.'
 	$newContent = preg_replace("/([^\w\/])(www\.[a-z0-9\-]+\.[a-z0-9\-]+)/i", "$1http://$2",$newContent);
 	//REPLACE HTTP:// STRINGS WITH LINKS
 	$newContent = preg_replace("/([\w]+:\/\/[\w-?&;#~=\.\/\@]+[\w\/])/i","<a target=\"_blank\" href=\"$1\" rel=\"nofollow\">$1</A>",$newContent);
 ?>
-{% endhighlight %}
+```
 
-If you're posting a link to something from memory, you don't tend to put http:// in front of it, you just go www. and type the address. This code will first replace any instance of a word that starts with "www." and attach a "http://" in front of it. 
+If you're posting a link to something from memory, you don't tend to put http:// in front of it, you just go www. and type the address. This code will first replace any instance of a word that starts with "www." and attach a "http://" in front of it.
 
 It then runs the second bit of code, that will detect any word that starts "http://" and put HTML a tags around it to link it up. Then that's posted to the database.
 
 Problem is, this code needs to be the <code>else</code> to your previous <code>if </code>statement if you're implementing the YouTube code above as it will try and transform the <code>src</code> in the iframe into a link otherwise. Drawback being if you post both a YouTube video and a link, the links won't become clickable. If anyone has an idea on how to make that work, leave it in the comments and I'll love you forever.
 
-But that's how it's done in *1000words*! I hope you find it useful and put it in your own projects. Also, if there's a better way, leave a link to it in the comments and I'll gladly update this post about it. 
+But that's how it's done in *1000words*! I hope you find it useful and put it in your own projects. Also, if there's a better way, leave a link to it in the comments and I'll gladly update this post about it.
 
 [1000words YouTube Embed]:{{ site.baseurl }}/assets/2011-01-14-converting-urls-into-links-and-youtube-videos/1000words-YouTube-embed.png
 [iframe embed code]:{{ site.baseurl }}/assets/2011-01-14-converting-urls-into-links-and-youtube-videos/iframe-embed-code.png
 
 [YouTube - Pre-made Player]:http://www.youtube.com/embed/l-DcYZZQlJw
 [Regular Expressions Reference]:http://www.regular-expressions.info/reference.html
+`````

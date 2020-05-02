@@ -4,31 +4,32 @@ title: Messing Around with the Kinect SDK
 date: 2011-10-17 20:55:19
 image: 2011-10-17-messing-around-with-the-kinect-sdk/perspective.png
 tags:
-- C#
-- development
-- experiment
-- game
-- Kinect
+  - C#
+  - development
+  - experiment
+  - game
+  - Kinect
 ---
-Over the weekend I spent almost every waking hour learning the ins and outs of C# and the soon-to-be beloved Kinect SDK. After following bits of the Quickstart guides [mentioned previously][My First Kinect App] I decided to go it alone and see what came out. There’s a couple of things I’m sure I could share with you, here.
+
+Over the weekend I spent almost every waking hour learning the ins and outs of C# and the soon-to-be beloved Kinect SDK. After following bits of the Quickstart guides [mentioned previously][my first kinect app] I decided to go it alone and see what came out. There’s a couple of things I’m sure I could share with you, here.
 
 Obviously, if you’re more of a C# expert than I am, please feel free to tell me where to improve. That’s the only way I’m going to learn from my shortfalls!
 
 So this is what I churned out. It might look stupid, but explanations will follow:
 
-[![Perspective][Perspective]][Perspective]
+[![Perspective][perspective]][perspective]
 
 Apart from making what I can only assume is a Mr Blobby anominiser, there’s a couple of features in here that I winged it on – The capture button in the bottom left and the hit counter in the top right.
 
 ## Capture button
 
-The function of this button is simple – You click it and it takes a picture. It’s the kind of thing you see in [Kinect Adventures][Kinect Adventures Flickr]. It can be triggered by doing certain poses, but I didn’t want that hassle while trying to learn it all.
+The function of this button is simple – You click it and it takes a picture. It’s the kind of thing you see in [Kinect Adventures][kinect adventures flickr]. It can be triggered by doing certain poses, but I didn’t want that hassle while trying to learn it all.
 
 So here’s how it works.
 
-If you’ve been following the SDK (or even just know a thing or two about C# or hardware control) you sign up for the event when the video feed is being shown. In my code, and pretty much all other programs, this defaults to the <code>nui_VideoFrameReady</code> method. This method gets fired every time there’s a new video frame that needs to be rendered, which is handy. 
+If you’ve been following the SDK (or even just know a thing or two about C# or hardware control) you sign up for the event when the video feed is being shown. In my code, and pretty much all other programs, this defaults to the <code>nui_VideoFrameReady</code> method. This method gets fired every time there’s a new video frame that needs to be rendered, which is handy.
 
-{% highlight csharp %}
+````csharp
 void nui_VideoFrameReady(object sender, ImageFrameReadyEventArgs e)
 {
    PlanarImage image = e.ImageFrame.Image; //Allows us to see image data
@@ -40,15 +41,15 @@ void nui_VideoFrameReady(object sender, ImageFrameReadyEventArgs e)
        capturePicture(e.ImageFrame.ToBitmapSource());
    }
 }
-{% endhighlight %}
+```
 
-Importantly, the *Coding4Fun* library includes a handy function you can use here called <code>ToBitmapSource()</code> which, as you may guess, turns the incoming stream of bits and bytes into something visual, essentially. Or at least the code for which to display something as such. 
+Importantly, the *Coding4Fun* library includes a handy function you can use here called <code>ToBitmapSource()</code> which, as you may guess, turns the incoming stream of bits and bytes into something visual, essentially. Or at least the code for which to display something as such.
 
-This is the bit where it shows just how noob-y I am at this sort of thing. To get a reference to the image, I just took the reference of <code>e</code> from the function itself. I’m sure there’s a better way but hey it works. 
+This is the bit where it shows just how noob-y I am at this sort of thing. To get a reference to the image, I just took the reference of <code>e</code> from the function itself. I’m sure there’s a better way but hey it works.
 
 <code>capturePicture()</code> is my own method. It essentially writes whatever variable it’s passed – here a bitmapSource of the Kinect’s RGB camera – to a file *new.jpg*. This is by no means my code, but it’s pretty standard code out there so I couldn’t attribute the owner. But hey, I’ll share it.
 
-{% highlight csharp %}
+```csharp
 private void capturePicture(BitmapSource source)
 {
     int width = 128;
@@ -70,7 +71,7 @@ private void capturePicture(BitmapSource source)
 
     captureImageNow = false;
 }
-{% endhighlight %}
+```
 
 The comments speak for most of what it does, but the end part simply gives it a name, sets the quality level of the jpg, then saves it out. Finally, it sets <code>captureImageNow</code> to false, but I’ll come to that in a second.
 
@@ -90,7 +91,7 @@ One of the other things, though, is that it checks the speed of my left hand. Th
 
 It’s so technical, it hurts. But here’s the code behind it:
 
-{% highlight csharp %}
+```csharp
 if (skeleton != null)
 //If we're tracking a player
 {
@@ -128,9 +129,9 @@ if (skeleton != null)
 
     leftHandPos = skeleton.Joints[JointID.HandLeft].Position.X;
 }
-{% endhighlight %}
+```
 
-And that really speaks for itself, doesn’t it. A bunch of if statements seeing what’s what. 
+And that really speaks for itself, doesn’t it. A bunch of if statements seeing what’s what.
 
 And that’s all that’s really taxing, here. It’s a bunch of stuff *somebody *might find useful, if not me when I inevitably forget to back up the most important part of my project.
 
@@ -141,3 +142,4 @@ Hey ho, it’s off to work we go…
 
 [My First Kinect App]:{{ site.baseurl }}/2011/10/10/my-first-kinect-app.html
 [Kinect Adventures Flickr]:http://www.flickr.com/photos/clopin/5174195627/
+````

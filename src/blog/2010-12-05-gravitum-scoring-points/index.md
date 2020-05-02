@@ -4,20 +4,21 @@ title: Gravitum - Scoring Points
 date: 2010-12-05 01:57:29
 image: 2010-12-05-gravitum-scoring-points/coin-map-and-enemy-map.png
 tags:
-- AS3
-- development
-- Flash
-- game
+  - AS3
+  - development
+  - Flash
+  - game
 ---
+
 Next on the "Oh, blimey, how does that work?" is the point scoring system currently going on within Gravitum. By the time you're reading this, it may have changed entirely, but this is how it's currently implemented. I dare say there's a more recent one than this if it has changed, so if there isn't, it hasn't. Excellent.
 
 Before I get to the scoring points bit, I best mention a bit about how each level is made. Whenever the previous level is completed and the user clicks the button to the next game, a function is ran which takes the level number they're about to play and puts it through a load of mathematical functions to generate the number of 'coins' (the green electrons and 'enemies' (the red electrons), amongst other things, before it starts to draw out the new level.
 
-[![coinMap and enemyMap][coinMap and enemyMap]][coinMap and enemyMap]
+[![coinMap and enemyMap][coinmap and enemymap]][coinmap and enemymap]
 
 With this information, it will then run two other functions – <code>placeCoins</code> and <code>placeEnemies</code>. These both practically do the same thing, so I'll only go into <code>placeCoins</code>. You can use your imagination to do the other. Ooh, creativity!
 
-{% highlight actionscript %}
+````as3
 public function placeCoins():void {
 	addChildAt(coinMap,getChildIndex(mcBG)+1);
 	var coin:MovieClip;
@@ -36,7 +37,7 @@ public function placeCoins():void {
 		coinArray.push(coin);
 	}
 }
-{% endhighlight %}
+```
 
 The code places a currently blank movieclip <code>coinMap</code> onto the stage, which holds all the coins for the level.This is to aid the removal of them at the end of the level. The new coin movieclip is instantiated, given a unique name given it's position in the for loop, then positions it randomly.
 
@@ -46,12 +47,12 @@ That's all well and good, but how do you actually score points? That's where hit
 
 We use arrays to store the amount of coins, enemies and orbits there are in the current level. Every time one is generated, it will be pushed to an array. It essentially contains a list of what's on the stage right now that needs to have hit tests run against it.
 
-{% highlight actionscript %}
+```as3
 public function hitTester(event:Event):void {
 	if (coinsCollected>=noOfCoins) {
 		nextLevel();
 	}
-	
+
 	for (var i:int=0; i < orbitsArray.length; i++) {
 		for (var j:int=0; j < coinArray.length; j++) {
 			if (orbitsArray[i].mcOrbitalOrbit.hitTestObject(coinArray[j])) {
@@ -77,7 +78,7 @@ public function hitTester(event:Event):void {
 		}
 	}
 }
-{% endhighlight %}
+```
 
 This function runs every frame there's an orbit on the stage. First it checks that you haven't already completed the level and got all the coins you can (if you do, then why bother? :P), but if you haven't, it'll enter into this for loop fest. It'll check over the orbits currently on stage by first checking to see if it's currently hitting any coins, then if it's hitting any enemies. It will cycle through any possibility on the stage at that moment every frame, which is a surprisingly efficient function. It doesn't slow down the game at all thanks to the way ActionScript deals with For loops.
 
@@ -88,3 +89,4 @@ Enemies are the same, but opposite. It will take a point off, and the player los
 And that's how points are calculated. It's nothing exciting, when you look at it, but I hope that's helped someone stuck with something similar – such as hit tests with multiple objects. That's a fun thing to do…
 
 [coinMap and enemyMap]:{{ site.baseurl }}/assets/2010-12-05-gravitum-scoring-points/coin-map-and-enemy-map.png
+````
