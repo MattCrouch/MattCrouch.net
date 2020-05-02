@@ -10,14 +10,16 @@ export default function Template({
 }) {
   const { markdownRemark: post } = data // data.markdownRemark holds your post data
 
-  let featuredImgFluid = post.frontmatter.featuredImage.childImageSharp.fluid
+  let featuredImgFluid = post.frontmatter.featuredImage
+    ? post.frontmatter.featuredImage.childImageSharp.fluid
+    : undefined
 
   return (
     <div className="blog-post-container">
       <Helmet title={`Your Blog Name - ${post.frontmatter.title}`} />
       <div className="blog-post">
         <h1>{post.frontmatter.title}</h1>
-        <Img fluid={featuredImgFluid} />
+        {featuredImgFluid && <Img fluid={featuredImgFluid} />}
         <div
           className="blog-post-content"
           dangerouslySetInnerHTML={{ __html: post.html }}
