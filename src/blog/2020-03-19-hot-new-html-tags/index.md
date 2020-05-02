@@ -1,10 +1,9 @@
 ---
 layout: post
 title: Hot new HTML tags
-# slug: todo-remove-this
 date: 2020-03-19 12:00:00
-image: 2020-03-19-hot-new-html-tags/hot-new-html-tags-cover.jpg
-thumbnail: 2020-03-19-hot-new-html-tags/hot-new-html-tags-cover-sm.jpg
+featuredImage: hot-new-html-tags-cover.jpg
+thumbnail: hot-new-html-tags-cover-sm.jpg
 tags:
   - HTML
   - Element
@@ -16,7 +15,7 @@ All the momentum is with JavaScript these days. Granted, frameworks are enabling
 
 It's often more capable than we realise. There's some great elements out there that provide complex functionality without a single line of JavaScript. In the latest issue of [Net Magazine][net magazine] we go over some of those unsung heroes.
 
-[![Hot New HTML Tags][hot new html tags]][hot new html tags]
+![Hot New HTML Tags][hot new html tags]
 
 Using the right element for the job is of great importance. One problem with frameworks is that they make using the wrong one too easy. React can just as easily bind a click event to a `<div>` or a `<button>`, but only one of these is keyboard-focusable by default. Without even thinking, we could be excluding a whole set of visitors from ever viewing our sites and applications.
 
@@ -30,6 +29,5 @@ For me, that was using different media queries inside `<picture>` elements to pr
 
 Pick up a copy of [Net Magazine][net magazine] today and see what you could learn!
 
-[Hot New HTML Tags]:{{ site.baseurl }}/assets/2020-03-19-hot-new-html-tags/hot-new-html-tags.jpg
-
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-may-2020-issue-351/
+[hot new html tags]: hot-new-html-tags.jpg
+[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-may-2020-issue-331/
