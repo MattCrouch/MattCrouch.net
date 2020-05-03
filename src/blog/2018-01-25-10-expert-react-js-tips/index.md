@@ -1,19 +1,19 @@
 ---
-
 title: 10 Expert React JS Tips
 date: 2018-01-25 12:00:00
 featuredImage: 10-expert-react-js-tips.jpg
 thumbnail: 2018-01-25-10-expert-react-js-tips/10-expert-react-js-tips-sm.jpg
 tags:
+  - JavaScript
+  - Feature
+  - Frameworks
+  - React
+  - Net Magazine
+---
 
-- JavaScript
-- Feature
-- Frameworks
-- React
-- Net Magazine
-  ---There's no denying that React has taken over as king of the frameworks - for now at least. Suppose you've finally got round to learning how it all works, where do you go from there? In the latest issue of [Net Magazine][net magazine], you can find out.
+There's no denying that React has taken over as king of the frameworks - for now at least. Suppose you've finally got round to learning how it all works, where do you go from there? In the latest issue of [Net Magazine][net magazine], you can find out.
 
-[![React Tips Cover][react tips cover]][react tips cover]
+![React Tips Cover][react tips cover]
 
 Once you "get" React it's almost like beating that final boss at the end of the game. Is that it? What now? Well, there's all the rest of the gems to go and collect, hidden areas to access and battle modes to perfect. Getting to the end product is one thing, but there's still plenty left to master.
 
@@ -27,7 +27,6 @@ Don't forget, go pick up a copy of [Net Magazine][net magazine] in... pretty muc
 
 Sidenote - _Really_ not a fan of the "expert" in that title. Their choice, not mine. My goal is to help build your React knowledge, not spout some "holier than thou" doctrine on to you. Do what works for you. If that's what is outlined here, then super! :)
 
-[React Tips Cover]:{{ site.baseurl }}/assets/2018-01-25-10-expert-react-js-tips/10-expert-react-js-tips.jpg
-
+[react tips cover]: 10-expert-react-js-tips.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-march-2018-issue-303/
 [cinolla]: https://www.cinolla.com/

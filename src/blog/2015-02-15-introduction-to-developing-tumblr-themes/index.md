@@ -16,7 +16,7 @@ Tumblr's great for both brands and individuals. Each blog represents them as a p
 
 ## The Theme Gallery
 
-[![Tumblr Theme Gallery][tumblr theme gallery image]][tumblr theme gallery]
+![Tumblr Theme Gallery][tumblr theme gallery image]
 
 If you're just getting started with Tumblr and are not sure if it's going to be something that will benefit you, it's probably not wise going in and creating a theme yourself.
 
@@ -26,7 +26,7 @@ A great plus point for Tumblr's themes are that you can edit the HTML as if it w
 
 ## Tumblr's Theme Editor
 
-[![Tumblr Theme Editor][tumblr theme editor image]][tumblr theme editor image]
+![Tumblr Theme Editor][tumblr theme editor image]
 
 If you can't find something that fits the bill, you're more than welcome to make your own. Make any edit to an existing theme and it becomes its own new custom theme.
 
@@ -66,7 +66,7 @@ Once you get into the flow of it, I think Dropbox is the way to go. But feel fre
 
 When you've finished making the theme and you're ready to go live, make sure you've checked out the [Tumblr Theme Gallery Submission Guidelines][tumblr theme gallery submission guidelines] for Tumblr's theme gallery. Even if you're not intending to submit your theme, it provides a set of requirements any decent theme should live up to.
 
-[![Tumblr Asset Upload][tumblr asset upload image]][tumblr asset upload image]
+![Tumblr Asset Upload][tumblr asset upload image]
 
 One key point is to make sure anything you've made locally has been uploaded using Tumblr's asset uploader when you're done. It's found in the cog menu at the top of the theme editor. Not only does that save on your bandwidth elsewhere, it's important should your theme ever go into their gallery as it's one of the requirements. There's a size limit per file and per day, but if you're thinking of loading 15MB in theme data then frankly you've got bigger concerns...
 
@@ -78,10 +78,9 @@ Tumblr is growing bigger and bigger as a social media hotspot. It's a hotbed of 
 
 Learning to create Tumblr themes locally is no walk in the park, but they provide plenty of tools to make it as simple as possible requiring no specific tools on your end. You'll just need to give it a go!
 
-[Tumblr Theme Gallery Image]:{{ site.baseurl }}/assets/2015-02-15-introduction-to-developing-tumblr-themes/tumblr-theme-gallery.png
-[Tumblr Theme Editor Image]:{{ site.baseurl }}/assets/2015-02-15-introduction-to-developing-tumblr-themes/tumblr-theme-editor.png
-[Tumblr Asset Upload Image]:{{ site.baseurl }}/assets/2015-02-15-introduction-to-developing-tumblr-themes/tumblr-asset-upload.png
-
+[tumblr theme gallery image]: tumblr-theme-gallery.png
+[tumblr theme editor image]: tumblr-theme-editor.png
+[tumblr asset upload image]: tumblr-asset-upload.png
 [tumblr theme gallery]: https://www.tumblr.com/themes
 [theme guide]: https://www.tumblr.com/docs/en/custom_themes
 [tumblrthemr]: http://tumblrthemr.icelab.com.au/

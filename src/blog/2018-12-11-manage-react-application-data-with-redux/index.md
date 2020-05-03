@@ -20,7 +20,7 @@ In the latest [Web Designer][web designer] we go through the different concepts 
 
 It's the first in a five-part series, which goes on to cover different topics such as immutability, form building and testing what we make.
 
-[![Manage React application data with Redux][manage react application data with redux]][manage react application data with redux]
+![Manage React application data with Redux][manage react application data with redux]
 
 Redux is an intimidating beast. That's certainly how I felt when I first came to use it. There's so many different concepts and lots of boilerplate to put in the right place (where even _is_ the right place?) that getting started seems very daunting at the start.
 
@@ -32,7 +32,6 @@ Over the series we will be making PhotoShare - an application where users can co
 
 That's all waiting in [Web Designer 282][web designer] right now! Go pick up a copy!
 
-[Manage React application data with Redux]:{{ site.baseurl }}/assets/2018-12-11-manage-react-application-data-with-redux/react-application-data-with-redux.jpg
-
+[manage react application data with redux]: react-application-data-with-redux.jpg
 [context api]: https://reactjs.org/docs/context.html
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-282/

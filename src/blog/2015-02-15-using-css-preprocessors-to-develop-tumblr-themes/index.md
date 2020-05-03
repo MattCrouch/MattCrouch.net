@@ -28,36 +28,33 @@ We need the processed CSS file to be generated and land inside Dropbox, so it ca
 
 I'm using Compass in this example, but the process is largely similar in all preprocessors.
 
-Set up a new Compass project, and inside the <code>config.rb</code> file, make sure the <code>css_dir</code> value is pointing to newly created folder in Dropbox.
+Set up a new Compass project, and inside the `config.rb` file, make sure the `css_dir` value is pointing to newly created folder in Dropbox.
 
-Then <code>compass watch</code> that directory as usual, so any changes in your .scss file update the .css file in Dropbox that then gets synced.
+Then `compass watch` that directory as usual, so any changes in your .scss file update the .css file in Dropbox that then gets synced.
 
 ## Linking CSS to Tumblr
 
-[![Dropbox Public URL]({{ site.baseurl }}/assets/2015-02-15-using-css-preprocessors-to-develop-tumblr-themes/dropbox-public-url.png)]({{ site.baseurl }}/assets/2015-02-15-using-css-preprocessors-to-develop-tumblr-themes/dropbox-public-url.png)
+![Dropbox Public URL][dropbox public url]
 
 Once the parsed CSS file is sitting in your local Dropbox folder and has finished its initial sync, find it and right click and copy the public link for the file (this can also be found on dropbox.com by clicking the Share button to the right of the file).
 
-It will give you a URL that by default links to a download link on the Dropbox website, or - depending on your browser - will just display it in text form. To trigger a download you need to add the flag dl=1 to the end of the URL. e.g.
+It will give you a URL that by default links to a download link on the Dropbox website, or - depending on your browser - will just display it in text form. To trigger a download you need to add the flag dl=1 to the end of the URL. e.g. `https://www.dropbox.com/s/p3964xt3efdd8ha/tumblr.css?dl=1`.
 
-````html
-https://www.dropbox.com/s/p3964xt3efdd8ha/tumblr.css?dl=1 ``` From here you can
-just use this URL to include the CSS like you would any other website. Every
-time you change the CSS file on your computer, Dropbox syncs it, and the changes
-will appear alongside in the Tumblr HTML editor. ```html
+From here you can just use this URL to include the CSS like you would any other website. Every time you change the CSS file on your computer, Dropbox syncs it, and the changes will appear alongside in the Tumblr HTML editor.
+
+```html
 <link
   rel="stylesheet"
   type="text/css"
   href="https://www.dropbox.com/s/p3964xt3efdd8ha/tumblr.css?dl=1"
 />
-``` [![Tumblr Asset Upload]({{ site.baseurl
-}}/assets/2015-02-15-using-css-preprocessors-to-develop-tumblr-themes/tumblr-asset-upload.png)]({{
-site.baseurl
-}}/assets/2015-02-15-using-css-preprocessors-to-develop-tumblr-themes/tumblr-asset-upload.png)
-When you've finished developing your theme, make sure the CSS file from Dropbox
-gets uploaded using Tumblr's asset uploader and link to that version. That way
-should anything happen to the file or your Dropbox account in the future your
-theme won't suffer. So as long as you're comfortable using Tumblr's HTML Theme
-Editor, using Dropbox to upload your parsed CSS allows you to keep using your
-favourite preprocessor for Tumblr themes, even when using an online HTML editor.
-````
+```
+
+![Tumblr Asset Upload][tumblr asset upload]
+
+When you've finished developing your theme, make sure the CSS file from Dropbox gets uploaded using Tumblr's asset uploader and link to that version. That way should anything happen to the file or your Dropbox account in the future your theme won't suffer.
+
+So as long as you're comfortable using Tumblr's HTML Theme Editor, using Dropbox to upload your parsed CSS allows you to keep using your favourite preprocessor for Tumblr themes, even when using an online HTML editor.
+
+[dropbox public url]: dropbox-public-url.png
+[tumblr asset upload]: tumblr-asset-upload.png

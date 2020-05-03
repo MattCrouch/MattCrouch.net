@@ -22,7 +22,7 @@ So what goes into a Legoland app? Who should you target it at? and ultimately, g
 
 When you think of theme parks aimed at kids, there's only one that really springs to mind – The big D. Disneyland.
 
-[![Disneyland Magic Kingdom][disneyland magic kingdom]][disneyland magic kingdom]
+![Disneyland Magic Kingdom][disneyland magic kingdom]
 
 Disneyland's "[Mobile Magic][mobile magic]" app is a Verizon exclusive app downloadable from their website prior to attending the park for \$1.99. It provides extensive information about all the parks in it's portfolio like Epcot, Hollywood Studios and Magic Kingdom.
 
@@ -34,7 +34,7 @@ Obviously, a company as big as Disneyland isn't going to compare to the likes of
 
 A little closer to home, [Thorpe Park's iPhone-exclusive app][thorpe park app] is a lot more down to Earth compared to the extravagant Disneyland app. While it shares a few similar features, there's a couple in there that grabbed my attention.
 
-[![Thorpe Park][thorpe park]][thorpe park]
+![Thorpe Park][thorpe park]
 
 While the app interface itself is somewhat unassuming, the app packs a few useful features like the usual queue times and park info, but also an interesting section called "Insane Fun" which I'm sure is strictly true, but would relieve at least five minutes of fun when waiting in the queue for a popular ride.
 
@@ -50,8 +50,7 @@ Well, I guess I've got a lot of work ahead of this deadline next month. I've got
 
 But what needs to happen now is to draw up a few plans and navigation ideas to make sure the use of the app is seamless.
 
-[Disneyland Magic Kingdom]:{{ site.baseurl }}/assets/2011-05-09-researching-ideas-for-a-legoland-app/disneyland-magic-kingdom.jpg
-[Thorpe Park]:{{ site.baseurl }}/assets/2011-05-09-researching-ideas-for-a-legoland-app/thorpe-park-app.png
-
+[disneyland magic kingdom]: disneyland-magic-kingdom.jpg
+[thorpe park]: thorpe-park-app.png
 [mobile magic]: http://disneyparksmobile.com/mobilemagic/
 [thorpe park app]: http://www.thorpepark.com/plan-your-visit/thorpe-park-official-app.aspx

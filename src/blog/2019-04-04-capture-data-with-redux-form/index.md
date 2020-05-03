@@ -17,7 +17,7 @@ Capturing data is no fun task. There's plenty going on and plenty to go wrong. I
 
 In the latest [Web Designer][web designer] we look in to the wonderful world of Redux Form.
 
-[![Capture data with Redux Form][capture data with redux form]][capture data with redux form]
+![Capture data with Redux Form][capture data with redux form]
 
 [Redux Form][redux form] is a tool that links Redux and our forms... obviously. While that doesn't sound like much on the surface, it comes with plenty of upsides.
 
@@ -31,8 +31,7 @@ In this final tutorial in the Redux series, we look into what we can get out thi
 
 Grab a copy of [Web Designer 286][web designer] and see what we get up to - and finally complete that application!
 
-[Capture data with Redux Form]:{{ site.baseurl }}/assets/2019-04-04-capture-data-with-redux-form/capture-data-with-redux-form.jpg
-
+[capture data with redux form]: capture-data-with-redux-form.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-286/
 [redux form]: https://redux-form.com/
 [redux form docs]: https://redux-form.com/8.1.0/docs/api/

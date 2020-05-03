@@ -20,7 +20,7 @@ It's hard to deny Flash that was a momumental step up on the web. Born from a ti
 
 If you think about it, asking the user to pre-download a set of standard bits of code in the form of the Flash plugin makes a lot of sense, especially in the wonder-years AOL dial-up. By making things quicker to both develop and download is a great experience for everyone. It's something people hadn't seen before and it's awesome!
 
-[![Line Rider Image][line rider image]][line rider image]
+![Line Rider Image][line rider image]
 
 It left a legacy. Sites like [Newgrounds][newgrounds] had fostered a community around people making games in Flash. Sites like [BBC iPlayer][bbc iplayer] came from the increasing need for interactive content and naturally gravitated to Flash as the only real option. Heck, I remember [Line Rider] blowing my mind at school, back when it ran on Flash.
 
@@ -28,7 +28,7 @@ It left a legacy. Sites like [Newgrounds][newgrounds] had fostered a community a
 
 There's something in common with all three of those examples, though. They all have since switched over to HTML5. Yeah. It happens to us all.
 
-[![Click to Enable Flash][click to enable flash]][click to enable flash]
+![Click to Enable Flash][click to enable flash]
 
 I guess the first nail in it's coffin was the iPhone. The now-famous [Thoughts on Flash][thoughts on flash] by Jobs himself essentially outlines all the reasons why Flash doesn't have a place in the world today. It's lack of openness, poor performance and security issues ultimately became its downfall.
 
@@ -56,7 +56,7 @@ Kids were given secret spy logins and were tasked with logging their food for th
 
 I think it went alright. It was certainly fun to make at least.
 
-[![Helen Actionscript][helen actionscript]][helen actionscript]
+![Helen Actionscript][helen actionscript]
 
 But one of my most documented Flash projects has to be Popferret - an interactive storyboard animation based around the lives of two floating ferret heads. Yep.
 
@@ -72,11 +72,10 @@ All in all I had a lovely time working with Flash about a decade ago, but it's t
 
 Anyway. I better finish writing this post as all the Flash running while writing this has definitely drained my battery...
 
-[Line Rider Image]:{{ site.baseurl }}/assets/2017-07-29-flash-in-memoriam/line-rider.png
-[Click to Enable Flash]:{{ site.baseurl }}/assets/2017-07-29-flash-in-memoriam/click-to-enable-flash.png
-[NHS Healthy Eating]:{{ site.baseurl }}/assets/2017-07-29-flash-in-memoriam/nhs-healthy-eating.png
-[Helen Actionscript]:{{ site.baseurl }}/assets/2017-07-29-flash-in-memoriam/helen-actionscript.png
-
+[line rider image]: line-rider.png
+[click to enable flash]: click-to-enable-flash.png
+[nhs healthy eating]: nhs-healthy-eating.png
+[helen actionscript]: helen-actionscript.png
 [flash and the future of interactive content]: https://blogs.adobe.com/conversations/2017/07/adobe-flash-update.html
 [newgrounds]: http://www.newgrounds.com/
 [bbc iplayer]: http://www.bbc.co.uk/blogs/internet/entries/19d875b8-c966-465b-880a-e38c71900c4c
@@ -84,6 +83,6 @@ Anyway. I better finish writing this post as all the Flash running while writing
 [thoughts on flash]: https://www.apple.com/hotnews/thoughts-on-flash/
 [vanishing point game]: http://vanishingpointwiki.com/wiki/Main_Page
 [kalium echo forums]: https://www.tdnforums.com/forum/63-kalium-echo/
-[popferret main character]: https://mattcrouch.github.io/blog/2010/02/flash-animation-project-popferret-main-character/
-[popferret storyboard]: https://mattcrouch.github.io/blog/2010/02/popferret-storyboard/
-[popferret ins and outs]: https://mattcrouch.github.io/blog/2010/03/popferret-the-ins-and-outs/
+[popferret main character]: /blog/2010/02/flash-animation-project-popferret-main-character
+[popferret storyboard]: /blog/2010/02/popferret-storyboard
+[popferret ins and outs]: /blog/2010/03/popferret-the-ins-and-outs

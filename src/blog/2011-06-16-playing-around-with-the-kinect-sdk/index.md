@@ -12,7 +12,7 @@ tags:
 
 The Kinect SDK was due to be released "sometime in Spring" and in was announced yesterday almost out of the blue that this day would be today. Awesome. So From about half five this afternoon I've been playing around with a few basics of the SDK.
 
-[![Kinect][kinect]][kinect]
+![Kinect][kinect]
 
 I can't really tell you any more than what [Channel 9][channel 9 kinect quickstarts] shows you how to do in it's Quick Start guides as that's all I've done pretty much, assuming you don't count the mashing of two things together that I just did and hoped it works.
 
@@ -22,15 +22,14 @@ The Kinect SDK runs in a variety of different languages, but all of similar natu
 
 I haven't touched Visual Basic in donkey's yonks, so I made a choice and went for C# to develop in, mainly because it was the first one I saw. It might turn out to be a good choice, or indeed bite me in the arse.
 
-[![Body Point Example][body point example]][body point example]
+![Body Point Example][body point example]
 
 Having avoided doing anything like C# before, it's a bit daunting, but like I mentioned before following Channel 9's guides I was quite quickly able to get my head around not only Microsoft Visual C# 2010, but also the ins and outs of the SDK, drawing an image from the bytes and full skeletal tracking. Awesomesauce.
 
 So one tip for you if you've never tried this before, just give it a go. Even if it's just watching the Channel 9 videos (which literally hold your hand through every step) or loading up an example document and changing a few lines of code to get a different results. Who knows, you could be [wob-wob-wob][kinect dubstep]'ing your way to the next big thing!
 
-[Kinect]:{{ site.baseurl }}/assets/2011-06-16-playing-around-with-the-kinect-sdk/kinect.jpg
-[Body Point Example]:{{ site.baseurl }}/assets/2011-06-16-playing-around-with-the-kinect-sdk/body-point-example.png
-
+[kinect]: kinect.jpg
+[body point example]: body-point-example.png
 [channel 9 kinect quickstarts]: http://channel9.msdn.com/series/KinectSDKQuickstarts/
 [kinect actionscript library]: http://www.blog.mpcreation.pl/as3-libraries-for-microsoft-kinect/
 [kinect dubstep]: http://www.youtube.com/watch?v=lqxUzhDIdqo

@@ -16,13 +16,13 @@ It just churns out random facts about Steve. Most of them in-jokes, sure, but yo
 
 I'm a novice PHP coder, so I'm sure there would be more glamorous ways of implementing it, but this is how it works:
 
-[![PHP Code][php code]][php code]
+![PHP Code][php code]
 
 I don't blame you for not looking at that code image. It looks more complex than it is. Trust me.
 
 Basically, there are four arrays set up – verbArray, nounArray, reasonArray and sentenceArray – and they all contain part of, or all of, a reason why Steve is badass. The arrays are filled in a simple line of code such as:
 
-````php
+```php
 $verbArray = array("ate", "high-fived", "beat up", … , "disrespected");
 ```
 
@@ -34,11 +34,11 @@ My code then assigns a variable – verb, noun, reason and sentence – a random
 $verb = $verbArray[array_rand($verbArray)];
 ```
 
-This code is setting the variable <code>$verb</code> a value based on what number the function <code>array_rand()</code> is picking out.
+This code is setting the variable `$verb` a value based on what number the function `array_rand()` is picking out.
 
-<code>array_rand()</code> essentially picks a position in the array you specify and gives you that position (say, 2). Then the variable is being assigned <code>$verbArray[2];</code> for example, which corresponds to the entry "beat up". So <code>$verb</code> is now "beat up".
+`array_rand()` essentially picks a position in the array you specify and gives you that position (say, 2). Then the variable is being assigned `$verbArray[2];` for example, which corresponds to the entry "beat up". So `$verb` is now "beat up".
 
-These values then go into making a sentence. It's simply a case of adding the variable onto the end of the string, so it would read "Steve's so badass he <code>$verb $noun $reason</code>". That would show something like "Steve's so badass he beat up a rock while he waited for his train". Verb, noun, reason.
+These values then go into making a sentence. It's simply a case of adding the variable onto the end of the string, so it would read "Steve's so badass he `$verb $noun $reason`". That would show something like "Steve's so badass he beat up a rock while he waited for his train". Verb, noun, reason.
 
 But you'll remember I mentioned a fourth array – sentenceArray – now that was for sentences that didn't fit the 'verb, noun, reason' structure. They went in their own array and I set another randomiser function off to pick whether a 'verb, noun, reason' one or a sentence one showed up.
 
@@ -46,7 +46,7 @@ But you'll remember I mentioned a fourth array – sentenceArray – now that wa
 display = rand(0,10);
 ```
 
-This simply sets the variable <code>$display</code> to a random number between 0 and 10 (that's inclusive).
+This simply sets the variable `$display` to a random number between 0 and 10 (that's inclusive).
 
 ```php
 if ($display <= 7) {
@@ -58,10 +58,8 @@ echo “<p>… “.$sentence.”</p>”;
 
 So this, in short, says that if the random number is less than or equal to 7, then it will show a 'verb, noun, reason' sentence, otherwise it would show just a random sentence. It's more likely a 'verb, noun, reason' would show up simply because there's more of them and if I made it an even chance, you're more likely to see the same sentence ones more than once.
 
-And that's it, really. That's how we find out why Steve's so badass. You can see for yourself why [Steve's So Badass][Steve's So Badass].
+And that's it, really. That's how we find out why Steve's so badass. You can see for yourself why [Steve's So Badass][steve's so badass].
 
-[PHP Code]:{{ site.baseurl }}/assets/2010-11-03-how-steves-so-badass-works/php-coding.png
-
-[Steve Dacombe]:http://stevedacombe.com/
-[Steve's So Badass]:http://mattcrouch.net/experiments/stevessobadass/
-````
+[php code]: php-coding.png
+[steve dacombe]: http://stevedacombe.com/
+[steve's so badass]: http://mattcrouch.net/experiments/stevessobadass/

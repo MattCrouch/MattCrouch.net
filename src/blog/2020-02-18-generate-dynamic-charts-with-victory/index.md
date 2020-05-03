@@ -17,7 +17,7 @@ Charts and graphs are one of those things that it's just easier to reach for a t
 
 Luckily for us there are libraries out there solving that problem for us. In the latest [Net Magazine][net magazine] we look at [Victory][victory] and how it can make charts in a React-friendly manner.
 
-[![Generate Dynamic Charts with Victory][generate dynamic charts with victory]][generate dynamic charts with victory]
+![Generate Dynamic Charts with Victory][generate dynamic charts with victory]
 
 In a nutshell, Victory allows us to build common charts and graphs by plugging together a collection of pre-made components. In many cases, we would only need to provide some data and Victory will work out the rest for us.
 
@@ -27,8 +27,7 @@ Victory is simple enough to get building pretty much straight away, but is also 
 
 To get started, grab a copy of the latest [Net Magazine][net magazine]. You can find the [tutorial files][github tutorial files] online to follow along and get building your own charts.
 
-[Generate Dynamic Charts with Victory]:{{ site.baseurl }}/assets/2020-02-18-generate-dynamic-charts-with-victory/generate-dynamic-charts-with-victory.jpg
-
+[generate dynamic charts with victory]: generate-dynamic-charts-with-victory.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2020-issue-330/
 [d3]: https://d3js.org/
 [victory]: https://formidable.com/open-source/victory/

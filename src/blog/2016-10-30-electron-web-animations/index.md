@@ -14,7 +14,7 @@ It's a double-whammy of me in the latest edition of [Web Designer][web designer]
 
 ## Building an Electron App
 
-[![Electron App Image][electron app image]][electron app image]
+![Electron App Image][electron app image]
 
 Here's a new one - how can you use your web development skills to create a native application? Well, the team over at [Electron][electron] can help you do just that.
 
@@ -24,7 +24,7 @@ In this tutorial we're making an image resizer application courtesy of a few Nod
 
 ## Web Animations API
 
-[![Web Animations API Image][web animations api image]][web animations api image]
+![Web Animations API Image][web animations api image]
 
 Back to the browser now. For a while we've been using the wonders of CSS animations to get simple animations performing well on whatever device. The problem is that if you wanted to control those animations, you were limited to JavaScript solutions that either killed performance or were impractical for large-scale use.
 
@@ -32,9 +32,8 @@ With the Web Animations API the browser opens up the same CSS animations experie
 
 This tutorial focuses on making a preloading animation. Granted, I'm no graphic designer, but the crude attempts at planets will orbit the sun at a speed depending on the progress made. It's a little bit [Space Jam][space jam], but it should help get the ideas across.
 
-[Electron App Image]:{{ site.baseurl }}/assets/2016-10-30-electron-web-animations/electron.jpg
-[Web Animations API Image]:{{ site.baseurl }}/assets/2016-10-30-electron-web-animations/web-animations-api.jpg
-
+[electron app image]: electron.jpg
+[web animations api image]: web-animations-api.jpg
 [web designer]: http://www.webdesignermag.co.uk/
 [electron]: http://electron.atom.io/
 [space jam]: http://www.warnerbros.com/archive/spacejam/movie/jam.htm

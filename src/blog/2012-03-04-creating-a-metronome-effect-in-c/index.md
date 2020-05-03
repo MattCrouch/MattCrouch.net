@@ -14,9 +14,9 @@ So of course Moto needs a metronome, but I thought I would show you the principl
 
 ## The finished product
 
-[![Metronome Application][metronome application]][metronome application]
+![Metronome Application][metronome application]
 
-That is literally it. It’s a big button which you click to the beat. The number represents the time between the metronome ticks. It averages out all the times you click and pumps out that number to a <code>dispatcherTimer</code>, but all that’s coming up…
+That is literally it. It’s a big button which you click to the beat. The number represents the time between the metronome ticks. It averages out all the times you click and pumps out that number to a `dispatcherTimer`, but all that’s coming up…
 
 ## Setting up the XAML
 
@@ -28,11 +28,11 @@ Some people would have different approaches as to how to do this. This is one wa
 
 There’s a multitude of timers I could have chosen from: [System.Timers Timer][system.timers timer] or [System.Windows.Threading DispatcherTimer][system.windows.threading dispatchertimer] to name a couple, but there’s a third one that’s been used a bit out of context that needs a bit of explaining.
 
-There’s two timers – one that is used to capture the times between clicks, and another which is the actual metronome ticking away at the speed set by the first timer. The first is actually a [System.Diagnostics Stopwatch][system.diagnostics stopwatch] and the second is a bog-standard <code>DispatcherTimer</code>.
+There’s two timers – one that is used to capture the times between clicks, and another which is the actual metronome ticking away at the speed set by the first timer. The first is actually a [System.Diagnostics Stopwatch][system.diagnostics stopwatch] and the second is a bog-standard `DispatcherTimer`.
 
-<code>Stopwatch</code> is usually used for benchmarking – timing events within your program to make sure nothing takes too long for your user, or other machines, or something else entirely. It’s usually used for more technical things than learning the timing for a metronome, but it’s the only one that could provide accurate millisecond data for use with the <code>DispatcherTimer</code>.
+`Stopwatch` is usually used for benchmarking – timing events within your program to make sure nothing takes too long for your user, or other machines, or something else entirely. It’s usually used for more technical things than learning the timing for a metronome, but it’s the only one that could provide accurate millisecond data for use with the `DispatcherTimer`.
 
-<code>Timer</code> and <code>DispatcherTimer</code> are only good with keeping vague timings down to 52ms. Anything below that didn’t fire as fast as expected and even things above that didn’t fire dead on when they were supposed to. They are much better used for timings above, say, 100ms. That’s why it’s used for the actual metronome rather than another <code>Stopwatch</code> – well, that and this has a Tick event that fires rather than just the Start and Stop commands of the <code>Stopwatch</code>.
+`Timer` and `DispatcherTimer` are only good with keeping vague timings down to 52ms. Anything below that didn’t fire as fast as expected and even things above that didn’t fire dead on when they were supposed to. They are much better used for timings above, say, 100ms. That’s why it’s used for the actual metronome rather than another `Stopwatch` – well, that and this has a Tick event that fires rather than just the Start and Stop commands of the `Stopwatch`.
 
 When we stop our Stopwatch, we can get how many milliseconds it has been running for since it was started or restarted (the difference of which we’ll get to in a sec) and from there give our metronome a speed. Let’s delve right into coding that then, shall we?
 
@@ -40,7 +40,7 @@ When we stop our Stopwatch, we can get how many milliseconds it has been running
 
 Straight away we’ve got a few variables we need to define:
 
-````csharp
+```csharp
 Stopwatch beatTimer = new Stopwatch(); //Counting the time between clicks
 DispatcherTimer metronome = new DispatcherTimer(); //Playing our metronome tick at our generated pace
 long beatCount = 0; //How many times have we clicked the button?
@@ -52,18 +52,18 @@ SoundPlayer metronomeTick = new SoundPlayer("metronome-tick.wav"); //Metronome t
 
 All these are really important, so put them in before doing any of the stuff below.
 
-In our <code>MainWindow()</code> opening class (where the code we need to run at start up is ran) we need to put a reference to a function called <code>setupMetronome()</code> which, as I’m sure you guessed, sets up the metronome:
+In our `MainWindow()` opening class (where the code we need to run at start up is ran) we need to put a reference to a function called `setupMetronome()` which, as I’m sure you guessed, sets up the metronome:
 
 ```csharp
 private void setupMetronome()
 {
-	metronome.Interval = TimeSpan.FromMilliseconds(1000);
-	metronome.Tick += new EventHandler(metronome_Tick);
+  metronome.Interval = TimeSpan.FromMilliseconds(1000);
+  metronome.Tick += new EventHandler(metronome_Tick);
 }
 
 void metronome_Tick(object sender, EventArgs e)
 {
-	metronomeTick.Play();
+  metronomeTick.Play();
 }
 ```
 
@@ -74,50 +74,50 @@ Now onto where the beefy stuff happens when you click the button. It’s a bit a
 ```csharp
 private void btnBeat_Click(object sender, RoutedEventArgs e)
 {
-	if (beatTimer.IsRunning)
-	{
-		beatTimer.Stop();
+  if (beatTimer.IsRunning)
+  {
+    beatTimer.Stop();
 
-		//We're listening for beats, do the number crunching
-		//Register a click as a beat
-		beatCount++;
+    //We're listening for beats, do the number crunching
+    //Register a click as a beat
+    beatCount++;
 
-		//Add time to the time pile
-		timePile += beatTimer.ElapsedMilliseconds;
+    //Add time to the time pile
+    timePile += beatTimer.ElapsedMilliseconds;
 
-		//Calculate the average time between clicks
-		beatTime = timePile / beatCount;
+    //Calculate the average time between clicks
+    beatTime = timePile / beatCount;
 
-		//Update our readout
-		lblTiming.Content = beatTime;
+    //Update our readout
+    lblTiming.Content = beatTime;
 
-		//If this wasn't the first click, set the metronome appropriately
-		if (beatCount > 1)
-		{
-			setMetronome(beatTime);
-		}
-	}
-	//Start the Stopwatch up again
-	beatTimer.Restart();
+    //If this wasn't the first click, set the metronome appropriately
+    if (beatCount > 1)
+    {
+      setMetronome(beatTime);
+    }
+  }
+  //Start the Stopwatch up again
+  beatTimer.Restart();
 }
 ```
 
-So. First off, if our Stopwatch is currently counting then stop it at this point in time while we crunch some numbers. Then we’re adding 1 to our <code>beatCount</code> which is keeping a score of how many times the button is pressed so we can do some averaging, which is done a few lines down. <code>timePile</code> is literally just adding up all the time we’ve had since our Stopwatch has been running so we can average it out with the number of clicks.
+So. First off, if our Stopwatch is currently counting then stop it at this point in time while we crunch some numbers. Then we’re adding 1 to our `beatCount` which is keeping a score of how many times the button is pressed so we can do some averaging, which is done a few lines down. `timePile` is literally just adding up all the time we’ve had since our Stopwatch has been running so we can average it out with the number of clicks.
 
-Finally, after we’ve averaged it all out, we’re updating the form to our new beat time and, if this isn’t the first time we clicked on the button (which we do to start the <code>Stopwatch</code>), set the metronome to the averaged speed. When that’s all done restart the <code>Stopwatch</code>.
+Finally, after we’ve averaged it all out, we’re updating the form to our new beat time and, if this isn’t the first time we clicked on the button (which we do to start the `Stopwatch`), set the metronome to the averaged speed. When that’s all done restart the `Stopwatch`.
 
-The difference between <code>beatTimer.Restart()</code> and <code>beatTimer.Start()</code> is that if the <code>Stopwatch</code> is stopped then <code>Restart()</code> will set the milliseconds it’s been runnning back to 0 and start it off again, whereas <code>Start()</code> just starts up again where it left off.
+The difference between `beatTimer.Restart()` and `beatTimer.Start()` is that if the `Stopwatch` is stopped then `Restart()` will set the milliseconds it’s been runnning back to 0 and start it off again, whereas `Start()` just starts up again where it left off.
 
 The last bit you need to know is what setMetronome() actually does:
 
 ```csharp
 private void setMetronome(double milSec)
 {
-	metronome.Stop();
-	metronome.Interval = TimeSpan.FromMilliseconds(milSec);
-	metronome.Start();
+  metronome.Stop();
+  metronome.Interval = TimeSpan.FromMilliseconds(milSec);
+  metronome.Start();
 
-	metronomeTick.Play();
+  metronomeTick.Play();
 }
 ```
 
@@ -125,9 +125,7 @@ It takes a time in milliseconds, sets the interval of metronome to that, restart
 
 And that’s that. It should create a nice and simple metronome effect. It’s aim is to be transferred into Moto and I’ll detail that in another post. But for now you’ve got the basic principles to make one for yourself in whatever situation you require!
 
-[Metronome Application]:{{ site.baseurl }}/assets/2012-03-04-creating-a-metronome-effect-in-c/metronome-application.png
-
-[System.Timers Timer]:http://msdn.microsoft.com/en-us/library/system.timers.timer%28v=vs.71%29.aspx
-[System.Windows.Threading DispatcherTimer]:http://msdn.microsoft.com/en-us/library/system.windows.threading.dispatchertimer.aspx
-[System.Diagnostics Stopwatch]:http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.aspx
-````
+[metronome application]: metronome-application.png
+[system.timers timer]: http://msdn.microsoft.com/en-us/library/system.timers.timer%28v=vs.71%29.aspx
+[system.windows.threading dispatchertimer]: http://msdn.microsoft.com/en-us/library/system.windows.threading.dispatchertimer.aspx
+[system.diagnostics stopwatch]: http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.aspx

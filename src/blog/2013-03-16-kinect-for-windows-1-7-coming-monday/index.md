@@ -13,13 +13,12 @@ Kinect Interactions are exactly what they sound like. There's finally going to b
 
 This update brings not only recognition of standard gestures, but also screen mechanics as well. Coupling those together, we can simulate button presses on screen for example with little development time from our side and we can benefit from all those calculations being done at a lower level for quicker processing.
 
-[![Kinect Fusion][kinect fusion]][kinect fusion]
+![Kinect Fusion][kinect fusion]
 
 The second important inclusion is Kinect Fusion - tech that was demoed a while back which would turn the Kinect into a 3D scanner more than a control mechanism. It would scan a scene and allow you to export that data to other systems for use in games modelling, 3D printing, or whatever you felt it necessary to use it in. It's clever enough to know when a scenes changed and modify the data accordingly rather than just duplicating it. It can also compare two scenes, find what's been added and export a model of just useful for you.
 
 There's a couple of other things included, but they're what are being billed as the big hitters, and rightly too. All this coming to Kinect developers Monday morning, so don't forget to update! Any projects all the way back from v1.0 will still work, so it can't hurt to at least benefit from any performance updates it brings.
 
-[Kinect Fusion]:{{ site.baseurl }}/assets/2013-03-16-kinect-for-windows-1-7-coming-monday/kinect-fusion.jpg
-
+[kinect fusion]: kinect-fusion.jpg
 [msdn - new version of kinect sdk]: http://blogs.msdn.com/b/kinectforwindows/archive/2013/03/16/kinect-for-windows-announces-new-version-of-sdk-coming-march-18.aspx
 [kinect and why you're a prick]: http://mattcrouch.net/blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk/

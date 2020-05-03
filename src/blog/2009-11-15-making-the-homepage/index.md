@@ -17,10 +17,10 @@ Did it work? No.
 
 So I enlisted the help of a few tutorials relating to the work of arrays and functions in JavaScript, along with another tutorial which dealt with a similar dilemma with image galleries.
 
-[![Homepage][homepage]][homepage]
+![Homepage][homepage]
 
 This was the final outcome of a day's novice attempt at getting my idea down onto the web. It has no bells or whistles at the moment, but it simply helps you navigate to things I'm involved in, and on hovering over the link, the background image changes to a screenshot of where you'll go if you follow that link.
 
 It seemed like a good idea at the time, but now the large images changing seem off-putting and distracting. This design might change to something a little less… active in the near future.
 
-[Homepage]:{{ site.baseurl }}/assets/2009-11-15-making-the-homepage/homepage.png
+[homepage]: homepage.png

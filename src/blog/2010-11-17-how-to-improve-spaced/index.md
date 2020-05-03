@@ -68,7 +68,7 @@ The problem with space is that there's hardly any reference points. If I assume 
 
 So I'll encompass that in to a new on-screen HUD that should be coming into it, depending whether or not I can actually make it.
 
-[![Spaced HUD][spaced hud]][spaced hud]
+![Spaced HUD][spaced hud]
 
 It's essentially how it is with a few added features like a total amount of coins for this level (note to self: make something awesome happen if they get them all within the time limit), an incline meter (which probably isn't the best implementation, but we'll see) and a top-down view of where everything is in the current map.
 
@@ -86,7 +86,6 @@ If I give it a narrative, I can give it a chance to fork on the narrative.Say, i
 
 It's something I'll have to test out. I know I've been saying that a lot, but I feel getting the basics above sorted beforehand is more important.
 
-[Spaced HUD]:{{ site.baseurl }}/assets/2010-11-17-how-to-improve-spaced/spaced-hud.jpg
-
+[spaced hud]: spaced-hud.jpg
 [technoid]: http://www.dafont.com/technoid.font?text=Spaced
 [good times]: http://www.dafont.com/good-times.font?text=Spaced

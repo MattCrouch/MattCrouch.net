@@ -17,7 +17,7 @@ According to [a recent study by WebAIM][webaim million], 98% of homepages of the
 
 In the latest [Net Magazine][net magazine] we take a look at [Pa11y][pa11y] - an automated tool that can help stop this kind of thing from happening.
 
-[![Test a site's accessibility with Pa11y][test a site's accessibility with pa11y]][test a site's accessibility with pa11y]
+![Test a site's accessibility with Pa11y][test a site's accessibility with pa11y]
 
 Website accessibility is something that should concern all designers and developers - not just those where it's a legal requirement. By making a website that's accessible for people will all different physical and mental abilities, it improves everybody's experience.
 
@@ -35,8 +35,7 @@ You can take a sneaky peek at the [tutorial files][github tutorial files] and se
 
 If this sounds interesting, we explore Pa11y in more depth looking at how it works, what it's capable of and some useful accessibility resources in the latest issue of [Net magazine][net magazine], which is out now.
 
-[Test a site's accessibility with Pa11y]:{{ site.baseurl }}/assets/2019-09-05-test-a-sites-accessibility-with-pa11y/test-a-sites-accessibility-with-pa11y.jpg
-
+[test a site's accessibility with pa11y]: test-a-sites-accessibility-with-pa11y.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-october-2019-issue-324/
 [pa11y]: https://pa11y.org/
 [webaim million]: https://webaim.org/projects/million/

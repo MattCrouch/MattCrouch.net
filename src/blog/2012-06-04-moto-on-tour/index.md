@@ -19,7 +19,7 @@ Over these past couple of weeks my final year project [Moto][moto] has been on s
 
 The first stop for the Interactive Media grad show was our home turf. Situated in Kimmeridge House at Bournemouth University, [Launch 2012][launch 2012] housed not only us interactive media types but TV, Scriptwriters and Radio Production in one big creative lump showing off our past year’s work.
 
-[![Moto Display][moto display]][moto display]
+![Moto Display][moto display]
 
 Saying that, Interactive Media pretty much took over the building with most of the downstairs and all of the upstairs dedicated to just our stuff. There was loads of awesome things from mobile AR to interactive video, stop-motion animations to web apps. Upstairs there were a couple of Kinect projects – Moto and Slugfest – which definitely got mixed reactions for many different reasons.
 
@@ -31,9 +31,9 @@ Then we’ve got the flipside – families. Bournemouth seems full of either old
 
 So really people were set up to love the Kinect projects. Thankfully, that was very much the case for the most part.
 
-[![Moto Capture 1][moto capture 1]][moto capture 1 link]
-[![Moto Capture 2][moto capture 2]][moto capture 2 link]
-[![Moto Capture 3][moto capture 3]][moto capture 3 link]
+![Moto Capture 1][moto capture 1]
+![Moto Capture 2][moto capture 2]
+![Moto Capture 3][moto capture 3]
 
 The vast majority of people who showed up to the Bournemouth show had little experience with Kinect. These guys were people interested in cool tech stuff, really, but had no real need to use a Kinect before. It’s a thing for the Xbox 360 that takes up their entire living room. They’re loving it. Even just seeing it in action, rather than my project. Seeing themselves being tracked by a computer without anything in their hands seemed to be a big seller.
 
@@ -51,7 +51,7 @@ After a week or so of taking stock after what was a rather hectic past month, me
 
 Just before we left, though, I came across a rather unexpected surprise with Moto. Someone had downloaded and used Moto themselves. People I have no idea who they actually are. I know this as they took a couple of pictures and uploaded them to the website.
 
-[![Moto Capture 4][moto capture 4]][moto capture 4 link]
+![Moto Capture 4][moto capture 4]
 
 The weekend before going to London was – by the looks of things - pretty warm. It was also the time these people chose to have a go on Moto in their own living room. I had never really tested Moto in an actual living room setting as most people don’t really have a powerful enough machine to run Kinect stuff next to their TV. But apparently it works.
 
@@ -67,7 +67,7 @@ Carting all the exhibition stuff to London was never going to be an easy task, b
 
 Came back Saturday to set the whole thing. It’s a shame the Kinect stuff can’t really go where the bulk of stuff is, but it just takes up far too much space. So instead it gets situated in a rather ideal little cubbyhole.
 
-[![Moto Setup][moto setup]][moto setup]
+![Moto Setup][moto setup]
 
 The amount of people coming to have a look seemed less, but who did turn up were industry professionals actually looking for people to hire. So it’s all serious business. The great thing about this industry is that they do know the importance of the work-life balance. We’re not robots. So the odd table football break is understandable.
 
@@ -85,13 +85,12 @@ Our stay in London, while chilled, was great fun. Dare are great people not only
 
 Now that’s it. Moto v1 is done, but it is by no means finished. I start proper work Wednesday, but that doesn’t mean Moto is finished. Some more Kinect projects? Sure, those too. We shall see.
 
-[Moto Display]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-display.jpg
-[Moto Capture 1]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-capture-1.jpg
-[Moto Capture 2]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-capture-2.jpg
-[Moto Capture 3]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-capture-3.jpg
-[Moto Capture 4]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-capture-4.jpg
-[Moto Setup]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-setup.jpg
-
+[moto display]: moto-display.jpg
+[moto capture 1]: moto-capture-1.jpg
+[moto capture 2]: moto-capture-2.jpg
+[moto capture 3]: moto-capture-3.jpg
+[moto capture 4]: moto-capture-4.jpg
+[moto setup]: moto-setup.jpg
 [moto]: http://www.mattcrouch.net/moto/
 [launch 2012]: http://launch.bournemouth.ac.uk/
 [moto capture 1 link]: http://mattcrouch.net/moto/image/23

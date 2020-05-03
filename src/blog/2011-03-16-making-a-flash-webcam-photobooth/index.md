@@ -20,13 +20,13 @@ Basics require you know a bit of Flash and ActionScript 3, but even if you don't
 
 ## Getting started
 
-[![Flash Booth Base][flash booth base]][flash booth base]
+![Flash Booth Base][flash booth base]
 
 Make a new Flash file. It's always a good start.
 
 The one I've made is 360x420, but that was dictated by the size of the webcam input I've got going on.
 
-Make a couple of straight forward buttons – a capture button and an upload button – and plop them on their own layers on the stage with the instance names <code>capture*mc</code> and <code>upload_mc</code>, respectively. The input text box with a 5 in it? It's all about the watermarking (and it's specific to \_Spangles Speed Sprint* in this instance) but feel free to get it in there too.
+Make a couple of straight forward buttons – a capture button and an upload button – and plop them on their own layers on the stage with the instance names `capture*mc` and `upload_mc`, respectively. The input text box with a 5 in it? It's all about the watermarking (and it's specific to _Spangles Speed Sprint_ in this instance) but feel free to get it in there too.
 
 ## Cold, hard ActionScript
 
@@ -36,11 +36,11 @@ We're doing some dirty coding straight on the timeline, here. Ideally, you would
 
 Our first line is rather important, but has nothing to do with Flash at all, really.
 
-````as3
+```as3
 import com.adobe.images.JPGEncoder;
 ```
 
-That's importing a set of important scripts to make it so we can upload and manipulate our picture from the webcam. You'll need to download the lovely [AS3 Core library][AS3 Core Library] from GitHub and just have it sitting in a folder where your .fla is. (Having trouble? It's a similar process to <a href="http://mattcrouch.net/blog/2010/07/playing-with-the-tweener-class/">installing Tweener</a>, just we'll want the folder 'com' instead of 'caurina')
+That's importing a set of important scripts to make it so we can upload and manipulate our picture from the webcam. You'll need to download the lovely [AS3 Core library][as3 core library] from GitHub and just have it sitting in a folder where your .fla is. (Having trouble? It's a similar process to [installing Tweener][installing tweener], just we'll want the folder 'com' instead of 'caurina')
 
 ## Setting up the camera
 
@@ -56,9 +56,9 @@ video.y = 20;
 addChild(video);
 ```
 
-This creates an instance of a camera object called <code>cam</code>, sets it's size to the appropriate size, then adds the webcam to it using the <code>Video</code> instance. It then moves it so it's a bit away from the edge, then plonks it on the stage with <code>addChild</code>.
+This creates an instance of a camera object called `cam`, sets it's size to the appropriate size, then adds the webcam to it using the `Video` instance. It then moves it so it's a bit away from the edge, then plonks it on the stage with `addChild`.
 
-[![Permission Requests][Permission Requests]][Permission Requests]
+![Permission Requests][permission requests]
 
 That will make it so you can see the person sitting at their computer assuming they've given you permission to do that. There's ways to detect whether they have given you permission or not, but this doesn't really look into it. Probably something you should look into if you're thinking of putting this anywhere people will likely abuse it.
 
@@ -84,7 +84,7 @@ The first couple of lines import the libraries that Flash needs to display bitma
 
 The next line makes the metaphorical piece of paper the same size as the webcam feed. The line after that puts a little layer of 1s and 0s so it knows where to plonk pixels, then it aligns it all up and adds the child to the stage.
 
-Couple of quirks you might notice – we're setting the height and width again after the <code>BitmapData</code> is being made. That's just to make it fit on our screen, but it keeps the same size image for when we come to upload it. Secondly, <code>addChildAt</code> is used here simply because it was appearing underneath the background graphic I've got on my version. Feel free to use the normal <code>addChild</code>.
+Couple of quirks you might notice – we're setting the height and width again after the `BitmapData` is being made. That's just to make it fit on our screen, but it keeps the same size image for when we come to upload it. Secondly, `addChildAt` is used here simply because it was appearing underneath the background graphic I've got on my version. Feel free to use the normal `addChild`.
 
 ## Button functionality
 
@@ -97,7 +97,7 @@ upload_mc.visible = false;
 upload_mc.addEventListener(MouseEvent.CLICK,uploadImage);
 ```
 
-So when the user clicks the capture button, the function <code>captureImage</code> will run, and if they click the upload button, <code>uploadImage</code> will run. The upload button is set to invisible to start off with so they can't upload a blank image. When <code>captureImage</code> runs, it's set to visible then.
+So when the user clicks the capture button, the function `captureImage` will run, and if they click the upload button, `uploadImage` will run. The upload button is set to invisible to start off with so they can't upload a blank image. When `captureImage` runs, it's set to visible then.
 
 ## captureImage
 
@@ -105,34 +105,34 @@ This function simply draws the image on display from the webcam at the moment th
 
 ```as3
 function captureImage(e:MouseEvent):void {
-	bitmapData.draw(video);
-	upload_mc.visible = true;
+  bitmapData.draw(video);
+  upload_mc.visible = true;
 }
 ```
 
 ## uploadImage
 
-Unfortunately, <code>uploadImage</code> isn't as simple.
+Unfortunately, `uploadImage` isn't as simple.
 
 ```as3
 function uploadImage(e:MouseEvent):void {
-	upload_mc.visible = false;
-	var myEncoder:JPGEncoder = new JPGEncoder(100);
-	var byteArray:ByteArray = myEncoder.encode(bitmapData);
+  upload_mc.visible = false;
+  var myEncoder:JPGEncoder = new JPGEncoder(100);
+  var byteArray:ByteArray = myEncoder.encode(bitmapData);
 
-	var header:URLRequestHeader = new URLRequestHeader("Content-type", "application/octet-stream");
+  var header:URLRequestHeader = new URLRequestHeader("Content-type", "application/octet-stream");
 
-	var saveJPG:URLRequest = new URLRequest("post.php?spangleNo=" + txtSpangleNo.text);
-	saveJPG.requestHeaders.push(header);
-	saveJPG.method = URLRequestMethod.POST;
-	saveJPG.data = byteArray;
+  var saveJPG:URLRequest = new URLRequest("post.php?spangleNo=" + txtSpangleNo.text);
+  saveJPG.requestHeaders.push(header);
+  saveJPG.method = URLRequestMethod.POST;
+  saveJPG.data = byteArray;
 
-	var urlLoader:URLLoader = new URLLoader();
-	urlLoader.load(saveJPG);
+  var urlLoader:URLLoader = new URLLoader();
+  urlLoader.load(saveJPG);
 }
 ```
 
-We've first got it hiding the upload button, so they don't spam your server, then grabs that exposed picture you just took, encodes it to a JPG file, sets up the link to the PHP file that will upload your picture, pushes that picture into the data, then posts it to the PHP file. It's on the server that deals with it. (Obviously, it would just be 'post.php' in the <code>URLRequest</code> if you skimmed over the input text box bit).
+We've first got it hiding the upload button, so they don't spam your server, then grabs that exposed picture you just took, encodes it to a JPG file, sets up the link to the PHP file that will upload your picture, pushes that picture into the data, then posts it to the PHP file. It's on the server that deals with it. (Obviously, it would just be 'post.php' in the `URLRequest` if you skimmed over the input text box bit).
 
 ## The PHP side of things
 
@@ -184,9 +184,8 @@ It then date-stamps the picture and SQLs it up to the database, before uploading
 
 And that's all I can really show you before you try it yourself and start adapting it for your project. Let us know how it goes for you!
 
-[Flash Booth Base]:{{ site.baseurl }}/assets/2011-03-16-making-a-flash-webcam-photobooth/flash-booth-base.png
-[Permission Requests]:{{ site.baseurl }}/assets/2011-03-16-making-a-flash-webcam-photobooth/permission-requests.png
-
-[Flash Webcam Booth]:http://mattcrouch.net/experiments/flash-webcam-booth/
-[AS3 Core Lib]:https://github.com/mikechambers/as3corelib
-````
+[flash booth base]: flash-booth-base.png
+[permission requests]: permission-requests.png
+[flash webcam booth]: http://mattcrouch.net/experiments/flash-webcam-booth/
+[as3 core lib]: https://github.com/mikechambers/as3corelib
+[installing tweener]: /blog/2010/07/playing-with-the-tweener-class

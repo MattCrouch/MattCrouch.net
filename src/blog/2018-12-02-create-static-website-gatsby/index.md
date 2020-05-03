@@ -16,7 +16,7 @@ React is great, but it's quite overkill for most sites. Downloading the framewor
 
 Turns out there is.
 
-[![Create a static website with Gatsby][create a static website with gatsby]][create a static website with gatsby]
+![Create a static website with Gatsby][create a static website with gatsby]
 
 [Gatsby][gatsby] is a static site generator for React applications. Tell it which are pages and it does the rest for you. Recently v2 came out with a bunch of improvements in speed and setup. In the latest edition of [Net magazine][net magazine] we go through those new features and how to create a site with it.
 
@@ -30,8 +30,7 @@ The code behind the tutorial is up on [Github][github]. If you want to see the e
 
 If it taught _me_ anything, it's that this blog could become a Gatsby-powered one in the future. Right now it's Jekyll as Github Pages seems to love it. It's powered by Ruby, which is a little out of my wheelhouse. Giving it some React love might give it some life...
 
-[create a static website with gatsby]:{{ site.baseurl }}/assets/2018-12-02-create-static-website-gatsby/create-static-website-gatsby.jpg
-
+[create a static website with gatsby]: create-static-website-gatsby.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-january-2019-issue-314/
 [gatsby]: https://gatsbyjs.org
 [graphql]: https://graphql.org/

@@ -18,10 +18,10 @@ The underlying idea is, of course, to see if we can get 1000 words per photo upl
 
 With that idea in mind, and the want to go mobile with this platform, I thought I'd best draw some basic sketches of what I had running through my mind at the time.
 
-[![Homepage][homepage]][homepage]
-[![Sign-up][sign-up]][sign-up]
-[![Logged In Dashboard][logged in dashboard]][logged in dashboard]
-[![Mobile][mobile]][mobile]
+![Homepage][homepage]
+![Sign-up][sign-up]
+![Logged In Dashboard][logged in dashboard]
+![Mobile][mobile]
 
 In short, what these scribbles are trying to portray is a nice, sleek looking site where it's obvious what's going on. Users will be greeted with the 'global stream' which essentially the most recent text/image posts there have been, as well as a running count of the score.
 
@@ -33,16 +33,16 @@ Lastly it's the mobile version of the site which hopefully, assuming the main si
 
 So what does that look like in actual graphical terms? Well, it's funny you should ask that…
 
-[![1000words - PHP Site][1000words - php site]][1000words - php site]
-[![1000words - Sign Up][1000words - sign up]][1000words - sign up]
+![1000words - PHP Site][1000words - php site]
+![1000words - Sign Up][1000words - sign up]
 
 Obviously, it's just a quick Photoshop mock-up and it will inevitably look completely different when I actually get around to implementing it. It's just to get a quick feel of how the site will look. It's got the nice big 'get started' button to encourage a bit of participation. (People already logged in will go straight to the dashboard, which would look something like the second half of the homepage anyway).
 
 Time to get building, then!
 
-[1000words - PHP Site]:{{ site.baseurl }}/assets/2010-11-02-designing-the-site/1000words-php-site.png
-[1000words - Sign Up]:{{ site.baseurl }}/assets/2010-11-02-designing-the-site/1000words-sign-up.png
-[Homepage]:{{ site.baseurl }}/assets/2010-11-02-designing-the-site/homepage.jpg
-[Logged In Dashboard]:{{ site.baseurl }}/assets/2010-11-02-designing-the-site/logged-in-dashboard.jpg
-[Mobile]:{{ site.baseurl }}/assets/2010-11-02-designing-the-site/mobile.jpg
-[Sign-up]:{{ site.baseurl }}/assets/2010-11-02-designing-the-site/sign-up.jpg
+[1000words - php site]: 1000words-php-site.png
+[1000words - sign up]: 1000words-sign-up.png
+[homepage]: homepage.jpg
+[logged in dashboard]: logged-in-dashboard.jpg
+[mobile]: mobile.jpg
+[sign-up]: sign-up.jpg

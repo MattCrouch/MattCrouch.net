@@ -13,7 +13,7 @@ tags:
 
 At this time of year everyone's going nuts buying things online. In the latest [Web Designer][web designer] you can see how you can make their lives easier with the upcoming Payment Request API.
 
-[![Payment Request API Image][payment request api image]][payment request api image]
+![Payment Request API Image][payment request api image]
 
 It's not news that everything's going mobile. Last Christmas over half of online transactions involved a mobile device at some point, [according to the IMRG][imrg stats]. The problem is that entering all those payment details sucks _in general_, but more so on mobile. The risk is people can either delay their purchase until in a desktop environment or just bail entirely.
 
@@ -23,7 +23,6 @@ In the tutorial we cover the basics of the API with a simulated coffee-based sto
 
 If it helps, I think it's a sure-fire hit for 2017. While it's only in Chrome for Android at time of writing, Chrome Desktop as well as Safari and Edge have all started adding support in their beta builds. The time to check it out is now, people!
 
-[Payment Request API Image]:{{ site.baseurl }}/assets/2016-12-17-payment-request-api/payment-request-api.jpg
-
+[payment request api image]: payment-request-api.jpg
 [web designer]: http://www.webdesignermag.co.uk/
 [imrg stats]: https://www.imrg.org/media-and-comment/press-releases/over-half-of-online-sales-now-made-through-mobile-devices/

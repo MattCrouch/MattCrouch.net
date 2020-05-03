@@ -21,7 +21,7 @@ So, after a bit of tinkering and such, I’ve upgraded my projects to the basics
 
 ### Download the updated SDK
 
-[![Download the SDK][download the sdk]][download the sdk]
+![Download the SDK][download the sdk]
 
 Bit of an obvious one, this one. Go and download the official SDK from the fancy new Kinect for Windows website at [KinectForWindows.org][kinect for windows]. They’ve made it pretty obvious where to download it from, just make sure you download the right version for your system.
 
@@ -39,7 +39,7 @@ Make sure you’ve:
 
 Once you’ve done all those steps, you can install the SDK as usual. The SDK comes with updated sample apps that include all the new functionality that comes with Beta 2. The Audio demo now has it’s own sample app, which is great and was one of the quickstarts that I found most interesting.
 
-[![Sound App][sound app]][sound app]
+![Sound App][sound app]
 
 If you want to see what makes these sample apps tick, they have included a ‘Samples.zip’ folder within the SDK folder in the Start Menu for you to unzip somewhere and dive into. Just be aware it’s not going to let you unzip the contents in it’s current location, so just make a new folder on your desktop.
 
@@ -51,7 +51,7 @@ This bit isn’t particularly difficult. Your current code _should_ work with Be
 
 ### Update your Resources
 
-[![Solution Explorer Error Resources][solution explorer error resources]][solution explorer error resources]
+![Solution Explorer Error Resources][solution explorer error resources]
 
 Inside Visual Studio, you’ll be used to your Solution Explorer. Inside your References folder, though, you might not be. It’s here where you imported the important bits for the Kinect SDK to work in the first place. You’ll note that now ‘Microsoft.Research.Kinect’ has a little error notification on it, simply because V1.0.0.0 isn’t there any more.
 
@@ -59,11 +59,11 @@ _If you’re using Coding4Fun, then feel free to delete that entry, too. It won�
 
 To update it, right click the icon or name and click ‘Delete’. It’s not going to do anything drastic – your code might go a bit crazy with the red squiggly lines, though – but we’re just making room for the new reference file.
 
-[![Add New Reference][add new reference]][add new reference]
+![Add New Reference][add new reference]
 
-As I’m sure you did before, you need to add your reference file in again. It’s exactly the same as how you added it before, just make sure the version number is 1.0.0.45 (or, indeed, *not *the version number of Beta 1 or the original Beta).
+As I’m sure you did before, you need to add your reference file in again. It’s exactly the same as how you added it before, just make sure the version number is 1.0.0.45 (or, indeed, _not_ the version number of Beta 1 or the original Beta).
 
-[![Coding4Fun Resource][coding4fun resource]][coding4fun resource]
+![Coding4Fun Resource][coding4fun resource]
 
 _Coding4Fun should be added at this point, too. Although it might not have a difference version number. Browse for it’s location, or if you saved the new one over the old one, select it from your Recent tab._
 
@@ -71,12 +71,12 @@ _Coding4Fun should be added at this point, too. Although it might not have a dif
 
 Like I said previously, your code should continue to run fine regardless. But to take advantage (or allow us too easily in the future) of some of the key improvements in Beta 2, there’s a bit of rejigging that needs to happen.
 
-````csharp
+```csharp
 //Kinect Runtime
 Runtime nui;
 ```
 
-This is our new way of referencing the nui runtime. <code>Runtime nui = new Runtime();</code> still works, but is depreciated. The reason for this is because Beta 2 now allows easier use of multiple Kinect sensors on one computer, as well as the ability to preserve runtime after uninitializing it. If you’re only ever going to use one sensor in your application, you can hardcode <code>nui = Runtime.Kinects[0];</code> as you please, but the sample applications have a new way of setting up the development environment.
+This is our new way of referencing the nui runtime. `Runtime nui = new Runtime();` still works, but is depreciated. The reason for this is because Beta 2 now allows easier use of multiple Kinect sensors on one computer, as well as the ability to preserve runtime after uninitializing it. If you’re only ever going to use one sensor in your application, you can hardcode `nui = Runtime.Kinects[0];` as you please, but the sample applications have a new way of setting up the development environment.
 
 ```csharp
 private void SetupKinect()
@@ -104,11 +104,11 @@ private void SetupKinect()
 }
 ```
 
-<code>SetupKinect()</code> is a function that, when called, does the job you probably did in <code>Window_Loaded()</code> previously. Through putting it in it’s own function though you are able to run it when a new Kinect is plugged in, or the previous one has been plugged back in. So it shouldn’t need to churn through another <code>Runtime</code> when plugged in, and also not crash. That’s quite important.
+`SetupKinect()` is a function that, when called, does the job you probably did in `Window_Loaded()` previously. Through putting it in it’s own function though you are able to run it when a new Kinect is plugged in, or the previous one has been plugged back in. So it shouldn’t need to churn through another `Runtime` when plugged in, and also not crash. That’s quite important.
 
-This function can be expanded so that it does things for each Kinect sensor installed. <code>Runtime.Kinects[]</code> stores a reference to each sensor. Just loop through that.
+This function can be expanded so that it does things for each Kinect sensor installed. `Runtime.Kinects[]` stores a reference to each sensor. Just loop through that.
 
-Replace the event handlers and such from your <code>Window_Loaded()</code> method with <code>SteupKinect()</code> and you’re on your way.
+Replace the event handlers and such from your `Window_Loaded()` method with `SteupKinect()` and you’re on your way.
 
 ## Wrap up
 
@@ -116,13 +116,11 @@ There’s tonnes more out there with the Kinect SDK, not just updated in Beta 2.
 
 Follow my development… developments on Twitter [@stupler][@stupler] and you’ll see where I’m at with my Kinect work there. Safe coding. :)
 
-[Add New Reference]:{{ site.baseurl }}/assets/2011-11-05-migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/add-new-reference.png
-[Coding4Fun Resource]:{{ site.baseurl }}/assets/2011-11-05-migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/coding4fun-resource.png
-[Download the SDK]:{{ site.baseurl }}/assets/2011-11-05-migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/download-the-sdk.png
-[Solution Explorer Error Resources]:{{ site.baseurl }}/assets/2011-11-05-migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/solution-explorer-error-resources.png
-[Sound App]:{{ site.baseurl }}/assets/2011-11-05-migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/sound-app.png
-
-[Kinect for Windows]:http://kinectforwindows.org/
-[CodePlex]:http://c4fkinect.codeplex.com/
-[@stupler]:https://www.twitter.com/stupler
-````
+[add new reference]: add-new-reference.png
+[coding4fun resource]: coding4fun-resource.png
+[download the sdk]: download-the-sdk.png
+[solution explorer error resources]: solution-explorer-error-resources.png
+[sound app]: sound-app.png
+[kinect for windows]: http://kinectforwindows.org/
+[codeplex]: http://c4fkinect.codeplex.com/
+[@stupler]: https://www.twitter.com/stupler

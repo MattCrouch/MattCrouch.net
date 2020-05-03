@@ -30,13 +30,13 @@ Similar to last year, the opening talks were an amalgamation of great thinkers a
 
 There was one feature I hadn't seen before that I was very surprised by. We're talking eye-opening, jaw-dropping, in-the-future kind of thinking. Microsoft's Cognitive Services, specifically their [Video API][microsoft cognitive services - video api], is top notch. It can detect faces, find out who they are (assuming they're someone notable, of course), guess their age and their emotion across the video all by providing either a video file or even a link from YouTube. It's crazy.
 
-[![Abe Davis Audio Vibration][abe davis audio vibration]][abe davis audio vibration]
+![Abe Davis Audio Vibration][abe davis audio vibration]
 
 On a completely different tact, my favourite talk was given by [Abe Davis][abe davis] from Stanford, who detailed how to capture information from vibrations. By filming the small movement in the leaves of plants you can recover the sounds in the room. A thoroughly interesting talk - if a little creepy. It ran along the lines of his [TED Talk][abe davis ted talk] should you want to take a look.
 
 ## Machine Learning on the Web
 
-[![Chris Heilmann Machine Learning][chris heilmann machine learning]][chris heilmann machine learning]
+![Chris Heilmann Machine Learning][chris heilmann machine learning]
 
 There wasn't as much web this year as last year, which is a shame. The only one that caught my eye (mainly because some web service wasn't crowbarred into the title) was [Chris Heilmann] and his talk on making machine learning more approachable and useful for the masses on the web.
 
@@ -44,7 +44,7 @@ It seems machine learning has come across to the public as chatbots in many guis
 
 ## Developing for Hololens
 
-[![Pete Daukintis Mixed Reality][pete daukintis mixed reality]][pete daukintis mixed reality]
+![Pete Daukintis Mixed Reality][pete daukintis mixed reality]
 
 Unfortunately I missed out on the chance to play around with the Hololens - Microsoft's spiritual successor to the Kinect in my eyes. While it's very cool, I imagined it would be a nightmare to develop anything for. So I popped along to what was apparently the first ever developer session for Hololens, presented by [Pete Daukintis][pete daukintis].
 
@@ -54,14 +54,13 @@ All in all, it was another good show from Microsoft. Last year I came not knowin
 
 Oh, and now I want a Surface Pro 4. For reasons.
 
-[Abe Davis Audio Vibration]:{{ site.baseurl }}/assets/2016-11-02-future-decoded-2016/abe-davis-audio-vibration.jpg
-[Chris Heilmann Machine Learning]:{{ site.baseurl }}/assets/2016-11-02-future-decoded-2016/chris-heilmann-machine-learning.jpg
-[Pete Daukintis Mixed Reality]:{{ site.baseurl }}/assets/2016-11-02-future-decoded-2016/pete-daukintis-hololens-mixed-reality.jpg
-
-[Future Decoded 2015]:{{ site.baseurl }}/2015/11/future-decoded/
-[Joseph Sirosh]:https://twitter.com/josephsirosh
-[Microsoft Cognitive Services - Video API]:https://www.microsoft.com/cognitive-services/en-us/video-api
-[Abe Davis]:https://twitter.com/abedavis
-[Abe Davis TED Talk]:https://www.ted.com/talks/abe_davis_new_video_technology_that_reveals_an_object_s_hidden_properties?language=en
-[Chris Heilmann]:https://twitter.com/codepo8
-[Pete Daukintis]:https://twitter.com/peted70
+[abe davis audio vibration]: abe-davis-audio-vibration.jpg
+[chris heilmann machine learning]: chris-heilmann-machine-learning.jpg
+[pete daukintis mixed reality]: pete-daukintis-hololens-mixed-reality.jpg
+[future decoded 2015]: /blog/2015/11/future-decoded
+[joseph sirosh]: https://twitter.com/josephsirosh
+[microsoft cognitive services - video api]: https://www.microsoft.com/cognitive-services/en-us/video-api
+[abe davis]: https://twitter.com/abedavis
+[abe davis ted talk]: https://www.ted.com/talks/abe_davis_new_video_technology_that_reveals_an_object_s_hidden_properties?language=en
+[chris heilmann]: https://twitter.com/codepo8
+[pete daukintis]: https://twitter.com/peted70

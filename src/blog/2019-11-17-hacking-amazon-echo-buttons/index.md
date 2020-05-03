@@ -22,7 +22,7 @@ We were short on round ideas, but I figured at least one of them would require b
 
 ## What are Echo Buttons?
 
-[![Echo buttons][echo buttons]][echo buttons]
+![Echo buttons][echo buttons]
 
 Amazon's [Echo Buttons][echo buttons product page] are a couple of plastic buzzers that you connect to an Echo device. They pair with Alexa and control "over 75 compatible Alexa skills".
 
@@ -36,7 +36,7 @@ I figured these things are just Bluetooth devices and that I could just connect 
 
 After looking into the buttons, I came across [Sam Decrock's teardown][echo buttons teardown: no bluetooth low energy?] that did confirm they're regular old Bluetooth devices. Pairing them with my laptop was as simple as holding the button down until it changed colour.
 
-[![Button paired][button paired]][button paired]
+![Button paired][button paired]
 
 What now? I'm no hardware whizz kid - I'm a web guy. Thankfully I can do a bit of Node, which came in handy.
 
@@ -120,10 +120,9 @@ While we didn't end up using the buzzers in the end, I didn't want this little p
 
 If - by some miracle - you have your own Echo Buttons already, all that needs to change is the address in the server code and you're good to go!
 
-[Echo buttons]:{{ site.baseurl }}/assets/2019-11-17-hacking-amazon-echo-buttons/echo-buttons.jpg
-[Button paired]:{{ site.baseurl }}/assets/2019-11-17-hacking-amazon-echo-buttons/button-paired.png
-[websocket tutorial]: {{ site.baseurl }}/2018/07/feedback-app-react-websocket/
-
+[echo buttons]: echo-buttons.jpg
+[button paired]: button-paired.png
+[websocket tutorial]: /blog/2018/07/feedback-app-react-websocket
 [echo buttons product page]: https://www.amazon.co.uk/Amazon-Echo-Buttons-Alexa-Echo-Gadget-Alexa/dp/B072C4KCQH
 [echo buttons teardown: no bluetooth low energy?]: https://medium.com/@decrocksam/amazon-echo-buttons-teardown-9f066a84f156
 [bluetooth-serial-port]: https://www.npmjs.com/package/bluetooth-serial-port

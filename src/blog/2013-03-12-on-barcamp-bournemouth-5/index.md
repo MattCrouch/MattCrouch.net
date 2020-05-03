@@ -17,9 +17,9 @@ But this weekend I found myself at [Barcamp Bournemouth][barcamp bournemouth] 5 
 
 The format of BarCamps are pretty simple - a bunch of nerds get together in a predefined space for a day or two and organise their own talks to put on during that time. Usually you would get a bunch of different talks spanning a wide range of tech stuff, and by the sounds of it this one wasn't much different. Talks I went to ranged from defining a query structure to link the web up together, to learning the economics of start-ups.
 
-[![Barcamp Talk Photo][barcamp talk photo]][barcamp twitter post]
+![Barcamp Talk Photo][barcamp talk photo]
 
-I even did my own talk, on the stuff I learned during the development of my third year project in regards to Kinect usability, which you can see <a title="Kinect and Why You’re A Prick – BarCamp Bournemouth Talk" href="http://mattcrouch.net/blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk/">here</a>.
+I even did my own talk, on the stuff I learned during the development of my third year project in regards to Kinect usability, which you can see [here][kinect and why you're a prick].
 
 There's something I didn't think I'd be doing - doing a talk on Kinect almost a year after I did any meaningful development with it. I've still been following it (and still intend on doing more stuff with it), but mostly I've been looking at usability with interfaces, which is a problem I don't think anyone's going to "solve" any time soon. But yeah, that's all in the talk. Boring.
 
@@ -31,8 +31,7 @@ While these things are all pretty awesome, I probably learned the most practical
 
 All in all, go to a BarCamp. Prepare a short talk on something you're passionate about. I can guarantee you'll get something out of the time you're there, and you'll find other people who will be just as interested in your thoughts. I came out of that weekend feeling like I educated a handful of people on Kinect development which otherwise would never have thought about it. That's a win in my books.
 
-[Barcamp Talk Photo]:{{ site.baseurl }}/assets/2013-03-12-on-barcamp-bournemouth-5/barcamp-talk-photo.jpg
-
+[barcamp talk photo]: barcamp-talk-photo.jpg
 [barcamp bournemouth]: http://barcampbournemouth.org/
 [barcamp twitter post]: https://twitter.com/bcbournemouth/status/310404788003151872/photo/1
 [@andytouch]: https://twitter.com/andytouch
@@ -40,3 +39,4 @@ All in all, go to a BarCamp. Prepare a short talk on something you're passionate
 [@i_renton]: https://twitter.com/i_renton
 [raspberry tank]: http://www.slideshare.net/ianrenton/raspberry-tank-barcamp-bournemouth-5?
 [@kirisuteranza]: https://twitter.com/kirisuteranza
+[kinect and why you're a prick]: blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk

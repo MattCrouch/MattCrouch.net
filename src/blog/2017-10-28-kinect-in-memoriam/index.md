@@ -44,7 +44,7 @@ It did have another scene however. Far away from the Xbox.
 
 ## As an indie developer's plaything
 
-[![Kinect SDK][kinect sdk]][kinect sdk]
+![Kinect SDK][kinect sdk]
 
 As soon as the original Kinect was released, people were making all-sorts with it - gaming or otherwise. A complete hacking culture grew around this device.
 
@@ -68,11 +68,11 @@ Born out of the Kinect SDK, Moto was an interactive music experience which allow
 
 One feature I loved was the Wall of Sound, which was essentially another instrument that consisted of 9 audio samples that you could remix and reuse while you played. It was a creative experience that a lot of people just _got_ as soon as they started playing it.
 
-[![Barcamp Talk][barcamp talk]][barcamp talk reference]
+![Barcamp Talk][barcamp talk]
 
 It took up a good chunk of my life at the time. It even encouraged my first Barcamp talk. There's so much you can look into within the Kinect, from data capture to usability issues. It was great to dive into and even greater to talk about in a room full of nerds.
 
-[![Korean Class][korean class]][moto gallery]
+![Korean Class][korean class]
 
 That connected me to a wider developer community too. Including the Korean college that took my project to help teach the SDK in classes. I got a lot of wonderful photos of people having a play with Moto that I'll treasure forever. Thank you.
 
@@ -84,23 +84,21 @@ Ultimately, the Kinect was great at the time. While it didn't live up to its ori
 
 I hope that it's just another step towards changing the way we interact with technology. Kinect left a footprint that helped shape technology that's sitting in phones today. I can only hope the next big thing has such a profound impact in everyone's future, as well as mine.
 
-[Kinect SDK]:{{ site.baseurl }}/assets/2017-10-28-kinect-in-memoriam/download-the-sdk.png
-[Korean Class]:{{ site.baseurl }}/assets/2017-10-28-kinect-in-memoriam/korean-class.jpg
-[Barcamp Talk]:{{ site.baseurl }}/assets/2017-10-28-kinect-in-memoriam/barcamp-talk.jpg
-
+[kinect sdk]: download-the-sdk.png
+[korean class]: korean-class.jpg
+[barcamp talk]: barcamp-talk.jpg
 [microsoft closes the door on kinect]: https://www.engadget.com/2017/10/25/microsoft-closes-the-door-on-kinect/
-
-[Flash - In Memoriam]:{{ site.baseurl }}/2017/07/flash-in-memoriam/
-[Kinectimals]:https://youtu.be/BrcXV9_cQYw
-[Kinect Star Wars]:https://www.youtube.com/W7bmXywWus8
-[Mass Effect Voice Commands]:https://www.youtube.com/watch?v=xY7S3_08FPM
-[Kinect Adventures]:https://www.youtube.com/watch?v=_Jyt2humFUk
-[Forza 4 Kinect Controls]:https://www.youtube.com/watch?v=tVU-4V5sjm0
-[Forza Horizon ANNA]:https://www.trueachievements.com/n9259/voice-command-gps-coming-to-forza-horizon
-[Why are there no hard hitting Kinect games?]:{{ site.baseurl }}/2011/10/why-are-there-no-hard-hitting-kinect-games-2/
-[Looking into Kinect hacking]:{{ site.baseurl }}/2011/04/looking-into-kinect-hacking/
-[Kinect Fusion]:https://www.microsoft.com/en-us/research/project/kinectfusion-project-page/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fprojects%2Fsurfacerecon%2F
-[Kinect Sign Language Translator]:https://www.microsoft.com/en-us/research/blog/kinect-sign-language-translator-part-1/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fcollaboration%2Fstories%2Fkinect-sign-language-translator.aspx
-[Moto]:https://mattcrouch.net/moto/
-[Barcamp Talk Reference]:https://twitter.com/bcbournemouth/status/310404788003151872/photo/1
-[Moto Gallery]:https://mattcrouch.net/moto/random
+[flash - in memoriam]: /blog/2017/07/flash-in-memoriam
+[kinectimals]: https://youtu.be/BrcXV9_cQYw
+[kinect star wars]: https://www.youtube.com/W7bmXywWus8
+[mass effect voice commands]: https://www.youtube.com/watch?v=xY7S3_08FPM
+[kinect adventures]: https://www.youtube.com/watch?v=_Jyt2humFUk
+[forza 4 kinect controls]: https://www.youtube.com/watch?v=tVU-4V5sjm0
+[forza horizon anna]: https://www.trueachievements.com/n9259/voice-command-gps-coming-to-forza-horizon
+[why are there no hard hitting kinect games?]: /blog/2011/10/why-are-there-no-hard-hitting-kinect-games-2
+[looking into kinect hacking]: /blog/2011/04/looking-into-kinect-hacking
+[kinect fusion]: https://www.microsoft.com/en-us/research/project/kinectfusion-project-page/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fprojects%2Fsurfacerecon%2F
+[kinect sign language translator]: https://www.microsoft.com/en-us/research/blog/kinect-sign-language-translator-part-1/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fcollaboration%2Fstories%2Fkinect-sign-language-translator.aspx
+[moto]: https://mattcrouch.net/moto/
+[barcamp talk reference]: https://twitter.com/bcbournemouth/status/310404788003151872/photo/1
+[moto gallery]: https://mattcrouch.net/moto/random

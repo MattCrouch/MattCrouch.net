@@ -18,7 +18,7 @@ At the best of times (and I don't mind saying this in the public sphere, even if
 
 The answer is the humble Post-It note.
 
-[![Post-Its][post-its]][post-its]
+![Post-Its][post-its]
 
 Here I'm putting my desktop telly to good use - it's a surface to stick all the stuff that needs my immediate attention. It's there, front and centre. I can't really forget about a giant pink box in my peripheral vision all day. I even made a database schema out of Post-It notes, but for obvious reasons it's probably best I didn't share that with the Internet...
 
@@ -26,13 +26,12 @@ It's a pretty low-tech solution to an age old problem, but it works for me. Ther
 
 There's something in the physical act of writing something out that makes it just stick in the mind, too. Kind of makes the actual note redundant, I guess. But it's always there. The same sort of process works well for me writing things down on a pad of paper.
 
-[![Date Calculation Notes][date calculation notes]][date calculation notes]
+![Date Calculation Notes][date calculation notes]
 
 I'm pretty terrible at remembering how dates work. The ones I need to select to show the proper information on screen always throws me. So for this example I needed to show all those that are active today or at any time after today, but not today. So a quick drawing and it's obvious you just need to check the end date is on or after today. It might be obvious to you, but not to me.
 
 Is there any way you prefer to keep on-track? I'm always interested to hear how best to make my day even slightly more productive.
 
-[Post-Its]:{{ site.baseurl }}/assets/2014-07-18-on-organisation/post-its.jpg
-[Date Calculation Notes]:{{ site.baseurl }}/assets/2014-07-18-on-organisation/date-calculation-notes.jpg
-
+[post-its]: post-its.jpg
+[date calculation notes]: date-calculation-notes.jpg
 [clear]: http://realmacsoftware.com/clear

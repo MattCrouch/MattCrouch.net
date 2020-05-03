@@ -33,9 +33,9 @@ But what are my own requirements?
 
 It's always good to plan Flash games from the get-go, I've learned. So diagrams are awesome. If you didn't understand how the game would work, then take a look at this diagram. Should help clear things up:
 
-[![The Sun Game Idea][the sun game idea]][the sun game idea]
-[![Screen Construction][screen construction]][screen construction]
-[![Power Ups][power ups]][power ups]
+![The Sun Game Idea][the sun game idea]
+![Screen Construction][screen construction]
+![Power Ups][power ups]
 
 Still no idea? Well, it'll be clear when I make it. Think a circular Pacman and you'll get there eventually.
 
@@ -43,10 +43,8 @@ See there I've provided a list of power-ups. Not all the things will be bad. Any
 
 Tomorrow will see basic construction of the idea in Flash. Basic things such as orbits, the orbitals and the sun thing being main priority. So you should be able to see basically how it works soon!
 
-[Power Ups]:{{ site.baseurl }}/assets/2010-11-29-flash-game-idea-and-design/power-ups.jpg
-[Screen Construction]:{{ site.baseurl }}/assets/2010-11-29-flash-game-idea-and-design/screen-construction.jpg
-[The Sun Game Idea]:{{ site.baseurl }}/assets/2010-11-29-flash-game-idea-and-design/the-sun-game.jpg
-
+[power ups]: power-ups.jpg
+[screen construction]: screen-construction.jpg
+[the sun game idea]: the-sun-game.jpg
 [the ball game]: http://www.kongregate.com/games/stupler/the-ball-game
-
-[The Sun Game]:{{ site.baseurl }}/2009/12/11/the-sun-game-ideas-stage.html
+[the sun game]: 2009/12/the-sun-game-ideas-stage

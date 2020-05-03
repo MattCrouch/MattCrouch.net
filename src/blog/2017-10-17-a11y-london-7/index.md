@@ -19,7 +19,7 @@ Yep. Certainly did that.
 
 This month's event was held at the Barclays headquarters in Canary Wharf. It was very massive.
 
-[![View from Barclays HQ][view from barclays hq]][view from barclays hq]
+![View from Barclays HQ][view from barclays hq]
 
 I was under the impression this was a small, local community event. That's what it was before this event, by the sounds of it. Barclays had put out all the stops to make sure everybody was well catered for. Top marks to them.
 
@@ -27,7 +27,7 @@ While this was my first visit to London A11y, this was the seventh event they ha
 
 ## Future Accessibility
 
-[![Future Accessibility Talk][future accessibility talk]][future accessibility talk]
+![Future Accessibility Talk][future accessibility talk]
 
 First up was a talk by [Alastair Campbell][alastair twitter] about how WCAG - the Web Content Accessibility Guidelines - were changing to keep up with the digital world as we know it.
 
@@ -39,7 +39,7 @@ A big sticking point comes from what is _testable_. An example of what they want
 
 ## Designing, Building and Testing the GDS Autocomplete
 
-[![GDS Autocomplete Talk][gds autocomplete talk]][gds autocomplete talk]
+![GDS Autocomplete Talk][gds autocomplete talk]
 
 The second talk of the evening was actually a triple header. [Ed][ed twitter], [Theodor][theodor twitter] and [Rob][rob twitter] had all worked on making an autocomplete component they could use across GDS that was accessible first and foremost.
 
@@ -47,22 +47,21 @@ Autocompletes typically have quite a familiar look and feel, but aren't quite ac
 
 After a bit of research they were able to make a country picker that not only completed the names of long countries, but also catered for common typos and alternative spellings for those countries. Clever `aria-live` usage means they can provide useful content feedback to assistive technologies. Even with all that, it still falls back to a regular `<select>` when JavaScript fails.
 
-[![GDS Autocomplete Testing][gds autocomplete testing]][gds autocomplete testing]
+![GDS Autocomplete Testing][gds autocomplete testing]
 
-It was a long journey to that end goal, however. After all the usual in-house and automated testing they performed, getting it in front of real life impared users threw up more issues they weren't able to predict. Thankfully a lot of their work had made the product useable, but by observing how these people interact with the component showed they had more work to do.
+It was a long journey to that end goal, however. After all the usual in-house and automated testing they performed, getting it in front of real life impaired users threw up more issues they weren't able to predict. Thankfully a lot of their work had made the product useable, but by observing how these people interact with the component showed they had more work to do.
 
 It was very interesting to see how a team like GDS can take what, on the surface, might look like a simple input method and show just how difficult it is to make things accessible for all. With all the knowledge, teamwork, time and (ultimately) money, you can make a component that not only works for everyone but can be deployed everywhere.
 
 All in all, it was a very enjoyable event. It opened my eyes to what's out there and just what's needed to make sure everyone gets the same joy from the Web as we do. It's certainly one I hope to get to again in the future.
 
-[![Visitor Badge][visitor badge]][visitor badge]
+![Visitor Badge][visitor badge]
 
-[View from Barclays HQ]:{{ site.baseurl }}/assets/2017-10-17-a11y-london-7/view-from-barclays-hq.jpg
-[Future Accessibility Talk]:{{ site.baseurl }}/assets/2017-10-17-a11y-london-7/future-accessibility-talk.jpg
-[GDS Autocomplete Talk]:{{ site.baseurl }}/assets/2017-10-17-a11y-london-7/gds-autocomplete-talk.jpg
-[GDS Autocomplete Testing]:{{ site.baseurl }}/assets/2017-10-17-a11y-london-7/gds-autocomplete-testing.jpg
-[Visitor Badge]:{{ site.baseurl }}/assets/2017-10-17-a11y-london-7/visitor-badge.jpg
-
+[view from barclays hq]: view-from-barclays-hq.jpg
+[future accessibility talk]: future-accessibility-talk.jpg
+[gds autocomplete talk]: gds-autocomplete-talk.jpg
+[gds autocomplete testing]: gds-autocomplete-testing.jpg
+[visitor badge]: visitor-badge.jpg
 [meetup]: https://www.meetup.com/
 [london accessibility meetup]: https://www.meetup.com/London-Accessibility-Meetup/
 [alastair twitter]: https://twitter.com/alastc

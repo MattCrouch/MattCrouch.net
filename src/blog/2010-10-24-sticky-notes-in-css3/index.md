@@ -16,14 +16,13 @@ I took a quick glance over some of the [specification][html5 spec] for HTML5 and
 
 One in particular caught my eye. [Create a sticky note effect in 5 easy steps][sticky note tutorial]. I like sticky notes and I like the word 'easy'. Perfect. So I followed it.
 
-[![Sticky Notes][sticky notes]][sticky note site]
+![Sticky Notes][sticky notes]
 
 The results came out as expected. When I first saw what the outcome would be (before giving building it a go) I was firmly in the mindset of "Yeah, okay, I'll believe it when I see it" and a few lines of code later there it was. It was mainly CSS3 rather than HTML5, but it was a start.
 
 It's the first addition to my 'Experiments' area I'm sure I mentioned briefly a few posts ago. There'll be a few fleeting little ideas popping up around in that folder which will be documented here. Of course, I would walk you through what I've done so far, but the linked tutorial does that pretty well. I'll play around with some code for a bit and see what I can come up with. See you on the flipside!
 
-[Sticky Notes]:{{ site.baseurl }}/assets/2010-10-24-sticky-notes-in-css3/sticky-notes.png
-
+[sticky notes]: sticky-notes.png
 [rawkets development update]: http://rawkes.com/blog/2010/10/23/rawkets-development-update-1
 [html5 spec]: http://dev.w3.org/html5/spec/Overview.html
 [sticky note tutorial]: http://net.tutsplus.com/articles/news/create-a-sticky-note-effect-in-5-easy-steps-with-css3-and-html5/

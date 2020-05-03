@@ -13,7 +13,7 @@ I'm about to go through a massive change in my day to day life. I'm moving to Lo
 
 I've been in the Bournemouth/Poole area for the past four years thanks to work and university. It's lovely here, it really is. But there's always room for change...
 
-[!["Adventure May Hurt You But Monotony Will Kill You"][adventure may hurt you sticker]][adventure may hurt you sticker]
+!["Adventure May Hurt You But Monotony Will Kill You"][adventure may hurt you sticker]
 
 This is a sticker I found - of all places - on the stairs going up to where I work. Certainly words that resonate with me, at least. Like I said, Poole is a lovely place, but it's a lovely place to retire to. When you've seen all to see, done all to do, then it's time to settle in to the morning paper run and making time just to sit and watch the sea.
 
@@ -33,8 +33,7 @@ I'll be back, certainly. Work will need me in sometimes, there's [B&W Meet][b&w 
 
 But the best is yet to come, I'm sure. Who knows what good/bad London might bring. I guess that's half the fun...
 
-[Animated Cave Man]:{{ site.baseurl }}/assets/2013-07-19-moving-to-london/adventure-may-kill-you.jpeg
-
+[adventure may hurt you sticker]: adventure-may-kill-you.jpeg
 [b&w meet]: http://www.bwmeet.co.uk/
 [hackbmth]: http://hackbmth.org/
 [poole quays image - twitter]: https://twitter.com/stupler/status/353947385082310656/photo/1

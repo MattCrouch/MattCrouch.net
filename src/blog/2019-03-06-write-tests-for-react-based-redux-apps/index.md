@@ -19,7 +19,7 @@ Redux is a powerful tool to have at your disposal. The data for the entire appli
 
 In the latest [Web Designer][web designer] we take a look at how writing tests can help keep everything on track.
 
-[![Write tests for React-based Redux apps][write tests for react-based redux apps]][write tests for react-based redux apps]
+![Write tests for React-based Redux apps][write tests for react-based redux apps]
 
 Writing tests is so important for any application. In an ideal world, every part of the codebase would be covered by some kind of test. Unit tests are the quickest to run and implement as long as the application is written in such a way that makes it possible.
 
@@ -31,9 +31,7 @@ Before you take a look, it may be worth taking a look at [Jest][jest] to get a g
 
 To take a look for yourself, get yourself a copy of [Web Designer 285][web designer] download the assets and get testing!
 
-[Write tests for React-based Redux apps]:{{ site.baseurl }}/assets/2019-03-06-write-tests-for-react-based-redux-apps/write-tests-for-react-based-redux-apps.jpg
-
+[write tests for react-based redux apps]: write-tests-for-react-based-redux-apps.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-285/
 [jest]: https://jestjs.io/
-
-[immutable.js tutorial]: {{ site.baseurl }}/2019/02/manage-redux-state-with-immutable-js/
+[immutable.js tutorial]: /blog/2019/02/manage-redux-state-with-immutable-js

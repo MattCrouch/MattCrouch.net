@@ -15,7 +15,7 @@ In the age of frameworks, Webpack and complicated build tools, regular boring Ja
 
 With [Sapper][sapper], we can create whole websites that compile down to just the HTML, CSS and JS they need. In the latest [Web Designer][web designer] I take a look at how to use it to create a nice, neat blogging site.
 
-[![Build a blog with Sapper and Svelte][build a blog with sapper and svelte]][build a blog with sapper and svelte]
+![Build a blog with Sapper and Svelte][build a blog with sapper and svelte]
 
 [Sapper][sapper] is a site building tool with an added kick. It does all the things we're used to doing with complicated JavaScript setups like server rendering and code splitting but all out of the box.
 
@@ -27,8 +27,7 @@ In this issue's tutorial we create a simple blogging site. It follows much a sim
 
 The end result is a speedy blogging site that has a few neat tricks up its sleeve. To find out what they are, you'll need to pick up [Web Designer 290][web designer] and follow along. Always leave you wanting more.
 
-[Build a blog with Sapper and Svelte]:{{ site.baseurl }}/assets/2019-07-25-build-a-blog-with-sapper-and-svelte/build-a-blog-with-sapper-and-svelte.jpg
-
+[build a blog with sapper and svelte]: build-a-blog-with-sapper-and-svelte.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-290/
 [sapper]: https://sapper.svelte.dev/https://sapper.svelte.dev/
 [svelte]: https://svelte.dev/

@@ -18,7 +18,7 @@ But try as we might, there's plenty of things CSS isn't great at doing. If we wa
 
 Soon that will all change. Enter Houdini.
 
-[![CSS Houdini][css houdini]][css houdini]
+![CSS Houdini][css houdini]
 
 What we refer to as "Houdini" is actually a collection of APIs making their way to browsers. Just like the magician himself, they are all designed to break out the magic of CSS into JavaScript and make it accessible and approachable for regular web developers.
 
@@ -30,6 +30,5 @@ In the latest [Web Designer][web designer] we take look at exactly what Houdini 
 
 This is also the final issue of Web Designer. Over the past three years, I've covered a bunch of topics for them and learned a lot along the way myself. While I'm sad to see it go, I'm glad I got the chance to feature in the final issue. It's a shame to see it leave, but glad it helped so many people over the 293 issues.
 
-[CSS Houdini]:{{ site.baseurl }}/assets/2019-10-15-css-houdini/css-houdini.jpg
-
+[css houdini]: css-houdini.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-293/

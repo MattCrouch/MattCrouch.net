@@ -24,10 +24,9 @@ I also give a shout out on who to follow on Twitter to get the latest in the wor
 
 So pick up a copy, let me know your thoughts. Although please don't point out any editing mishaps. Unlike the web, we can't just issue a patch for these things...
 
-[![Misprint][misprint]][misprint]
+![Misprint][misprint]
 
-[Misprint]:{{ site.baseurl }}/assets/2017-08-20-js-essential-solutions-to-everyday-problems/misprint.jpg
-
+[misprint]: misprint.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-265/
 [shoptalk show - vanilla js with chris ferdinandi]: http://shoptalkshow.com/episodes/274-vanilla-js-chris-ferdinandi/
 [funfunfunction youtube channel]: https://www.youtube.com/c/mpjmevideos

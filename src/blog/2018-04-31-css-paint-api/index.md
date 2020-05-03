@@ -14,7 +14,7 @@ tags:
 
 Compared to JavaScript, CSS doesn't seem to get as much _fun stuff_. Sure, there's things like CSS Grid and snap points, but nothing quite on the level of, say, service workers. Well, with Houdini they both come together and that's all going to change. In the latest [Web Designer][web designer], we check out the first piece of the puzzle landing in browsers - the CSS Paint API.
 
-[![CSS Paint API][css paint api]][css paint api]
+![CSS Paint API][css paint api]
 
 If you're not familiar, [Houdini][houdini] is a set of specifications designed to fundamentally change how developers use CSS going forward. It's designed to open up some of the _magic_ that browsers do on our behalf, so we can optimise it best for our use-cases. Eventually that will cover things like fonts and layout, but for now we're starting to see the first small morsels that will be built on for the future.
 
@@ -33,10 +33,9 @@ Here's a preview of the sort of thing you'll be making (assuming you're on a bro
 
 But I digress. The CSS Paint API is a lot of fun and it's going to completely change the way we work with CSS. It's worth picking up a copy of [Web Designer][web designer] and getting in on the ground floor. It's a lot of fun!
 
-[![CSS Paint API - Squiggle][css paint api - squiggle]][css paint api - squiggle]
+![CSS Paint API - Squiggle][css paint api - squiggle]
 
-[CSS Paint API]:{{ site.baseurl }}/assets/2018-04-31-css-paint-api/code-dynamic-backgrounds.jpg
-[CSS Paint API - Squiggle]:{{ site.baseurl }}/assets/2018-04-31-css-paint-api/css-paint-api-squiggle.gif
-
+[css paint api]: code-dynamic-backgrounds.jpg
+[css paint api - squiggle]: css-paint-api-squiggle.gif
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-274/
 [houdini]: https://developers.google.com/web/updates/2016/05/houdini

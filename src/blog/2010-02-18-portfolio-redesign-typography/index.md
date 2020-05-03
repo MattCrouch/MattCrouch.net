@@ -13,7 +13,7 @@ My original idea for a redesign was to steer more in the direction of typography
 
 Now I can take time over the design, I’d like to have a more open feel to my portfolio to emulate spacious, modern design, unlike my current one which is all box and no freedom.
 
-[![Grid Lines][grid lines]][grid lines]
+![Grid Lines][grid lines]
 
 After reading about [upcoming redesign of the BBC website][bbc website redesign], I learned the importance of simple web design - involving grids and workflow – but also the growing trend of clear, typographical layouts in the arena.
 
@@ -31,8 +31,7 @@ So now all I need to do is mash these ideas up and come up with some sort of con
 
 Let’s see how that runs...
 
-[Grid Lines]:{{ site.baseurl }}/assets/2010-02-18-portfolio-redesign-typography/grid-lines.png
-
+[grid lines]: grid-lines.png
 [bbc website redesign]: http://www.bbc.co.uk/blogs/bbcinternet/2010/02/a_new_global_visual_language_f.html
 [ilovetypography.com]: http://ilovetypography.com/
 [carsonified]: http://carsonified.com/mission/

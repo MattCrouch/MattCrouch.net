@@ -23,7 +23,7 @@ Parsers love HTML, too. Without even looking at the CSS or JavaScript, it knows 
 
 Hopefully by now, everyone can agree that HTML is quite important still. Great. Now, let's see what's available to make sure you're using the right tool for the job.
 
-[![HTML Now][html now]][html now]
+![HTML Now][html now]
 
 In the latest [Web Designer][web designer] come see what's possible. There are dozens of elements that rarely get a mention that can even save writing some JavaScript. The `<details>` element for example will show and hide content in a collapsible container. That's pretty neat.
 
@@ -35,10 +35,9 @@ To help follow along, there's even a [site][html now site] that provides a descr
 
 To prove how useful the right markup is, it can even be digested using tools like Reader View directly on the page. Nice one.
 
-[![Reader View][reader view]][reader view]
+![Reader View][reader view]
 
-[HTML Now]:{{ site.baseurl }}/assets/2019-09-12-html-now/html-now.jpg
-[Reader View]:{{ site.baseurl }}/assets/2019-09-12-html-now/reader-view.png
-
+[html now]: html-now.jpg
+[reader view]: reader-view.png
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-292/
 [html now site]: https://mattcrouch.github.io/htmlin2019/

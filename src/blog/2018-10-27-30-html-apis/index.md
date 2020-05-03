@@ -18,7 +18,7 @@ Over the years, HTML has steadily improved to include elements for all sorts of 
 
 In the latest [Web Designer][web designer], we do exactly that. 25 HTML elements I'm sure you weren't aware of.
 
-[![30 HTML APIs][30 html apis]][30 html apis]
+![30 HTML APIs][30 html apis]
 
 HTML5 had a tonne of great things going for it. New, semantic markup allowing developers to _finally_ mark navigation, sections, headers and footers appropriately without having to use the ultimate last-resort - `<div>`.
 
@@ -30,9 +30,8 @@ There's plenty more on top of that, as well as stuff that's not even new but jus
 
 That's all in [Web Designer 280][web designer]. Go grab a copy!
 
-[![30 HTML APIs Quote][30 html apis quote]][30 html apis quote]
+![30 HTML APIs Quote][30 html apis quote]
 
-[30 HTML APIs]:{{ site.baseurl }}/assets/2018-10-27-30-html-apis/30-html-apis-cover.jpg
-[30 HTML APIs Quote]:{{ site.baseurl }}/assets/2018-10-27-30-html-apis/30-html-apis-quote.jpg
-
+[30 html apis]: 30-html-apis-cover.jpg
+[30 html apis quote]: 30-html-apis-quote.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-280/

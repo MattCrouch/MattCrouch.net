@@ -15,7 +15,7 @@ tags:
 
 Love them or hate them, tests are the backbone of any major project. A great place to start is the humble unit test. But what is a unit test? How do you use them in React applications? The latest edition of [Web Designer][web designer] is here to help you out.
 
-[![Unit Testing React Applications][unit testing react applications]][unit testing react applications]
+![Unit Testing React Applications][unit testing react applications]
 
 Try as we might, no application is bomb-proof. There's always going to be an edge-case or a forgotten feature that breaks despite our best intentions. We can check things over in browsers all we like, but different setups can present different issues. If the conditions when we take a look aren't right we will never spot the issues. Even if we changed things to test them, that's takes time and is prone to human error.
 
@@ -27,6 +27,5 @@ In this tutorial, we make a `<Countdown />` component. It's written, but it does
 
 Unit tests are a small step on being totally sure the application works correctly. There's integration tests and end-to-end tests to deal with how everything works together, but also user testing, smoke testing and all sorts of other aspects that can (and should) be checked. This tutorial should get you in the right mindset to start checking over React components and write them in a way that's easily testable. Grab your copy now!
 
-[Unit Testing React Applications]:{{ site.baseurl }}/assets/2018-04-03-react-testing-jest/test-react-with-jest-and-enzyme.jpg
-
+[unit testing react applications]: test-react-with-jest-and-enzyme.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-273/

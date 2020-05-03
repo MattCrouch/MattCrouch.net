@@ -16,7 +16,7 @@ tags:
 
 If you're looking for a way to get into JavaScript, work with a new API or just want to flex your muscles then the latest edition of [Web Designer][web designer] has you covered.
 
-[![Visualise Data Mashups][visualise data mashups]][visualise data mashups]
+![Visualise Data Mashups][visualise data mashups]
 
 The day-to-day life of a front end developer can sometimes be a bit of a drag. After your umpteenth CRUD application you want to try something different - something that doesn't just leave you on autopilot. Scouring for tutorials are always a good way to learn a new skill, but there's something to be said about just going rogue and mashing something together.
 
@@ -28,8 +28,6 @@ We end up going through setting up different API libraries (working with their v
 
 It's a great tutorial even for a little bit of escapism. Who knows, you might find some juicy gossip or some stunning views in your local area you weren't even aware of!
 
-[Visualise Data Mashups]:{{ site.baseurl }}/assets/2018-03-09-twitter-flickr-google-maps/visualise-data-mashups.jpg
-
+[visualise data mashups]: visualise-data-mashups.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-272/
-
-[6 Ways To Get Into Creative Coding]:{{ site.baseurl }}/2018/01/6-ways-to-get-into-creative-coding/
+[6 ways to get into creative coding]: /blog/2018/01/6-ways-to-get-into-creative-coding

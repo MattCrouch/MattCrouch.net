@@ -52,11 +52,11 @@ The problem is, this class name is pretty much unpredictable by design. If we wa
 
 Each component is bundled in a directory containing the JSX, the tests to be ran on it, and the styling. It makes sense to keep those files together, so we should keep the overrides together too.
 
-[![Theme Files][theme files]][theme files]
+![Theme Files][theme files]
 
 With so many companies now wanting to use the portal feature within Cinolla, there's lots of these overrides and we can't manually include each override into every file as that would get very messy very quickly.
 
-We could dynamically include the CSS files, but as these files are based on internal Cinolla IDs for companies and centres that won't be known at the time of compiling. That means Webpack has to include all CSS files and switch between them as neccessary.
+We could dynamically include the CSS files, but as these files are based on internal Cinolla IDs for companies and centres that won't be known at the time of compiling. That means Webpack has to include all CSS files and switch between them as necessary.
 
 That's fine if we only had a couple of overrides, but with 50+ companies potentially having many values to include, that main CSS file is going to inflate fast. But for a lack of a better solution, that's the way we would need to go.
 
@@ -70,7 +70,7 @@ It's essentially passing values down through components as far as necessary. You
 
 In most cases, you would provide a colour or a set of CSS properties to apply to every component for a theme instead of apply specific CSS rules, but they are flexible enough for all uses.
 
-[![Context Values][context values]][context values]
+![Context Values][context values]
 
 I came across a great post about [Providers and Higher Order Components][providers and higher order components] that outlines how to create a generic wrapper component to apply the context and another to pull them in (with their specific syntax) and apply them as props.
 
@@ -115,10 +115,9 @@ Theme files aren't something we would generate on a regular basis, so this can b
 
 It's far from elegant, but it works. It's a shame I couldn't work it into the Webpack flow but maybe that's one for the future.
 
-[Theme Files]:{{ site.baseurl }}/assets/2017-04-26-cinolla-portal-company-themes/theme-files.png
-[Theme Result]:{{ site.baseurl }}/assets/2017-04-26-cinolla-portal-company-themes/theme-files.png
-[Context Values]:{{ site.baseurl }}/assets/2017-04-26-cinolla-portal-company-themes/context-values.png
-
+[theme files]: theme-files.png
+[theme result]: theme-files.png
+[context values]: context-values.png
 [cinolla]: http://www.cinolla.com
 [css modules]: https://github.com/css-modules/css-modules
 [context]: https://facebook.github.io/react/docs/context.html

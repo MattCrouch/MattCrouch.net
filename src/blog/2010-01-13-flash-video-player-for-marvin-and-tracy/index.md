@@ -14,7 +14,7 @@ The objective is to make three short clips of scenes both featured in the Gavin 
 
 This project is centred around teamwork. Different members of our 6-person team were assigned different roles. My roles centred around the design of the website and creation of some of the content, such as character profiles, downloadable backgrounds and alike.
 
-[![Marvin and Tracey Site Design][marvin and tracey site design]][marvin and tracey site design]
+![Marvin and Tracey Site Design][marvin and tracey site design]
 
 This was our initial Photoshop mock-up of the site after [drawing up a plan][drawing up a plan]. While the design has changed and will change further, this was what I went on when creating the Flash video player, which is going to be set up as the main feature where the big image is, Marvin and Tracy-style.
 
@@ -26,11 +26,11 @@ This wasn’t something I had tried before. I took a look at other video sites s
 
 Originally the plan was to create this in ActionScript 3 but after soon realising that even after over a year or two of mainstream use, ActionScript 3 isn’t well documented yet and the basic things I learned in AS 2 had dramatically changed in AS 3, so I decided to continue working in AS 2 until I had time to work out the inners of AS 3.
 
-[![Development Screenshot][development screenshot]][development screenshot]
+![Development Screenshot][development screenshot]
 
 The player works by initiating a NetStream inside a NetConnection, which will play the video supplied by the FlashVars in the embedding code when the user hits one of the two play buttons – one each for regular and high definition.
 
-[![Timeline][timeline]][timeline]
+![Timeline][timeline]
 
 The video is pulled in through FlashVars, so it is only necessary for other members of the team to change a bit of the HTML rather than coming through me and publishing a new Flash file for each new video. This also means that the player need only be downloaded once from our server, and only once by the visitor.
 
@@ -40,16 +40,15 @@ The scrubber is kept minimal to keep in with the rest of the look. The user can 
 
 Videos are streamed from the server in FLV format encoded straight from the HD source using Media Encoder. Two copies are made and uploaded for standard and high-definition. The file will only load the version selected by the user.
 
-[![Video Player In Use][video player in use]][video player in use]
+![Video Player In Use][video player in use]
 
 This is a screenshot from a working version of the video player, feeding from a few lines of embedding code from an otherwise blank HTML file. It still needs testing on the site when we get round to filming the video content, but so far so good. It’s now being tested by people ‘trying their hardest to break it’, but so far it’s holding up.
 
 A bit of spit and polish and it should be up and shining as soon as we have the video content for it to serve. It’s easily dynamic, also, so I can use it in future projects if need be.
 
-[Development Screenshot]:{{ site.baseurl }}/assets/2010-01-13-flash-video-player-for-marvin-and-tracy/dev-screenshot.png
-[Marvin and Tracey Site Design]:{{ site.baseurl }}/assets/2010-01-13-flash-video-player-for-marvin-and-tracy/marvin-tracey-site-design.png
-[Timeline]:{{ site.baseurl }}/assets/2010-01-13-flash-video-player-for-marvin-and-tracy/timeline.png
-[Video Player In Use]:{{ site.baseurl }}/assets/2010-01-13-flash-video-player-for-marvin-and-tracy/video-player-in-use.png
-[Drawn Plan]:{{ site.baseurl }}/assets/2010-01-13-flash-video-player-for-marvin-and-tracy/drawn-plan.jpg
-
+[development screenshot]: dev-screenshot.png
+[marvin and tracey site design]: marvin-tracey-site-design.png
+[timeline]: timeline.png
+[video player in use]: video-player-in-use.png
+[drawn plan]: drawn-plan.jpg
 [gavin and stacey]: http://en.wikipedia.org/wiki/Gavin_&_Stacey

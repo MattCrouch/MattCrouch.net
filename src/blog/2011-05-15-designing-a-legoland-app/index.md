@@ -11,7 +11,7 @@ tags:
 
 And so it begins. Choosing an angle for the app. You've got to look at different elements of who you're designing it for, what they would require and how best to present that information. So I did just that in a brainstorm like all the cool kids do.
 
-[![Brainstorm][brainstorm]][brainstorm]
+![Brainstorm][brainstorm]
 
 First off I looked at the audience – who might use this app? I came to the stunning conclusion that it could be just about anybody, but mainly it's going to be one of the two parents of a family, typically. You'd be brave to go to Legoland with just the one adult, let's face it.
 
@@ -23,8 +23,8 @@ Finally, I looked into the style of the thing. Taking in mind who's going to use
 
 So I gave designing the app a quick whizz through on pen and paper just as ideas were popping in my head from previous apps I had designed.
 
-[![Home Screen Designs][home screen designs]][home screen designs]
-[![Location Aware Wireframe][location aware wireframe]][location aware wireframe]
+![Home Screen Designs][home screen designs]
+![Location Aware Wireframe][location aware wireframe]
 
 This was at a time where I was really trying to bite off more than I could chew. I was targeting Android as that's really all you can do without a Mac to work on, and I have an Android so I know the general design principles for them. They aren't as hard-and-fast as iOS apps, but there's some there.
 
@@ -32,8 +32,8 @@ While I got a general idea of how this app was going to look, it all looked a bi
 
 ## Second draft
 
-[![Basic Wireframes][basic wireframes]][basic wireframes]
-[![Shows][shows]][shows]
+![Basic Wireframes][basic wireframes]
+![Shows][shows]
 
 The best way to prototype is on paper, right? But you don't really get to feel what the app would be like from just a box, so I added a pretty generic Android-y device around it (which kind of takes the look of the Xperia X10, but that wasn't intentional).
 
@@ -43,8 +43,8 @@ And that's about it. We only have a couple of weeks to make the thing, so we can
 
 See you on the other side, with any luck!
 
-[Basic Wireframes]:{{ site.baseurl }}/assets/2011-05-15-designing-a-legoland-app/basic-wireframes.jpg
-[Brainstorm]:{{ site.baseurl }}/assets/2011-05-15-designing-a-legoland-app/brainstorm.jpg
-[Home Screen Designs]:{{ site.baseurl }}/assets/2011-05-15-designing-a-legoland-app/home-screen-designs.jpg
-[Location Aware Wireframe]:{{ site.baseurl }}/assets/2011-05-15-designing-a-legoland-app/location-aware-wireframe.jpg
-[Shows]:{{ site.baseurl }}/assets/2011-05-15-designing-a-legoland-app/shows.jpg
+[basic wireframes]: basic-wireframes.jpg
+[brainstorm]: brainstorm.jpg
+[home screen designs]: home-screen-designs.jpg
+[location aware wireframe]: location-aware-wireframe.jpg
+[shows]: shows.jpg

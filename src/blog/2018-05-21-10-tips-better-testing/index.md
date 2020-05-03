@@ -15,7 +15,7 @@ tags:
 
 Making things for the web is endlessly complicated nowadays. There's so much to choose - the framework, the tooling, the asset management. Try as we might, testing ends up further down the list than it should. In the latest [Net magazine][net magazine] I run down ten different ways to use testing to make a better product.
 
-[![10 Tips for Better Testing][10 tips for better testing]][10 tips for better testing]
+![10 Tips for Better Testing][10 tips for better testing]
 
 Here's something you would never find me saying even a year ago - unit tests are great. They're a quick and readily available tool to call upon not just to check things still work, but that a block of code actually does what you think it does. Since joining Vidsy I've found them invaluable in getting up to speed with the codebase. They also help when I accidentally break things (sorry, team...).
 
@@ -27,5 +27,5 @@ Testing is the key to a successful project, whichever way you slice it. Nobody s
 
 This issue goes through ten tips scanning the whole field in regards to testing. Give it a read and decide which tools, tips and techniques could work for your project. Find it in the July edition of [Net magazine][net magazine].
 
-[10 Tips for Better Testing]:{{ site.baseurl }}/assets/2018-05-21-10-tips-for-better-testing/10-tips-for-better-testing-cover.jpg
+[10 tips for better testing]: 10-tips-for-better-testing-cover.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-july-2018-issue-307/

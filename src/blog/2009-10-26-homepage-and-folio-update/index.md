@@ -18,7 +18,7 @@ What I want my homepage to be is essentially a quick landing-site for anyone who
 
 I was trying to keep it simple. That's the main aim. I don't want cluttered, unnecessary information bombarding the visitor from the off. I want them to see exactly what they want and nothing more. So I did a little design:
 
-[![Home Design][home design]][home design]
+![Home Design][home design]
 
 The idea is simple. Have a simple, non-scrolling page which just sits a box, roughly 700 by 550 pixels, with a short bio at the top and just links to the various places off of it. There will be 6-8 links going off this page, with the main ones being at the top and down the left hand side. When the user hovers over one of the links, the background image of the box will change in correspondence to the selection.
 
@@ -26,7 +26,7 @@ The idea being that the user can get an impression (and hopefully a good one) re
 
 Obviously, colours aren't set as I'll want them to be similar to that of the final portfolio website design. But here's a quick Photoshop mock-up of what I'm trying to aim for:
 
-[![Rough Home Mockup][rough home mockup]][rough home mockup]
+![Rough Home Mockup][rough home mockup]
 
 I think it needs something like a gradient or gloss finish to make it look a little better, but the navigation's very much in the style of the [Channel4.com][channel4.com] website.
 
@@ -34,7 +34,7 @@ I think it needs something like a gradient or gloss finish to make it look a lit
 
 Not being happy with the outcome of the Photoshop mock-up from before, I went back to basics and drew another design. This one's similar, but isn't as noisy and mismatched as the other one.
 
-[![Folio][folio]][folio]
+![Folio][folio]
 
 While it still has rounded elements to it, most of them aren't completely round like the pictures were in the first concept. This new design seems a lot more space-effective than the last one, which left quite a bit of white space.
 
@@ -42,9 +42,8 @@ The header and footer will carry some of the design elements through from the ho
 
 While this idea is very much still a work-in-progress, I'll leave it off of Photoshop until I've got more of an idea in terms of content and scalability. However, I do have some sort of idea about the CSS involved in this design, so I could get wire framing for the actual layout in HTML soon.
 
-[Folio]:{{ site.baseurl }}/assets/2009-10-26-homepage-and-folio-update/folio.jpg
-[Home Design]:{{ site.baseurl }}/assets/2009-10-26-homepage-and-folio-update/home-design.jpg
-[Rough Home Mockup]:{{ site.baseurl }}/assets/2009-10-26-homepage-and-folio-update/rough-home-mockup.png
-
+[folio]: folio.jpg
+[home design]: home-design.jpg
+[rough home mockup]: rough-home-mockup.png
 [one day project]: /blog/2009/10/20/one-day-project-conceptual-development-of-the-portfolio.html
 [channel4.com]: http://www.channel4.com/

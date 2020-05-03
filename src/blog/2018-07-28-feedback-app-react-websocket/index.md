@@ -16,7 +16,7 @@ Web applications today are fast-moving, multi-user experiences. Things change al
 
 React is great at... well, reacting to things. It doesn't matter where those changes come from. We can update the application from a WebSocket for example and watch those updates trickle in. If you pick up the latest edition of [Web Designer][web designer], we go through exactly how to do that.
 
-[![Create a feedback app with React and WebSockets][create a feedback app with react and websockets]][create a feedback app with react and websockets]
+![Create a feedback app with React and WebSockets][create a feedback app with react and websockets]
 
 React is just a view layer - the way it looks is just an interpretation of the state that sits within that app. Typically we pass it data through requests to a server. The client makes a request, the server computes it and sends it back.
 
@@ -28,11 +28,10 @@ Not only are we building the React front end, we also dip into building WebSocke
 
 Pick up a copy if you're interested. It's a nice little app that can be used for a bunch of different things. You can stick it on any device, even an Xbox on a nice big TV!
 
-[![WebSocket app on Xbox][websocket app on xbox]][websocket app on xbox]
+![WebSocket app on Xbox][websocket app on xbox]
 
-[Create a feedback app with React and WebSockets]:{{ site.baseurl }}/assets/2018-07-28-feedback-app-react-websocket/feedback-app-react-websockets.jpg
-[WebSocket app on Xbox]:{{ site.baseurl }}/assets/2018-07-28-feedback-app-react-websocket/websocket-app-xbox.jpg
-
+[create a feedback app with react and websockets]: feedback-app-react-websockets.jpg
+[websocket app on xbox]: websocket-app-xbox.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-277/
 [mad sad glad]: http://retrospectivewiki.org/index.php?title=Glad,_Sad,_Mad
 [ws]: https://www.npmjs.com/package/ws

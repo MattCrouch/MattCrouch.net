@@ -48,7 +48,7 @@ Another idea niggling in the back of my head is to allow people to sign up and s
 
 At the moment, the user would have to physically write "@Matt" or "RE: Hippos are amazing" or something which works fine in theory, but it's not very user friendly. Surprise, surprise, I have a solution that's based off of how Twitter manages it.
 
-[![Basic Database Layout][basic database layout]][basic database layout]
+![Basic Database Layout][basic database layout]
 
 This is the basic content table layout (what some of the headings mean I'll go into in a subsequent post). Each post is given an id in the first column. The user would be given an option to reply to a particular post, which would fill in the id of that post in the 'reply' column (a reply id of 0 indicates it's not a reply).
 
@@ -74,6 +74,5 @@ The original plan was to create a mobile site too to update on the go but it wou
 
 So that's it. All I need to do now is to knuckle down and work on it flat out until Christmas. Yay!
 
-[Basic Database Layout]:{{ site.baseurl }}/assets/2010-11-17-how-to-improve-1000words/basic-database-layout.png
-
+[basic database layout]: basic-database-layout.png
 [designing a site with database interaction]: http://mattcrouch.net/blog/2010/11/designing-a-site-with-database-interaction/

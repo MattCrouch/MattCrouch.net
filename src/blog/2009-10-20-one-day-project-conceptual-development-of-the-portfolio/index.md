@@ -15,9 +15,9 @@ The brief was to develop a concept for our portfolio site, which will eventually
 
 Following some work in the workshop talking about portfolios, I did my own research on the type of thing that needs to be going on within a media design portfolio. During this research I found a portfolio created by a guy called Danny Blackman at his site [DannyBlackman.com][danny blackman].
 
-[![Danny Blackman Site 1][danny blackman site 1]][danny blackman site 1]
-[![Danny Blackman Site 2][danny blackman site 2]][danny blackman site 2]
-[![Danny Blackman Site 3][danny blackman site 3]][danny blackman site 3]
+![Danny Blackman Site 1][danny blackman site 1]
+![Danny Blackman Site 2][danny blackman site 2]
+![Danny Blackman Site 3][danny blackman site 3]
 
 What I found inspirational about it was the fluidness of the whole design. If you go onto the site, all of his work is on one page, separated by more of his work in graphic design. The layout was clear, bright and smooth. There was no need to click, either. The JavaScript at play moved it all through for you, like a slideshow of his work.
 
@@ -60,22 +60,22 @@ With inspiration in hand, it's time to get cracking!
 
 I started out sketching whatever design simply came to mind, but my graphical concept came out to be more my name for graphical impact. In a similar style to that of Danny Blackman's portfolio site, it was to have bold lettering and stand out in the top left, to draw the reader's attention straight to it.
 
-[![New Site Logo Design][new site logo design]][new site logo design]
+![New Site Logo Design][new site logo design]
 
 I created an original design, then the refined one underneath after I'd taken in some ideas brought up in a recent lecture about the elements of design.
 
-[![New Site Logo Design 1][new site logo design 1]][new site logo design 1]
+![New Site Logo Design 1][new site logo design 1]
 
 The first design turned out to be perhaps a little too striking and threatening. Being only freehand and with a little bit of colour, it was difficult to see how it would turn out on screen, but I could tell immediately that the square brackets and flat edges were not something my design should really incorporate.
 
 I did quite like the idea of the fixed width of the lettering, so it could stand out more. The white space in between the letters – especially on the first line – would bring out the colours in the design and make it more visually appealing.
 
-[![New Site Logo Design 2][new site logo design 2]][new site logo design 2]
+![New Site Logo Design 2][new site logo design 2]
 
 So I refined the idea to bring in the elements I liked from the previous designs. The colours, the smoothness and the vivid nature of the colours turned my somewhat monochromatic affair into a triad of colour.
 Rounded brackets were used to give the design a more round, less militant look to it, similar to that of the [Red campaign][red campaign]. The fixed width remained to make it look clean, but the lettering was made slightly thinner and allowed to be sort of rounded. This design was made to make it look a little less threatening as the first thing you see.
 
-[![New Logo][new logo]][new logo]
+![New Logo][new logo]
 
 I brought the design into Photoshop to mix and match different colours. This is the best combination I tried. The original mix of three opposing colours didn't work well, so I chose a dark grey and then two bright, opposing colours. Obviously, this had an impact on the site, which you'll see below.
 
@@ -83,7 +83,7 @@ I brought the design into Photoshop to mix and match different colours. This is 
 
 With the graphical concept in mind, it's time to draw out what the portfolio website could look like. Taking in what I'd learnt from the influential designs, as well as my own knowledge when designing my personal blog [Raconteur][raconteurblog.net], I drew a quick sketch on paper to get a reference point to start off with.
 
-[![New Site Annotation][new site annotation]][new site annotation]
+![New Site Annotation][new site annotation]
 
 It's designed with the 'average user' in mind, with a screen size of about 1000. The overall width of the site will probably be around the 800-900 mark, with expandable sidebars so the content stays central.
 
@@ -93,7 +93,7 @@ Finally down the left hand side will be the titles of all the projects I've been
 
 All entries into the portfolio will be broken up by a single dotted line – probably of a colour relating to one in the concept design – to signify clearly where one entry ends and another begins.
 
-[![New Site Mockup][new site mockup]][new site mockup]
+![New Site Mockup][new site mockup]
 
 After playing around with the design in Photoshop, this is the design which came out. As you can see, the colour scheme changed slightly from an earthy green to a light grey, to bring out more of the colour and make the design not feel as closed in as it may have been.
 
@@ -101,16 +101,15 @@ The concept design is really the first thing that catches the eye. With more tex
 
 However, this is the nature of development. If at first you don't succeed, try try again. I'll be no doubt revisiting this project in the near future, where I'll readdress these issues before coming to the final design later on in the year.
 
-[Danny Blackman Site 1]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/danny-blackman-1.png
-[Danny Blackman Site 2]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/danny-blackman-2.png
-[Danny Blackman Site 3]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/danny-blackman-3.png
-[New Logo]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/new-logo.png
-[New Site Annotation]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/new-site-annotation.jpg
-[New Site Logo Design 1]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/new-site-logo-design-1.jpg
-[New Site Logo Design 2]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/new-site-logo-design-2.jpg
-[New Site Logo Design]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/new-site-logo-design.jpg
-[New Site Mockup]:{{ site.baseurl }}/assets/2009-10-20-one-day-project-conceptual-development-of-the-portfolio/new-site-mockup.png
-
+[danny blackman site 1]: danny-blackman-1.png
+[danny blackman site 2]: danny-blackman-2.png
+[danny blackman site 3]: danny-blackman-3.png
+[new logo]: new-logo.png
+[new site annotation]: new-site-annotation.jpg
+[new site logo design 1]: new-site-logo-design-1.jpg
+[new site logo design 2]: new-site-logo-design-2.jpg
+[new site logo design]: new-site-logo-design.jpg
+[new site mockup]: new-site-mockup.png
 [mattcrouch.net]: http://www.mattcrouch.net
 [dannyblackman.com]: http://www.dannyblackman.com/
 [red campaign]: http://en.wikipedia.org/wiki/Product_Red

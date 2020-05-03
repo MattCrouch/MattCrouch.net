@@ -16,7 +16,7 @@ It's run by [three lovely people][bruce lawson - post event drink] - Daniel, Nat
 
 While I'm in the process (Like I always am...) of bringing my skills up to date, I figured maybe it's time to get one step ahead for a change. That's exactly what Web Progressions was all about. Well... mainly about service workers, I guess. But there were other things featured alongside.
 
-[![Bruce Lawson - Progressive Web Introduction][bruce lawson - progressive web introduction]][twitter - bruce lawson - progressive web introduction]
+![Bruce Lawson - Progressive Web Introduction][bruce lawson - progressive web introduction]
 
 ## Service Workers
 
@@ -42,7 +42,7 @@ If you're anything like me you assumed MIDI was left alongside Geocities and spi
 
 [Ilario Gressi][ilario gressi - linkedin] gave us a whistle stop tour of the [Physical Web][physical web].
 
-[![Ilario Gressi - Physical Web][ilario gressi - physical web]][twitter - ilario gressi - physical web]
+![Ilario Gressi - Physical Web][ilario gressi - physical web]
 
 It essentially boils down to a low energy Bluetooth beacon broadcasting a URL (as it stands, at least) at a set interval. Any devices in range can pick it up if it's on and actively looking for them. People can then select an item to look more into from a list on their phone.
 
@@ -56,9 +56,8 @@ There was plenty of other content all looking at various parts of the web at pre
 
 In all, a great event and one I'm glad I got to be a part of. Who knows what such a day could be filled with in a few years time?
 
-[Bruce Lawson - Progressive Web Introduction]:{{ site.baseurl }}/assets/2016-05-09-web-progressions/brucel-talk.jpg
-[Ilario Gressi - Physical Web]:{{ site.baseurl }}/assets/2016-05-09-web-progressions/ilario-gressi-physical-web.jpg
-
+[bruce lawson - progressive web introduction]: brucel-talk.jpg
+[ilario gressi - physical web]: ilario-gressi-physical-web.jpg
 [web progressions]: https://webprogressions.org/
 [bruce lawson - post event drink]: https://twitter.com/brucel/status/729730156898717696
 [caniuse.com - service worker]: http://caniuse.com/#feat=serviceworkers

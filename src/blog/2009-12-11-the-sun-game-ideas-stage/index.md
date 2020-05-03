@@ -16,8 +16,8 @@ These skills were partly Flash-orientated, what with physics, hitTest workaround
 
 One of my main flaws with The Ball Game was that it originally started out as a test to see what I could make Flash do as a way of widening my knowledge of ActionScript, but it turned into a fully-fledged game. Now I can make a fresh start with this game – codenamed "The Sun Game" – with a leg up from this project.
 
-[![Sun Game Ideas 1][sun game ideas 1]][sun game ideas 1]
-[![Sun Game Ideas 2][sun game ideas 2]][sun game ideas 2]
+![Sun Game Ideas 1][sun game ideas 1]
+![Sun Game Ideas 2][sun game ideas 2]
 
 This was an idea for a game that had been kicking around in my brain and cooking for a while when developing The Ball Game. The premise is a simple one: Rays pulse out from the central Sun and on them are movable characters known as 'orbitals'. They are all controlled at the same time, so you need to make sure you're keeping your eye on all of them. You move them around their orbit collecting points and power-ups and (hopefully) not collecting the power-ups that make life difficult.
 
@@ -29,9 +29,8 @@ One drawback (and a product of not planning ahead) from developing The Ball Game
 
 One thing I need to get my head around before I start going into this project is the nitty gritty details of trigonometric functions with radians (I had to convert to degrees in The Ball Game) and dynamically loading in Movie Clips. But with a B in A-level Mathematics, that shouldn't be too hard, right?
 
-<code></famouslastwords></code>
+`</famouslastwords>`
 
-[Sun Game Ideas 1]:{{ site.baseurl }}/assets/2009-12-11-the-sun-game-ideas-stage/sun-game-ideas-1.jpg
-[Sun Game Ideas 2]:{{ site.baseurl }}/assets/2009-12-11-the-sun-game-ideas-stage/sun-game-ideas-2.jpg
-
+[sun game ideas 1]: sun-game-ideas-1.jpg
+[sun game ideas 2]: sun-game-ideas-2.jpg
 [the ball game]: http://www.kongregate.com/games/stupler/the-ball-game

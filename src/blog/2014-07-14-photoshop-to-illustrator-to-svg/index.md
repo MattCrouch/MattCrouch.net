@@ -16,13 +16,13 @@ As Cinolla is all about activity centres, I decided I wanted a little guy lost i
 
 Yeah. Photoshop.
 
-[![Cinolla Cave 404 Character][cave 404]][cave 404]
+![Cinolla Cave 404 Character][cave 404]
 
 ## Photoshop's a bad idea
 
 Photoshop is for photos. It clearly says it in the name of the thing, but yet anything graphic-y and it's my go-to program. We never learned anything else in uni for images, so I just stick with what I know basically. I knew doing it in rasterised graphics is going to lead to a bad time later on, so I had the foresight to at least do the little guy in shape paths.
 
-[![Editing Cave Character][editing cave image]][editing cave image]
+![Editing Cave Character][editing cave image]
 
 Essentially he's made up of shape paths and the Pen Tool - two things I've neglected in learning Photoshop, so it's probably not done right. [There's better people out there than me][photoshop pen tool], but I remain convinced not one person knows how to *actually* use the Pen Tool correctly...
 
@@ -40,7 +40,7 @@ But thankfully someone at Adobe made life pretty easy for me, as you can just si
 
 Adobe remain in my good books because they make it simple to get an SVG out of Illustrator, too. It's just a case of File -> Save As... -> .svg. There's a few more options to take care of, but the default won't serve you too badly.
 
-[![Illustrator SVG Settings][illustrator svg settings]][illustrator svg settings]
+![Illustrator SVG Settings][illustrator svg settings]
 
 These are the settings I used. Fonts shouldn't be a problem, but you can convert those to paths too should you need to. The big ones to look out for though are the Decimal Places field and the Responsive checkbox (if you've got the newest version of Illustrator, which I don't, sadly) - both under the 'More Options' button.
 
@@ -50,7 +50,7 @@ The Responsive checkbox, again as it sounds, changes the image to resize with th
 
 Open up the newly created .svg file in a text editor and look what it's made:
 
-````xml
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Generator: Adobe Illustrator 16.0.4, SVG Export Plug-In . SVG Version: 6.00 Build 0) -->
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
@@ -58,7 +58,7 @@ Open up the newly created .svg file in a text editor and look what it's made:
  height="811px" viewBox="0 0 762 811" enable-background="new 0 0 762 811" xml:space="preserve">
 ```
 
-I must admit I was surprised how neat the code looked (having never used a generator like this since [FrontPage][FrontPage] - HTML which, as any 90s/00s geek will tell you, was never a good plan) but it still generates stuff you don't need. You can trim this top bit down to the bare bones:
+I must admit I was surprised how neat the code looked (having never used a generator like this since [FrontPage][frontpage] - HTML which, as any 90s/00s geek will tell you, was never a good plan) but it still generates stuff you don't need. You can trim this top bit down to the bare bones:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -69,13 +69,11 @@ I must admit I was surprised how neat the code looked (having never used a gener
 
 ...and you're pretty much good to go.
 
-I'll do another post to sum up how to put SVGs into your web page, then how to animate them to look pretty funky. But that should get you using SVGs for things for now. They're great for simple graphics, icons or anything that would need to scale. [Browser support][Can I Use? SVG] is pretty good right now. So why not give it a try?
+I'll do another post to sum up how to put SVGs into your web page, then how to animate them to look pretty funky. But that should get you using SVGs for things for now. They're great for simple graphics, icons or anything that would need to scale. [Browser support][can i use? svg] is pretty good right now. So why not give it a try?
 
-[Cave 404]:{{ site.baseurl }}/assets/2014-07-14-animating-a-svg-with-css/cave-404.png
-[Editing Cave Image]:{{ site.baseurl }}/assets/2014-07-14-animating-a-svg-with-css/editing-cave-image.png
-[Illustrator SVG Settings]:{{ site.baseurl }}/assets/2014-07-14-animating-a-svg-with-css/illustrator-svg-settings.png
-
-[Photoshop Pen Tool]:https://www.google.co.uk/search?q=Photoshop+Pen+Tool
-[FrontPage]:http://en.wikipedia.org/wiki/Microsoft_FrontPage
-[Can I Use? SVG]:http://caniuse.com/svg
-````
+[cave 404]: cave-404.png
+[editing cave image]: editing-cave-image.png
+[illustrator svg settings]: illustrator-svg-settings.png
+[photoshop pen tool]: https://www.google.co.uk/search?q=Photoshop+Pen+Tool
+[frontpage]: http://en.wikipedia.org/wiki/Microsoft_FrontPage
+[can i use? svg]: http://caniuse.com/svg

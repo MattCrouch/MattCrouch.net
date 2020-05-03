@@ -18,7 +18,7 @@ tags:
 
 Welcome to 2018! What better way to see in the new year than by learning something new? While a whole new project can be daunting, how about something a little more freeform? In this month's [Web Designer][web designer] dive head first into the wonderful world of creative coding.
 
-[![Creative Coding Cover][creative coding cover]][creative coding cover]
+![Creative Coding Cover][creative coding cover]
 
 First off, what is creative coding? It doesn't have an exact definition, but it would be any kind of coding that isn't wholly practical in nature. Nobody has fun writing another CRUD application. Creative coding is all about stretching those creative muscles that have long since been forgotten about for a lot of developers out there.
 
@@ -28,7 +28,6 @@ This article goes through six different ways you can start getting creative. Fro
 
 Pick up a copy and see what's possible with the tech of today - and tomorrow - and learn something new in the process. Win win, right?
 
-[Creative Coding Cover]:{{ site.baseurl }}/assets/2018-01-16-6-ways-to-get-into-creative-coding/6-ways-to-get-into-creative-coding.jpg
-[Dwitter Hello World]:https://www.dwitter.net/d/6113
-
+[creative coding cover]: 6-ways-to-get-into-creative-coding.jpg
+[dwitter hello world]: https://www.dwitter.net/d/6113
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-270/

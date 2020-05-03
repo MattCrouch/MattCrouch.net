@@ -19,7 +19,7 @@ React and other web application frameworks enable many different ways of thinkin
 
 In the latest [Net Magazine][net magazine] we go over another library with a similar aim called [emotion][emotion] 👩‍🎤.
 
-[![Style React components with Emotion][style react components with emotion]][style react components with emotion]
+![Style React components with Emotion][style react components with emotion]
 
 Emotion is a library that takes a multi-directional approach to styling - if an app leans a certain way, chances are Emotion has a convenient way to style it. We could pass through a `css` prop to a component and style it that way, or create new components using the `styled` template literal syntax. Common stylistic choices can be stuck together like any other string data. There's even provisions for global styles. Glorious.
 
@@ -37,8 +37,7 @@ Similarly [server-side rendering][emotion - ssr] just works. Like genuinely, no 
 
 If that all sounds interesting, there's a [demo][demo] up on my Github that goes over what we'll be making. The final code is up there too, but if you want a bit more explanation as to what's going on pick up a copy of [Net Magazine][net magazine] and follow along!
 
-[Style React components with Emotion]:{{ site.baseurl }}/assets/2019-02-24-style-react-components-with-emotion/style-react-components-with-emotion.jpg
-
+[style react components with emotion]: style-react-components-with-emotion.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2019-issue-317/
 [emotion]: https://emotion.sh/
 [fela tutorial]: http://mattcrouch.github.io/blog/2018/06/styling-react-with-fela/

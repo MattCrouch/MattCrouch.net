@@ -31,7 +31,7 @@ So, with your downloads downloaded and installs installed, plug in your Kinect t
 
 If you’re new to Visual Studio, no worries. You just need to create a new project by clicking "New Project…" and going to Visual C# and a WPF Application.
 
-[![Visual Studio New Project][visual studio new project]][visual studio new project]
+![Visual Studio New Project][visual studio new project]
 
 Click OK and go to File -> Save All straight away. So you don’t forget to save the entire project.
 
@@ -39,7 +39,7 @@ Next you need to add the references to the Kinect SDK and the Coding4Fun Toolkit
 
 In here there’s a lot of stuff you don’t need, but there’s a couple of things you do. First off under the .NET tab there will be a reference component called "Microsoft.Kinect". Select that and click OK. (If you see "Microsoft.Research.Kinect", that’s left over from when the SDK was in Beta and make sure you don’t click that one otherwise bad stuff’s going to happen…
 
-[![Visual Studio Add Reference][visual studio add reference]][visual studio add reference]
+![Visual Studio Add Reference][visual studio add reference]
 
 Do the same for Coding4Fun if you got it, but use the Browse tab and find where you saved it. Simple.
 
@@ -51,7 +51,7 @@ In the Properties window (Ctrl + W, P), make sure it says Window (and then possi
 
 From the Toolbox on the left (Ctrl + W, X), under "Common WPF Controls", click and drag a couple of Images from there onto your Window.
 
-[![Visual Studio Toolbox Image][visual studio toolbox image]][visual studio toolbox image]
+![Visual Studio Toolbox Image][visual studio toolbox image]
 
 Resize both Image controls to be 320x240 and move one to the far left and the other to the far right of the Window.
 
@@ -61,13 +61,13 @@ Name the one on the left ‘imgColor’ and the other ‘imgDepth’ by clicking
 
 Click anywhere in the grey area on the MainWindow.xaml view and, inside the Properties panel (Ctrl + W, P) click the Events tab. It should default to showing "Loaded" but if not find it in the list. Double-click it and it will take you into MainWindow.cs, where the magic happens.
 
-[![Visual Studio Loaded Event][visual studio loaded event]][visual studio loaded event]
+![Visual Studio Loaded Event][visual studio loaded event]
 
 Your cursor should jump inside the method it just created, but if not click inside <code>Window_Loaded</code> and type inside it <code>setupKinect()</code>. It’s a function we’re about to make to… well… set the Kinect up.
 
 After doing that, outside the method, write out this lovely bit of code:
 
-````csharp
+```csharp
 private void SetupKinect()
 {
     if (KinectSensor.KinectSensors.Count <= 0)
@@ -144,7 +144,8 @@ Finally, flip over to your .xaml file and double-click on the Unloaded event and
 void stopKinect(KinectSensor theSensor)
 {
     if (theSensor != null)
-    { //If the sensor is running, stop it
+    {
+        //If the sensor is running, stop it
         theSensor.Stop();
     }
 }
@@ -158,9 +159,12 @@ Try it. You should, provided all went well, see two images. You in typical colou
 
 You’ve made your first Kinect app. Woo!
 
-[Beta 2]:http://www.youtube.com/watch?v=NTNLhyLbqFo
-[Visual C# Express]:http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-csharp-express
-[.NET Framework 4.0]:http://www.microsoft.com/download/en/details.aspx?id=17851
-[Kinect for Windows SDK]:http://www.microsoft.com/en-us/kinectforwindows/develop/overview.aspx
-[Coding4Fun Kinect Toolkit]:http://c4fkinect.codeplex.com/
-````
+[visual studio add reference]: visual-studio-add-reference.png
+[visual studio loaded event]: visual-studio-loaded-event.png
+[visual studio new project]: visual-studio-new-project.png
+[visual studio toolbox image]: visual-studio-toolbox-image.png
+[beta 2]: http://www.youtube.com/watch?v=NTNLhyLbqFo
+[visual c# express]: http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-csharp-express
+[.net framework 4.0]: http://www.microsoft.com/download/en/details.aspx?id=17851
+[kinect for windows sdk]: http://www.microsoft.com/en-us/kinectforwindows/develop/overview.aspx
+[coding4fun kinect toolkit]: http://c4fkinect.codeplex.com/

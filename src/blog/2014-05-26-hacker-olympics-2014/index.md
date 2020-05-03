@@ -19,7 +19,7 @@ But something about the [Hacker Olympics][hacker olympics] stood out to me. Ins
 
 Challenges were kept secret until the very last minute. People assembled into teams (I had landed the wonderful team of [Steve][@stve101], [Sean][@seanmtracey] and a couple of chaps I hadn't met before Alax and Jairo) and opened their envelopes to find a set of challenges for keyboard and non-keyboard warriors alike.
 
-[![Hacker Olympics Cup Stack][hacker olympics cup stack]][hacker olympics cup stack]
+![Hacker Olympics Cup Stack][hacker olympics cup stack]
 
 Quite a few of them were way out of my league (what the hell is the bitcoin block chain, anyways? Hopefully one day I'll see this and laugh at either my inadequacies or the fact people took Bitcoin remotely seriously back in 2014) but give me four keyboard keys and plenty of time and I'll get you to [100m on QWOP][100m on qwop] or identify [songs as code][songs as code].
 
@@ -35,8 +35,7 @@ I'm not really sure what I actually expected from the Hacker Olympics. But what 
 
 <script src="//platform.vine.co/static/scripts/embed.js" async="" charset="utf-8"></script>
 
-[Hacker Olympics Cup Stack]:{{ site.baseurl }}/assets/2014-05-26-hacker-olympics-2014/hacker-olympics-cup-stack.jpg
-
+[hacker olympics cup stack]: hacker-olympics-cup-stack.jpg
 [hitchhiker's guide - kitchen scene]: http://youtu.be/3ttzWuaPGMo?t=1m0s
 [hacker olympics]: http://thehackerolympics.com/
 [@stve101]: https://twitter.com/stve101

@@ -18,7 +18,7 @@ Redux is great for handling lots of moving parts within an application. Immutabi
 
 In the latest [Web Designer][web designer] we cover [Immutable.js][immutable.js] - a popular choice for dealing with state in a non-destructive manner.
 
-[![Manage Redux state with Immutable.js][manage redux state with immutable.js]][manage redux state with immutable.js]
+![Manage Redux state with Immutable.js][manage redux state with immutable.js]
 
 When using regular JavaScript objects to contain state, there's a couple of options we have to work with immutability - `Object.assign()` or the newer spread operator. While both are fairly straightforward to use, they get quite messy when dealing with nested data. It becomes really easy to miss an object and that's when bugs start creeping in.
 
@@ -30,8 +30,7 @@ My original plan was to also include [Normalizr][normalizr] at this point too. T
 
 If that sounds interesting, it's all in [Web Designer 284][web designer], which is out right now!
 
-[Manage Redux state with Immutable.js]:{{ site.baseurl }}/assets/2019-02-11-manage-redux-state-with-immutable-js/manage-redux-state-with-immutable-js.jpg
-
+[manage redux state with immutable.js]: manage-redux-state-with-immutable-js.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-284/
 [immutable.js]: https://facebook.github.io/immutable-js/
 [normalizr]: https://github.com/paularmstrong/normalizr

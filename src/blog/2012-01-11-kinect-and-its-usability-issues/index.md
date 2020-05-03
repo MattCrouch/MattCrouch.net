@@ -31,7 +31,7 @@ The problem we have now is what norms we have people "get" now. If you’re on y
 
 Should clicking be the standard across every device we interact with? Not necessarily, but the principal should be. The user should make a conscious decision to choose a menu item or not, which is a little difficult when we’re talking about the Kinect as – poor thing – it’s trying it’s best to guess where you are in 3D space. It’s not a mind reader.
 
-[![Dance Central Menu][dance central menu]][dance central menu]
+![Dance Central Menu][dance central menu]
 
 A lot of false positives were recorded in that test, especially with Dance Central’s UI of swiping to select. To me, this seems to me like the ideal solution to a game with long lists of things such as songs and it seems in their testing that [they agree too][dance central ui video]. But when the last game you were playing asked you to hold your hand and hover over an icon, trying to do that here is either going to select something if you’re using your right hand, or get you absolutely nowhere if you’re using your left. Swings and roundabouts, I guess.
 
@@ -39,7 +39,7 @@ A lot of false positives were recorded in that test, especially with Dance Centr
 
 But you need to remember one thing – all the titles discussed so far have been ones that were released alongside the Kinect itself. These people had little idea what their competitor was doing, nor did they know how the public was going to take to this new system.
 
-[![Dance Central 2 Menu][dance central 2 menu]][dance central 2 menu]
+![Dance Central 2 Menu][dance central 2 menu]
 
 Dance Central 2 did a bit more to educate the public, as well as give the user a newer way to navigate through the use of their voice. The voice navigation on Kinect is pretty accurate as is and has developed the norm we’ve had drilled into us either through use of the new dashboard or [through their advertisements][xbox kinect advertisement] of "Xbox" followed by naturally worded command like "play" or "start". Dance Central 2 takes the name of the song, the mode and it’s difficulty all in one sentence for you and it actually works pretty well.
 
@@ -47,7 +47,7 @@ Dance Central 2 did a bit more to educate the public, as well as give the user a
 
 [Neilsen][neilsen - kinect posture and ux] did his own research into Kinect usability around the time it came out and garnered a lot of interesting tidbits about getting the user’s to pay attention to feedback.
 
-[![Kinect Adventures Feedback][kinect adventures feedback]][kinect adventures feedback]
+![Kinect Adventures Feedback][kinect adventures feedback]
 
 Kinect Adventures is a classic example of user problems and feedback for them. The player, in all their excitement, has moved out of the prime range of the Kinect sensor. If you’ve ever played River Rush, then you know that happens more times than you would like. But quite often it happens during an important bit and you’re focusing on your little character and their dinghy making sure they get the coins, not a box in the top left corner.
 
@@ -59,10 +59,9 @@ For Moto I’ve devised my own usability testing practice to achieve an answer m
 
 And that’s where I’ll leave this. No doubt looking back on a year’s time we’ll have solutions to all these problems, but until then we’ll keep having to grind down this block of wood until we’ve gotten a wheel...
 
-[Dance Central 2 Menu]:{{ site.baseurl }}/assets/2012-01-11-kinect-and-its-usability-issues/dance-central-2-menu.jpg
-[Dance Central Menu]:{{ site.baseurl }}/assets/2012-01-11-kinect-and-its-usability-issues/dance-central-menu.jpg
-[Kinect Adventures Feedback]:{{ site.baseurl }}/assets/2012-01-11-kinect-and-its-usability-issues/kinect-adventures-feedback.jpg
-
+[dance central 2 menu]: dance-central-2-menu.jpg
+[dance central menu]: dance-central-menu.jpg
+[kinect adventures feedback]: kinect-adventures-feedback.jpg
 [kinect - 18 million units]: http://www.telegraph.co.uk/technology/microsoft/9005667/Microsoft-chief-Ballmer-says-Kinect-sales-gathers-pace.html
 [worldwide telescope]: http://www.youtube.com/watch?v=_qvMHAvu-yc
 [kinect controller usability test]: http://www.slideshare.net/NoelKehoe/kinect-controller-usability-test

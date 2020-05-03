@@ -16,7 +16,7 @@ Obviously, if you’re more of a C# expert than I am, please feel free to tell m
 
 So this is what I churned out. It might look stupid, but explanations will follow:
 
-[![Perspective][perspective]][perspective]
+![Perspective][perspective]
 
 Apart from making what I can only assume is a Mr Blobby anominiser, there’s a couple of features in here that I winged it on – The capture button in the bottom left and the hit counter in the top right.
 
@@ -28,7 +28,7 @@ So here’s how it works.
 
 If you’ve been following the SDK (or even just know a thing or two about C# or hardware control) you sign up for the event when the video feed is being shown. In my code, and pretty much all other programs, this defaults to the <code>nui_VideoFrameReady</code> method. This method gets fired every time there’s a new video frame that needs to be rendered, which is handy.
 
-````csharp
+```csharp
 void nui_VideoFrameReady(object sender, ImageFrameReadyEventArgs e)
 {
    PlanarImage image = e.ImageFrame.Image; //Allows us to see image data
@@ -42,11 +42,11 @@ void nui_VideoFrameReady(object sender, ImageFrameReadyEventArgs e)
 }
 ```
 
-Importantly, the *Coding4Fun* library includes a handy function you can use here called <code>ToBitmapSource()</code> which, as you may guess, turns the incoming stream of bits and bytes into something visual, essentially. Or at least the code for which to display something as such.
+Importantly, the _Coding4Fun_ library includes a handy function you can use here called <code>ToBitmapSource()</code> which, as you may guess, turns the incoming stream of bits and bytes into something visual, essentially. Or at least the code for which to display something as such.
 
 This is the bit where it shows just how noob-y I am at this sort of thing. To get a reference to the image, I just took the reference of <code>e</code> from the function itself. I’m sure there’s a better way but hey it works.
 
-<code>capturePicture()</code> is my own method. It essentially writes whatever variable it’s passed – here a bitmapSource of the Kinect’s RGB camera – to a file *new.jpg*. This is by no means my code, but it’s pretty standard code out there so I couldn’t attribute the owner. But hey, I’ll share it.
+<code>capturePicture()</code> is my own method. It essentially writes whatever variable it’s passed – here a bitmapSource of the Kinect’s RGB camera – to a file _new.jpg_. This is by no means my code, but it’s pretty standard code out there so I couldn’t attribute the owner. But hey, I’ll share it.
 
 ```csharp
 private void capturePicture(BitmapSource source)
@@ -76,7 +76,7 @@ The comments speak for most of what it does, but the end part simply gives it a 
 
 That block of code generates something not unlike this happy little chappy:
 
-<a href="http://www.mattcrouch.net/blog/images/44f661349389_11CB7/new.jpg"><img style="display: block; float: none; margin-left: auto; margin-right: auto" title="new" alt="new" src="{{ site.baseurl }}/assets/new_thumb.jpg" width="225" height="169" /></a>
+![Example capture][example capture]
 
 <code>captureImageNow</code> is a boolean defined elsewhere in the project. It’s set to true when the user clicks the button, so on the next cycle, it triggers the if statement within the <code>nui_videoFrameReady()</code> method, which saves the picture within <code>captureImage()</code>, which in itself then sets it back to false and everything’s fine again. I think.
 
@@ -132,13 +132,11 @@ if (skeleton != null)
 
 And that really speaks for itself, doesn’t it. A bunch of if statements seeing what’s what.
 
-And that’s all that’s really taxing, here. It’s a bunch of stuff *somebody *might find useful, if not me when I inevitably forget to back up the most important part of my project.
+And that’s all that’s really taxing, here. It’s a bunch of stuff _somebody_ might find useful, if not me when I inevitably forget to back up the most important part of my project.
 
 Hey ho, it’s off to work we go…
 
-[Perspective]:{{ site.baseurl }}/assets/2011-10-17-messing-around-with-the-kinect-sdk/perspective.png
-[Example Capture]:{{ site.baseurl }}/assets/2011-10-17-messing-around-with-the-kinect-sdk/example-capture.png
-
-[My First Kinect App]:{{ site.baseurl }}/2011/10/10/my-first-kinect-app.html
-[Kinect Adventures Flickr]:http://www.flickr.com/photos/clopin/5174195627/
-````
+[perspective]: perspective.png
+[example capture]: example-capture.jpg
+[my first kinect app]: /blog/2011/10/my-first-kinect-app
+[kinect adventures flickr]: http://www.flickr.com/photos/clopin/5174195627/

@@ -34,7 +34,7 @@ See, now, I don't know all about this music scene. Of course, dubstep is a very 
 
 Of course I'm just brainstorming here, but dance games have always been a bit of a hit. One of the more popular Kinect launch titles [Dance Central][dance central video] even comes as a demo when you buy the device. You just follow the person on screen and it tells you if you're awesome or not.
 
-[![Dance Central][dance central]][dance central]
+![Dance Central][dance central]
 
 In this game (or of the little bit of the demo I played) you follow the instructions as they pop up on your right in simple – sometimes cryptic - drawings. If you're getting it wrong, you quickly know where by highlighting on the actual dancer the parts of your body that are flailing. It gives you plenty of time to get it right before punishing you, and also encourages other people to jump in and play rather than simply laugh at you in the background while uploading the same footage to YouTube.
 
@@ -42,8 +42,7 @@ Even if we go back to the likes of _Dance Dance Revolution_, people just love da
 
 So in summary, I think the route I want to go down is some sort of physical music making furore that isn't too challenging. Perhaps go a bit [Rowan Atkinson][rowan atkinson], who knows…
 
-[Dance Central]:{{ site.baseurl }}/assets/2011-04-17-looking-into-kinect-hacking/dance-central.jpg
-
+[dance central]: dance-central.jpg
 [kinect]: http://www.xbox.com/en-GB/kinect
 [kinect hacks]: http://kinecthacks.net/
 [dance central video]: http://www.youtube.com/watch?v=OAwx-BfAQKk

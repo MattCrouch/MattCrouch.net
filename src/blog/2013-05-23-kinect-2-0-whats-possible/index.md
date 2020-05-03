@@ -11,7 +11,7 @@ tags:
 
 If you're a nerd (which I'm guessing you are, being here) you wouldn't have escaped the Xbox One announcement a couple of days ago. Brand new console, brand new controller and, of course, a [brand new Kinect sensor][xbox one kinect sensor].
 
-[![Kinect 2][kinect 2]][kinect 2]
+![Kinect 2][kinect 2]
 
 Right. A few numbers to kick us off. 1080p 60fps camera to capture you in the light, and a high-density IR sensor to capture you when there's not. You've got up to 6 skeletons to track now, each with more joints to track than ever before. It's got so much detail, it can detect your pulse based on your skin. That's madness, and wholly ridiculous, but I'm willing to believe it.
 
@@ -25,7 +25,6 @@ While we got a vague taste of it in the recent updates to the Kinect SDK, we're 
 
 There's still a lot of questions to answer about the Xbox One and Kinect device, but a lot of time to answer them. The start looks promising, but it will be interesting to see what the devs get access to on the new iteration.
 
-[Kinect 2]:{{ site.baseurl }}/assets/2013-05-23-kinect-2-0-whats-possible/kinect-2.jpg
-
+[kinect 2]: kinect-2.jpg
 [xbox one kinect sensor]: http://gizmodo.com/kinect-2-full-video-walkthrough-the-xbox-sees-you-like-509155673
 [xbox one demo]: http://www.wired.com/gadgetlab/2013/05/xbox-one/#mission

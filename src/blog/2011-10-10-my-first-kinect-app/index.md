@@ -14,7 +14,7 @@ Let me get this out from the off – I am not a software developer. I’m an Int
 
 But I think I’m up for a challenge, so I got myself stuck in with the SDK first hand the other day. Here’s how I found it…
 
-[![My First App][my first app]][my first app]
+![My First App][my first app]
 
 It’s nothing particularly exciting, but it’s Kinect specific code right there. The thing on the left is the normal RGB camera on the device, the right image is a visualisation of the depth data received by the device. The slider in the middle is simply the elevation of the Kinect motor. Put in for good measure so you could see my pretty face. lucky you.
 
@@ -28,6 +28,5 @@ I think I’ve got the foundations of C# nailed. That is, I’m from a coding ba
 
 Baby steps, I know. But if I’m going to build the most awesome indie music game on the Kinect, then that’s the direction I’m to go!
 
-[My First App]:{{ site.baseurl }}/assets/2011-10-10-my-first-kinect-app/my-first-app.png
-
+[my first app]: my-first-app.png
 [channel 9 quickstarts]: http://channel9.msdn.com/Series/KinectSDKQuickstarts

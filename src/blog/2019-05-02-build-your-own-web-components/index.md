@@ -18,7 +18,7 @@ The native approach - web components - have been around for some time. While the
 
 In the latest [Web Designer][web designer] we dive deep into where web components are at today, along with where to get started.
 
-[![Build your own web components][build your own web components]][build your own web components]
+![Build your own web components][build your own web components]
 
 There are four main building blocks to web components - custom elements, shadow DOM, HTML templates and ES modules. All of these become what we know as "web components", but each one is a powerful piece of the puzzle.
 
@@ -41,7 +41,6 @@ There's all this and a load more in [Web Designer 287][web designer]. Go pick up
 </p>
 <script async src="https://static.codepen.io/assets/embed/ei.js"></script>
 
-[Build your own web components]:{{ site.baseurl }}/assets/2019-05-02-build-your-own-web-components/build-your-own-web-components.jpg
-
+[build your own web components]: build-your-own-web-components.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-287/
 [codepen - web components feature]: https://codepen.io/collection/DBePOG/

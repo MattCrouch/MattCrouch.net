@@ -10,15 +10,13 @@ tags:
   - Unity
 ---
 
-**As per usual, this is a development blog. It's supposed to be filled with noob-like ways of which to achieve things. Feel free to comment on better ways to do what I've done. xthxbai**
-
 During the making of _Spaced_ one thing was constantly worrying me – how on Earth (pun intended) am I supposed to make a spaceship in this program without learning some complex 3D modelling program? I was looking all over for free premade ones I could use but I settled on just joining a few things together as one to make something that looks vaguely like a spaceship.
 
-[![Rocket][rocket]][rocket]
+![Rocket][rocket]
 
 The ship is essentially a bunch of primitive shapes all parent-and-child-ed up. It looks like this in my hierarchy:
 
-[![Rocket Diagram][rocket diagram]][rocket diagram]
+![Rocket Diagram][rocket diagram]
 
 It's a bit of a messy diagram, but the message gets across. The parent object is an empty gameObject I've called 'shipHolder'. It's on this the 'moveShip' script lives which – you guessed it – makes the ship move. Because it's the parent, everything else will move with it, including the camera.
 
@@ -30,37 +28,37 @@ The particle systems are just normal, bog standard particle systems with a few s
 
 That's it for it's construction. Now to see how it moves.
 
-````csharp
+```csharp
 var speed : float = 100;
 var isPlaying : boolean = false;
 
 function Update () {
-	if (isPlaying) {
-		var updown : float = Input.GetAxis(“Vertical”);
-		var leftright : float = Input.GetAxis(“Horizontal”);
+  if (isPlaying) {
+    var updown : float = Input.GetAxis(“Vertical”);
+    var leftright : float = Input.GetAxis(“Horizontal”);
 
-		//ACTUAL SHIP ROTATION
-		//LEFT-RIGHT
-		transform.Rotate(Vector3(0,1,0) * leftright);
-		//UP-DOWN
-		//This for full 360 movement
-		//transform.Rotate(Vector3(0,0,updown));
-		//This control for easier movement
-		transform.Translate(Vector3(0,updown,0));
+    //ACTUAL SHIP ROTATION
+    //LEFT-RIGHT
+    transform.Rotate(Vector3(0,1,0) * leftright);
+    //UP-DOWN
+    //This for full 360 movement
+    //transform.Rotate(Vector3(0,0,updown));
+    //This control for easier movement
+    transform.Translate(Vector3(0,updown,0));
 
-		//TILT IN AIR EFFECT
-		//gameObject.Find(“ship”).transform.Rotate(Vector3(0,1,0) * leftright);
-		//gameObject.Find(“ship”).transform.Rotate(Vector3(1,0,0) * leftright);
+    //TILT IN AIR EFFECT
+    //gameObject.Find(“ship”).transform.Rotate(Vector3(0,1,0) * leftright);
+    //gameObject.Find(“ship”).transform.Rotate(Vector3(1,0,0) * leftright);
 
-		//FORWARDS MOVEMENT
-		transform.Translate(Vector3(speed,0,0) * Time.deltaTime);
-	}
+    //FORWARDS MOVEMENT
+    transform.Translate(Vector3(speed,0,0) * Time.deltaTime);
+  }
 }
 ```
 
 It's speed is set as a variable as it means it can be made to go slower or faster easily from a build point of view, and it also allows the game to change it if there's a need for that (for example a power up). The other variable 'isPlaying' is what it sounds like. It's set when the game is actually being played i.e. not on the splash screen or the player ran out of time. When it's false, it will just stop the game in it's tracks.
 
-Whatever's in the <code>Update()</code> function will run every keyframe. In this case, if the game is being played, it will grab whatever directional button's being pushed and move it in that direction. Up and down movements get translated because originally the game was going to be a straight forward, on-rails kind of thing. (This is how the game controls looked just before the revision) The left and right arrow keys will rotate the whole body around, thus turning the ship.
+Whatever's in the `Update()` function will run every keyframe. In this case, if the game is being played, it will grab whatever directional button's being pushed and move it in that direction. Up and down movements get translated because originally the game was going to be a straight forward, on-rails kind of thing. (This is how the game controls looked just before the revision) The left and right arrow keys will rotate the whole body around, thus turning the ship.
 
 The tilt in air effect you see there is left over code from what I was trying to do before, which was to make the ship glide in and out of its turns but this just disrupted the path of the ship, making it unplayable. If anyone wants to build that bit for me, feel free.
 
@@ -73,71 +71,70 @@ The only other code on the ship is the 'stayNearCoins' script which, believe it 
 ```csharp
 var justTeleported : boolean = false;
 function Update () {
-	if (transform.position.x > 1000 || transform.position.x < -1000 || transform.position.z > 1000 || transform.position.z < -1000) {
-		tooFarWarning();
-	}
+  if (transform.position.x > 1000 || transform.position.x < -1000 || transform.position.z > 1000 || transform.position.z < -1000) {
+    tooFarWarning();
+  }
 
-	if (transform.position.y > 700) {
-		tooHighWarning();
-	}
+  if (transform.position.y > 700) {
+    tooHighWarning();
+  }
 
-	if (transform.position.y < -600) {
-		tooLowWarning();
-	}
+  if (transform.position.y < -600) {
+    tooLowWarning();
+  }
 
-	if (transform.position.x > 1250 || transform.position.x < -1250 || transform.position.z > 1250 || transform.position.z < -1250 || transform.position.y > 950 || transform.position.y < -850) {
-		teleportToOrigin();
-	}
+  if (transform.position.x > 1250 || transform.position.x < -1250 || transform.position.z > 1250 || transform.position.z < -1250 || transform.position.y > 950 || transform.position.y < -850) {
+    teleportToOrigin();
+  }
 
-	if (transform.position.x <= 1000 && transform.position.x >= -1000 && transform.position.z <= 1000 && transform.position.z >= -1000 && transform.position.y <= 700 && transform.position.y >= -600) {
-		if (!justTeleported) {
-			gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “”;
-			gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = false;
-		}
-	}
+  if (transform.position.x <= 1000 && transform.position.x >= -1000 && transform.position.z <= 1000 && transform.position.z >= -1000 && transform.position.y <= 700 && transform.position.y >= -600) {
+    if (!justTeleported) {
+      gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “”;
+      gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = false;
+    }
+  }
 }
 
 function tooFarWarning() {
-	Debug.Log(“YOU’RE ABOUT TO DIE OH NOES!”);
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “TURN AROUND! \n Leaving area”;
+  Debug.Log(“YOU’RE ABOUT TO DIE OH NOES!”);
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “TURN AROUND! \n Leaving area”;
 }
 
 function teleportToOrigin() {
-	Debug.Log(“TELEPORT TO ORIGIN!”);
-	justTeleported = true;
-	transform.position = Vector3(0, 0, 0);
-	transform.rotation = Quaternion.identity;
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “TELEPORTED \n For your own safety”;
-	yield WaitForSeconds(2);
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = false;
-	justTeleported = false;
+  Debug.Log(“TELEPORT TO ORIGIN!”);
+  justTeleported = true;
+  transform.position = Vector3(0, 0, 0);
+  transform.rotation = Quaternion.identity;
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “TELEPORTED \n For your own safety”;
+  yield WaitForSeconds(2);
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = false;
+  justTeleported = false;
 }
 
 function tooHighWarning() {
-	Debug.Log(“YOU’RE GOING TOO HIGH!”);
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “PULL DOWN! \n Too high altitude”;
+  Debug.Log(“YOU’RE GOING TOO HIGH!”);
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “PULL DOWN! \n Too high altitude”;
 }
 
 function tooLowWarning() {
-	Debug.Log(“YOU’RE GOING TOO LOW!”);
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
-	gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “PULL UP! \n You’re about to crash”;
+  Debug.Log(“YOU’RE GOING TOO LOW!”);
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).enabled = true;
+  gameObject.Find(“guiTextAlert”).GetComponent(GUIText).text = “PULL UP! \n You’re about to crash”;
 }
 ```
 
 It might look a bit complex, but it's pretty straight forward.
 
-There's a GUIObject on screen at all times, called <code>guiTextAlert</code>. When it's not in use, it's disabled, but when it's needed it's enabled and it gets it's value changed accordingly.
+There's a GUIObject on screen at all times, called `guiTextAlert`. When it's not in use, it's disabled, but when it's needed it's enabled and it gets it's value changed accordingly.
 
-The ship starts off at the world origin. If it goes too far away from the play area, it will send out an appropriate warning to <code>guiTextAlert</code> to allow the player to take evasive action, but if they don't it will teleport them back to the origin so they stay in game.
+The ship starts off at the world origin. If it goes too far away from the play area, it will send out an appropriate warning to `guiTextAlert` to allow the player to take evasive action, but if they don't it will teleport them back to the origin so they stay in game.
 
 The function names are pretty descriptive as to what they do, but if not what it prints to the console should give away what it does. It picks the right one for the error that's happening, and will reset it when they're back in relatively safe grounds with the if statement just after the extreme checking code at the start.
 
 And that's it. That's how the spaceship works in Unity. If it gets updated, so will you, so keep your ears pinned back!
 
-[Rocket]:{{ site.baseurl }}/assets/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket.png
-[Rocket Diagram]:{{ site.baseurl }}/assets/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket-diagram.png
-````
+[rocket]: rocket.png
+[rocket diagram]: rocket-diagram.png

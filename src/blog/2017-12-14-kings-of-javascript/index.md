@@ -17,7 +17,7 @@ tags:
 
 This month's [Web Designer][web designer] is a beast. The main feature takes a dive into a bunch of useful techniques for the new "kings of JavaScript". By that, I mean my five top frameworks - React, Vue, Angular, Polymer and Aurelia.
 
-[![Kings of JavaScript][kings of javascript]][kings of javascript]
+![Kings of JavaScript][kings of javascript]
 
 JavaScript is very powerful on its own. We're able to do more with vanilla code than we could even a few years ago. Even so, there's no escaping the benefits of dedicated frameworks to make dynamic websites easier to reason with.
 
@@ -29,7 +29,7 @@ Turns out I'm a big fan of Vue. Every time I was trying to work out how to achie
 
 I also used it as a bit of an excuse to try out some of the new React 16 features. My favourite of those is the error boundary. It's simple to understand and essentially ring-fences parts of the application from breaking others. After writing this article, I put it straight into practice in Cinolla's new React portal. It's a great way to stop the whole app unmounting when an error occurs, which happens a lot for me...
 
-[![Cinolla Error Boundary][cinolla error boundary]][cinolla error boundary]
+![Cinolla Error Boundary][cinolla error boundary]
 
 On the flipside, I found Angular a chore to work with. Getting my head around all the different terminology was just not happening for some reason. I think the docs didn't help, as they seem to assume some level of knowledge about Angular right from the outset. I think I prefer a React-based approach, where it sets out a few ground rules but lets the community run with it and see what works best.
 
@@ -39,7 +39,6 @@ Polymer seems to be growing, although a lot slower than I thought it would. I do
 
 But anyway. If any of this sounds like something you might be interested in, [Web Designer][web designer] is out now so pick up a copy!
 
-[Cinolla Error Boundary]:{{ site.baseurl }}/assets/2017-12-14-kings-of-javascript/cinolla-error-boundary.png
-[Kings of JavaScript]:{{ site.baseurl }}/assets/2017-12-14-kings-of-javascript/kings-of-javascript.jpg
-
+[cinolla error boundary]: cinolla-error-boundary.png
+[kings of javascript]: kings-of-javascript.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-269/

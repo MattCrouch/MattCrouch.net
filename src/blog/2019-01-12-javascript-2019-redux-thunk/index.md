@@ -23,7 +23,7 @@ Now is a great time to pick up the latest issue of [Web Designer][web designer].
 
 ## JavaScript in 2019
 
-[![JavaScript in 2019][javascript in 2019]][javascript in 2019]
+![JavaScript in 2019][javascript in 2019]
 
 It seems like there's always some new coming to browsers. Getting events from different sensors, grabbing payment details, customising animations... there's even access to USB devices now. But how much of that is actually useful?
 
@@ -41,7 +41,7 @@ It's a shame to see [Polymer][polymer] sent to pasture, but it's for the best re
 
 ## Manage Actions with Redux Thunk
 
-[![Manage Actions with Redux Thunk][manage actions with redux thunk]][manage actions with redux thunk]
+![Manage Actions with Redux Thunk][manage actions with redux thunk]
 
 Alongside all of that, there's part two of my Redux series. This time, we're dealing with asynchronous actions with Redux Thunk.
 
@@ -57,9 +57,8 @@ This tutorial continues the work on PhotoShare and lifts off from where we left 
 
 There's plenty to keep thinking about through January! Pick up a copy of [Web Designer 283][web designer] and get learning!
 
-[JavaScript in 2019]:{{ site.baseurl }}/assets/2019-01-12-javascript-2019-redux-thunk/javascript-in-2019.jpg
-[Manage Actions with Redux Thunk]:{{ site.baseurl }}/assets/2019-01-12-javascript-2019-redux-thunk/manage-actions-with-redux-thunk.jpg
-
+[javascript in 2019]: javascript-in-2019.jpg
+[manage actions with redux thunk]: manage-actions-with-redux-thunk.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-283/
 [prettier]: https://prettier.io/
 [typescript]: https://www.typescriptlang.org/
@@ -67,4 +66,4 @@ There's plenty to keep thinking about through January! Pick up a copy of [Web De
 [svelte]: https://svelte.technology/
 [state of js - other libraries]: https://2018.stateofjs.com/front-end-frameworks/other-libraries/
 [polymer]: https://www.polymer-project.org/
-[manage react application data with redux]: https://mattcrouch.github.io/blog/2018/12/manage-react-application-data-with-redux/
+[manage react application data with redux]: /blog/2018/12/manage-react-application-data-with-redux

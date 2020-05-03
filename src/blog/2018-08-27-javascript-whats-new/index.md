@@ -18,7 +18,7 @@ New things in JavaScript are popping up all the time. From frameworks to feature
 
 In the latest issue of [Web Designer][web designer] we take a running jump into the latest and greatest. Not only what's in the latest specification, but the shiny features coming to the frameworks that run the web.
 
-[![JavaScript - What's New?][javascript - what's new?]][javascript - what's new?]
+![JavaScript - What's New?][javascript - what's new?]
 
 If you're looking at this thinking "I've barely got up to speed with ES6, what's ES2018? Is there a new one every year? 😰" you won't be alone. Thankfully, the updates to the language aren't anywhere near as big as they were a few years ago. Nowadays they are mostly new object methods or edge-case features that are mostly optional. But it's good to be aware of them so they can be reached for in a tight spot.
 
@@ -34,7 +34,6 @@ But by far my favourite updates to any framework is Vue. Recent updates have not
 
 If all that sounds interesting, pick up a copy and we go into a load more detail. Find out not only what's new, but what they might be used for and their benefits for everyone. There's a right mix, so there's something for everyone!
 
-[JavaScript - What's New?]:{{ site.baseurl }}/assets/2018-08-27-javascript-whats-new/javascript-whats-new.jpg
-
+[javascript - what's new?]: javascript-whats-new.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-278/
 [vue cli 3.0]: https://medium.com/the-vue-point/vue-cli-3-0-is-here-c42bebe28fbb

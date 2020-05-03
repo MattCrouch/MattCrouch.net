@@ -15,7 +15,7 @@ Animations can make or break a website. Without them it can lack personality, bu
 
 Thankfully there are animation libraries that take a lot of the stress out of this for us. In the latest [Web Designer][web designer] we take the latest React-based library to gain traction - [React Spring][react spring].
 
-[![Animate a rating component with React Spring][animate a rating component with react spring]][animate a rating component with react spring]
+![Animate a rating component with React Spring][animate a rating component with react spring]
 
 Where possible, always use CSS animations. They're predictable, more optimised and don't rely on anything other than just CSS. The dream scenario.
 
@@ -29,7 +29,7 @@ The latest version (`v8`) works with React hooks by default. There's different h
 
 Typically those numbers describe animations, such as increasing a `transform` value. React Spring is only really interpolating some numbers, so they can also be used however the project requires them, such as counting up the number of sign-ups in a pleasing manner.
 
-[![Example][example]][demo]
+![Example][example]
 
 In this tutorial we make a ratings card component. It flips and shimmies. It's great. You can have a play around on the [demo][demo] and play around with the end result. All of those interactions are configurable through a couple of numbers.
 
@@ -37,9 +37,8 @@ We cover building out the card structure, the different components involved and 
 
 All of this is available in a tutorial inside [Web Designer 288][web designer]. It's out now, so pick up a copy!
 
-[Animate a rating component with React Spring]:{{ site.baseurl }}/assets/2019-05-28-2019-05-28-animate-a-rating-component-with-react-spring/animate-a-rating-component-with-react-spring.jpg
-[Example]:{{ site.baseurl }}/assets/2019-05-28-2019-05-28-animate-a-rating-component-with-react-spring/example.png
-
+[animate a rating component with react spring]: animate-a-rating-component-with-react-spring.jpg
+[example]: example.png
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-288/
 [react spring]: https://www.react-spring.io/
 [demo]: https://mattcrouch.github.io/reactspring/

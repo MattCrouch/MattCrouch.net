@@ -13,7 +13,7 @@ Tech has a diversity problem - like it or not.
 
 Aside from the ethics and cultural issues from the workplace itself, a lack of diversity lends itself to a very narrow-minded output. How can you reach everyone you want to reach when the product you're making has a limited point of view?
 
-[![Codebar Logo][codebar logo]][codebar logo]
+![Codebar Logo][codebar logo]
 
 Enter [Codebar][codebar]. Codebar aims to grow a diverse tech industry by providing a safe, beginner-friendly (and ultimately free) workshop to get off and running with technologies ranging from HTML and CSS to Python.
 
@@ -33,8 +33,7 @@ Not sure you'll get anything out of it? There's plenty of [tutorials][codebar tu
 
 But what if you're already well versed in the tech industry? [Go along][codebar events]! There's always a need for more coaches, and there's always someone who needs to know what you know. Give one a try. I can't recommend them enough.
 
-[Codebar Logo]:{{ site.baseurl }}/assets/2016-04-15-on-codebar/codebar-logo.png
-
+[codebar logo]: codebar-logo.png
 [codebar]: http://codebar.io
 [bournemouth codebar]: https://codebar.io/bournemouth
 [codebar events]: https://codebar.io/events

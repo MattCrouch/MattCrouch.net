@@ -12,7 +12,7 @@ From progressive enhancement all the way to presentation skills, there was much 
 
 ## Chatting with Owls
 
-[![Faith - Owl Chatbot][faith - owl chatbot]][faith - owl chatbot]
+![Faith - Owl Chatbot][faith - owl chatbot]
 
 The audience for Barcamp is a geeky one, but young and old are encouraged to come along and talk about what they're passionate about.
 
@@ -22,7 +22,7 @@ The process of creating a chatbot is quite involved and Faith outlined her proce
 
 ## The problem with education
 
-[![Martin Reid - Education][martin reid - education]][martin reid - education]
+![Martin Reid - Education][martin reid - education]
 
 Then there was a quick talk from Martin Reid from Solent Uni about fixing technology education in academia. He went through the problems, outlined what approaches they've tried and then opened the floor to discussion.
 
@@ -30,7 +30,7 @@ Now I'm certainly not an expert in these things, but that's what Barcamp is all 
 
 ## Papers through the ages
 
-[![Sean Tracey - FT OCR][sean tracey - ft ocr]][sean tracey - ft ocr]
+![Sean Tracey - FT OCR][sean tracey - ft ocr]
 
 Sean took us through their process at the Financial Times for digitising archived content. Through the help on some scanning, some machine learning and a little bit of ad-block mischief, they are able to increase the accuracy of the digitised content.
 
@@ -46,9 +46,8 @@ There was plenty being talked about. On one end of the spectrum you've got a guy
 
 All in all, great fun as always. Even if it meant an early start on a Saturday morning. I can suffer for it afterwards.
 
-[Faith - Owl Chatbot]:{{ site.baseurl }}/assets/2016-11-13-barcamp-southampton-2016/faith-owls.jpg
-[Martin Reid - Education]:{{ site.baseurl }}/assets/2016-11-13-barcamp-southampton-2016/martin-reid-education.jpg
-[Sean Tracey - FT OCR]:{{ site.baseurl }}/assets/2016-11-13-barcamp-southampton-2016/sean-tracey-ft.jpg
-
-[Barcamp Bournemouth 5]:{{ site.baseurl }}/2013/03/on-barcamp-bournemouth-5/
-[Photo from my talk by @jemgillam]:https://twitter.com/jemgillam/status/797495979754852352
+[faith - owl chatbot]: faith-owls.jpg
+[martin reid - education]: martin-reid-education.jpg
+[sean tracey - ft ocr]: sean-tracey-ft.jpg
+[barcamp bournemouth 5]: /blog/2013/on-barcamp-bournemouth-5
+[photo from my talk by @jemgillam]: https://twitter.com/jemgillam/status/797495979754852352

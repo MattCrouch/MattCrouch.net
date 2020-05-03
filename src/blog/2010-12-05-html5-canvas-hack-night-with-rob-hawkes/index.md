@@ -18,12 +18,11 @@ We were graced with the company of [Ben Nunney][ben nunney] from Microsoft who g
 
 But we all had a good time, to be honest. Completely informal gathering of people who _actually_ wanted to be there for a change learning something which we could apply to projects later on (especially seeing as we have a HTML5 project coming up on Monday). Free pizza's a bonus, too.
 
-[![Starry Sky][starry sky]][html5 space]
+![Starry Sky][starry sky]
 
 So if you wanted to know what we got up to, we made a nice [starry sky][html5 space]. D'aww. It's all randomly generated when you run it. All it needs is some rockets and I've got an awesome idea for a game…
 
-[Starry Sky]:{{ site.baseurl }}/assets/2010-12-05-html5-canvas-hack-night-with-rob-hawkes/starry-sky.png
-
+[starry sky]: starry-sky.png
 [html5 space]: http://www.mattcrouch.net/experiments/HTML5-space
 [rawkets]: http://rawkets.com/
 [ben nunney]: http://www.bennunney.com/
