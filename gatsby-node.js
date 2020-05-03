@@ -15,8 +15,6 @@ exports.onCreateNode = ({ actions, node, getNode }) => {
     const { date: postDate, slug: postSlug } = node.frontmatter
     const date = new Date(postDate)
 
-    console.log(postDate, postSlug)
-
     // Create `year/month` prefix
     const prefix = `blog/${date.getFullYear()}/${(date.getMonth() + 1)
       .toString()
