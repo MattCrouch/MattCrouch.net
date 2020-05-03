@@ -2,7 +2,6 @@
 title: Hot new HTML tags
 date: 2020-03-19 12:00:00
 featuredImage: hot-new-html-tags-cover.jpg
-thumbnail: hot-new-html-tags-cover-sm.jpg
 tags:
   - HTML
   - Element

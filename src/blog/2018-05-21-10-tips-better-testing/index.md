@@ -2,7 +2,6 @@
 title: 10 Tips For Better Testing
 date: 2018-05-21 12:00:00
 featuredImage: 10-tips-for-better-testing-heading.jpg
-thumbnail: 2018-05-21-10-tips-for-better-testing/10-tips-for-better-testing-heading-sm.jpg
 tags:
   - JavaScript
   - Feature

@@ -2,7 +2,6 @@
 title: Manage React form state with Formik
 date: 2019-11-25 12:00:00
 featuredImage: manage-react-form-state-with-formik-cover.jpg
-thumbnail: 2019-11-25-manage-react-form-state-with-formik/manage-react-form-state-with-formik-cover-sm.jpg
 tags:
   - Tutorial
   - Net Magazine

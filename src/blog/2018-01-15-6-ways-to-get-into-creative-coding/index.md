@@ -2,7 +2,6 @@
 title: 6 Ways To Get Into Creative Coding
 date: 2018-01-16 12:00:00
 featuredImage: 6-ways-to-get-into-creative-coding-cover.jpg
-thumbnail: 2018-01-16-6-ways-to-get-into-creative-coding/6-ways-to-get-into-creative-coding-cover-sm.jpg
 tags:
   - JavaScript
   - Feature

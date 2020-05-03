@@ -2,7 +2,6 @@
 title: Style React components with Emotion
 date: 2019-02-24 12:00:00
 featuredImage: style-react-components-with-emotion-cover.jpg
-thumbnail: 2019-02-24-style-react-components-with-emotion/style-react-components-with-emotion-cover-sm.jpg
 excerpt: If we're not careful, styling React applications can get messy fast. In the latest Net Magazine, we go through a library that aims to take the pain away.
 tags:
   - Tutorial

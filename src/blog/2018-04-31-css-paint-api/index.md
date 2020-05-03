@@ -2,7 +2,6 @@
 title: Playing with the CSS Paint API
 date: 2018-04-31 12:00:00
 featuredImage: code-dynamic-backgrounds-cover.jpg
-thumbnail: 2018-04-31-css-paint-api/code-dynamic-backgrounds-cover-sm.jpg
 tags:
   - JavaScript
   - CSS

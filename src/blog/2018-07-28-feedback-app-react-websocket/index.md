@@ -2,7 +2,6 @@
 title: Creating a Feedback App with React and WebSockets
 date: 2018-07-28 12:00:00
 featuredImage: eedback-app-react-websockets-cover.jpg
-thumbnail: 2018-07-28-feedback-app-react-websocket/feedback-app-react-websockets-cover-sm.jpg
 tags:
   - JavaScript
   - Tutorial

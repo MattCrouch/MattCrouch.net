@@ -2,7 +2,6 @@
 title: My 23andMe Experience
 date: 2018-03-03 18:00:00
 featuredImage: 23andme-box.jpg
-thumbnail: 2018-03-03-my-23-and-me-experience/23andme-box-sm.jpg
 tags:
   - DNA
   - Genetics

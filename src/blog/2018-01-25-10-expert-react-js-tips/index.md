@@ -2,7 +2,6 @@
 title: 10 Expert React JS Tips
 date: 2018-01-25 12:00:00
 featuredImage: 10-expert-react-js-tips.jpg
-thumbnail: 2018-01-25-10-expert-react-js-tips/10-expert-react-js-tips-sm.jpg
 tags:
   - JavaScript
   - Feature

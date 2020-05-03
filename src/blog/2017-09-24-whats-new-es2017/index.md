@@ -2,7 +2,6 @@
 title: What's New In ES2017?
 date: 2017-09-24 09:00:00
 featuredImage: whats-new-in-es2017.jpg
-thumbnail: 2017-09-24-whats-new-es2017/whats-new-in-es2017-sm.jpg
 tags:
   - JavaScript
   - Tutorial

@@ -2,7 +2,6 @@
 title: Manage Redux state with Immutable.js
 date: 2019-02-11 12:00:00
 featuredImage: manage-redux-state-with-immutable-js-cover.jpg
-thumbnail: 2019-02-11-manage-redux-state-with-immutable-js/manage-redux-state-with-immutable-js-cover-sm.jpg
 tags:
   - Tutorial
   - Web Designer

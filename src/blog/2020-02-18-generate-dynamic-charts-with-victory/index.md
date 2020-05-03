@@ -2,7 +2,6 @@
 title: Generate Dynamic Charts with Victory
 date: 2020-02-18 12:00:00
 featuredImage: generate-dynamic-charts-with-victory-cover.jpg
-thumbnail: 2020-02-18-generate-dynamic-charts-with-victory/generate-dynamic-charts-with-victory-cover-sm.jpg
 tags:
   - Tutorial
   - Net Magazine

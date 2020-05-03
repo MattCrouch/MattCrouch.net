@@ -2,7 +2,6 @@
 title: Build a blog with Sapper and Svelte
 date: 2019-07-25 12:00:00
 featuredImage: build-a-blog-with-sapper-and-svelte-cover.jpg
-thumbnail: 2019-07-25-build-a-blog-with-sapper-and-svelte/build-a-blog-with-sapper-and-svelte-cover-sm.jpg
 tags:
   - Tutorial
   - Web Designer

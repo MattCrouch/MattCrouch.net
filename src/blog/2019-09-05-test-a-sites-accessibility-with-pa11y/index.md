@@ -2,7 +2,6 @@
 title: Test a site's accessibility with Pa11y
 date: 2019-09-05 12:00:00
 featuredImage: test-a-sites-accessibility-with-pa11y-cover.jpg
-thumbnail: 2019-09-05-test-a-sites-accessibility-with-pa11y/test-a-sites-accessibility-with-pa11y-cover-sm.jpg
 excerpt: 98% of homepages online have some kind of accessibility issue. By automatically checking for common problems with Pa11y, we can be more confident that we are not accidentally adding any new ones into the codebase.
 tags:
   - Tutorial

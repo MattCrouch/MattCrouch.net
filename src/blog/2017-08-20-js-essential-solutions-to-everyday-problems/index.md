@@ -2,7 +2,6 @@
 title: JavaScript - Essential Solutions to Everyday Problems
 date: 2017-08-20 09:00:00
 featuredImage: js-questions-feature.jpg
-thumbnail: 2017-08-20-js-essential-solutions-to-everyday-problems/js-questions-feature-sm.jpg
 tags:
   - JavaScript
   - Feature

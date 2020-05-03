@@ -2,7 +2,6 @@
 title: London Accessibility Meetup 7
 date: 2017-10-17 21:00:00
 featuredImage: london-accessibility-meetup-7.jpg
-thumbnail: 2017-10-17-a11y-london-7/london-accessibility-meetup-7-sm.jpg
 tags:
   - Accessibility
   - A11y

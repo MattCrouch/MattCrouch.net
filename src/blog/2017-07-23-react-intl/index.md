@@ -2,7 +2,6 @@
 title: Use React to Handle Internationalisation
 date: 2017-07-23 12:00:00
 featuredImage: react-intl-tutorial.jpg
-thumbnail: 2017-07-23-react-intl/react-intl-tutorial-sm.jpg
 tags:
   - JavaScript
   - Tutorial

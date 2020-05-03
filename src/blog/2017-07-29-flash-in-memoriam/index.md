@@ -2,7 +2,6 @@
 title: Flash - In Memoriam
 date: 2017-07-29 09:00:00
 featuredImage: click-to-enable-flash.png
-thumbnail: 2017-07-29-flash-in-memoriam/click-to-enable-flash-sm.png
 tags:
   - Flash
   - Project

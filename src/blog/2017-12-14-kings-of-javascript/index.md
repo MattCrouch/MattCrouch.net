@@ -2,7 +2,6 @@
 title: Kings of JavaScript
 date: 2017-12-14 12:00:00
 featuredImage: kings-of-javascript-cover.jpg
-thumbnail: 2017-12-14-kings-of-javascript/kings-of-javascript-cover-sm.jpg
 tags:
   - JavaScript
   - Feature
