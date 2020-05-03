@@ -73,7 +73,7 @@ Recently I've been trying to update my front end skill-set with the latest bells
 
 Finally, the closing talk of the conference was a talk given by Brian Cox and Krysta Svore about the possibility of quantum computing and its implications.
 
-![Slide describing the mathematics of quantum logic gates]({{ site.baseurl }}/assets/2015-11-11-future-decoded/brian-cox-logic-gates.jpg "Brian Cox describing how a quantum computer could navigate logic gates")
+![Brian Cox describing how a quantum computer could navigate logic gates][quantum logic gates]
 
 While Professor Brian Cox did the science, Krysta gave us a brief history of quantum computing to date and where we're at now. It's great to see this isn't just a theoretical brain exercise, but something of actual possibility.
 
@@ -83,6 +83,7 @@ If you're smarter than me, they've opened up [Project Liquid][project liquid] to
 
 All in all, a very enjoyable day learning about some things I wasn't expecting to! If you get the chance I would recommend visiting next year. Who knows what we might be talking about then...
 
+[quantum logic gates]: brian-cox-logic-gates.jpg
 [future decoded]: https://futuredecoded.microsoft.com/
 [kevin ashton quote]: http://www.howtoflyahorse.com/
 [project oxford]: https://www.projectoxford.ai/

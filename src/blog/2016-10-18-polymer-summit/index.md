@@ -58,9 +58,8 @@ So take a look at Polymer and the Polymer Summit. Even if you don't come out of 
 
 [polymer summit]: https://www.polymer-project.org/summit/
 [polymer]: https://www.polymer-project.org/1.0/
-
-[Build an Autocomplete Component with Polymer]:{{ site.baseurl }}/2016/09/autocomplete-component-with-polymer/
-[Google Chrome Developers]:https://www.youtube.com/channel/UCnUYZLuoy1rq1aVMwx4aTzw
-[Supercharged]:https://www.youtube.com/playlist?list=PLNYkxOF6rcIBz9ACEQRmO9Lw8PW7vn0lr
-[RAIL]:https://developers.google.com/web/fundamentals/performance/rail
-[FLIP]:https://aerotwist.com/blog/flip-your-animations/
+[build an autocomplete component with polymer]: /blog/2016/09/autocomplete-component-with-polymer
+[google chrome developers]: https://www.youtube.com/channel/UCnUYZLuoy1rq1aVMwx4aTzw
+[supercharged]: https://www.youtube.com/playlist?list=PLNYkxOF6rcIBz9ACEQRmO9Lw8PW7vn0lr
+[rail]: https://developers.google.com/web/fundamentals/performance/rail
+[flip]: https://aerotwist.com/blog/flip-your-animations/

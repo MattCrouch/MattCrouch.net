@@ -93,8 +93,7 @@ Implementations are a bit patchy across browsers, but most do support the `anima
 That's that! I hope that serves as a useful starting point for some great implementations in the future. I hope this blog post doesn't age as quickly as some of my Flash work ended up doing back in the day, but I hope I can look back at this next year and see these things being used on the day to day.
 
 [barcamp southampton]: http://www.barcampsouthampton.org/
-
-[Payment Request API Tutorial]:{{ site.baseurl }}/2016/12/payment-request-api/
-[iron-list]:https://www.webcomponents.org/element/PolymerElements/iron-list
-[Web Animations API Tutorial]:{{ site.baseurl }}/2016/10/electron-web-animations/
-[Space Jam]:https://www.warnerbros.com/archive/spacejam/movie/jam.htm
+[payment request api tutorial]: /blog/2016/12/payment-request-api
+[iron-list]: https://www.webcomponents.org/element/PolymerElements/iron-list
+[web animations api tutorial]: /blog/2016/10/electron-web-animations
+[space jam]: https://www.warnerbros.com/archive/spacejam/movie/jam.htm

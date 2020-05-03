@@ -26,5 +26,4 @@ I'm off to join the team at [Vidsy][vidsy] next week for a different adventure. 
 
 [cinolla]: https://www.cinolla.com
 [vidsy]: https://www.vidsy.co
-
-[6 Ways To Get Into Creative Coding]:{{ site.baseurl }}/2018/01/6-ways-to-get-into-creative-coding/
+[6 ways to get into creative coding]: /blog/2018/01/6-ways-to-get-into-creative-coding

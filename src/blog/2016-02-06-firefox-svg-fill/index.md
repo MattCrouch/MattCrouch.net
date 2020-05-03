@@ -8,7 +8,7 @@ As you may have noticed, my site's gone through a bit of a redesign as of late. 
 
 One of those ideas was this pretty little starburst effect on the header with a few abstract shapes coming out of it.
 
-![Normal SVG Starburst effect]({{ site.baseurl }}/assets/2016-02-06-firefox-svg-fill/svg-starburst-normal.gif "Normal SVG Starburst effect")
+![Normal SVG Starburst effect][normal svg starburst]
 
 There's a fair bit to it, but it boils down to an SVG sprite sheet and referencing those as `svg` elements with `use` elements. A bit more versatile than icon fonts, and without the overheads of multiple requests for images. But I digress.
 
@@ -16,7 +16,7 @@ There's a fair bit to it, but it boils down to an SVG sprite sheet and referenci
 
 This all worked nice enough in the newer browsers until it got to Firefox.
 
-![SVG Starburst effect in Firefox]({{ site.baseurl }}/assets/2016-02-06-firefox-svg-fill/svg-starburst-firefox.gif "SVG Starburst effect in Firefox")
+![SVG starburst effect in Firefox][firefox svg starburst]
 
 The colours weren't taking hold. Which is a bummer.
 
@@ -37,7 +37,7 @@ fill: $color-1;
 
 It applies fine in the other browsers, just not Firefox. The inspector says they've been applied but they're all still orange.
 
-![Firefox CSS Inspector]({{ site.baseurl }}/assets/2016-02-06-firefox-svg-fill/firefox-dev-tools.png "Firefox CSS Inspector")
+![Firefox CSS Inspector][firefox css inspector]
 
 Frustrating to say the least. But thankfully the solution was a simple one - even if it did require a romp through the Shadow DOM.
 
@@ -68,4 +68,7 @@ The `use>svg` will pick up the internal `svg` tag and fill the contents of that 
 
 As always, [Stack Overflow][stack overflow] to the rescue! That issue isn't directly related, but the solution remains the same.
 
+[normal svg starburst]: svg-starburst-normal.gif
+[firefox svg starburst]: svg-starburst-firefox.gif
+[firefox css inspector]: firefox-dev-tools.png
 [stack overflow]: http://stackoverflow.com/questions/27866893/svg-fill-not-being-applied-in-firefox/27872310#27872310

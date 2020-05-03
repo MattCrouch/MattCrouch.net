@@ -36,4 +36,4 @@ Unfortunately, while I'd love to make a fully amazing app for everything, but th
 
 It's the first mobile app I'll have ever made though, so I can't expect miracles. But we'll see. Watch this space, yeah?
 
-[Researching Ideas for a Legoland App]:{{ site.baseurl }}/2011/05/09/researching-ideas-for-a-legoland-app.html
+[researching ideas for a legoland app]: /blog/2011/05/researching-ideas-for-a-legoland-app

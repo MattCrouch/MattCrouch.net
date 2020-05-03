@@ -21,9 +21,9 @@ Underneath the Post-it is another smaller one detailing what’s going on in thi
 
 Here’s all the storyboards if you want to have a look at them. They don’t look much, but they’re detailed enough for me =]
 
-<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" width="550" height="400" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="src" value="{{ site.baseurl }}/assets/2010-02-27-popferret-storyboard/storyboard.swf" /><embed type="application/x-shockwave-flash" width="550" height="400" src="{{ site.baseurl }}/assets/2010-02-27-popferret-storyboard/storyboard.swf"></embed></object>
+<object classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" width="550" height="400" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="src" value="storyboard.swf" /><embed type="application/x-shockwave-flash" width="550" height="400" src="storyboard.swf"></embed></object>
 
 Some things, like the third choice you can make – the bit where he keeps the dog – might not make it should the other two choices take longer than expected. It’s all very up in the air and up to fate to decide, really.
 
-[Decisions]:{{ site.baseurl }}/assets/2010-02-27-popferret-storyboard/decisions.jpg
-[Info Box]:{{ site.baseurl }}/assets/2010-02-27-popferret-storyboard/info-box.jpg
+[decisions]: decisions.jpg
+[info box]: info-box.jpg
