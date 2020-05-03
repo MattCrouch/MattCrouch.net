@@ -5,45 +5,45 @@
  */
 
 // You can delete this file if you're not using it
-const path = require("path")
-const { createFilePath } = require(`gatsby-source-filesystem`)
+const path = require("path");
+const { createFilePath } = require(`gatsby-source-filesystem`);
 
 exports.onCreateNode = ({ actions, node, getNode }) => {
   if (node.internal.type === "MarkdownRemark") {
     // Generate a path based on filename and publish date
-    const { createNodeField } = actions
-    const { date: postDate, slug: postSlug } = node.frontmatter
-    const date = new Date(postDate)
+    const { createNodeField } = actions;
+    const { date: postDate, slug: postSlug } = node.frontmatter;
+    const date = new Date(postDate);
 
     // Create `year/month` prefix
     const prefix = `blog/${date.getFullYear()}/${(date.getMonth() + 1)
       .toString()
-      .padStart(2, "0")}`
+      .padStart(2, "0")}`;
 
     // Use defined slug if one was supplied
-    let title = postSlug
+    let title = postSlug;
 
     if (!title) {
       // Pull post slug title from filename
-      const generatedSlug = createFilePath({ node, getNode, basePath: "blog" })
+      const generatedSlug = createFilePath({ node, getNode, basePath: "blog" });
 
-      title = generatedSlug.match(/^\/([\d]{4}-[\d]{2}-[\d]{2})-{1}(.+)\/$/)[2]
+      title = generatedSlug.match(/^\/([\d]{4}-[\d]{2}-[\d]{2})-{1}(.+)\/$/)[2];
     }
 
-    const path = `/${prefix}/${title}`
+    const path = `/${prefix}/${title}`;
 
     // Add slug field to query later
     createNodeField({
       node: node,
       name: "path",
       value: path,
-    })
+    });
   }
-}
+};
 
 exports.createPages = async ({ actions, graphql }) => {
-  const { createPage } = actions
-  const blogPostTemplate = path.resolve(`src/templates/blog-post.js`)
+  const { createPage } = actions;
+  const blogPostTemplate = path.resolve(`src/templates/blog-post.js`);
 
   const result = await graphql(`
     {
@@ -60,10 +60,10 @@ exports.createPages = async ({ actions, graphql }) => {
         }
       }
     }
-  `)
+  `);
   if (result.errors) {
-    reporter.panicOnBuild(`Error while running GraphQL query.`)
-    return
+    reporter.panicOnBuild(`Error while running GraphQL query.`);
+    return;
   }
 
   result.data.allMarkdownRemark.edges.forEach(({ node }) => {
@@ -71,6 +71,6 @@ exports.createPages = async ({ actions, graphql }) => {
       path: node.fields.path,
       component: blogPostTemplate,
       context: {}, // additional data can be passed via context
-    })
-  })
-}
+    });
+  });
+};

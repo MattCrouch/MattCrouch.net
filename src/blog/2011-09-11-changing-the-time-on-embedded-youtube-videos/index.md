@@ -38,8 +38,8 @@ There’s a bit of housekeeping to do first. We need to set up everything to loa
 </div>
 
 <script type="text/javascript">
-  var params = { allowScriptAccess: "always" }
-  var atts = { id: "myytplayer" }
+  var params = { allowScriptAccess: "always" };
+  var atts = { id: "myytplayer" };
   swfobject.embedSWF(
     "http://www.youtube.com/e/eaIvk1cSyG8?enablejsapi=1&playerapiid=ytplayer",
     "ytapiplayer",
@@ -50,7 +50,7 @@ There’s a bit of housekeeping to do first. We need to set up everything to loa
     null,
     params,
     atts
-  )
+  );
 </script>
 ```
 
@@ -71,8 +71,8 @@ ready.
 
 ```js
 function onYouTubePlayerReady(playerId) {
-  ytplayer = document.getElementById("myytplayer")
-  ytplayer.playVideo()
+  ytplayer = document.getElementById("myytplayer");
+  ytplayer.playVideo();
 }
 ```
 
@@ -86,7 +86,7 @@ you think they do.
 ```js
 function skip(seconds) {
   if (ytplayer) {
-    ytplayer.seekTo(ytplayer.getCurrentTime() + seconds, true)
+    ytplayer.seekTo(ytplayer.getCurrentTime() + seconds, true);
   }
 }
 ```
@@ -108,9 +108,9 @@ Remember, adding a negative number takes away. Don’t get fooled, now!
 function pausePlay() {
   if (ytplayer) {
     if (ytplayer.getPlayerState() != 1) {
-      ytplayer.playVideo()
+      ytplayer.playVideo();
     } else {
-      ytplayer.pauseVideo()
+      ytplayer.pauseVideo();
     }
   }
 }
@@ -148,7 +148,7 @@ them? Well, there’s a function for that.
 ```js
 function gotoTime(seconds) {
   if (ytplayer) {
-    ytplayer.seekTo(seconds, true)
+    ytplayer.seekTo(seconds, true);
   }
 }
 ```
@@ -168,13 +168,13 @@ teacher. First off, I’ll let you know how we get our counter working on the
 page.
 
 ```js
-setInterval(updateTime, 10)
+setInterval(updateTime, 10);
 function updateTime() {
   if (typeof ytplayer != "undefined") {
-    currentTime = ytplayer.getCurrentTime()
-    document.getElementById("current-time").innerHTML = currentTime
+    currentTime = ytplayer.getCurrentTime();
+    document.getElementById("current-time").innerHTML = currentTime;
     if (currentTime >= 53) {
-      gotoTime(48)
+      gotoTime(48);
     }
   }
 }

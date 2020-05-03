@@ -101,9 +101,9 @@ gulp.task("company-overrides", () => {
       .pipe(sass())
       .pipe(concat(`company-${companyId}.css`))
       .pipe(cleanCSS())
-      .pipe(gulp.dest("./dist/assets/overrides/"))
+      .pipe(gulp.dest("./dist/assets/overrides/"));
   }
-})
+});
 ```
 
 In short, it looks through each component to see if it has any overrides for a company, and if it does it processes the SASS, combines the result and adds the file to the output directory. This results in a bunch of CSS files titled `company1.css`, `company2.css`, `company3.css` etc. that we inject into the page as necessary.

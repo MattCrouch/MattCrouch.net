@@ -74,7 +74,7 @@ You can have more than one section at a time. Two sets of timecodes can overlap,
 From here, accessing active cues is pretty easy. If we find our audio element and assign it to the variable 'audio', we can access a bunch of things about that audio object, like its text tracks.
 
 ```js
-audio.textTracks[0].oncuechange = function() {}
+audio.textTracks[0].oncuechange = function () {};
 ```
 
 This is getting the first textTrack - the first `track` element - inside our `audio` element. Obviously, if you have got more than one you can iterate over it.
@@ -85,7 +85,7 @@ Within this is a property called 'activeCues'. This is an incredibly handy prope
 if (this.activeCues !== null) {
   for (var i = 0; i < this.activeCues.length; i++) {
     if (this.activeCues[i] !== undefined) {
-      $("#output").append(this.activeCues[i].text + "<br/>")
+      $("#output").append(this.activeCues[i].text + "<br/>");
     }
   }
 }

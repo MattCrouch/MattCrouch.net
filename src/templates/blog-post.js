@@ -1,18 +1,18 @@
-import React from "react"
-import { Helmet } from "react-helmet"
-import { graphql } from "gatsby"
-import Img from "gatsby-image"
+import React from "react";
+import { Helmet } from "react-helmet";
+import { graphql } from "gatsby";
+import Img from "gatsby-image";
 
 // import '../css/blog-post.css'; // make it pretty!
 
 export default function Template({
   data, // this prop will be injected by the GraphQL query we'll write in a bit
 }) {
-  const { markdownRemark: post } = data // data.markdownRemark holds your post data
+  const { markdownRemark: post } = data; // data.markdownRemark holds your post data
 
   let featuredImgFluid = post.frontmatter.featuredImage
     ? post.frontmatter.featuredImage.childImageSharp.fluid
-    : undefined
+    : undefined;
 
   return (
     <div className="blog-post-container">
@@ -26,7 +26,7 @@ export default function Template({
         />
       </div>
     </div>
-  )
+  );
 }
 
 export const pageQuery = graphql`
@@ -46,4 +46,4 @@ export const pageQuery = graphql`
       }
     }
   }
-`
+`;
