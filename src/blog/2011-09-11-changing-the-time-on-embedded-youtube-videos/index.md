@@ -2,7 +2,7 @@
 layout: post
 title: Changing the time on embedded YouTube videos
 date: 2011-09-11 21:06:44
-featuredImage: youtube-time-screenshot.png
+featuredfeaturedImage: youtube-time-screenshot.png
 tags:
   - API
   - javascript

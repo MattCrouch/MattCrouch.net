@@ -2,7 +2,7 @@
 layout: post
 title: HTML5 video/audio - element
 date: 2012-12-29 12:45:45
-image: 2012-12-29-html5-videoaudio-element/music-track-example.png
+featuredImage: music-track-example.png
 tags:
   - audio
   - chrome

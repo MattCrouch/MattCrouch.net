@@ -3,7 +3,7 @@ layout: post
 title: CSS Houdini
 date: 2019-10-15 12:00:00
 excerpt: CSS is the go-to technology for making sites look how we want. But there's a new box of tricks coming to JavaScript that could make styling that little bit more unique.
-image: 2019-10-15-css-houdini/css-houdini-cover.jpg
+featuredImage: css-houdini-cover.jpg
 thumbnail: 2019-10-15-css-houdini/css-houdini-cover-sm.jpg
 tags:
   - CSS

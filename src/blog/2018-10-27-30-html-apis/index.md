@@ -2,7 +2,7 @@
 layout: post
 title: 30 HTML, CSS and JS APIs
 date: 2018-10-27 12:00:00
-image: 2018-10-27-30-html-apis/30-html-apis-cover.jpg
+featuredImage: 30-html-apis-cover.jpg
 thumbnail: 2018-10-27-30-html-apis/30-html-apis-cover-sm.jpg
 tags:
   - HTML

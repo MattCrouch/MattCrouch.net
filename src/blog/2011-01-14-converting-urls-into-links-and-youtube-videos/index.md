@@ -2,7 +2,7 @@
 layout: post
 title: Converting URLs into links and YouTube videos
 date: 2011-01-14 23:58:48
-image: 2011-01-14-converting-urls-into-links-and-youtube-videos/1000words-YouTube-embed.png
+featuredImage: 1000words-YouTube-embed.png
 tags:
   - development
   - PHP

@@ -2,7 +2,7 @@
 layout: post
 title: HTML Now!
 date: 2019-09-12 12:00:00
-image: 2019-09-12-html-now/html-now-cover.jpg
+featuredImage: html-now-cover.jpg
 thumbnail: 2019-09-12-html-now/html-now-cover-sm.jpg
 tags:
   - HTML

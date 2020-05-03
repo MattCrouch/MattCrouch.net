@@ -2,18 +2,18 @@
 layout: post
 title: Kinect - In Memoriam
 date: 2017-10-28 09:00:00
-image: 2017-10-28-kinect-in-memoriam/kinect-for-windows-1.jpg
+featuredImage: kinect-for-windows-1.jpg
 thumbnail: 2017-10-28-kinect-in-memoriam/kinect-for-windows-1-sm.jpg
 tags:
-- Kinect
-- Microsoft
-- Moto
-- University
+  - Kinect
+  - Microsoft
+  - Moto
+  - University
 ---
 
 As I get older, it seems I'm doing more of these retrospective "oh, look at that thing I used to love. It's a shame it's gone". This is no different. I had high hopes for Kinect, but alas it's time has come.
 
-It's not quite as long in the tooth as Flash was before it's [unfortunate demise][Flash - In Memoriam] earlier in the year. In a way, that's a good thing. It didn't need to serve its untimely death.
+It's not quite as long in the tooth as Flash was before it's [unfortunate demise][flash - in memoriam] earlier in the year. In a way, that's a good thing. It didn't need to serve its untimely death.
 
 ## As a gaming peripheral
 
@@ -35,9 +35,9 @@ Imagine our surprise, then, when it came out with stuff like this.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ZkYm7YVJ7o8" frameborder="0" allowfullscreen></iframe>
 
-Whilst games like [Kinectimals][Kinectimals] offered the Milo-esque interaction, the rest seemed crowbarred in to existing ideas. Whether that's [unnecessary dancing sections][Kinect Star Wars], [clumsy voice commands][Mass Effect Voice Commands] or [repetitive mini-games][Kinect Adventures]. It's [something I looked into at the time][Why are there no hard hitting Kinect games?] with no real conclusion as to what would _make_ a hard-hitting Kinect game. It's a tricky one.
+Whilst games like [Kinectimals][kinectimals] offered the Milo-esque interaction, the rest seemed crowbarred in to existing ideas. Whether that's [unnecessary dancing sections][kinect star wars], [clumsy voice commands][mass effect voice commands] or [repetitive mini-games][kinect adventures]. It's [something I looked into at the time][why are there no hard hitting kinect games?] with no real conclusion as to what would _make_ a hard-hitting Kinect game. It's a tricky one.
 
-Aguably its best implementation was where it worked with the controller as an extension of it, rather than its own controller. I always quite liked the [Forza 4 integration][Forza 4 Kinect Controls] or actually useful voice commands, like in the [Forza Horizon Series][Forza Horizon ANNA].
+Aguably its best implementation was where it worked with the controller as an extension of it, rather than its own controller. I always quite liked the [Forza 4 integration][forza 4 kinect controls] or actually useful voice commands, like in the [Forza Horizon Series][forza horizon anna].
 
 But alas, people didn't seem to take to it on consoles. The Xbox One - once deemed inseparable from the Kinect - has been completely stripped of any Kinect-exclusive integration.
 
@@ -45,7 +45,7 @@ It did have another scene however. Far away from the Xbox.
 
 ## As an indie developer's plaything
 
-[![Kinect SDK][Kinect SDK]][Kinect SDK]
+[![Kinect SDK][kinect sdk]][kinect sdk]
 
 As soon as the original Kinect was released, people were making all-sorts with it - gaming or otherwise. A complete hacking culture grew around this device.
 
@@ -57,27 +57,27 @@ I was a big fan of those that used movement to make music. This dubstep mixer, w
 
 Microsoft finally cottoned on about a year ago that this was a potential second market for the device and put together an SDK for the Kinect that got you access to all the data the Xbox could grab. Skeletal tracking, depth data and even voice control was all available for free as part of the development kit.
 
-It led to an explosion of different projects. From [scanning objects in 3D][Kinect Fusion] to [interpreting sign language][Kinect Sign Language Translator], its applications seemed limitless.
+It led to an explosion of different projects. From [scanning objects in 3D][kinect fusion] to [interpreting sign language][kinect sign language translator], its applications seemed limitless.
 
 Kinect found a home in healthcare, too. The SDK opened up collaborations to help promote activeness, monitor mobility and even help perform surgery. It truly did a lot of good across the board.
 
 ## Moto
 
-Of course, my main connection to Kinect is [Moto][Moto] - my final major project for university.
+Of course, my main connection to Kinect is [Moto][moto] - my final major project for university.
 
 Born out of the Kinect SDK, Moto was an interactive music experience which allowed users to play virtual instruments either on their own or with a friend.
 
 One feature I loved was the Wall of Sound, which was essentially another instrument that consisted of 9 audio samples that you could remix and reuse while you played. It was a creative experience that a lot of people just _got_ as soon as they started playing it.
 
-[![Barcamp Talk][Barcamp Talk]][Barcamp Talk Reference]
+[![Barcamp Talk][barcamp talk]][barcamp talk reference]
 
 It took up a good chunk of my life at the time. It even encouraged my first Barcamp talk. There's so much you can look into within the Kinect, from data capture to usability issues. It was great to dive into and even greater to talk about in a room full of nerds.
 
-[![Korean Class][Korean Class]][Moto Gallery]
+[![Korean Class][korean class]][moto gallery]
 
 That connected me to a wider developer community too. Including the Korean college that took my project to help teach the SDK in classes. I got a lot of wonderful photos of people having a play with Moto that I'll treasure forever. Thank you.
 
-If you didn't know me at the time, or just want to find out more about the Moto project I made, it's all available on the [Moto website][Moto].
+If you didn't know me at the time, or just want to find out more about the Moto project I made, it's all available on the [Moto website][moto].
 
 ## The Next Big Thing
 
@@ -89,7 +89,8 @@ I hope that it's just another step towards changing the way we interact with tec
 [Korean Class]:{{ site.baseurl }}/assets/2017-10-28-kinect-in-memoriam/korean-class.jpg
 [Barcamp Talk]:{{ site.baseurl }}/assets/2017-10-28-kinect-in-memoriam/barcamp-talk.jpg
 
-[Microsoft closes the door on Kinect]:https://www.engadget.com/2017/10/25/microsoft-closes-the-door-on-kinect/
+[microsoft closes the door on kinect]: https://www.engadget.com/2017/10/25/microsoft-closes-the-door-on-kinect/
+
 [Flash - In Memoriam]:{{ site.baseurl }}/2017/07/flash-in-memoriam/
 [Kinectimals]:https://youtu.be/BrcXV9_cQYw
 [Kinect Star Wars]:https://www.youtube.com/W7bmXywWus8

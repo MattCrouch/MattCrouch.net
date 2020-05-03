@@ -2,7 +2,7 @@
 layout: post
 title: Managing Multiple Players with Kinect in C#
 date: 2012-06-10 18:53:00
-image: 2012-06-10-managing-multiple-players-with-kinect-in-c/two-players.png
+featuredImage: two-players.png
 tags:
   - C#
   - Kinect

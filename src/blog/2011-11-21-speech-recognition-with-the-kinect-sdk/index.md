@@ -2,7 +2,7 @@
 layout: post
 title: Speech Recognition with the Kinect SDK
 date: 2011-11-21 18:41:40
-image: 2011-11-21-speech-recognition-with-the-kinect-sdk/kinect-diagram.png
+featuredImage: kinect-diagram.png
 tags:
   - C#
   - development

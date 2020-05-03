@@ -2,7 +2,7 @@
 layout: post
 title: Gravitum - Scoring Points
 date: 2010-12-05 01:57:29
-image: 2010-12-05-gravitum-scoring-points/coin-map-and-enemy-map.png
+featuredImage: coin-map-and-enemy-map.png
 tags:
   - AS3
   - development

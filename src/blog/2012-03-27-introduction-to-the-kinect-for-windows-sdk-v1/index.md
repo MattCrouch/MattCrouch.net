@@ -2,7 +2,7 @@
 layout: post
 title: Introduction to the Kinect for Windows SDK (v1)
 date: 2012-03-27 16:53:48
-image: 2012-02-01-kinect-for-windows-sdk-v1-is-released/kinect-for-windows-1.jpg
+featuredImage: kinect-for-windows-1.jpg
 tags:
   - development
   - Kinect

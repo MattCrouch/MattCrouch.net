@@ -2,17 +2,17 @@
 layout: post
 title: 5 Totally Rad New JavaScript APIs
 date: 2017-10-16 12:00:00
-image: 2017-10-16-5-totally-rad-js-apis/5-totally-rad-js-apis.png
+featuredImage: 5-totally-rad-js-apis.png
 thumbnail: 2017-10-16-5-totally-rad-js-apis/5-totally-rad-js-apis-sm.png
 tags:
-- Barcamp
-- Southampton
-- Talk
-- JavaScript
-- API
+  - Barcamp
+  - Southampton
+  - Talk
+  - JavaScript
+  - API
 ---
 
-This weekend saw the latest [Barcamp Southampton][Barcamp Southampton] take place and I gave a couple of talks. While one should never be repeated in polite company, the other one was this - a lightning talk all about some nice APIs lie in the browser now.
+This weekend saw the latest [Barcamp Southampton][barcamp southampton] take place and I gave a couple of talks. While one should never be repeated in polite company, the other one was this - a lightning talk all about some nice APIs lie in the browser now.
 
 This is just a brief snippet (it was only a 5 minute talk, after all) of what the browser is capable of in 2017. There's so much more to go into, but perhaps that's for next year's Barcamp.
 
@@ -23,7 +23,7 @@ Here, in no particular order, are five totally rad APIs that you can start using
 <p data-height="265" data-theme-id="0" data-slug-hash="ZXmLje" data-default-tab="js" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="Payment Request API" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/ZXmLje/">Payment Request API</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
 <script async src="https://production-assets.codepen.io/assets/embed/ei.js"></script>
 
-It may not be a surprise I mention the Payment Request API first off. I have talked about it a lot in the past, including a [Web Designer tutorial][Payment Request API Tutorial] on it about a year ago. Since then it's competely taken off.
+It may not be a surprise I mention the Payment Request API first off. I have talked about it a lot in the past, including a [Web Designer tutorial][payment request api tutorial] on it about a year ago. Since then it's competely taken off.
 
 Sites can request payment details using a native interface provided by the browser. While that might not sound like a big deal, if you consider browsers can handle not only card details but also other methods like Apple and Android Pay, that might not sound like a bad thing after all.
 
@@ -53,7 +53,7 @@ It's an API that's been around for a little while. At time of writing, only Safa
 
 This one's a little crafty. This is technically a whole object full of various APIs, and it has been around for a while now, but surprisingly few people seem to know about it.
 
-It can be used to report on a number of performance-related metrics - from page load times to memory allocations. Without any prompt at all, checking the performance object on any page shows captured times for events like fetch load start and end, time to interactive, DOM parsing and more. 
+It can be used to report on a number of performance-related metrics - from page load times to memory allocations. Without any prompt at all, checking the performance object on any page shows captured times for events like fetch load start and end, time to interactive, DOM parsing and more.
 
 With a little bit of careful planning we can mark certain events with `performance.mark`, measure the time between them with `performance.measure` and even see these timeframes in DevTools.
 
@@ -83,7 +83,7 @@ In terms of browser support, every major browser supports some aspects of i18n. 
 
 Finally, another API that's been around for years but yet largely flown under the radar. Web Animations are essentially CSS animations you control through objects, rather than delicate manipulation of classes.
 
-It's another topic I've done a [Web Designer tutorial][Web Animations API Tutorial] on in the past. While there I channeled my inner [Space Jam][Space Jam], it can be used for so much more.
+It's another topic I've done a [Web Designer tutorial][web animations api tutorial] on in the past. While there I channeled my inner [Space Jam][space jam], it can be used for so much more.
 
 While it's being targeted at games and fancy animation projects, it has as much an impact on regular sites. Little flairs on adding something to a favourites list or closing a modal window can make an interface much more fun and inviting. The Web Animations API can help with that and more.
 
@@ -93,7 +93,8 @@ Implementations are a bit patchy across browsers, but most do support the `anima
 
 That's that! I hope that serves as a useful starting point for some great implementations in the future. I hope this blog post doesn't age as quickly as some of my Flash work ended up doing back in the day, but I hope I can look back at this next year and see these things being used on the day to day.
 
-[Barcamp Southampton]:http://www.barcampsouthampton.org/
+[barcamp southampton]: http://www.barcampsouthampton.org/
+
 [Payment Request API Tutorial]:{{ site.baseurl }}/2016/12/payment-request-api/
 [iron-list]:https://www.webcomponents.org/element/PolymerElements/iron-list
 [Web Animations API Tutorial]:{{ site.baseurl }}/2016/10/electron-web-animations/

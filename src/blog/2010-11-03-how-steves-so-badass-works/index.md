@@ -2,7 +2,7 @@
 layout: post
 title: How 'Steve's So Badass…' works
 date: 2010-11-03 15:24:43
-image: 2010-11-03-how-steves-so-badass-works/php-coding.png
+featuredImage: php-coding.png
 tags:
   - birthday
   - fun

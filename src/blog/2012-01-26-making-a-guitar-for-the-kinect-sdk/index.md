@@ -2,7 +2,7 @@
 layout: post
 title: Making a guitar for the Kinect SDK
 date: 2012-01-26 16:32:19
-image: 2012-01-26-making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-1.png
+featuredImage: guitar-mechanism-overview-1.png
 tags:
   - C#
   - guitar

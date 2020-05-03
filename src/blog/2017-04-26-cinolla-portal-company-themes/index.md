@@ -2,22 +2,24 @@
 layout: post
 title: Developing company themes for Cinolla's new React-Powered Portal
 date: 2017-04-26 12:00:00
-image: 2017-04-26-cinolla-portal-company-themes/theme-result.png
+featuredImage: theme-result.png
 thumbnail: 2017-04-26-cinolla-portal-company-themes/theme-result-sm.png
 tags:
-- JavaScript
-- React
-- Cinolla
-- CSS
-- Theming
+  - JavaScript
+  - React
+  - Cinolla
+  - CSS
+  - Theming
 ---
-At [Cinolla][Cinolla] we're busy rebuilding the booking portal. Since shipping it a couple of years ago, the needs of the clients (and the number of clients) has shifted somewhat. More and more centres require it for several different things. With each centre's attendees being completely different, we need a solution that works for them all.
+
+At [Cinolla][cinolla] we're busy rebuilding the booking portal. Since shipping it a couple of years ago, the needs of the clients (and the number of clients) has shifted somewhat. More and more centres require it for several different things. With each centre's attendees being completely different, we need a solution that works for them all.
 
 We're taking the opportunity to rewrite the site as a React application. The ability to adjust easily to different views based on the data supplied is a huge bonus. Alongside Redux for state management and improving the overall experience for users, it's a huge win - and probably worth several posts on its own.
 
 It's still (very) early doors on this project. One of the priorities is getting a good base set up for the rest of the site to sit upon. A key part of that is separate themes for each company and centre that are using Cinolla.
 
 ## The existing system
+
 In the existing Cinolla portal, each company and centre has their own overrides for the main Cinolla layout. Each company has their own one that's applied to all of their centres with each centre also having its own override. These are in the form of a single CSS file that's added to each page.
 
 It's a system that, on the whole, works. It's not something we focused on as a priority, however, and as such each override file is a big mess of different CSS rules of varying specificity.
@@ -25,9 +27,10 @@ It's a system that, on the whole, works. It's not something we focused on as a p
 It also doesn't help that the base Cinolla theme has a lot of superflouous content within it that would always need to be hidden.
 
 ## The new system
+
 This new React system has something radically different to the old system - a build step. Webpack is fundamental in React development and we're using it as much as possible to generate small JS files, app shell, tests and a whole bunch more.
 
-One big thing in use is [CSS modules][CSS modules]. With help of the `css-loader` loader we can scope CSS to each component, which then gets swept up into its own CSS file. It analyses where each bit of CSS gets used, generates a unique class name for it, and applys it where necessary in the component. It's great.
+One big thing in use is [CSS modules][css modules]. With help of the `css-loader` loader we can scope CSS to each component, which then gets swept up into its own CSS file. It analyses where each bit of CSS gets used, generates a unique class name for it, and applys it where necessary in the component. It's great.
 
 ```js
 import React from 'react';
@@ -50,7 +53,7 @@ The problem is, this class name is pretty much unpredictable by design. If we wa
 
 Each component is bundled in a directory containing the JSX, the tests to be ran on it, and the styling. It makes sense to keep those files together, so we should keep the overrides together too.
 
-[![Theme Files][Theme Files]][Theme Files]
+[![Theme Files][theme files]][theme files]
 
 With so many companies now wanting to use the portal feature within Cinolla, there's lots of these overrides and we can't manually include each override into every file as that would get very messy very quickly.
 
@@ -62,15 +65,15 @@ That's fine if we only had a couple of overrides, but with 50+ companies potenti
 
 If we have the overrides included altogether, we need a way of letting each component know what the current company and centre ID is in order to display correctly. We could do it by props manually, but that's a lot of passing around to do.
 
-In order to save adding props manually each time, we can use a little-known, barely documented, highly volatile feature of React - [Context][Context].
+In order to save adding props manually each time, we can use a little-known, barely documented, highly volatile feature of React - [Context][context].
 
 It's essentially passing values down through components as far as necessary. You can supply them in a parent, then way down in its children you can pick them up. They're best avoided for data in many cases, but for things like theming they're ideal.
 
 In most cases, you would provide a colour or a set of CSS properties to apply to every component for a theme instead of apply specific CSS rules, but they are flexible enough for all uses.
 
-[![Context Values][Context Values]][Context Values]
+[![Context Values][context values]][context values]
 
-I came across a great post about [Providers and Higher Order Components][Providers and Higher Order Components] that outlines how to create a generic wrapper component to apply the context and another to pull them in (with their specific syntax) and apply them as props.
+I came across a great post about [Providers and Higher Order Components][providers and higher order components] that outlines how to create a generic wrapper component to apply the context and another to pull them in (with their specific syntax) and apply them as props.
 
 This gave birth to the `CentreTheme` and `CentreThemeProvider` components. The whole app is wrapped in `<CentreThemeProvider>`, which uses Cinolla's API to grab the company and centre IDs and apply them as context values. `CentreTheme` is then used as a higher order component that supplies those context values as companyId and centreId props.
 
@@ -93,15 +96,16 @@ Gulp is another build processor for a variety of different project types. It was
 As the SASS files need pre-processing anyway, it's a case of finding packages that process the SASS into CSS and combine them into a separate file. I took a bit of a sledgehammer approach to this and came up with the following task. There's a similar one for centres too.
 
 ```js
-gulp.task('company-overrides', () => {
+gulp.task("company-overrides", () => {
   for (let companyId = 1; companyId <= 50; companyId += 1) {
-    gulp.src(`./src/components/**/overrides/company/${companyId}.scss`)
+    gulp
+      .src(`./src/components/**/overrides/company/${companyId}.scss`)
       .pipe(sass())
       .pipe(concat(`company-${companyId}.css`))
       .pipe(cleanCSS())
-      .pipe(gulp.dest('./dist/assets/overrides/'));
+      .pipe(gulp.dest("./dist/assets/overrides/"))
   }
-});
+})
 ```
 
 In short, it looks through each component to see if it has any overrides for a company, and if it does it processes the SASS, combines the result and adds the file to the output directory. This results in a bunch of CSS files titled `company1.css`, `company2.css`, `company3.css` etc. that we inject into the page as necessary.
@@ -116,7 +120,7 @@ It's far from elegant, but it works. It's a shame I couldn't work it into the We
 [Theme Result]:{{ site.baseurl }}/assets/2017-04-26-cinolla-portal-company-themes/theme-files.png
 [Context Values]:{{ site.baseurl }}/assets/2017-04-26-cinolla-portal-company-themes/context-values.png
 
-[Cinolla]:http://www.cinolla.com
-[CSS Modules]:https://github.com/css-modules/css-modules
-[Context]:https://facebook.github.io/react/docs/context.html
-[Providers and Higher Order Components]:https://medium.com/@bloodyowl/the-provider-and-higher-order-component-patterns-with-react-d16ab2d1636
+[cinolla]: http://www.cinolla.com
+[css modules]: https://github.com/css-modules/css-modules
+[context]: https://facebook.github.io/react/docs/context.html
+[providers and higher order components]: https://medium.com/@bloodyowl/the-provider-and-higher-order-component-patterns-with-react-d16ab2d1636

@@ -2,21 +2,21 @@
 layout: post
 title: Popferret Storyboard
 date: 2010-02-27 22:39:16
-image: 2010-02-27-popferret-storyboard/decisions.jpg
+featuredImage: decisions.jpg
 tags:
-- development
-- storyboard
+  - development
+  - storyboard
 ---
 
 Obviously, if you’re going to tell a story, it’s a good idea to know what that story is before you go and tell it. So that’s why I’ve drawn up a storyboard. It helps to know exactly what you’re planning to do beforehand, rather than make it up as you go along. You don’t get as stuck then.
 
 For me, I find storyboarding with Post-it notes a whole lot easier. I’m very indecisive, so when I decide I want to put something before an element I’ve already drawn, I can just lift it off and put the new one in place. Sorted. No wasted drawing, which is always good.
 
-[![Decisions][Decisions]][Decisions]
+[![Decisions][decisions]][decisions]
 
 Each key event is its own Post-it. Here, you can see where I’ve illustrated choosing what to do. The red arrows indicate character and scenery movement, and green lines are “camera” movements or, more accurately, movement of the whole thing on the stage.
 
-[![Info Box][Info Box]][Info Box]
+[![Info Box][info box]][info box]
 
 Underneath the Post-it is another smaller one detailing what’s going on in this instance. Right there the co-presenter Helen is putting her hands on her hips and asking what Steve wants to do. Simple explanations like this make it clearer for me when I actually come to make the scene.
 

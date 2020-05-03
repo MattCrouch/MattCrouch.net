@@ -2,22 +2,21 @@
 layout: post
 title: Testing React Components with Jest and Enzyme
 date: 2018-04-03 12:00:00
-image: 2018-04-03-react-testing-jest/test-react-with-jest-and-enzyme-cover.jpg
-thumbnail: 2018-04-03-react-testing-jest/test-react-with-jest-and-enzyme-cover-sm.jpg
+featuredImage: test-react-with-jest-and-enzyme-cover.jpg
+thumbnail: test-react-with-jest-and-enzyme-cover-sm.jpg
 tags:
-- JavaScript
-- Tutorial
-- React
-- Testing
-- Unit Test
-- Jest
-- Enzyme
-
+  - JavaScript
+  - Tutorial
+  - React
+  - Testing
+  - Unit Test
+  - Jest
+  - Enzyme
 ---
 
-Love them or hate them, tests are the backbone of any major project. A great place to start is the humble unit test. But what is a unit test? How do you use them in React applications? The latest edition of [Web Designer][Web Designer] is here to help you out.
+Love them or hate them, tests are the backbone of any major project. A great place to start is the humble unit test. But what is a unit test? How do you use them in React applications? The latest edition of [Web Designer][web designer] is here to help you out.
 
-[![Unit Testing React Applications][Unit Testing React Applications]][Unit Testing React Applications]
+[![Unit Testing React Applications][unit testing react applications]][unit testing react applications]
 
 Try as we might, no application is bomb-proof. There's always going to be an edge-case or a forgotten feature that breaks despite our best intentions. We can check things over in browsers all we like, but different setups can present different issues. If the conditions when we take a look aren't right we will never spot the issues. Even if we changed things to test them, that's takes time and is prone to human error.
 
@@ -31,4 +30,4 @@ Unit tests are a small step on being totally sure the application works correctl
 
 [Unit Testing React Applications]:{{ site.baseurl }}/assets/2018-04-03-react-testing-jest/test-react-with-jest-and-enzyme.jpg
 
-[Web Designer]:https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-273/
+[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-273/

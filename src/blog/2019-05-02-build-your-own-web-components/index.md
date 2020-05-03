@@ -2,7 +2,7 @@
 layout: post
 title: Build your own web components
 date: 2019-05-02 12:00:00
-image: 2019-05-02-build-your-own-web-components/build-your-own-web-components-cover.jpg
+featuredImage: build-your-own-web-components-cover.jpg
 thumbnail: 2019-05-02-build-your-own-web-components/build-your-own-web-components-cover-sm.jpg
 tags:
   - HTML

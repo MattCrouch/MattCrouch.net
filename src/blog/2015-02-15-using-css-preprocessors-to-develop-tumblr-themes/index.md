@@ -2,7 +2,7 @@
 layout: post
 title: Using CSS Preprocessors To Develop Tumblr Themes With Dropbox
 date: 2015-02-15 17:06:51
-image: 2015-02-15-using-css-preprocessors-to-develop-tumblr-themes/dropbox-public-url.png
+featuredImage: dropbox-public-url.png
 tags:
   - compass
   - design

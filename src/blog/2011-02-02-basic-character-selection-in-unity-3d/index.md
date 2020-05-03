@@ -2,7 +2,7 @@
 layout: post
 title: Basic character selection in Unity 3D
 date: 2011-02-02 21:02:37
-image: 2011-02-02-basic-character-selection-in-unity-3d/animation-window.png
+featuredImage: animation-window.png
 tags:
   - development
   - fun

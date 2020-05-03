@@ -2,7 +2,7 @@
 layout: post
 title: Animating a SVG with CSS
 date: 2014-07-14 09:00:30
-image: 2014-07-14-photoshop-to-illustrator-to-svg/cave-animated.gif
+featuredImage: cave-animated.gif
 tags:
   - animation
   - cinolla

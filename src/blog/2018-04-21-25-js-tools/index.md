@@ -2,17 +2,17 @@
 layout: post
 title: 25 Game-changing JavaScript Tools
 date: 2018-04-21 12:00:00
-image: 2018-04-21-25-js-tools/25-js-tools-cover.jpg
+featuredImage: 25-js-tools-cover.jpg
 thumbnail: 2018-04-21-25-js-tools/25-js-tools-cover-sm.jpg
 tags:
-- JavaScript
-- Feature
-- Code Quality
-- Frameworks
-- Testing
-- UI
-- Plugins
-- Net Magazine
+  - JavaScript
+  - Feature
+  - Code Quality
+  - Frameworks
+  - Testing
+  - UI
+  - Plugins
+  - Net Magazine
 ---
 
 Let's face it. Working with JavaScript can takes its toll on the hardiest developer. Anything that can make that experience better is a welcome addition. Thankfully, in the latest [Net Magazine][net magazine] there's 25 different things to help you out.

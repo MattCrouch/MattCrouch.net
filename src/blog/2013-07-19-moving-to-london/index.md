@@ -2,18 +2,19 @@
 layout: post
 title: Moving to London
 date: 2013-07-19 16:30:21
-image: 2013-07-19-moving-to-london/adventure-may-kill-you.jpeg
+featuredImage: adventure-may-kill-you.jpeg
 tags:
-- job
-- London
-- move
-- work
+  - job
+  - London
+  - move
+  - work
 ---
+
 I'm about to go through a massive change in my day to day life. I'm moving to London. Crikey.
 
 I've been in the Bournemouth/Poole area for the past four years thanks to work and university. It's lovely here, it really is. But there's always room for change...
 
-[!["Adventure May Hurt You But Monotony Will Kill You"][Adventure May Hurt You sticker]][Adventure May Hurt You sticker]
+[!["Adventure May Hurt You But Monotony Will Kill You"][adventure may hurt you sticker]][adventure may hurt you sticker]
 
 This is a sticker I found - of all places - on the stairs going up to where I work. Certainly words that resonate with me, at least. Like I said, Poole is a lovely place, but it's a lovely place to retire to. When you've seen all to see, done all to do, then it's time to settle in to the morning paper run and making time just to sit and watch the sea.
 
@@ -29,12 +30,12 @@ I'm super excited to see what comes out of it all, but I'm going to miss Bournem
 
 I see Bournemouth as my Viridian City. For those who aren't 90s children, or weren't brainwashed as a child, Viridian City is the second city you visit in the original Pokemon games, just after your home of Pallet Town. But there's not much there. You chat to a few people, there's a drunk guy, but that's about it until you go through the entire Pokemon region. The last badge before you hit the Elite Four resides here, in Viridian City.
 
-I'll be back, certainly. Work will need me in sometimes, there's [B&W Meet][B&W Meet] and [HACKBMTH][HACKBMTH] to attend, and I just know too many people down here to just up and leave. Plus, I would be missing out on views like [Poole Quay][Poole Quays Image - Twitter]. And that's mad.
+I'll be back, certainly. Work will need me in sometimes, there's [B&W Meet][b&w meet] and [HACKBMTH][hackbmth] to attend, and I just know too many people down here to just up and leave. Plus, I would be missing out on views like [Poole Quay][poole quays image - twitter]. And that's mad.
 
 But the best is yet to come, I'm sure. Who knows what good/bad London might bring. I guess that's half the fun...
 
 [Animated Cave Man]:{{ site.baseurl }}/assets/2013-07-19-moving-to-london/adventure-may-kill-you.jpeg
 
-[B&W Meet]:http://www.bwmeet.co.uk/
-[HACKBMTH]:http://hackbmth.org/
-[Poole Quays Image - Twitter]:https://twitter.com/stupler/status/353947385082310656/photo/1
+[b&w meet]: http://www.bwmeet.co.uk/
+[hackbmth]: http://hackbmth.org/
+[poole quays image - twitter]: https://twitter.com/stupler/status/353947385082310656/photo/1

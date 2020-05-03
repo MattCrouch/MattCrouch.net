@@ -2,7 +2,7 @@
 layout: post
 title: Scaling instruments in Moto
 date: 2012-04-23 20:01:28
-image: 2012-04-23-scaling-instruments-in-moto/excel-graph-equation.png
+featuredImage: excel-graph-equation.png
 tags:
   - Excel
   - Function

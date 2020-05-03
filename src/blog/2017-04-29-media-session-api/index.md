@@ -2,18 +2,19 @@
 layout: post
 title: Build a Podcast Application that uses the Media Session API
 date: 2017-04-29 12:00:00
-image: 2017-04-29-media-session-api/media-session-api-tutorial.jpg
+featuredImage: media-session-api-tutorial.jpg
 thumbnail: 2017-04-29-media-session-api/media-session-api-tutorial-sm.jpg
 tags:
-- JavaScript
-- Tutorial
-- Media Session API
-- Podcasts
-- PWA
+  - JavaScript
+  - Tutorial
+  - Media Session API
+  - Podcasts
+  - PWA
 ---
-There's a new issue of [Web Designer][Web Designer] out now. Learn how to make a podcast application in just 21 easy steps... sort of. 
 
-The focus here is on the [Media Session API][Media Session API], currently only available on Android devices. It provides not only more detailed information about the currently playing media to the operating system, but also allows you to create playlists, timeshift interactions, and ultimately a cleaner experience for all involved.
+There's a new issue of [Web Designer][web designer] out now. Learn how to make a podcast application in just 21 easy steps... sort of.
+
+The focus here is on the [Media Session API][media session api], currently only available on Android devices. It provides not only more detailed information about the currently playing media to the operating system, but also allows you to create playlists, timeshift interactions, and ultimately a cleaner experience for all involved.
 
 It's being developed as part of a specification - mostly championed by Google - but I hope to see it on multiple platforms in the future. Mobile is a prime target for interactions like this, so I hope iOS gets a sniff of it soon.
 
@@ -23,5 +24,5 @@ While it's not at the minute, this application is primed to become a PWA. Some c
 
 If you've got an Android device to hand, take a look! Even if the whole podcast building thing doesn't suit you, you may have a use for the Media Session API in the future so it's worth keeping an eye on.
 
-[Web Designer]:https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-261/
-[Media Session API]:https://developers.google.com/web/updates/2017/02/media-session
+[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-261/
+[media session api]: https://developers.google.com/web/updates/2017/02/media-session

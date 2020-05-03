@@ -2,7 +2,7 @@
 layout: post
 title: JavaScript - What's new?
 date: 2018-08-27 12:00:00
-image: 2018-08-27-javascript-whats-new/javascript-whats-new-cover.jpg
+featuredImage: javascript-whats-new-cover.jpg
 thumbnail: 2018-08-27-javascript-whats-new/javascript-whats-new-cover-sm.jpg
 tags:
   - JavaScript

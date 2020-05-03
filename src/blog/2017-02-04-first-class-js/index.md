@@ -2,17 +2,18 @@
 layout: post
 title: Delivering First-Class JavaScript
 date: 2017-02-04 12:00:00
-image: 2017-02-04-first-class-js/first-class-js.jpg
+featuredImage: first-class-js.jpg
 thumbnail: 2017-02-04-first-class-js/first-class-js-sm.jpg
 tags:
-- JavaScript
-- Webpack
-- npm
-- Build Tools
-- ES2015
-- Testing
+  - JavaScript
+  - Webpack
+  - npm
+  - Build Tools
+  - ES2015
+  - Testing
 ---
-The brand new edition of [Web Designer][Web Designer] is now on sale! This one contains a little more me than usual (assuming that's a good thing...)
+
+The brand new edition of [Web Designer][web designer] is now on sale! This one contains a little more me than usual (assuming that's a good thing...)
 
 My contribution this issue is all about keeping JavaScript projects in tip-top condition. That can mean anything from keeping third-party modules up to date to making sure tests run without issue.
 
@@ -24,4 +25,4 @@ Webpack 2 also includes native support for ES2015 import statements, so they no 
 
 If the previous sentence didn't mean a lot to you, fear not. I aimed to approach these things in a beginner type fashion. If there's anything you didn't understand... well... there's always Google. I'm happy to admit I learned quite a few little bits while researching, so I hope you will too.
 
-[Web Designer]:https://www.imagineshop.co.uk/web-designer-issue-258.html
+[web designer]: https://www.imagineshop.co.uk/web-designer-issue-258.html

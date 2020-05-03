@@ -2,21 +2,20 @@
 layout: post
 title: My 23andMe Experience
 date: 2018-03-03 18:00:00
-image: 2018-03-03-my-23-and-me-experience/23andme-box.jpg
+featuredImage: 23andme-box.jpg
 thumbnail: 2018-03-03-my-23-and-me-experience/23andme-box-sm.jpg
 tags:
-- DNA
-- Genetics
-- 23andMe
-- Ancestry
-
+  - DNA
+  - Genetics
+  - 23andMe
+  - Ancestry
 ---
 
 I started writing this post way back in December. It was just after Christmas and with a horde of Amazon vouchers in my hand I pull the trigger on a little present to me - that I can't really ask anyone else for as it's kind of creepy.
 
-[![23andMe Box][23andMe Box]][23andMe Box]
+[![23andMe Box][23andme box]][23andme box]
 
-I ordered a [23andMe][23andMe] DNA testing kit. Yep.
+I ordered a [23andMe][23andme] DNA testing kit. Yep.
 
 ## A what?
 
@@ -26,7 +25,7 @@ It's all pretty friendly and approachable. It's not designed to tell you if you'
 
 ## The process
 
-[![Specimen Tube][Specimen Tube]][Specimen Tube]
+[![Specimen Tube][specimen tube]][specimen tube]
 
 You get sent this little box in the post. A little underwhelming, but I'll take it.
 
@@ -36,7 +35,7 @@ Your spit mixes with some kind of preservative liquid that makes sure it doesn't
 
 That's a good thing as, from the UK at least, it's got to trek its way to Amsterdam first before flying all the way to America to join the queue. Don't expect this thing to come back in a couple of weeks. It's going to take a while.
 
-[![Opened Kit][Opened Kit]][Opened Kit]
+[![Opened Kit][opened kit]][opened kit]
 
 So after ploughing through a cold, I managed to get this thing filled (...ew) and sent off to the boffins that lie beyond. Now - 65 days and another cold later - I finally get the all important results.
 
@@ -44,11 +43,11 @@ So after ploughing through a cold, I managed to get this thing filled (...ew) an
 
 It wasn't until this afternoon where I got a rather unexpected email pop up on my phone.
 
-[![Results Email Screenshot][Results Email Screenshot]][Results Email Screenshot]
+[![Results Email Screenshot][results email screenshot]][results email screenshot]
 
 Until now, the website had just described which part of this long process my spit was at. It seemed to linger quite a lot at the extraction phase. It was probably full of phlegm. Sorry about that.
 
-[![Chromosome Highlight][Chromosome Highlight]][Chromosome Highlight]
+[![Chromosome Highlight][chromosome highlight]][chromosome highlight]
 
 But now as I visit it it's a wealth of information! The bar that used to show the progress now gives you a overview of the clearest information it can give you. Apparently I can smell asparagus pee. Who knew.
 
@@ -66,7 +65,7 @@ It might not surprise you to learn I'm apparently full of neanderthal. I share 3
 
 ### Health
 
-[![AMD Variants][AMD Variants]][AMD Variants]
+[![AMD Variants][amd variants]][amd variants]
 
 On the health front, thankfully there's no massive surprises. The tests it does for things like cystic fibrosis, sickle cell anemia and something called Usher disease (which I feel I'm more happy with not doing any more research into...). I've not got any specific variant that says I'm more likely to get them. It doesn't mean I don't or won't ever get it, just that I'm not predisposed to as-is.
 
@@ -74,8 +73,7 @@ It does however outline a slight increased risk for age-related macular degenera
 
 ### Other traits
 
-[![Widows Peak][Widows Peak]][Widows Peak]
-
+[![Widows Peak][widows peak]][widows peak]
 
 The rest of 23andMe is just full of other stuff it can pull out of your DNA. Stuff like eye colour, height, that kind of thing.
 
@@ -89,9 +87,9 @@ I also have muscle composition that is common in elite power athletes. Yep. Okay
 
 ## In summary
 
-I'm obviously not going to share _everything_ about my DNA for obvious reasons, but if you're interested I've shared my [ancestry report][My Ancestry Report] to give a taste of the kind of data you can pull out of it. It's not particularly interesting - my ancestors apparently weren't vary adventurous - but you might learn something!
+I'm obviously not going to share _everything_ about my DNA for obvious reasons, but if you're interested I've shared my [ancestry report][my ancestry report] to give a taste of the kind of data you can pull out of it. It's not particularly interesting - my ancestors apparently weren't vary adventurous - but you might learn something!
 
-Was it worth it? I think so, but I'm a nerd. I find this kind of science-y numbers stuff fascinating. If that sounds like your kind of thing, then great! Try it out. If not, you won't miss out on anything ground-breaking. 
+Was it worth it? I think so, but I'm a nerd. I find this kind of science-y numbers stuff fascinating. If that sounds like your kind of thing, then great! Try it out. If not, you won't miss out on anything ground-breaking.
 
 [23andMe Box]:{{ site.baseurl }}/assets/2018-03-03-my-23-and-me-experience/23andme-box.jpg
 [Opened Kit]:{{ site.baseurl }}/assets/2018-03-03-my-23-and-me-experience/23andme-opened-box.jpg
@@ -101,5 +99,5 @@ Was it worth it? I think so, but I'm a nerd. I find this kind of science-y numbe
 [AMD Variants]:{{ site.baseurl }}/assets/2018-03-03-my-23-and-me-experience/amd-variants.png
 [Widows Peak]:{{ site.baseurl }}/assets/2018-03-03-my-23-and-me-experience/widows-peak.png
 
-[23andMe]:https://www.23andme.com/
-[My Ancestry Report]:https://you.23andme.com/published/reports/f04867b13409432f/?share_id=4b8b1d65b6334053
+[23andme]: https://www.23andme.com/
+[my ancestry report]: https://you.23andme.com/published/reports/f04867b13409432f/?share_id=4b8b1d65b6334053

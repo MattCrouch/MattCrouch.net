@@ -3,7 +3,6 @@ layout: post
 title: "Firefox and SVG Fill with CSS"
 date: 2016-02-06 13:00:00
 tags: [Firefox, SVG, CSS, Fill]
-image: 2016-02-06-firefox-svg-fill/svg-starburst-normal.gif
 ---
 
 As you may have noticed, my site's gone through a bit of a redesign as of late. My portfolio site in particular shows a couple of little ideas I had.
@@ -12,7 +11,7 @@ One of those ideas was this pretty little starburst effect on the header with a 
 
 ![Normal SVG Starburst effect]({{ site.baseurl }}/assets/2016-02-06-firefox-svg-fill/svg-starburst-normal.gif "Normal SVG Starburst effect")
 
-There's a fair bit to it, but it boils down to an SVG sprite sheet and referencing those as <code>svg</code> elements with <code>use</code> elements. A bit more versatile than icon fonts, and without the overheads of multiple requests for images. But I digress.
+There's a fair bit to it, but it boils down to an SVG sprite sheet and referencing those as `svg` elements with `use` elements. A bit more versatile than icon fonts, and without the overheads of multiple requests for images. But I digress.
 
 ## The Issue
 
@@ -24,16 +23,16 @@ The colours weren't taking hold. Which is a bummer.
 
 The way the colours are determined are fairly simplistic. There's 8 random icons and their colour defaults to orange, with every third one was light blue, and the one after that was navy:
 
-````css
-//"Randomise" the colours, based on the order they come out
+```css
+/* "Randomise" the colours, based on the order they come out */
 fill: $color-1;
 
 &:nth-of-type(3n) {
-	fill: $color-2;
+  fill: $color-2;
 }
 
-&:nth-of-type(3n+1) {
-	fill: $color-3;
+&:nth-of-type(3n + 1) {
+  fill: $color-3;
 }
 ```
 
@@ -43,9 +42,9 @@ It applies fine in the other browsers, just not Firefox. The inspector says they
 
 Frustrating to say the least. But thankfully the solution was a simple one - even if it did require a romp through the Shadow DOM.
 
-The Solution
----------
-The SVG sprite is one big SVG with lots of <code>symbol</code> tags denoting each icon. When Firefox encounters this, it sticks another <code>svg</code> tag in to display the contents of our <code>symbol</code>.
+## The Solution
+
+The SVG sprite is one big SVG with lots of `symbol` tags denoting each icon. When Firefox encounters this, it sticks another `svg` tag in to display the contents of our `symbol`.
 
 It's supposed to treat it as such, but not quite so literally. There's nothing in the inspector that shows it's doing that. It's doing it all internally. There's no problem with doing that, but it just means our selector isn't picking up the shadow version of our icon.
 
@@ -55,18 +54,19 @@ A quick addition to our CSS will cover this situation and make sure it gets pick
 //"Randomise" the colours, based on the order they come out
 fill: $color-1;
 
-&:nth-of-type(3n), &:nth-of-type(3n) use>svg {
-	fill: $color-2;
+&:nth-of-type(3n),
+&:nth-of-type(3n) use > svg {
+  fill: $color-2;
 }
 
-&:nth-of-type(3n+1), &:nth-of-type(3n+1) use>svg {
-	fill: $color-3;
+&:nth-of-type(3n + 1),
+&:nth-of-type(3n + 1) use > svg {
+  fill: $color-3;
 }
 ```
 
-The <code>use>svg</code> will pick up the internal <code>svg</code> tag and fill the contents of that directly. Hey presto! Proper colours again!
+The `use>svg` will pick up the internal `svg` tag and fill the contents of that directly. Hey presto! Proper colours again!
 
-As always, [Stack Overflow][Stack Overflow] to the rescue! That issue isn't directly related, but the solution remains the same.
+As always, [Stack Overflow][stack overflow] to the rescue! That issue isn't directly related, but the solution remains the same.
 
-[Stack Overflow]:http://stackoverflow.com/questions/27866893/svg-fill-not-being-applied-in-firefox/27872310#27872310
-````
+[stack overflow]: http://stackoverflow.com/questions/27866893/svg-fill-not-being-applied-in-firefox/27872310#27872310

@@ -2,15 +2,15 @@
 layout: post
 title: Playing with the CSS Paint API
 date: 2018-04-31 12:00:00
-image: 2018-04-31-css-paint-api/code-dynamic-backgrounds-cover.jpg
+featuredImage: code-dynamic-backgrounds-cover.jpg
 thumbnail: 2018-04-31-css-paint-api/code-dynamic-backgrounds-cover-sm.jpg
 tags:
-- JavaScript
-- CSS
-- Tutorial
-- Houdini
-- CSS Paint API
-- Image Mask
+  - JavaScript
+  - CSS
+  - Tutorial
+  - Houdini
+  - CSS Paint API
+  - Image Mask
 ---
 
 Compared to JavaScript, CSS doesn't seem to get as much _fun stuff_. Sure, there's things like CSS Grid and snap points, but nothing quite on the level of, say, service workers. Well, with Houdini they both come together and that's all going to change. In the latest [Web Designer][web designer], we check out the first piece of the puzzle landing in browsers - the CSS Paint API.

@@ -2,7 +2,7 @@
 layout: post
 title: Playing with the Tweener class
 date: 2010-07-05 14:08:29
-image: 2010-07-05-playing-with-the-tweener-class/actions-panel.png
+featuredImage: actions-panel.png
 tags:
   - animation
   - AS3

@@ -2,7 +2,7 @@
 layout: post
 title: Photoshop to Illustrator to SVG
 date: 2014-07-14 09:00:05
-image: 2014-07-14-animating-a-svg-with-css/editing-cave-image.png
+featuredImage: editing-cave-image.png
 tags:
   - cinolla
   - graphics

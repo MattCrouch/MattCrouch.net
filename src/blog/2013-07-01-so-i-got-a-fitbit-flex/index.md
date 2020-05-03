@@ -2,25 +2,25 @@
 layout: post
 title: So I got a Fitbit Flex...
 date: 2013-07-01 22:11:06
-image: 2013-07-01-so-i-got-a-fitbit-flex/fitbit-flex.jpg
+featuredImage: fitbit-flex.jpg
 tags:
-- fitbit
-- flex
-- jawbone
-- technology
-- up
-- wristband
+  - fitbit
+  - flex
+  - jawbone
+  - technology
+  - up
+  - wristband
 ---
 
 I'm easily swayed. I admit it. I was adamant there was no place in my life for Apple product any more. Then, a few months and a Macbook and Apple TV later, here I am.
 
-So when Jawbone released their [Up][Jawbone Up] wristband, I was initially skeptical. Why would anyone feel the need to track their steps if they're not some kind of fitness freak? More than that - they were, for lack of a better word, nerds. Walking is as foreign to us as babies. So what's the draw? I was sold by two words - personal telemetrics.
+So when Jawbone released their [Up][jawbone up] wristband, I was initially skeptical. Why would anyone feel the need to track their steps if they're not some kind of fitness freak? More than that - they were, for lack of a better word, nerds. Walking is as foreign to us as babies. So what's the draw? I was sold by two words - personal telemetrics.
 
-Of course nerds are going to love numbers, but numbers about themselves? All the more awesome. If there's one thing that's more awesome than numbers, it's those numbers in some sort of pretty graphical representation. That's exactly the role of [it's app][Jawbone Up App Screenshots].
+Of course nerds are going to love numbers, but numbers about themselves? All the more awesome. If there's one thing that's more awesome than numbers, it's those numbers in some sort of pretty graphical representation. That's exactly the role of [it's app][jawbone up app screenshots].
 
 ## All about the numbers
 
-[![Fitbit Flex][Fitbit Flex]][Fitbit Flex]
+[![Fitbit Flex][fitbit flex]][fitbit flex]
 
 So that's all well and good. So what's this got to do with the Flex? Well, I held off getting an Up for a change just to see what happened with the people who got them when they launched in the UK. Well, stories of missing bits, random power losses and just plain old not working led me to reconsider. That was, however, until my birthday rolled around. Debit card in hand, I perused the Amazon store and "accidentally" purchased a Flex wristband, only really knowing it was basically the same, but was £20 cheaper.
 
@@ -34,7 +34,7 @@ So I did that, got into work, sat down and did work. Naturally, when productivit
 
 It syncs with your phone or your computer. I think the phone is supposed to be the ideal, but I have a Windows Phone, which is only supported by companies that find themselves with an excess of time, money and staff. It syncs on the computer with a special app, but that just does the business of sending your data to the web. That's where things get exciting.
 
-[![Fitbit Dashboard][Fitbit Dashboard]][Fitbit Dashboard]
+[![Fitbit Dashboard][fitbit dashboard]][fitbit dashboard]
 
 Your data syncs with Fitbit.com. I hate the term, but I guess it's "stored in the cloud", so you can access it anywhere. It tracks all the stuff you expect it too, and stuff you (or at least I) didn't, like whatever "very active minutes" are. Whatever they are, I totally aced them yesterday.
 
@@ -55,6 +55,6 @@ But in conclusion, it's awesome and you should totally get one if you're a numbe
 [Fitbit Flex]:{{ site.baseurl }}/assets/2013-07-01-so-i-got-a-fitbit-flex/fitbit-flex.jpg
 [Fitbit Dashboard]:{{ site.baseurl }}/assets/2013-07-01-so-i-got-a-fitbit-flex/fitbit-dashboard.png
 
-[Jawbone Up]:https://jawbone.com/up
-[Jawbone Up App Screenshots]:https://www.google.co.uk/search?q=Jawbone+Up+App+screenshot&bav=on.2,or.r_cp.r_qf.&bvm=bv.48572450,d.d2k&biw=1440&bih=723&um=1&ie=UTF-8&hl=en&tbm=isch&source=og&sa=N&tab=wi&ei=0-fRUZe3JISQ0AXr3oHgCA
-[Fitbit API]:http://dev.fitbit.com/
+[jawbone up]: https://jawbone.com/up
+[jawbone up app screenshots]: https://www.google.co.uk/search?q=Jawbone+Up+App+screenshot&bav=on.2,or.r_cp.r_qf.&bvm=bv.48572450,d.d2k&biw=1440&bih=723&um=1&ie=UTF-8&hl=en&tbm=isch&source=og&sa=N&tab=wi&ei=0-fRUZe3JISQ0AXr3oHgCA
+[fitbit api]: http://dev.fitbit.com/

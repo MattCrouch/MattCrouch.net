@@ -2,7 +2,7 @@
 layout: post
 title: Migrating from Kinect for Windows SDK Beta 1 to Beta 2
 date: 2011-11-05 17:42:00
-image: 2011-11-05-migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/download-the-sdk.png
+featuredImage: download-the-sdk.png
 tags:
   - Beta
   - C#

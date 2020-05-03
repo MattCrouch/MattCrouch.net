@@ -2,7 +2,7 @@
 layout: post
 title: Messing Around with the Kinect SDK
 date: 2011-10-17 20:55:19
-image: 2011-10-17-messing-around-with-the-kinect-sdk/perspective.png
+featuredImage: perspective.png
 tags:
   - C#
   - development

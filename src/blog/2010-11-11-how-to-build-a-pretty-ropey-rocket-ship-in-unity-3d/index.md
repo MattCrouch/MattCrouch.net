@@ -2,7 +2,7 @@
 layout: post
 title: How to build a (pretty ropey) rocket ship in Unity 3D
 date: 2010-11-11 15:22:59
-image: 2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket-diagram.png
+featuredImage: rocket-diagram.png
 tags:
   - particle
   - rigidbody

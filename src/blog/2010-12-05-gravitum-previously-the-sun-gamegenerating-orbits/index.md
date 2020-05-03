@@ -2,7 +2,7 @@
 layout: post
 title: Gravitum (Previously The Sun Game) - Generating Orbits
 date: 2010-12-05 01:21:08
-image: 2010-12-05-gravitum-previously-the-sun-gamegenerating-orbits/mc-orbital-mc-ring.png
+featuredImage: mc-orbital-mc-ring.png
 tags:
   - AS3
   - development

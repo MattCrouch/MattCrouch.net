@@ -2,7 +2,7 @@
 layout: post
 title: Create a static website with Gatsby
 date: 2018-12-02 12:00:00
-image: 2018-12-02-create-static-website-gatsby/create-static-website-gatsby-cover.jpg
+featuredImage: create-static-website-gatsby-cover.jpg
 thumbnail: 2018-12-02-create-static-website-gatsby/create-static-website-gatsby-cover-sm.jpg
 tags:
   - JavaScript

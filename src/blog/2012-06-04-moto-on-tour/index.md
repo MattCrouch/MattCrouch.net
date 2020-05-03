@@ -2,25 +2,25 @@
 layout: post
 title: Moto On Tour
 date: 2012-06-04 15:57:03
-image: 2012-06-04-moto-on-tour/moto-setup.jpg
+featuredImage: moto-setup.jpg
 tags:
-- Bournemouth Uni
-- exhibition
-- graduate
-- IMP
-- Kinect
-- London
-- Project
-- SDK
+  - Bournemouth Uni
+  - exhibition
+  - graduate
+  - IMP
+  - Kinect
+  - London
+  - Project
+  - SDK
 ---
 
-Over these past couple of weeks my final year project [Moto][Moto] has been on show for a few days in Bournemouth and London. It’s been an interesting experience and I’ve met some great people in some surprisingly different areas of expertise, but it’s really taught me a massive load about not just Kinect, but development in general.
+Over these past couple of weeks my final year project [Moto][moto] has been on show for a few days in Bournemouth and London. It’s been an interesting experience and I’ve met some great people in some surprisingly different areas of expertise, but it’s really taught me a massive load about not just Kinect, but development in general.
 
 ## Bournemouth
 
-The first stop for the Interactive Media grad show was our home turf. Situated in Kimmeridge House at Bournemouth University, [Launch 2012][Launch 2012] housed not only us interactive media types but TV, Scriptwriters and Radio Production in one big creative lump showing off our past year’s work.
+The first stop for the Interactive Media grad show was our home turf. Situated in Kimmeridge House at Bournemouth University, [Launch 2012][launch 2012] housed not only us interactive media types but TV, Scriptwriters and Radio Production in one big creative lump showing off our past year’s work.
 
-[![Moto Display][Moto Display]][Moto Display]
+[![Moto Display][moto display]][moto display]
 
 Saying that, Interactive Media pretty much took over the building with most of the downstairs and all of the upstairs dedicated to just our stuff. There was loads of awesome things from mobile AR to interactive video, stop-motion animations to web apps. Upstairs there were a couple of Kinect projects – Moto and Slugfest – which definitely got mixed reactions for many different reasons.
 
@@ -32,9 +32,9 @@ Then we’ve got the flipside – families. Bournemouth seems full of either old
 
 So really people were set up to love the Kinect projects. Thankfully, that was very much the case for the most part.
 
-[![Moto Capture 1][Moto Capture 1]][Moto Capture 1 Link]
-[![Moto Capture 2][Moto Capture 2]][Moto Capture 2 Link]
-[![Moto Capture 3][Moto Capture 3]][Moto Capture 3 Link]
+[![Moto Capture 1][moto capture 1]][moto capture 1 link]
+[![Moto Capture 2][moto capture 2]][moto capture 2 link]
+[![Moto Capture 3][moto capture 3]][moto capture 3 link]
 
 The vast majority of people who showed up to the Bournemouth show had little experience with Kinect. These guys were people interested in cool tech stuff, really, but had no real need to use a Kinect before. It’s a thing for the Xbox 360 that takes up their entire living room. They’re loving it. Even just seeing it in action, rather than my project. Seeing themselves being tracked by a computer without anything in their hands seemed to be a big seller.
 
@@ -46,13 +46,13 @@ Nonetheless, those who wanted a game to play on either had Slugfest or the vast 
 
 ## London
 
-After a week or so of taking stock after what was a rather hectic past month, me and a bunch of other final year IMPs took our projects up to London to the rather spacious and idyllic offices of [Dare][Dare].
+After a week or so of taking stock after what was a rather hectic past month, me and a bunch of other final year IMPs took our projects up to London to the rather spacious and idyllic offices of [Dare][dare].
 
 ### Not quite so expected
 
 Just before we left, though, I came across a rather unexpected surprise with Moto. Someone had downloaded and used Moto themselves. People I have no idea who they actually are. I know this as they took a couple of pictures and uploaded them to the website.
 
-[![Moto Capture 4][Moto Capture 4]][Moto Capture 4 Link]
+[![Moto Capture 4][moto capture 4]][moto capture 4 link]
 
 The weekend before going to London was – by the looks of things - pretty warm. It was also the time these people chose to have a go on Moto in their own living room. I had never really tested Moto in an actual living room setting as most people don’t really have a powerful enough machine to run Kinect stuff next to their TV. But apparently it works.
 
@@ -68,7 +68,7 @@ Carting all the exhibition stuff to London was never going to be an easy task, b
 
 Came back Saturday to set the whole thing. It’s a shame the Kinect stuff can’t really go where the bulk of stuff is, but it just takes up far too much space. So instead it gets situated in a rather ideal little cubbyhole.
 
-[![Moto Setup][Moto Setup]][Moto Setup]
+[![Moto Setup][moto setup]][moto setup]
 
 The amount of people coming to have a look seemed less, but who did turn up were industry professionals actually looking for people to hire. So it’s all serious business. The great thing about this industry is that they do know the importance of the work-life balance. We’re not robots. So the odd table football break is understandable.
 
@@ -93,10 +93,10 @@ Now that’s it. Moto v1 is done, but it is by no means finished. I start proper
 [Moto Capture 4]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-capture-4.jpg
 [Moto Setup]:{{ site.baseurl }}/assets/2012-06-04-moto-on-tour/moto-setup.jpg
 
-[Moto]:http://www.mattcrouch.net/moto/
-[Launch 2012]:http://launch.bournemouth.ac.uk/
-[Moto Capture 1 Link]:http://mattcrouch.net/moto/image/23
-[Moto Capture 2 Link]:http://mattcrouch.net/moto/image/33
-[Moto Capture 3 Link]:http://mattcrouch.net/moto/image/67
-[Dare]:http://www.thisisdare.com/
-[Moto Capture 4 Link]:http://mattcrouch.net/moto/image/81
+[moto]: http://www.mattcrouch.net/moto/
+[launch 2012]: http://launch.bournemouth.ac.uk/
+[moto capture 1 link]: http://mattcrouch.net/moto/image/23
+[moto capture 2 link]: http://mattcrouch.net/moto/image/33
+[moto capture 3 link]: http://mattcrouch.net/moto/image/67
+[dare]: http://www.thisisdare.com/
+[moto capture 4 link]: http://mattcrouch.net/moto/image/81

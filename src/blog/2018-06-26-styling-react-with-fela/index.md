@@ -2,15 +2,15 @@
 layout: post
 title: Styling React with Fela
 date: 2018-06-26 12:00:00
-image: 2018-06-26-styling-react-with-fela/style-react-apps-with-fela-cover.jpg
+featuredImage: style-react-apps-with-fela-cover.jpg
 thumbnail: 2018-06-26-styling-react-with-fela/style-react-apps-with-fela-cover-sm.jpg
 tags:
-- JavaScript
-- CSS
-- Tutorial
-- React
-- Fela
-- CSS-in-JS
+  - JavaScript
+  - CSS
+  - Tutorial
+  - React
+  - Fela
+  - CSS-in-JS
 ---
 
 CSS in large projects - particularly applications with frameworks like React - can be difficult to scale. Stylesheets tend to inflate over time when developers become too scared to delete old styles just in case they get used somewhere else. Even if they do, in component-based designs, there's every chance the styles and the code behind it become separated and lost when copying across projects.

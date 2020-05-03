@@ -3,7 +3,7 @@ layout: post
 title: Hacking Amazon Echo Buttons
 date: 2019-11-17 12:00:00
 excerpt: What can you do with some bluetooth buttons, web sockets and a spare weekend? Make a gameshow-style buzzer program, obviously...
-image: 2019-11-17-hacking-amazon-echo-buttons/echo-buttons.jpg
+featuredImage: echo-buttons.jpg
 thumbnail: 2019-11-17-hacking-amazon-echo-buttons/echo-buttons-sm.jpg
 tags:
   - Hack
@@ -70,13 +70,13 @@ Communication happens through events on the `connection` object. By listening fo
 this.connection.on("data", buffer => {
   if (buffer.length !== 40) {
     // Not a button event (e.g. initialisation)
-    return;
+    return
   }
 
-  const isPressed = buffer[BUTTON_STATE_POSITION] === 0x02;
+  const isPressed = buffer[BUTTON_STATE_POSITION] === 0x02
 
-  this.emit(isPressed ? EVENTS.DOWN : EVENTS.UP);
-});
+  this.emit(isPressed ? EVENTS.DOWN : EVENTS.UP)
+})
 ```
 
 When connected, the button can send a few initialisation events. It's not clear exactly what these are for, but they can be ignored for our use.

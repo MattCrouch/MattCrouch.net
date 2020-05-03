@@ -2,7 +2,7 @@
 layout: post
 title: Build a format component using Stencil
 date: 2019-08-18 12:00:00
-image: 2019-08-18-build-a-formatting-component-using-stencil/build-a-formatting-component-using-stencil-cover.jpg
+featuredImage: build-a-formatting-component-using-stencil-cover.jpg
 thumbnail: 2019-08-18-build-a-formatting-component-using-stencil/build-a-formatting-component-using-stencil-cover-sm.jpg
 tags:
   - Tutorial

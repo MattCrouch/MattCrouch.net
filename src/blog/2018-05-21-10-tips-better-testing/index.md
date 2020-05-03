@@ -2,16 +2,16 @@
 layout: post
 title: 10 Tips For Better Testing
 date: 2018-05-21 12:00:00
-image: 2018-05-21-10-tips-for-better-testing/10-tips-for-better-testing-heading.jpg
+featuredImage: 10-tips-for-better-testing-heading.jpg
 thumbnail: 2018-05-21-10-tips-for-better-testing/10-tips-for-better-testing-heading-sm.jpg
 tags:
-- JavaScript
-- Feature
-- Testing
-- Unit Test
-- Performance
-- Users
-- Net Magazine
+  - JavaScript
+  - Feature
+  - Testing
+  - Unit Test
+  - Performance
+  - Users
+  - Net Magazine
 ---
 
 Making things for the web is endlessly complicated nowadays. There's so much to choose - the framework, the tooling, the asset management. Try as we might, testing ends up further down the list than it should. In the latest [Net magazine][net magazine] I run down ten different ways to use testing to make a better product.

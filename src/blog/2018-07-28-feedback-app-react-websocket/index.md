@@ -2,15 +2,15 @@
 layout: post
 title: Creating a Feedback App with React and WebSockets
 date: 2018-07-28 12:00:00
-image: 2018-07-28-feedback-app-react-websocket/feedback-app-react-websockets-cover.jpg
+featuredImage: eedback-app-react-websockets-cover.jpg
 thumbnail: 2018-07-28-feedback-app-react-websocket/feedback-app-react-websockets-cover-sm.jpg
 tags:
-- JavaScript
-- Tutorial
-- React
-- Node
-- WebSockets
-- Web Designer
+  - JavaScript
+  - Tutorial
+  - React
+  - Node
+  - WebSockets
+  - Web Designer
 ---
 
 Web applications today are fast-moving, multi-user experiences. Things change all the time by people using the same resources. What happens if someone makes a change to a file someone else is also editing? The updates would need to be pushed out to everyone else involved.

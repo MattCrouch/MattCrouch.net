@@ -2,20 +2,21 @@
 layout: post
 title: Quick checkouts with the Payment Request API
 date: 2016-12-17 12:00:00
-image: 2016-12-17-payment-request-api/payment-request-api.jpg
+featuredImage: payment-request-api.jpg
 thumbnail: 2016-12-17-payment-request-api/payment-request-api-sm.jpg
 tags:
-- JavaScript
-- tutorial
-- API
-- Payment
-- ECommerce
+  - JavaScript
+  - tutorial
+  - API
+  - Payment
+  - ECommerce
 ---
-At this time of year everyone's going nuts buying things online. In the latest [Web Designer][Web Designer] you can see how you can make their lives easier with the upcoming Payment Request API.
 
-[![Payment Request API Image][Payment Request API Image]][Payment Request API Image]
+At this time of year everyone's going nuts buying things online. In the latest [Web Designer][web designer] you can see how you can make their lives easier with the upcoming Payment Request API.
 
-It's not news that everything's going mobile. Last Christmas over half of online transactions involved a mobile device at some point, [according to the IMRG][IMRG Stats]. The problem is that entering all those payment details sucks _in general_, but more so on mobile. The risk is people can either delay their purchase until in a desktop environment or just bail entirely. 
+[![Payment Request API Image][payment request api image]][payment request api image]
+
+It's not news that everything's going mobile. Last Christmas over half of online transactions involved a mobile device at some point, [according to the IMRG][imrg stats]. The problem is that entering all those payment details sucks _in general_, but more so on mobile. The risk is people can either delay their purchase until in a desktop environment or just bail entirely.
 
 The Payment Request API is coming in to hopefully do away with those issues. Starting with a focus on mobile browsers, the API will be able to capture card details natively and return them in a standardised format. Alternate payment methods like Apple or Android Pay or even third-party apps like PayPal can tap into this allowing users to pay in just a couple of taps regardless of whether they are a new or returning customer.
 
@@ -25,5 +26,5 @@ If it helps, I think it's a sure-fire hit for 2017. While it's only in Chrome fo
 
 [Payment Request API Image]:{{ site.baseurl }}/assets/2016-12-17-payment-request-api/payment-request-api.jpg
 
-[Web Designer]:http://www.webdesignermag.co.uk/
-[IMRG Stats]:https://www.imrg.org/media-and-comment/press-releases/over-half-of-online-sales-now-made-through-mobile-devices/
+[web designer]: http://www.webdesignermag.co.uk/
+[imrg stats]: https://www.imrg.org/media-and-comment/press-releases/over-half-of-online-sales-now-made-through-mobile-devices/
