@@ -2,7 +2,10 @@
 title: Updates to Moto and other such things
 date: 2012-11-06 21:32:41
 featuredImage: moto-korea-class.jpeg
-tags: [moto, kinect, update]
+tags:
+  - moto
+  - kinect
+  - update
 ---
 
 It's been a while since this blog got updated. Mostly you have the end of my uni project to blame for that one. But I thought it best to update this blog to tell you where I'm at with Moto and development as a whole. Don't worry, I'll try and not make it dull.
@@ -41,8 +44,7 @@ While that's not particularly interactive, it's the start of a bunch of ideas wh
 
 So stay tuned. More stuff's coming. It's predominantly Kinect based, but it's got to interact with the web somehow. So it's no doubt going to involve some kind of web tech too. How exciting!
 
-[Moto Korea Class]:moto-korea-class.jpeg
-
+[moto korea class]: moto-korea-class.jpeg
 [moto gallery photo]: http://mattcrouch.net/moto/image/175
 [google web lab]: http://www.sciencemuseum.org.uk/visitmuseum/galleries/weblab.aspx
 [data mosh]: http://www.youtube.com/watch?v=tYytVzbPky8

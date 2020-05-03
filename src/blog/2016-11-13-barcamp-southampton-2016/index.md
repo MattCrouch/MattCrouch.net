@@ -2,7 +2,12 @@
 title: Barcamp Southampton 2016
 date: 2016-11-13 16:00:00
 featuredImage: barcamp-name-sticker.jpg
-tags: [barcamp, southampton, tech, presentations, unconference, 2016]
+tags:
+  - barcamp
+  - southampton
+  - tech
+  - presentations
+  - unconference
 ---
 
 If you've never been to a barcamp, it's certainly worth looking into. Nowadays they seem few and far between, but Southampton's is still going strong. I popped along on Saturday to this year's event and there was a wide variety to take in.

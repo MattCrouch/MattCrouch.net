@@ -3,18 +3,16 @@ title: Future Decoded 2016
 date: 2016-11-02 18:00:00
 featuredImage: microsoft-screen.jpg
 tags:
-  [
-    microsoft,
-    future decoded,
-    web,
-    js,
-    native,
-    conference,
-    Joseph Sirosh,
-    Christian Heilmann,
-    Pete Daukintis,
-    Abe Davis,
-  ]
+  - microsoft
+  - future decoded
+  - web
+  - js
+  - native
+  - conference
+  - Joseph Sirosh
+  - Christian Heilmann
+  - Pete Daukintis
+  - Abe Davis
 ---
 
 I've just come back from Future Decoded - the Microsoft-hosted event keen to show you what's up next in the tech world. Weirdly, it all seems to run on Azure. That's funny...

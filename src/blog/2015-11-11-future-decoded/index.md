@@ -3,19 +3,17 @@ title: "Future Decoded 2015"
 date: 2015-11-11 19:11:00
 image: 2015-11-11-future-decoded/kinect-machine-learning.jpg
 tags:
-  [
-    microsoft,
-    future decoded,
-    web,
-    js,
-    native,
-    conference,
-    Kevin Ashton,
-    Scott Guthrie,
-    Christian Heilmann,
-    Brian Cox,
-    Krysta Svore,
-  ]
+  - microsoft
+  - future decoded
+  - web
+  - js
+  - native
+  - conference
+  - Kevin Ashton
+  - Scott Guthrie
+  - Christian Heilmann
+  - Brian Cox
+  - Krysta Svore
 ---
 
 It's not often I get to go off to a conference. But today I had the pleasure of heading to the Technical Day of Microsoft's Future Decoded.

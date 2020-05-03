@@ -2,7 +2,11 @@
 title: Kinect and Why You're A Prick - BarCamp Bournemouth Talk
 date: 2013-03-09 14:50:38
 featuredImage: kinect-and-why-youre-a-prick.png
-tags: [kinect, barcamp, bournemouth, talk]
+tags:
+  - kinect
+  - barcamp
+  - bournemouth
+  - talk
 ---
 
 It's been a while since I posted here, but I've been a little busy. One of those things is that I've done a talk for BarCamp Bournemouth. It's all about my experience with developing stuff with Kinect as a student, and how difficult it is to design an interface for everyone.

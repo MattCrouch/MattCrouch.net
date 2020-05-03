@@ -2,7 +2,12 @@
 title: Kinect for Windows release open source code samples
 featuredImage: open-source-code.png
 date: 2013-03-12 21:43:03
-tags: [kinect, windows, open source, code, c#]
+tags:
+  - kinect
+  - windows
+  - open source
+  - code
+  - c#
 ---
 
 You've been able to download code samples through the Kinect for Windows Developer Toolkit for a while now, but that whole experience always seemed a bit clunky to me. Sometimes they can show overly basic projects, but also overly complex ones too under the same hat.

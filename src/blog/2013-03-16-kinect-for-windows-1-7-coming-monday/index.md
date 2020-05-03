@@ -2,7 +2,10 @@
 title: Kinect for Windows 1.7 Coming Monday
 featuredImage: kinect-fusion.jpg
 date: 2013-03-16 23:48:17
-tags: [kinect, windows, sdk]
+tags:
+  - kinect
+  - windows
+  - sdk
 ---
 
 Heh, lots of exciting Kinect news coming out recently, and this one certainly took me by surprise and it's something that might just kickstart me back into Kinect development.
