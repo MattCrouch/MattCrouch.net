@@ -72,7 +72,7 @@ It does however outline a slight increased risk for age-related macular degenera
 
 ### Other traits
 
-![Widows Peak][widows peak]][widows peak]
+![Widows Peak][widows peak]
 
 The rest of 23andMe is just full of other stuff it can pull out of your DNA. Stuff like eye colour, height, that kind of thing.
 
