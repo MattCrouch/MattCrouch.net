@@ -2,7 +2,6 @@
 title: On Codebar
 date: 2016-04-15 08:00:00
 featuredImage: codebar.jpg
-image-credit: https://twitter.com/codebar/status/712745785180491776
 tags:
   - Codebar
   - London

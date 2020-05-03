@@ -2,7 +2,6 @@
 title: Web Progressions
 date: 2016-05-09 19:00:00
 featuredImage: pokemon-cipher.jpg
-image-credit: https://twitter.com/torgo/status/729712714684243968
 tags:
   - Conference
   - Campus London
