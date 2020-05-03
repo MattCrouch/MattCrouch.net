@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Popferret – The ins and outs
 date: 2010-03-24 19:56:19
 featuredImage: timeline-of-mouth-movement-and-voices.png

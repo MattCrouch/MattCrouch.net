@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Custom Elements v1 and Hot 100 thoughts
 date: 2017-01-05 12:00:00
 featuredImage: reusable-tab-module-front.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Build a format component using Stencil
 date: 2019-08-18 12:00:00
 featuredImage: build-a-formatting-component-using-stencil-cover.jpg

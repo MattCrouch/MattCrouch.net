@@ -1,5 +1,4 @@
 ---
-layout: post
 title: On Organisation
 date: 2014-07-18 09:00:10
 featuredImage: post-its.jpg

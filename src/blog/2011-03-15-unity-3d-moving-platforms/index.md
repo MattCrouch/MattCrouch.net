@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Unity 3D – Moving Platforms
 date: 2011-03-15 21:57:20
 featuredImage: animation.png

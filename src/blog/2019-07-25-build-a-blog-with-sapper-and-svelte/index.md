@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Build a blog with Sapper and Svelte
 date: 2019-07-25 12:00:00
 featuredImage: build-a-blog-with-sapper-and-svelte-cover.jpg

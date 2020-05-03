@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Designing a HTML5 Portfolio
 date: 2010-12-12 19:52:44
 featuredImage: portfolio-redesign-html5-lightbox.png

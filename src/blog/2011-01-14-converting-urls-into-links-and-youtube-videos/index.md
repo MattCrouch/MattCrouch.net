@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Converting URLs into links and YouTube videos
 date: 2011-01-14 23:58:48
 featuredImage: 1000words-YouTube-embed.png

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Finishing the Folio
 date: 2009-11-06 15:09:39
 featuredImage: folio.png

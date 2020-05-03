@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Develop reusable React components with Storybook
 date: 2018-08-12 12:00:00
 featuredImage: develop-reusable-react-components-cover.jpg

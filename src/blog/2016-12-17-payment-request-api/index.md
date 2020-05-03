@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Quick checkouts with the Payment Request API
 date: 2016-12-17 12:00:00
 featuredImage: payment-request-api.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Animate a rating component with React Spring
 date: 2019-05-28 12:00:00
 featuredImage: animate-a-rating-component-with-react-spring-cover.jpg

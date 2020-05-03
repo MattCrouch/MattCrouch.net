@@ -1,5 +1,4 @@
 ---
-layout: post
 title: 25 Game-changing JavaScript Tools
 date: 2018-04-21 12:00:00
 featuredImage: 25-js-tools-cover.jpg

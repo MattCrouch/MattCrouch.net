@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Electron app and Web Animations API tutorials
 date: 2016-10-30 12:00:00
 featuredImage: web-animations-api.jpg

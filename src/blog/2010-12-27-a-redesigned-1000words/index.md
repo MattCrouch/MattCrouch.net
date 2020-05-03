@@ -1,5 +1,4 @@
 ---
-layout: post
 title: A redesigned 1000words
 date: 2010-12-27 15:20:28
 featuredImage: redesign.png

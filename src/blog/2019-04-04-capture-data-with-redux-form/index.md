@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Capture data with Redux Form
 date: 2019-04-04 12:00:00
 featuredImage: capture-data-with-redux-form-cover.jpg

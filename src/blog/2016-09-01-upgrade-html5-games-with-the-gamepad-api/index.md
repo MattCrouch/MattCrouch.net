@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Upgrade HTML5 Games with the Gamepad API
 date: 2016-09-01 18:00:00
 featuredImage: javascript-gamepad-api.jpg

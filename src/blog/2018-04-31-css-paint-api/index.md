@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Playing with the CSS Paint API
 date: 2018-04-31 12:00:00
 featuredImage: code-dynamic-backgrounds-cover.jpg

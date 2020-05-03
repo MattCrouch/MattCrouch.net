@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Portfolio redesign – Typography
 date: 2010-02-18 22:55:39
 featuredImage: grid-lines.png

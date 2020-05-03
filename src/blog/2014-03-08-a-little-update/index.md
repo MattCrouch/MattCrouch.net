@@ -1,5 +1,4 @@
 ---
-layout: post
 title: A little update
 date: 2014-03-08 16:32:34
 featuredImage: cinolla-development-screenshot.png

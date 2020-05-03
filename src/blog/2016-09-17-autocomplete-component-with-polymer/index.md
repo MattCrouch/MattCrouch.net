@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Build an Autocomplete component with Polymer
 date: 2016-09-17 18:00:00
 featuredImage: autocomplete-component-with-polymer.jpg

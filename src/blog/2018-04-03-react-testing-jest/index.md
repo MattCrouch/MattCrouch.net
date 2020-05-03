@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Testing React Components with Jest and Enzyme
 date: 2018-04-03 12:00:00
 featuredImage: test-react-with-jest-and-enzyme-cover.jpg

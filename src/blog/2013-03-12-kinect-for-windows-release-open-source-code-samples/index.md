@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Kinect for Windows release open source code samples
 featuredImage: open-source-code.png
 date: 2013-03-12 21:43:03

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Cutting out a photo in Photoshop CS4
 date: 2010-11-15 01:49:09
 featuredImage: color-range.png

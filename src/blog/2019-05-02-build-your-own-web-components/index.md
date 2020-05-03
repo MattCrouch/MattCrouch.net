@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Build your own web components
 date: 2019-05-02 12:00:00
 featuredImage: build-your-own-web-components-cover.jpg

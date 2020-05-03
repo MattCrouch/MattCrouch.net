@@ -1,5 +1,4 @@
 ---
-layout: post
 title: 30 HTML, CSS and JS APIs
 date: 2018-10-27 12:00:00
 featuredImage: 30-html-apis-cover.jpg

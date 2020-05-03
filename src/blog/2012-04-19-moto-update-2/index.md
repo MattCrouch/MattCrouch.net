@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Moto Update #2"
 date: 2012-04-19 00:34:18
 featuredImage: guitar-overlay.png

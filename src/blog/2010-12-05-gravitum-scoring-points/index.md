@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Gravitum - Scoring Points
 date: 2010-12-05 01:57:29
 featuredImage: coin-map-and-enemy-map.png

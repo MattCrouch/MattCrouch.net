@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Future Decoded 2016
 date: 2016-11-02 18:00:00
 featuredImage: microsoft-screen.jpg

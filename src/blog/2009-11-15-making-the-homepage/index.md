@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Making the Homepage
 date: 2009-11-15 18:23:58
 featuredImage: homepage.png

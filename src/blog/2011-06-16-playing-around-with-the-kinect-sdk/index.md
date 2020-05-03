@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Playing around with the Kinect SDK
 date: 2011-06-16 22:56:57
 featuredImage: body-point-example.png

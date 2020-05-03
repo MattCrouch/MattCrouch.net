@@ -1,5 +1,4 @@
 ---
-layout: post
 title: HTML5 video/audio - element
 date: 2012-12-29 12:45:45
 featuredImage: music-track-example.png

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Kinect for Windows 1.7 Coming Monday
 featuredImage: kinect-fusion.jpg
 date: 2013-03-16 23:48:17

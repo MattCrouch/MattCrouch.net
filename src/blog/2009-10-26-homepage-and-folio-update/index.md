@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Homepage and folio update
 date: 2009-10-26 23:59:47
 featuredImage: folio.jpg

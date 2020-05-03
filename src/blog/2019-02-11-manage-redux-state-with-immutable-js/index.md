@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Manage Redux state with Immutable.js
 date: 2019-02-11 12:00:00
 featuredImage: manage-redux-state-with-immutable-js-cover.jpg

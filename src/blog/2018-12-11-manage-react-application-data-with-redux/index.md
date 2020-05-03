@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Manage React application data with Redux
 date: 2018-12-11 12:00:00
 featuredImage: react-application-data-with-redux-cover.jpg

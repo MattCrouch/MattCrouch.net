@@ -1,12 +1,12 @@
 ---
-layout: post
 title: Animation in relation to audience
 date: 2010-02-20 12:25:00
 tags:
-- animation
-- audience
-- theory
+  - animation
+  - audience
+  - theory
 ---
+
 We’ve got a new brief set… hooray…! This is a Flash-based project, however, so we’re batting at home on this one.
 
 The goal is to create an animation in Flash that lasts from 1-2 minutes and has some sort of interaction in it that can affect the narrative. It doesn’t have to be character-based, per se, but that’s always the more entertaining route to take, I’m sure you’ll agree.
@@ -23,7 +23,7 @@ This animation aims to educate the population on World Class Commissioning – t
 
 It raises issues that would effect relatively any group of people within the UK, so it aims in its style to involve everyone through use of simple animation and use of simple language to convey the message.
 
-When released, it received criticism for “dumbing down” the situation, when if it’s seen from the point of view of someone who isn’t clued in on the issue, the simplicity is more likely to appeal to more audiences and spread the message further. 
+When released, it received criticism for “dumbing down” the situation, when if it’s seen from the point of view of someone who isn’t clued in on the issue, the simplicity is more likely to appeal to more audiences and spread the message further.
 
 ## The nerds – Animator vs. Animation
 
@@ -37,7 +37,7 @@ It’s a nice, simple animation which could easily be replicated in style. It’
 
 It has fast pace and high variety to keep it fresh throughout the short scene. Ideal for a web animation.
 
-##  Pressure groups – Thought Bubble
+## Pressure groups – Thought Bubble
 
 <div style="padding-bottom: 0px; margin: 0px; padding-left: 0px; padding-right: 0px; display: inline; float: none; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:2c390da0-c037-48f2-b1f6-f05963d3fca5" class="wlWriterEditableSmartContent">
 <div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/svCQJvP1S8g&amp;hl=en" /><embed src="http://www.youtube.com/v/svCQJvP1S8g&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
@@ -57,10 +57,10 @@ I quite like the simplistic style as it looks very clean and professional. It se
 
 It’s no secret that young adults like random, crude humour. Just look at South Park. But what I love about the Weebl’s Stuff creation is their simplicity and sometimes bluntness with their humour.
 
-The Weebl and Bob series – seen above – are two egg shaped creatures who in the cartoons generally stand there and insult each other after long comedic pauses. Its simplicity and execution work in parallel to create a cartoon that’s unique every time. 
+The Weebl and Bob series – seen above – are two egg shaped creatures who in the cartoons generally stand there and insult each other after long comedic pauses. Its simplicity and execution work in parallel to create a cartoon that’s unique every time.
 
 It’s presented in a cartoon-like way for the “young at heart” and takes spins on recent events for comedic effect; using these situations to provide sometimes risque humour directed at, say, a person in the news. This mix of childlike and adultlike is something I’d like to explore further in my creations.
 
-There’s another series done by the Weebl’s Stuff people called [Cat Face][Cat Face] where a floating, accentuated head of a cat does generally human things out and about in this cartoon world. I really like the style of bringing a completely surreal entity into the quote-unquote “real” world within a cartoon. It’s something I’ll have to give a go. :)
+There’s another series done by the Weebl’s Stuff people called [Cat Face][cat face] where a floating, accentuated head of a cat does generally human things out and about in this cartoon world. I really like the style of bringing a completely surreal entity into the quote-unquote “real” world within a cartoon. It’s something I’ll have to give a go. :)
 
-[Cat Face]:http://www.weebls-stuff.com/catface/Cat+Face/
+[cat face]: http://www.weebls-stuff.com/catface/Cat+Face/

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Test a site's accessibility with Pa11y
 date: 2019-09-05 12:00:00
 featuredImage: test-a-sites-accessibility-with-pa11y-cover.jpg

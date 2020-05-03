@@ -1,12 +1,12 @@
 ---
-layout: post
 title: So it goes a little something like this…
 date: 2009-10-20 08:47:42
 tags:
-- design
-- development
-- introduction
+  - design
+  - development
+  - introduction
 ---
+
 So welcome, first of all! hey there. Welcome to my little development space on the Interwebs. It's not much so far but hey, I've only just started my course!
 
 My name's Matt Crouch (obviously), currently 18 and studying for a BA in Interactive Media Production at Bournemouth University. That might not mean a lot to you right now, but let's try and make things a little clearer, now...

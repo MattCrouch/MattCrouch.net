@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Researching ideas for a Legoland app
 date: 2011-05-09 16:41:12
 featuredImage: thorpe-park-app.png

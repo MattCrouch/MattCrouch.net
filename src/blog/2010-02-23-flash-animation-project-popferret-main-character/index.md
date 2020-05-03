@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Flash animation project – Popferret main character
 date: 2010-02-23 13:45:21
 featuredImage: popferret-test.png

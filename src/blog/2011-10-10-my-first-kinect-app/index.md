@@ -1,5 +1,4 @@
 ---
-layout: post
 title: My first Kinect app
 date: 2011-10-10 18:42:54
 featuredImage: my-first-app.png

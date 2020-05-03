@@ -1,5 +1,4 @@
 ---
-layout: post
 title: How to improve 1000words
 date: 2010-11-17 16:48:11
 featuredImage: basic-database-layout.png

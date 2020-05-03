@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Creating a metronome effect in C#
 date: 2012-03-04 19:26:45
 tags:

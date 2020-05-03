@@ -1,5 +1,4 @@
 ---
-layout: post
 title: So I got a Fitbit Flex...
 date: 2013-07-01 22:11:06
 featuredImage: fitbit-flex.jpg

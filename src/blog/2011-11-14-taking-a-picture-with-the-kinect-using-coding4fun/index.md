@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Taking a picture with the Kinect using Coding4Fun
 date: 2011-11-14 00:16:56
 featuredfeaturedImage: moto-photo-example.jpg

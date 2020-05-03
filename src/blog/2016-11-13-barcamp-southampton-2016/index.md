@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Barcamp Southampton 2016
 date: 2016-11-13 16:00:00
 featuredImage: barcamp-name-sticker.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Ward 413 – Making an interactive panorama
 date: 2010-06-05 12:00:00
 featuredImage: panorama-image.jpg

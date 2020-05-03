@@ -1,16 +1,15 @@
 ---
-layout: post
 title: Moto Trailer
 date: 2012-05-08 09:29:36
 tags:
-- Kinect
-- moto
-- trailer
-- video
-- youtube
+  - Kinect
+  - moto
+  - trailer
+  - video
+  - youtube
 ---
 
-It’s a course requirement that we make a trailer for our project. This is mine for [Moto][Moto].
+It’s a course requirement that we make a trailer for our project. This is mine for [Moto][moto].
 
 So much stuff is changing late on so it might not be representative of the final product, but the gist is there!
 
@@ -18,4 +17,4 @@ So much stuff is changing late on so it might not be representative of the final
 <div><object width="506" height="284"><param name="movie" value="http://www.youtube.com/v/SoeZ73Q_oiI?hl=en&amp;hd=1" /><embed src="http://www.youtube.com/v/SoeZ73Q_oiI?hl=en&amp;hd=1" type="application/x-shockwave-flash" width="506" height="284"></embed></object></div>
 </div>
 
-[Moto]:http://www.mattcrouch.net/moto/
+[moto]: http://www.mattcrouch.net/moto/

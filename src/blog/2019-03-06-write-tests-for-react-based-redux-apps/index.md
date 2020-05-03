@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Write tests for React-based Redux apps
 date: 2019-03-06 12:00:00
 featuredImage: write-tests-for-react-based-redux-apps-cover.jpg

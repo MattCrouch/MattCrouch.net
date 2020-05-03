@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Moto On Tour
 date: 2012-06-04 15:57:03
 featuredImage: moto-setup.jpg

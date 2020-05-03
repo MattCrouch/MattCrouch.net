@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Scaling instruments in Moto
 date: 2012-04-23 20:01:28
 featuredImage: excel-graph-equation.png

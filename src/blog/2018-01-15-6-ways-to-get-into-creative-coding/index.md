@@ -1,5 +1,4 @@
 ---
-layout: post
 title: 6 Ways To Get Into Creative Coding
 date: 2018-01-16 12:00:00
 featuredImage: 6-ways-to-get-into-creative-coding-cover.jpg

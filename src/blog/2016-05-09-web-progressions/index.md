@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Web Progressions
 date: 2016-05-09 19:00:00
 featuredImage: pokemon-cipher.jpg

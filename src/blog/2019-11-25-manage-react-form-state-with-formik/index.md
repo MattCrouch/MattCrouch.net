@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Manage React form state with Formik
 date: 2019-11-25 12:00:00
 featuredImage: manage-react-form-state-with-formik-cover.jpg

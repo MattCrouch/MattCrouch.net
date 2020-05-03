@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Using CSS Preprocessors To Develop Tumblr Themes With Dropbox
 date: 2015-02-15 17:06:51
 featuredImage: dropbox-public-url.png

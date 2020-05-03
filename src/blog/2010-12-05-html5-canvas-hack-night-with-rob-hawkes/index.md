@@ -1,5 +1,4 @@
 ---
-layout: post
 title: HTML5 Canvas Hack Night with Rob Hawkes
 date: 2010-12-05 13:27:09
 featuredImage: starry-sky.png

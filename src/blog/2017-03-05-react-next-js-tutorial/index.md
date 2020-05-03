@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Build a speedy Universal React site with Next.js
 date: 2017-03-05 12:00:00
 featuredImage: react-next-js-tutorial.jpg

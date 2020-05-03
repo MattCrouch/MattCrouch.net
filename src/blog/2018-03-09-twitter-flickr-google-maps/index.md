@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Create a Data Mashup with Twitter, Flickr and Google Maps APIs
 date: 2018-03-09 12:00:00
 featuredImage: visualise-data-mashups.jpg

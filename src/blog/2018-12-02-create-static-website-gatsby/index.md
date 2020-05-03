@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Create a static website with Gatsby
 date: 2018-12-02 12:00:00
 featuredImage: create-static-website-gatsby-cover.jpg

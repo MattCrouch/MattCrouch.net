@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Changing the time on embedded YouTube videos
 date: 2011-09-11 21:06:44
 featuredfeaturedImage: youtube-time-screenshot.png

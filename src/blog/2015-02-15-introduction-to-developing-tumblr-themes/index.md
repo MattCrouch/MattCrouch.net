@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Introduction To Developing Tumblr Themes
 date: 2015-02-15 16:26:38
 featuredImage: tumblr-theme-gallery.png

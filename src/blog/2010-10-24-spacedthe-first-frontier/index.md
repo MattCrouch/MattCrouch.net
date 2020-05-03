@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Spaced – The First Frontier
 date: 2010-10-24 23:12:29
 featuredImage: spaced-rocket.png

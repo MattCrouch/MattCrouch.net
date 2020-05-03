@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Photoshop to Illustrator to SVG
 date: 2014-07-14 09:00:05
 featuredImage: editing-cave-image.png

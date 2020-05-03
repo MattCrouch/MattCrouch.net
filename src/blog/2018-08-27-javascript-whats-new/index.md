@@ -1,5 +1,4 @@
 ---
-layout: post
 title: JavaScript - What's new?
 date: 2018-08-27 12:00:00
 featuredImage: javascript-whats-new-cover.jpg

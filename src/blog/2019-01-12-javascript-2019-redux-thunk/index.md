@@ -1,5 +1,4 @@
 ---
-layout: post
 title: JavaScript in 2019 and working with Redux Thunk
 date: 2019-01-12 12:00:00
 featuredImage: javascript-2019-cover.jpg

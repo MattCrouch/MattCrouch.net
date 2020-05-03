@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Kinect 2.0 - What's Possible?
 date: 2013-05-23 21:03:06
 featuredImage: kinect-2.jpg

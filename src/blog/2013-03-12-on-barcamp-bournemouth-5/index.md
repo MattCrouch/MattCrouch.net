@@ -1,5 +1,4 @@
 ---
-layout: post
 title: On BarCamp Bournemouth 5
 date: 2013-03-12 23:14:21
 featuredImage: barcamp-talk-photo.jpg

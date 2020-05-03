@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Looking into Kinect hacking
 date: 2011-04-17 19:16:22
 featuredImage: dance-central.jpg

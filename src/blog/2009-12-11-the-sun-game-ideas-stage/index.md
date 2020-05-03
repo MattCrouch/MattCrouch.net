@@ -1,5 +1,4 @@
 ---
-layout: post
 title: '"The Sun Game" ideas stage'
 date: 2009-12-11 00:07:06
 featuredImage: sun-game-ideas-1.jpg

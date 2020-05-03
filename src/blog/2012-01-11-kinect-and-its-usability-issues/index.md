@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Kinect and it’s usability issues
 date: 2012-01-11 19:48:35
 featuredImage: kinect-adventures-feedback.jpg

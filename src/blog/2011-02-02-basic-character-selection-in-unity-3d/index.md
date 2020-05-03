@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Basic character selection in Unity 3D
 date: 2011-02-02 21:02:37
 featuredImage: animation-window.png

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Styling React with Fela
 date: 2018-06-26 12:00:00
 featuredImage: style-react-apps-with-fela-cover.jpg

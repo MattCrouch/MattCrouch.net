@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Making a Flash webcam photobooth
 date: 2011-03-16 12:00:00
 featuredImage: flash-booth-base.png

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: How to improve Spaced
 date: 2010-11-17 15:30:37
 featuredImage: spaced-hud.jpg

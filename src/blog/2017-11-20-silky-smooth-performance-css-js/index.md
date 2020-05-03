@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Create Silky Smooth UIs with CSS and JS
 date: 2017-11-20 12:00:00
 featuredImage: silky-smooth-performance-css-js.jpg

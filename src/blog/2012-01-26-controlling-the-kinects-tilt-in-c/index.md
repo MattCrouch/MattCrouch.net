@@ -1,18 +1,18 @@
 ---
-layout: post
 title: Controlling the Kinect’s Tilt in C#
 date: 2012-01-26 14:04:46
 tags:
-- C#
-- code
-- development
-- Kinect
-- motor
-- SDK
-- tilt
-- xbox
-- video
+  - C#
+  - code
+  - development
+  - Kinect
+  - motor
+  - SDK
+  - tilt
+  - xbox
+  - video
 ---
+
 Here’s another video I made, by request, on how to move the Kinect using code. Kind of like how it does it at the start of each Xbox game, but only manually. If I ever learn how it can judge where to look automatically, I’ll let you know.
 
 Of course, any other requests for videos do let me know. [@stupler][@stupler] on Twitter, or in the comments here, or literally anywhere. :)
@@ -21,4 +21,4 @@ Of course, any other requests for videos do let me know. [@stupler][@stupler] on
 <div><object width="448" height="252" classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="src" value="http://www.youtube.com/v/SmwbNbiEluY?hl=en&amp;hd=1" /><embed width="448" height="252" type="application/x-shockwave-flash" src="http://www.youtube.com/v/SmwbNbiEluY?hl=en&amp;hd=1" /></object></div>
 </div>
 
-[@stupler]:https://www.twitter.com/stupler
+[@stupler]: https://www.twitter.com/stupler

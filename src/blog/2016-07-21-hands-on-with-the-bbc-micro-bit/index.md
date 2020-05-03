@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Hands-on with the BBC Micro:Bit
 date: 2016-07-24 09:00:00
 featuredImage: micro-bit-happy.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Firefox and SVG Fill with CSS"
 date: 2016-02-06 13:00:00
 tags: [Firefox, SVG, CSS, Fill]

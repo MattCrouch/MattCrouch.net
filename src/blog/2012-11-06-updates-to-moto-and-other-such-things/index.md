@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Updates to Moto and other such things
 date: 2012-11-06 21:32:41
 featuredImage: moto-korea-class.jpeg

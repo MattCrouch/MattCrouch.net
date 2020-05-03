@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Delivering First-Class JavaScript
 date: 2017-02-04 12:00:00
 featuredImage: first-class-js.jpg

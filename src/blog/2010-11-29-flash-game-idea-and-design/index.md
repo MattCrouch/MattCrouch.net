@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Flash Game - Idea and Design
 date: 2010-11-29 22:04:54
 featuredImage: the-sun-game.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Sticky Notes in CSS3
 date: 2010-10-24 23:40:11
 featuredImage: sticky-notes.png

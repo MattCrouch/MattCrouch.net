@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Designing the site
 date: 2010-11-02 15:01:49
 featuredImage: homepage.jpg

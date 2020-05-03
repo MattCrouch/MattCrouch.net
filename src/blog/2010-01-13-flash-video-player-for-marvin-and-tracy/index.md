@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Flash Video Player for Marvin and Tracy
 date: 2010-01-13 20:42:50
 featuredImage: dev-screenshot.png

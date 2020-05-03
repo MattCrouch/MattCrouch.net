@@ -1,5 +1,4 @@
 ---
-layout: post
 title: On Codebar
 date: 2016-04-15 08:00:00
 featuredImage: codebar.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Moving to London
 date: 2013-07-19 16:30:21
 featuredImage: adventure-may-kill-you.jpeg

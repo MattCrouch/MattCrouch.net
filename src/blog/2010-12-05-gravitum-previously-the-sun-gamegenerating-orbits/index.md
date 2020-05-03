@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Gravitum (Previously The Sun Game) - Generating Orbits
 date: 2010-12-05 01:21:08
 featuredImage: mc-orbital-mc-ring.png

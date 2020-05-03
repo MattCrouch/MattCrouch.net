@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Generate Dynamic Charts with Victory
 date: 2020-02-18 12:00:00
 featuredImage: generate-dynamic-charts-with-victory-cover.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Kinect for Windows SDK v1 is released!
 date: 2012-02-01 20:09:39
 featuredImage: kinect-for-windows-1.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Animating a SVG with CSS
 date: 2014-07-14 09:00:30
 featuredImage: cave-animated.gif

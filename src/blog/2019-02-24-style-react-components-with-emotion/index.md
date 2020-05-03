@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Style React components with Emotion
 date: 2019-02-24 12:00:00
 featuredImage: style-react-components-with-emotion-cover.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Designing a Legoland App
 date: 2011-05-15 12:50:25
 featuredImage: shows.jpg

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Popferret Storyboard
 date: 2010-02-27 22:39:16
 featuredImage: decisions.jpg

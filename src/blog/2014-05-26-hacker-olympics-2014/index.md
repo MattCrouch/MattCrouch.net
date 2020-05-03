@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Hacker Olympics 2014
 date: 2014-05-26 11:40:50
 featuredImage: hacker-olympics-cup-stack.jpg

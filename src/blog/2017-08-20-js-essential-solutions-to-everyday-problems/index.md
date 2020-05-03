@@ -1,5 +1,4 @@
 ---
-layout: post
 title: JavaScript - Essential Solutions to Everyday Problems
 date: 2017-08-20 09:00:00
 featuredImage: js-questions-feature.jpg

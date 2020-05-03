@@ -1,5 +1,4 @@
 ---
-layout: post
 title: One Day Project – Conceptual Development of the Portfolio
 date: 2009-10-20 11:50:36
 featuredImage: new-site-logo-design-1.jpg

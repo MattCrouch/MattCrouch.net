@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Kings of JavaScript
 date: 2017-12-14 12:00:00
 featuredImage: kings-of-javascript-cover.jpg

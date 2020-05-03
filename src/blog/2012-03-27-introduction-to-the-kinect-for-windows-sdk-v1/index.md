@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Introduction to the Kinect for Windows SDK (v1)
 date: 2012-03-27 16:53:48
 featuredImage: kinect-for-windows-1.jpg

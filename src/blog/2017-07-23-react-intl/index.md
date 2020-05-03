@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Use React to Handle Internationalisation
 date: 2017-07-23 12:00:00
 featuredImage: react-intl-tutorial.jpg
