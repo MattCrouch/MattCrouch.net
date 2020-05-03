@@ -15,7 +15,7 @@ I’m creating a Kinect experience called [Moto][moto] at the moment (you’ve p
 
 ![Guitar Overlay][guitar overlay]
 
-But how do you make it follow the player? That bit’s pretty simple. On every frame you just map the dimensions of the image to the appropriate point on the player using <code>MapSkeletonPointToColor()</code>. It’s all just Cartesian co-ordinates – X and Y. The real complicated thing is when you get the Z-axis involved. Not exactly used to that.
+But how do you make it follow the player? That bit’s pretty simple. On every frame you just map the dimensions of the image to the appropriate point on the player using `MapSkeletonPointToColor()`. It’s all just Cartesian co-ordinates – X and Y. The real complicated thing is when you get the Z-axis involved. Not exactly used to that.
 
 The method I used to get scaling to work is all but technical. Really. I stuck my hands in the air and took pictures of them.
 

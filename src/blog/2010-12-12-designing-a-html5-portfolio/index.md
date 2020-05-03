@@ -18,11 +18,11 @@ But first, what's wrong with the current portfolio design?
 
 ![Current Portfolio Problems][current portfolio problems]
 
-It's not <em>too bad</em> – I mean, there's worse out there – but it's not seamless enough for me. Every page has it's own unique page, so if I wanted to change the navigation for example, I would have to edit every individual page.
+It's not \_too bad\_ – I mean, there's worse out there – but it's not seamless enough for me. Every page has it's own unique page, so if I wanted to change the navigation for example, I would have to edit every individual page.
 
 One kind of big point is that the contact page is actually just a mailto: link. With the new HTML5 form features, we can sort that out I reckon.
 
-But really, it just <em>looks </em>old hat. Maybe because I've just seen it so many times now, but the way it's all boxed in with it's little folder structure… nah. Not nice. Let's make this HTML5-y and CSS3-y – and by that, I mean modern.
+But really, it just \_looks \_old hat. Maybe because I've just seen it so many times now, but the way it's all boxed in with it's little folder structure… nah. Not nice. Let's make this HTML5-y and CSS3-y – and by that, I mean modern.
 
 ## Little nuggets of genius
 

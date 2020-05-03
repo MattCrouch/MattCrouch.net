@@ -65,7 +65,7 @@ We get new information on the states of our skeletons every skeletonFrameReady e
 
 It’s all well and good on our first frame. We’re going from zero skeletons to either zero, one or two. Either way we are only going to be adding skeletons and not have anything to get rid of from our running Dictionary called `activeSkeletons`.
 
-As a quick little recap – on every frame ready event we are copying <em>all</em> the skeleton data, tracked or not, to do some crunching with. From there, we loop through that array and keep a note of all the tracked skeletons by copying them over to `activeSkeletons`. It’s there we do program-specific code running to make sure we’re only processing skeletons on screen. We copy all the skeleton data into this dictionary for processing later so we know it hasn’t changed since we recorded their presence in the frame etc.
+As a quick little recap – on every frame ready event we are copying \_all\_ the skeleton data, tracked or not, to do some crunching with. From there, we loop through that array and keep a note of all the tracked skeletons by copying them over to `activeSkeletons`. It’s there we do program-specific code running to make sure we’re only processing skeletons on screen. We copy all the skeleton data into this dictionary for processing later so we know it hasn’t changed since we recorded their presence in the frame etc.
 
 ```csharp
 [...]
@@ -96,7 +96,7 @@ using (SkeletonFrame skeletonFrame = e.OpenSkeletonFrame())
 [...]
 ```
 
-On our first frame, `activeSkeletons` will be empty and so it will not contain any tracked skeleton IDs. So for however many players are visible, `playerAdded()` is ran. `playerAdded() `creates blank definitions for a new skeleton and, more importantly, copies the skeleton data into the newly made `Player` class.
+On our first frame, `activeSkeletons` will be empty and so it will not contain any tracked skeleton IDs. So for however many players are visible, `playerAdded()` is ran. `playerAdded()`creates blank definitions for a new skeleton and, more importantly, copies the skeleton data into the newly made `Player` class.
 
 But surely, if we did that all the time `activeSkeletons` would get huge? True. So further down we do some number crunching to see whether we’ve lost a skeleton. `skeletonList` is, well, a list of all the skeleton IDs we have processed this frame. After we’ve done adding new skeletons, we iterate through this list and knock off matches between it and the&nbsp; `activeSkeletons.skeleton.trackingId`’s that we have. When we’ve reached the end of `skeletonList`, any players left over in `activeSkeletons` are obviously then no longer with us, so we can do some removal functions.
 

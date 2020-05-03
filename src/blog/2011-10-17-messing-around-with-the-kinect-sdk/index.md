@@ -26,7 +26,7 @@ The function of this button is simple – You click it and it takes a picture. I
 
 So here’s how it works.
 
-If you’ve been following the SDK (or even just know a thing or two about C# or hardware control) you sign up for the event when the video feed is being shown. In my code, and pretty much all other programs, this defaults to the <code>nui_VideoFrameReady</code> method. This method gets fired every time there’s a new video frame that needs to be rendered, which is handy.
+If you’ve been following the SDK (or even just know a thing or two about C# or hardware control) you sign up for the event when the video feed is being shown. In my code, and pretty much all other programs, this defaults to the `nui_VideoFrameReady` method. This method gets fired every time there’s a new video frame that needs to be rendered, which is handy.
 
 ```csharp
 void nui_VideoFrameReady(object sender, ImageFrameReadyEventArgs e)
@@ -42,11 +42,11 @@ void nui_VideoFrameReady(object sender, ImageFrameReadyEventArgs e)
 }
 ```
 
-Importantly, the _Coding4Fun_ library includes a handy function you can use here called <code>ToBitmapSource()</code> which, as you may guess, turns the incoming stream of bits and bytes into something visual, essentially. Or at least the code for which to display something as such.
+Importantly, the _Coding4Fun_ library includes a handy function you can use here called `ToBitmapSource()` which, as you may guess, turns the incoming stream of bits and bytes into something visual, essentially. Or at least the code for which to display something as such.
 
-This is the bit where it shows just how noob-y I am at this sort of thing. To get a reference to the image, I just took the reference of <code>e</code> from the function itself. I’m sure there’s a better way but hey it works.
+This is the bit where it shows just how noob-y I am at this sort of thing. To get a reference to the image, I just took the reference of `e` from the function itself. I’m sure there’s a better way but hey it works.
 
-<code>capturePicture()</code> is my own method. It essentially writes whatever variable it’s passed – here a bitmapSource of the Kinect’s RGB camera – to a file _new.jpg_. This is by no means my code, but it’s pretty standard code out there so I couldn’t attribute the owner. But hey, I’ll share it.
+`capturePicture()` is my own method. It essentially writes whatever variable it’s passed – here a bitmapSource of the Kinect’s RGB camera – to a file _new.jpg_. This is by no means my code, but it’s pretty standard code out there so I couldn’t attribute the owner. But hey, I’ll share it.
 
 ```csharp
 private void capturePicture(BitmapSource source)
@@ -72,13 +72,13 @@ private void capturePicture(BitmapSource source)
 }
 ```
 
-The comments speak for most of what it does, but the end part simply gives it a name, sets the quality level of the jpg, then saves it out. Finally, it sets <code>captureImageNow</code> to false, but I’ll come to that in a second.
+The comments speak for most of what it does, but the end part simply gives it a name, sets the quality level of the jpg, then saves it out. Finally, it sets `captureImageNow` to false, but I’ll come to that in a second.
 
 That block of code generates something not unlike this happy little chappy:
 
 ![Example capture][example capture]
 
-<code>captureImageNow</code> is a boolean defined elsewhere in the project. It’s set to true when the user clicks the button, so on the next cycle, it triggers the if statement within the <code>nui_videoFrameReady()</code> method, which saves the picture within <code>captureImage()</code>, which in itself then sets it back to false and everything’s fine again. I think.
+`captureImageNow` is a boolean defined elsewhere in the project. It’s set to true when the user clicks the button, so on the next cycle, it triggers the if statement within the`nui_videoFrameReady()` method, which saves the picture within `captureImage()`, which in itself then sets it back to false and everything’s fine again. I think.
 
 ## Hit Counter
 

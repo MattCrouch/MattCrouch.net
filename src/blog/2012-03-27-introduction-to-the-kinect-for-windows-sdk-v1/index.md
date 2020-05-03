@@ -47,7 +47,7 @@ Do the same for Coding4Fun if you got it, but use the Browse tab and find where 
 
 You should default to MainWindow.xaml. If not, double click it in the Solution Explorer (Ctrl + W, S)
 
-In the Properties window (Ctrl + W, P), make sure it says Window (and then possibly <code>&lt;no name&gt;</code> in grey letters next to it) and find the Width property and set it to 800. Do the same for height, but 350.
+In the Properties window (Ctrl + W, P), make sure it says Window (and then possibly `&lt;no name&gt;` in grey letters next to it) and find the Width property and set it to 800. Do the same for height, but 350.
 
 From the Toolbox on the left (Ctrl + W, X), under "Common WPF Controls", click and drag a couple of Images from there onto your Window.
 
@@ -63,7 +63,7 @@ Click anywhere in the grey area on the MainWindow.xaml view and, inside the Prop
 
 ![Visual Studio Loaded Event][visual studio loaded event]
 
-Your cursor should jump inside the method it just created, but if not click inside <code>Window_Loaded</code> and type inside it <code>setupKinect()</code>. It’s a function we’re about to make to… well… set the Kinect up.
+Your cursor should jump inside the method it just created, but if not click inside `Window_Loaded` and type inside it`setupKinect()`. It’s a function we’re about to make to… well… set the Kinect up.
 
 After doing that, outside the method, write out this lovely bit of code:
 
@@ -107,7 +107,7 @@ Make sure somewhere in your code you have defined what sensor is. It’s a Kinec
 KinectSensor sensor;
 ```
 
-What all this code does is looks for a Kinect, hooks it up and brings in the RGB and Depth data. All we’re doing is listening for when these things are ready and letting that act on it. That’s <code>sensor_AllFramesReady</code>, and we’re coding that now...
+What all this code does is looks for a Kinect, hooks it up and brings in the RGB and Depth data. All we’re doing is listening for when these things are ready and letting that act on it. That’s `sensor_AllFramesReady`, and we’re coding that now...
 
 ```csharp
 void sensor_AllFramesReady(object sender, AllFramesReadyEventArgs e)
@@ -136,9 +136,9 @@ void sensor_AllFramesReady(object sender, AllFramesReadyEventArgs e)
 }
 ```
 
-When the event fires, it’s sending information about what’s coming from the Kinect to it through <code>e</code>. First we’re using the specific data we need at that time, checking if there’s anything new and, if there is, pushing it to the image controls we created. This is using a Coding4Fun method <code>ToBitmapSource()</code> which, you guessed it, converts the 0s and 1s to a <code>BitmapSource</code> – the type of thing the image control likes – and saves you the hassle. Sweet.
+When the event fires, it’s sending information about what’s coming from the Kinect to it through `e`. First we’re using the specific data we need at that time, checking if there’s anything new and, if there is, pushing it to the image controls we created. This is using a Coding4Fun method`ToBitmapSource()` which, you guessed it, converts the 0s and 1s to a `BitmapSource` – the type of thing the image control likes – and saves you the hassle. Sweet.
 
-Finally, flip over to your .xaml file and double-click on the Unloaded event and put <code>stopKinect(sensor)</code> inside it. We’re defining this function as:
+Finally, flip over to your .xaml file and double-click on the Unloaded event and put `stopKinect(sensor)` inside it. We’re defining this function as:
 
 ```csharp
 void stopKinect(KinectSensor theSensor)
