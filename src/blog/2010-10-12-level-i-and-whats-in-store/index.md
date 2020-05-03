@@ -21,6 +21,6 @@ So expect some more posts on here about what's what. The first thing up is Unity
 
 But what else should there be? Well, aside from strictly course-related mutterings here, I will on occasion post something that I've been playing around with and explain how it came to be. It's not much more than flexing my ever so pathetic production muscles, but it's not a literal metaphor, so it's all good.
 
-I'll probably be knocking around with a bit of Flash and/or video stuff for the Proffesional Studies section we have in February, but you'll hear more about that when the time comes.
+I'll probably be knocking around with a bit of Flash and/or video stuff for the Professional Studies section we have in February, but you'll hear more about that when the time comes.
 
 Let's see what I come up with, shall we?

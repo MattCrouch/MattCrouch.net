@@ -60,7 +60,7 @@ All this data lives in JavaScript, so it's easy to copy out to some external mon
 
 Browser support is pretty good here. All major browsers have at least an implementation of the basics. There's no reason to look into at least what this might be highlighting already that you may not be aware of.
 
-## Internationalization
+## Internationalisation
 
 <p data-height="400" data-theme-id="0" data-slug-hash="MEzpwE" data-default-tab="js,result" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="Internationalization API" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/MEzpwE/">Internationalization API</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
 <script async src="https://production-assets.codepen.io/assets/embed/ei.js"></script>

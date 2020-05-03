@@ -1,19 +1,19 @@
 ---
-
 title: Create a modal system with React and Redux
 date: 2017-10-19 12:00:00
 featuredImage: react-redux-modal.jpg
 thumbnail: 2017-10-19-react-redux-modal/react-redux-modal-sm.jpg
 tags:
+  - JavaScript
+  - Tutorial
+  - React
+  - Redux
+  - Modal
+  - Reducer
+  - Dispatch
+---
 
-- JavaScript
-- Tutorial
-- React
-- Redux
-- Modal
-- Reducer
-- Dispatch
-  ---It's another React special in the latest edition of [Web Designer][web designer]! But this one's a little different. It's bringing Redux along for the ride.
+It's another React special in the latest edition of [Web Designer][web designer]! But this one's a little different. It's bringing Redux along for the ride.
 
 React is one of the most versatile and easy to understand frameworks I've worked with. I can't seem to get enough of it. It can do virtually anything you throw at it.
 

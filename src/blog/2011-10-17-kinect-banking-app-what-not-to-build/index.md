@@ -18,7 +18,7 @@ This really isn’t what you should use the Kinect for.
 <div><object width="448" height="252"><param name="movie" value="http://www.youtube.com/v/TEnFhyOIlVA?hl=en&amp;hd=1" /><embed src="http://www.youtube.com/v/TEnFhyOIlVA?hl=en&amp;hd=1" type="application/x-shockwave-flash" width="448" height="252"></embed></object></div>
 </div>
 
-Okay, there’s fun things out there for the Kinect (like [making yourself invisible][kinect camoflage]) but there’s not a lot of things out there dedicated to making mundane chores seem effortless. We’ve got your “Xbox Play” commands, but that’s about it.
+Okay, there’s fun things out there for the Kinect (like [making yourself invisible][kinect camouflage]) but there’s not a lot of things out there dedicated to making mundane chores seem effortless. We’ve got your “Xbox Play” commands, but that’s about it.
 
 But should something like banking ever become ‘effortless’? Well, watch that video and I hope it will become clear that it really isn’t.
 
@@ -32,4 +32,4 @@ There’s the bit with the dog selecting things on screen which just makes me sc
 
 All in all, even if it is just a proof of concept or a little bit of fun, it’s a good learning experience for me at least. What not to aim for. Although I might take that diving metaphor into my own work. Maybe.
 
-[kinect camoflage]: http://www.youtube.com/watch?v=4qhXQ_1CQjg
+[kinect camouflage]: http://www.youtube.com/watch?v=4qhXQ_1CQjg

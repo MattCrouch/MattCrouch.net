@@ -29,7 +29,7 @@ In general, one of my favourite learning resources is the [Google Chrome Develop
 
 On of the top shows they have is [Supercharged][supercharged] hosted by Paul Lewis and Surma. They set out to build a component of some sort and stream a live coding session to do it with the audience.
 
-At the summit they did Supercharged Live, which as the name suggests was the same concept, just in front of an actual audience. They make a nice flipable option button that's well worth the watch if you get the chance.
+At the summit they did Supercharged Live, which as the name suggests was the same concept, just in front of an actual audience. They make a nice flippable option button that's well worth the watch if you get the chance.
 
 ## The Mobile Web and Performance
 
