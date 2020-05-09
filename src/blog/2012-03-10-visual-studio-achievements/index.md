@@ -15,7 +15,7 @@ Nothing beats a bit of gamification, does it?
 
 So you can follow the trials and tribulations of creating Moto over on my profile at [Coding4Fun][coding4fun profile]. I can only apologise if I get all the bad practice ones first. I’m a massive n00b.
 
-<script src="http://video.ch9.ms/widgets/VSachievements.min.js?user=MattCrouch" id="ch9VSachievements" defer="defer"></script>
+<script src="https://video.ch9.ms/widgets/VSachievements.min.js?user=MattCrouch" id="ch9VSachievements" defer="defer"></script>
 
-[visual studio achievements]: http://channel9.msdn.com/achievements/visualstudio
-[coding4fun profile]: http://channel9.msdn.com/niners/MattCrouch/achievements/visualstudio
+[visual studio achievements]: https://channel9.msdn.com/achievements/visualstudio
+[coding4fun profile]: https://channel9.msdn.com/niners/MattCrouch/achievements/visualstudio
