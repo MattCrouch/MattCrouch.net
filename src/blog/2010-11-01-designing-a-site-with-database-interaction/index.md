@@ -34,7 +34,7 @@ In terms of overall design, it's nice and clean and smoothly operating. There's 
 
 ### Moblog
 
-![Moblog][moblog]
+![Moblog][moblog image]
 
 As the name suggests, [Moblog][moblog] is a mobile blogging platform. Designed to be mobile from the ground up, it's sole purpose is to take pictures (and audio, although it's a less popular format) and send them to this service and categorise them not only by an individuals' Moblog page but they can also post them to a group page. They can then build up a day to day diary of what they did and where.
 
@@ -72,7 +72,7 @@ I'll draw out some ideas and see what I come up with. See you later, alligator!
 [corner console]: corner-console.png
 [map location system]: map-location-system.png
 [mobile sharing]: mobile-sharing.png
-[moblog]: moblog.png
+[moblog image]: moblog.png
 [tumblr dashboard]: tumblr-dashboard.png
 [tumblr post]: tumblr-post.png
 [wordpress]: http://wordpress.com/
