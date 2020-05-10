@@ -1,4 +1,5 @@
 import React from "react";
+import PropTypes from "prop-types";
 
 const CodePen = ({ image, link, title }) => {
   return (
@@ -9,6 +10,12 @@ const CodePen = ({ image, link, title }) => {
       </a>
     </article>
   );
+};
+
+CodePen.propTypes = {
+  image: PropTypes.string.isRequired,
+  link: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
 };
 
 export default CodePen;
