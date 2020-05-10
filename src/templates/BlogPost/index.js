@@ -2,8 +2,7 @@ import React from "react";
 import { Helmet } from "react-helmet";
 import { graphql } from "gatsby";
 import Img from "gatsby-image";
-
-// import '../css/blog-post.css'; // make it pretty!
+import Layout from "../../components/Layout";
 
 export default function BlogPost({
   data, // this prop will be injected by the GraphQL query we'll write in a bit
@@ -15,17 +14,19 @@ export default function BlogPost({
     : undefined;
 
   return (
-    <div className="blog-post-container">
-      <Helmet title={`Your Blog Name - ${post.frontmatter.title}`} />
-      <div className="blog-post">
-        <h1>{post.frontmatter.title}</h1>
-        {featuredImgFluid && <Img fluid={featuredImgFluid} />}
-        <div
-          className="blog-post-content"
-          dangerouslySetInnerHTML={{ __html: post.html }}
-        />
+    <Layout>
+      <div className="blog-post-container">
+        <Helmet title={`Your Blog Name - ${post.frontmatter.title}`} />
+        <div className="blog-post">
+          <h1>{post.frontmatter.title}</h1>
+          {featuredImgFluid && <Img fluid={featuredImgFluid} />}
+          <div
+            className="blog-post-content"
+            dangerouslySetInnerHTML={{ __html: post.html }}
+          />
+        </div>
       </div>
-    </div>
+    </Layout>
   );
 }
 
