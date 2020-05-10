@@ -42,6 +42,13 @@ module.exports = {
         ],
       },
     },
+    {
+      resolve: `gatsby-source-rss-feed`,
+      options: {
+        url: `https://codepen.io/MattCrouchUK/public/feed`,
+        name: `CodePen`,
+      },
+    },
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
