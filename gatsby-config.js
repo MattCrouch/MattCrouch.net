@@ -1,22 +1,22 @@
 module.exports = {
   siteMetadata: {
-    title: `Gatsby Default Starter`,
-    description: `Kick off your next, great Gatsby project with this default starter. This barebones starter ships with the main Gatsby configuration files you might need.`,
-    author: `@gatsbyjs`,
+    title: "Matt Crouch - Front-end Developer",
+    description: "Front-end portfolio for Matt Crouch",
+    author: "@mattcrouchuk",
   },
   plugins: [
-    `gatsby-plugin-react-helmet`,
+    "gatsby-plugin-react-helmet",
     {
-      resolve: `gatsby-source-filesystem`,
+      resolve: "gatsby-source-filesystem",
       options: {
         path: `${__dirname}/src/blog`,
         name: "blog",
       },
     },
     {
-      resolve: `gatsby-source-filesystem`,
+      resolve: "gatsby-source-filesystem",
       options: {
-        name: `images`,
+        name: "images",
         path: `${__dirname}/src/images`,
       },
     },
@@ -24,15 +24,14 @@ module.exports = {
       resolve: "gatsby-transformer-remark",
       options: {
         plugins: [
+          // Put blog images in a lazy-loading container
           {
-            resolve: `gatsby-remark-images`,
+            resolve: "gatsby-remark-images",
             options: {
-              // It's important to specify the maxWidth (in pixels) of
-              // the content container as this plugin uses this as the
-              // base for generating different widths of each image.
-              maxWidth: 590,
+              maxWidth: 600,
             },
           },
+          // Make anything else not supported by `gatsby-remark-images` (typically .gif) linked as a static asset
           {
             resolve: "gatsby-remark-copy-linked-files",
             options: {
@@ -42,25 +41,26 @@ module.exports = {
         ],
       },
     },
+    "gatsby-transformer-sharp",
+    "gatsby-plugin-sharp",
+    // Pull CodePen data into GraphQL
     {
-      resolve: `gatsby-source-rss-feed`,
+      resolve: "gatsby-source-rss-feed",
       options: {
         url: `https://codepen.io/MattCrouchUK/public/feed`,
-        name: `CodePen`,
+        name: "CodePen",
       },
     },
-    `gatsby-transformer-sharp`,
-    `gatsby-plugin-sharp`,
     {
-      resolve: `gatsby-plugin-manifest`,
+      resolve: "gatsby-plugin-manifest",
       options: {
-        name: `gatsby-starter-default`,
-        short_name: `starter`,
-        start_url: `/`,
-        background_color: `#663399`,
-        theme_color: `#663399`,
-        display: `minimal-ui`,
-        icon: `src/images/gatsby-icon.png`, // This path is relative to the root of the site.
+        name: "Matt Crouch - Front-end Developer",
+        short_name: "MattCrouch.net",
+        start_url: "/",
+        background_color: "#663399",
+        theme_color: "#663399",
+        display: "browser",
+        icon: "src/images/gatsby-icon.png", // This path is relative to the root of the site. TODO: Source icon
       },
     },
     // this (optional) plugin enables Progressive Web App + Offline functionality

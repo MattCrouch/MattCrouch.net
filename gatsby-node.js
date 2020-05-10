@@ -1,16 +1,10 @@
-/**
- * Implement Gatsby's Node APIs in this file.
- *
- * See: https://www.gatsbyjs.org/docs/node-apis/
- */
-
-// You can delete this file if you're not using it
 const path = require("path");
-const { createFilePath } = require(`gatsby-source-filesystem`);
+const { createFilePath } = require("gatsby-source-filesystem");
 
 exports.createPages = async ({ actions, graphql }) => {
+  // Create a page for each blog post pulled from `/blog`
   const { createPage } = actions;
-  const blogPostTemplate = path.resolve(`src/templates/blog-post.js`);
+  const blogPostTemplate = path.resolve("src/templates/BlogPost/index.js");
 
   const result = await graphql(`
     {
@@ -28,8 +22,9 @@ exports.createPages = async ({ actions, graphql }) => {
       }
     }
   `);
+
   if (result.errors) {
-    reporter.panicOnBuild(`Error while running GraphQL query.`);
+    reporter.panicOnBuild("Error while creating blog pages");
     return;
   }
 
@@ -37,12 +32,12 @@ exports.createPages = async ({ actions, graphql }) => {
     createPage({
       path: node.fields.path,
       component: blogPostTemplate,
-      context: {}, // additional data can be passed via context
     });
   });
 };
 
 exports.onCreateNode = ({ actions, node, getNode }) => {
+  // Create paths for each blog post to match against
   if (node.internal.type === "MarkdownRemark") {
     // Generate a path based on filename and publish date
     const { createNodeField } = actions;
@@ -75,17 +70,15 @@ exports.onCreateNode = ({ actions, node, getNode }) => {
   }
 };
 
-// Make sure `/index` page component actually gets made at `/`
-// https://github.com/gatsbyjs/gatsby/issues/7363#issuecomment-427506197
 exports.onCreatePage = ({ page, actions }) => {
+  // Make sure `/index` page component actually gets made at `/`
+  // https://github.com/gatsbyjs/gatsby/issues/7363#issuecomment-427506197
   const { deletePage, createPage } = actions;
 
   return new Promise((resolve) => {
-    // if the page component is the index page component
     if (page.componentPath === `${__dirname}/src/pages/index/index.js`) {
       deletePage(page);
 
-      // create a new page but with '/' as path
       createPage({
         ...page,
         path: "/",

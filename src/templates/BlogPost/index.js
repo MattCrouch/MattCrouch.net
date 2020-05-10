@@ -5,7 +5,7 @@ import Img from "gatsby-image";
 
 // import '../css/blog-post.css'; // make it pretty!
 
-export default function Template({
+export default function BlogPost({
   data, // this prop will be injected by the GraphQL query we'll write in a bit
 }) {
   const { markdownRemark: post } = data; // data.markdownRemark holds your post data
