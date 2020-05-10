@@ -23,6 +23,7 @@ const CodePenFeed = () => {
     const id = link.split("/").pop();
 
     return {
+      id,
       image: `https://codepen.io/MattCrouchUK/pen/${id}/image/large.png`, // TODO: Get different sizes and display appropriately?
       link,
       title,
@@ -33,7 +34,7 @@ const CodePenFeed = () => {
     <div>
       <h2>CodePen</h2>
       {pens.map((pen) => (
-        <CodePen {...pen} />
+        <CodePen key={pen.id} {...pen} />
       ))}
     </div>
   );
