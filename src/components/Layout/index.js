@@ -1,31 +1,19 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { useStaticQuery, graphql } from "gatsby";
-import { createGlobalStyle } from "styled-components";
-import reset from "styled-reset";
-import Header from "../Header";
 
-const GlobalStyle = createGlobalStyle`
-  ${reset};
-`;
+import GlobalStyle from "../../components/GlobalStyle";
+import Navigation from "../../components/Navigation";
+import SEO from "../../components/SEO";
+import ThemeProvider from "../../components/ThemeProvider";
 
 const Layout = ({ children }) => {
-  const data = useStaticQuery(graphql`
-    query SiteTitleQuery {
-      site {
-        siteMetadata {
-          title
-        }
-      }
-    }
-  `);
-
   return (
-    <>
+    <ThemeProvider>
       <GlobalStyle />
-      <Header siteTitle={data.site.siteMetadata.title} />
+      <SEO />
+      <Navigation />
       <main>{children}</main>
-    </>
+    </ThemeProvider>
   );
 };
 

@@ -16,12 +16,10 @@ import Img from "gatsby-image";
 const Image = () => {
   const data = useStaticQuery(graphql`
     query {
-      placeholderfeaturedImage: file(
-        relativePath: { eq: "gatsby-astronaut.png" }
-      ) {
+      placeholderImage: file(relativePath: { eq: "header-headshot.png" }) {
         childImageSharp {
           fluid(maxWidth: 300) {
-            ...GatsbyImageSharpFluid
+            ...GatsbyImageSharpFluid_tracedSVG
           }
         }
       }
