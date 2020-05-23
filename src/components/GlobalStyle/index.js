@@ -1,8 +1,15 @@
 import { createGlobalStyle } from "styled-components";
 import { normalize } from "styled-normalize";
 
+import Gilroy from "./gilroy-extrabold.otf";
+
 export const GlobalStyle = createGlobalStyle`
   ${normalize};
+
+  @font-face {
+    font-family: "Gilroy Extrabold";
+    src: url(${Gilroy}) format("opentype");
+  } 
 
   html {
     font-size: 22px;
@@ -15,7 +22,6 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   h1, h2, h3 {
-    /* TODO: Import font */
     font-family: "Gilroy ExtraBold", sans-serif;
   }
 `;
