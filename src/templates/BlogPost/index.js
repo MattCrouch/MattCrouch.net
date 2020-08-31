@@ -16,9 +16,8 @@ export const Header = styled.header`
 `;
 
 export const Heading = styled.h1`
-  font-size: 6.5rem;
+  font-size: 6rem;
   line-height: 1.05;
-  font-weight: normal;
 
   @media screen and (max-width: 720px) {
     font-size: 1.75rem;
