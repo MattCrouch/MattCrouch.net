@@ -3,9 +3,9 @@ import { ThemeProvider as SCThemeProvider } from "styled-components";
 
 const theme = {
   colors: {
-    background: "#FDCA40",
-    foreground: "#F1EBBB",
-    shadow: "#5C2A9D",
+    background: "#FDFFFC",
+    foreground: "#161925",
+    highlight: "#F96E46",
   },
 };
 

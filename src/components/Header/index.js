@@ -3,23 +3,30 @@ import styled from "styled-components";
 
 const Container = styled.header`
   align-items: center;
-  background: ${(props) => props.theme.colors.background};
+  background: ${(props) => props.theme.colors.foreground};
   display: flex;
   height: 100vh;
+  padding: 12vw 6vw;
   justify-content: center;
 `;
 
 const Headline = styled.h1`
-  color: ${(props) => props.theme.colors.foreground};
-  font-size: 12vw;
+  color: ${(props) => props.theme.colors.background};
+  font-size: 8vw;
   line-height: 1;
   margin: 0;
+`;
+
+const Highlight = styled.span`
+  color: ${(props) => props.theme.colors.highlight};
 `;
 
 const Header = () => {
   return (
     <Container>
-      <Headline>Matt.</Headline>
+      <Headline>
+        Let's add a <Highlight>mission statement</Highlight> here.
+      </Headline>
     </Container>
   );
 };
