@@ -9,10 +9,12 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   html {
+    background: ${(props) => props.theme.colors.background};
     font-size: 18px;
   }
 
   body {
+    color: ${(props) => props.theme.colors.foreground};
     font-family: "Inter", sans-serif;
     line-height: 1.5;
   }
