@@ -9,6 +9,7 @@ const theme = {
     foreground: "#11131C",
     // highlight: "#F96E46",
     highlight: "#F96339",
+    highlightHover: "#c63006",
   },
 };
 
