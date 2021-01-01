@@ -2,49 +2,24 @@
   "name": "mattcrouch-net",
   "private": true,
   "description": "Front-end portfolio for Matt Crouch",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Matthew Crouch <matt@mattcrouch.net>",
-  "dependencies": {
-    "babel-plugin-styled-components": "^1.11.1",
-    "gatsby": "^2.25.3",
-    "gatsby-image": "^2.4.21",
-    "gatsby-plugin-manifest": "^2.5.2",
-    "gatsby-plugin-offline": "^3.3.3",
-    "gatsby-plugin-react-helmet": "^3.3.14",
-    "gatsby-plugin-sharp": "^2.7.1",
-    "gatsby-plugin-styled-components": "^3.3.14",
-    "gatsby-remark-copy-linked-files": "^2.3.19",
-    "gatsby-remark-images": "^3.4.2",
-    "gatsby-source-filesystem": "^2.4.2",
-    "gatsby-source-rss-feed": "^1.2.2",
-    "gatsby-transformer-remark": "^2.9.2",
-    "gatsby-transformer-sharp": "^2.5.21",
-    "prop-types": "^15.7.2",
-    "react": "^16.14.0",
-    "react-dom": "^16.14.0",
-    "react-helmet": "^6.1.0",
-    "styled-components": "^5.2.1",
-    "styled-normalize": "^8.0.7"
-  },
   "devDependencies": {
-    "prettier": "^2.1.2"
+    "@11ty/eleventy": "^0.11.1",
+    "prettier": "^2.2.1"
   },
   "keywords": [
+    "11ty",
     "developer",
     "front-end",
     "frontend",
-    "gatsby",
     "personal",
     "portfolio"
   ],
   "license": "MIT",
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean"
+    "build": "npx eleventy",
+    "start": "npx eleventy --serve"
   },
   "repository": {
     "type": "git",
