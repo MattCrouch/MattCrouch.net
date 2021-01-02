@@ -24,6 +24,8 @@ article main {
 
 article img {
   max-width: 100%;
+  display: block;
+  margin: 0 auto;
 }
 
 @media screen and (max-width: 600px) {
