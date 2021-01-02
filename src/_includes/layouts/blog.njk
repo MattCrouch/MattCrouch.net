@@ -7,10 +7,19 @@ title: Matt Crouch's Blog
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
+    <title>{{ title | safe }}</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/blog.css">
   </head>
   <body>
-    {{ content | safe }}
+      <article>
+        <header>
+          <h1>{{ title | safe }}</h1>
+        </header>
+        <main>
+          {{ content | safe }}
+        </main>
+      </article>
   </body>
 </html>
