@@ -4,12 +4,12 @@ date: 2010-11-17 16:48:11
 featuredImage: basic-database-layout.png
 tags:
   - 1000words
-  - crit
-  - design
-  - development
+  - Crit
+  - Design
+  - Development
   - MySQL
   - PHP
-  - pictures
+  - Pictures
 ---
 
 So I, more recently than Spaced, had another crit session but this time about my PHP work. This time 1000words was under the microscope.

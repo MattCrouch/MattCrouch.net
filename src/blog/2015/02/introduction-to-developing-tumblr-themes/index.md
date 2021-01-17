@@ -3,13 +3,13 @@ title: Introduction To Developing Tumblr Themes
 date: 2015-02-15 16:26:38
 featuredImage: tumblr-theme-gallery.png
 tags:
-  - css
-  - design
-  - html
-  - social media
-  - theme
-  - theming
-  - tumblr
+  - CSS
+  - Design
+  - HTML
+  - Social Media
+  - Theme
+  - Theming
+  - Tumblr
 ---
 
 Tumblr's great for both brands and individuals. Each blog represents them as a person through various forms of media. A great theme created for your specific use-case can turn Tumblr into the perfect platform to express your creativity.

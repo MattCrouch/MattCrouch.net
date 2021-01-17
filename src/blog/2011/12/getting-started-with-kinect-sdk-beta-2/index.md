@@ -2,12 +2,12 @@
 title: Getting Started with Kinect SDK Beta 2
 date: 2011-12-05 22:05:07
 tags:
-  - basics
+  - Basics
   - Beta
   - C#
   - Kinect
   - SDK
-  - video
+  - Video
   - Visual Studio
   - WPF
 ---

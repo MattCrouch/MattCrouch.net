@@ -6,8 +6,8 @@ tags:
   - JavaScript
   - Feature
   - Frameworks
-  - p5
-  - three.js
+  - P5
+  - Three.js
   - Techniques
   - API
   - Twitter

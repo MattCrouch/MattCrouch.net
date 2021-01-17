@@ -3,13 +3,13 @@ title: Using CSS Preprocessors To Develop Tumblr Themes With Dropbox
 date: 2015-02-15 17:06:51
 featuredImage: dropbox-public-url.png
 tags:
-  - compass
-  - design
-  - preprocessor
-  - sass
-  - theme
-  - theming
-  - tumblr
+  - Compass
+  - Design
+  - Preprocessor
+  - Sass
+  - Theme
+  - Theming
+  - Tumblr
 ---
 
 Building themes for Tumblr can get quite complicated. What's not so great is that there is no way to get Tumblr locally to easily develop the theme you need. Tumblr has no stylesheet support, so aside from adding plain CSS code in the same HTML file or uploading a processed CSS file each time, you're a bit stuffed.

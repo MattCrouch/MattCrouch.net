@@ -4,9 +4,9 @@ date: 2016-09-17 18:00:00
 featuredImage: autocomplete-component-with-polymer.jpg
 tags:
   - JavaScript
-  - tutorial
+  - Tutorial
   - Polymer
-  - autocomplete
+  - Autocomplete
 ---
 
 The latest edition of [Web Designer][web designer] carries a tutorial I made for creating an autocomplete component with Polymer. It's a lot easier than you might think!

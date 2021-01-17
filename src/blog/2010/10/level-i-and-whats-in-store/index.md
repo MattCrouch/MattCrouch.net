@@ -2,7 +2,7 @@
 title: Level I and What’s in store
 date: 2010-10-12 15:45:29
 tags:
-  - course
+  - Course
   - Flash
   - HTML5
   - IMP

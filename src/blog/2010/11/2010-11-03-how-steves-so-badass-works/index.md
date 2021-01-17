@@ -3,8 +3,8 @@ title: How 'Steve's So Badass…' works
 date: 2010-11-03 15:24:43
 featuredImage: php-coding.png
 tags:
-  - birthday
-  - fun
+  - Birthday
+  - Fun
   - PHP
 ---
 

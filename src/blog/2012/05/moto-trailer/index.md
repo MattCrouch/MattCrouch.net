@@ -3,10 +3,10 @@ title: Moto Trailer
 date: 2012-05-08 09:29:36
 tags:
   - Kinect
-  - moto
-  - trailer
-  - video
-  - youtube
+  - Moto
+  - Trailer
+  - Video
+  - YouTube
 ---
 
 It’s a course requirement that we make a trailer for our project. This is mine for [Moto][moto].

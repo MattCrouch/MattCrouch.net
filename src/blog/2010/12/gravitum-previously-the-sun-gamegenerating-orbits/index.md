@@ -4,9 +4,9 @@ date: 2010-12-05 01:21:08
 featuredImage: mc-orbital-mc-ring.png
 tags:
   - AS3
-  - development
+  - Development
   - Flash
-  - game
+  - Game
   - Gravitum
   - The Sun Game
 ---

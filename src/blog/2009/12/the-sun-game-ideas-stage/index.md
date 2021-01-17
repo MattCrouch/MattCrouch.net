@@ -4,10 +4,10 @@ date: 2009-12-11 00:07:06
 featuredImage: sun-game-ideas-1.jpg
 tags:
   - AS2
-  - development
-  - fun
-  - game
-  - ideas
+  - Development
+  - Fun
+  - Game
+  - Ideas
 ---
 
 Having just come out of making [The Ball Game][the ball game] – my first attempt at a full on web game (and not just a silly thing to amuse my friends with), I learned a lot of key skills in Flash design.

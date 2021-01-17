@@ -6,7 +6,7 @@ excerpt: 98% of homepages online have some kind of accessibility issue. By autom
 tags:
   - Tutorial
   - Net Magazine
-  - JS
+  - JavaScript
   - Testing
   - Pa11y
   - Accessibility

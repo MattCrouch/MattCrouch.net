@@ -7,7 +7,7 @@ tags:
   - IMP
   - Kinect
   - Project
-  - xbox
+  - Xbox
 ---
 
 I came to the conclusion a while back that Microsoft's newest toy the [Kinect][kinect] was the way I wanted to go for my major project in the third year. I thought I'd do something different and create something actually physical and playable by anyone rather than doing _yet another_ web page. I can do those any time.

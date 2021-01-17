@@ -4,7 +4,7 @@ date: 2017-01-05 12:00:00
 featuredImage: reusable-tab-module-front.jpg
 tags:
   - JavaScript
-  - tutorial
+  - Tutorial
   - Custom Elements
   - Web Components
   - HOT 100

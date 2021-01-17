@@ -4,9 +4,9 @@ date: 2010-12-05 01:57:29
 featuredImage: coin-map-and-enemy-map.png
 tags:
   - AS3
-  - development
+  - Development
   - Flash
-  - game
+  - Game
 ---
 
 Next on the "Oh, blimey, how does that work?" is the point scoring system currently going on within Gravitum. By the time you're reading this, it may have changed entirely, but this is how it's currently implemented. I dare say there's a more recent one than this if it has changed, so if there isn't, it hasn't. Excellent.

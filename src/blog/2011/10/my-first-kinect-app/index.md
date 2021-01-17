@@ -4,8 +4,8 @@ date: 2011-10-10 18:42:54
 featuredImage: my-first-app.png
 tags:
   - C#
-  - code
-  - experiment
+  - Code
+  - Experiment
   - Kinect
   - Visual Studio
 ---

@@ -7,8 +7,8 @@ tags:
   - Bournemouth
   - Bournemouth Uni
   - Kinect
-  - moto
-  - talk
+  - Moto
+  - Talk
 ---
 
 Tell me I was going to a tech meetup a couple of years ago and I would have ran a mile. Tell me I was going to a tech meetup a year ago, I would have assumed you were talking about Meetdraw and still would have ran a mile.

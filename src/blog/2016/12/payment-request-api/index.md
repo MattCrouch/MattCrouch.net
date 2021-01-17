@@ -4,7 +4,7 @@ date: 2016-12-17 12:00:00
 featuredImage: payment-request-api.jpg
 tags:
   - JavaScript
-  - tutorial
+  - Tutorial
   - API
   - Payment
   - ECommerce

@@ -3,10 +3,10 @@ title: The Pitch
 date: 2011-11-24 11:15:22
 tags:
   - Kinect
-  - moto
-  - pitch
-  - slides
-  - slideshare
+  - Moto
+  - Pitch
+  - Slides
+  - Slideshare
 ---
 
 The pitch has been pitched, and it’s just waiting for the results of that pitch to make their way to me.

@@ -4,9 +4,9 @@ date: 2012-04-19 00:34:18
 featuredImage: guitar-overlay.png
 tags:
   - Kinect
-  - moto
+  - Moto
   - SDK
-  - video
+  - Video
 ---
 
 Just another update to show where [Moto][moto] is at the moment if you can’t play it where you are.

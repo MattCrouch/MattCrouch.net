@@ -3,9 +3,9 @@ title: What's app-y about Legoland Windsor?
 date: 2011-05-10 10:00:00
 tags:
   - IMP
-  - lego
-  - legoland
-  - research
+  - Lego
+  - Legoland
+  - Research
 ---
 
 There's plenty of obvious places for a mobile app to be implemented – think The Gadget Show Live or the Tate Modern gallery – where there's more information that needs to be gathered on a personal level. But why would anyone need or even want to use a mobile app while they're pottering around Legoland Windsor?

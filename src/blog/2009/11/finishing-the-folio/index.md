@@ -3,9 +3,9 @@ title: Finishing the Folio
 date: 2009-11-06 15:09:39
 featuredImage: folio.png
 tags:
-  - design
-  - development
-  - portfolio
+  - Design
+  - Development
+  - Portfolio
 ---
 
 Another quick update on the folio situation. Keeping things short and sweet – well – it's almost finished. Happy days.

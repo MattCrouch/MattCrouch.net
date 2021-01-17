@@ -4,8 +4,8 @@ date: 2010-06-05 12:00:00
 featuredImage: panorama-image.jpg
 tags:
   - AS3
-  - interactive
-  - panorama
+  - Interactive
+  - Panorama
 ---
 
 Once we all had collected the idea of what our collaborative project would have as it’s video content, the interactive element was kind of pushed to the side-line. We were left to try and make the story that was told through the video seem interactive to the visitor.

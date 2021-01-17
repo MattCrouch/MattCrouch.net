@@ -3,11 +3,11 @@ title: Heart and Sole - How happy is the Internet?
 date: 2010-11-27 22:26:30
 tags:
   - API
-  - flickr
-  - foursquare
-  - heart and sole
-  - how happy is the internet?
-  - twitter
+  - Flickr
+  - Foursquare
+  - Heart and sole
+  - How happy is the internet?
+  - Twitter
 ---
 
 There's this event in Bournemouth called Meetdraw (I may have mentioned it before) where you get to meet a lot of lovely media and design people over a few beers. Well during the last one we had a rather lovely gentleman pitching the idea of [Heart and Sole][heart and sole] to us.

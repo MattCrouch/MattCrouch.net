@@ -4,9 +4,9 @@ date: 2011-10-17 20:55:19
 featuredImage: perspective.png
 tags:
   - C#
-  - development
-  - experiment
-  - game
+  - Development
+  - Experiment
+  - Game
   - Kinect
 ---
 

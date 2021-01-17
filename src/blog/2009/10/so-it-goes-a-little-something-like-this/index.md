@@ -2,9 +2,9 @@
 title: So it goes a little something like this…
 date: 2009-10-20 08:47:42
 tags:
-  - design
-  - development
-  - introduction
+  - Design
+  - Development
+  - Introduction
 ---
 
 So welcome, first of all! hey there. Welcome to my little development space on the Interwebs. It's not much so far but hey, I've only just started my course!

@@ -3,9 +3,9 @@ title: Visual Studio Achievements
 date: 2012-03-10 15:12:15
 tags:
   - C#
-  - coding4fun
-  - development
-  - moto
+  - Coding4Fun
+  - Development
+  - Moto
   - Visual Studio
 ---
 

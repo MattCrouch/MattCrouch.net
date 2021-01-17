@@ -5,7 +5,7 @@ featuredImage: build-a-blog-with-sapper-and-svelte-cover.jpg
 tags:
   - Tutorial
   - Web Designer
-  - JS
+  - JavaScript
   - Svelte
   - Sapper
 ---

@@ -3,9 +3,9 @@ title: Cutting out a photo in Photoshop CS4
 date: 2010-11-15 01:49:09
 featuredImage: color-range.png
 tags:
-  - editing
-  - fun
-  - photoshop
+  - Editing
+  - Fun
+  - Photoshop
 ---
 
 With an ever impending need to find a placement for the upcoming summer in interactive design, I needed to make myself stand out a little bit. I got thinking and ended up taking that a little too literally and made myself stand out.

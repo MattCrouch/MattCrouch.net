@@ -5,10 +5,10 @@ featuredImage: download-the-sdk.png
 tags:
   - Beta
   - C#
-  - code
-  - development
+  - Code
+  - Development
   - Kinect
-  - migration
+  - Migration
 ---
 
 I’m a bit of a newbie when it comes to C# programming in it’s entirety, not just with Kinect development. So when it was announced [Beta 2][kinect for windows] was available I pounced unknowingly into the undocumented depths of version migration. While the Kinect for Windows team have done a fine job with the update, it’s just not that well documented for average Joes like me.

@@ -3,10 +3,10 @@ title: Designing a Legoland App
 date: 2011-05-15 12:50:25
 featuredImage: shows.jpg
 tags:
-  - app
-  - design
-  - legoland
-  - mobile
+  - App
+  - Design
+  - Legoland
+  - Mobile
 ---
 
 And so it begins. Choosing an angle for the app. You've got to look at different elements of who you're designing it for, what they would require and how best to present that information. So I did just that in a brainstorm like all the cool kids do.

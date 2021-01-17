@@ -3,12 +3,12 @@ title: HTML5 video/audio - element
 date: 2012-12-29 12:45:45
 featuredImage: music-track-example.png
 tags:
-  - audio
-  - chrome
-  - development
+  - Audio
+  - Chrome
+  - Development
   - HTML5
-  - javascript
-  - video
+  - JavaScript
+  - Video
 ---
 
 It's Christmas, so I decided to look into something different. While most people were off playing their new computer games, I was have a (long delayed) play around with the new `audio` element in HTML5.

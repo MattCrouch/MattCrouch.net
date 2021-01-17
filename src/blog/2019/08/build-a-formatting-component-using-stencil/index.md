@@ -5,7 +5,7 @@ featuredImage: build-a-formatting-component-using-stencil-cover.jpg
 tags:
   - Tutorial
   - Web Designer
-  - JS
+  - JavaScript
   - Stencil
   - Component
 ---

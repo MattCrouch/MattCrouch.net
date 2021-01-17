@@ -4,9 +4,9 @@ date: 2011-11-14 00:16:56
 featuredImage: moto-photo-example.jpg
 tags:
   - C#
-  - coding4fun
-  - development
-  - image
+  - Coding4Fun
+  - Development
+  - Image
   - IMP
   - Kinect
   - WPF

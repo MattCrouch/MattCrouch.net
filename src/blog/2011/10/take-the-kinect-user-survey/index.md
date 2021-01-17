@@ -2,11 +2,11 @@
 title: Take the Kinect user survey!
 date: 2011-10-25 10:30:00
 tags:
-  - audience
-  - game
+  - Audience
+  - Game
   - Kinect
-  - research
-  - survey
+  - Research
+  - Survey
 ---
 
 I hate to be _that guy_ but I need to perform some audience research for my project. See what makes you guys tick.

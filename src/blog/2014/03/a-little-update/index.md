@@ -4,10 +4,10 @@ date: 2014-03-08 16:32:34
 featuredImage: cinolla-development-screenshot.png
 tags:
   - Beetleweb
-  - cinolla
-  - development
-  - membership
-  - web
+  - Cinolla
+  - Development
+  - Membership
+  - Web
 ---
 
 Well, hey there! It's been a while, hasn't it? I can only apologise. My nose has been to the grind since moving to London. Although that makes it sound like it's been all go here that's not quite the whole picture.

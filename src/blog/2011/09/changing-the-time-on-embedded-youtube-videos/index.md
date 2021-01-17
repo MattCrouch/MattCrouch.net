@@ -1,12 +1,12 @@
 ---
 title: Changing the time on embedded YouTube videos
 date: 2011-09-11 21:06:44
-featuredfeaturedImage: youtube-time-screenshot.png
+featuredImage: youtube-time-screenshot.png
 tags:
   - API
-  - javascript
-  - video
-  - youtube
+  - JavaScript
+  - Video
+  - YouTube
 ---
 
 It’s been a while since anything was posted here, for which I can only apologise. I’ve been busy partly enjoying this quote-unquote summer we’ve been having and also working on a project I can’t really disclose any details of right now.

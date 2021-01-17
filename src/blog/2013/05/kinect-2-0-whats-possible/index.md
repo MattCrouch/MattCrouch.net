@@ -5,7 +5,7 @@ featuredImage: kinect-2.jpg
 tags:
   - Kinect
   - SDK
-  - xbox
+  - Xbox
   - Xbox One
 ---
 

@@ -3,10 +3,10 @@ title: Flash animation project – Popferret main character
 date: 2010-02-23 13:45:21
 featuredImage: popferret-test.png
 tags:
-  - character
-  - development
-  - popferret
-  - animation
+  - Character
+  - Development
+  - Popferret
+  - Animation
 ---
 
 The next project is an animation in Flash lasting a couple of minutes. Now I’ve done plenty of work in Flash, but that’s specifically missing out animation of characters because – in all honesty – I can’t draw. So I needed to find an animation I could do without doing too much drawing by hand.

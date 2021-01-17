@@ -2,8 +2,8 @@
 title: New look!
 date: 2011-01-15 14:07:37
 tags:
-  - design
-  - twitter
+  - Design
+  - Twitter
   - Wordpress
 ---
 

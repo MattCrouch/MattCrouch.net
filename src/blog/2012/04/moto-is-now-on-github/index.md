@@ -4,7 +4,7 @@ date: 2012-04-04 18:58:44
 tags:
   - Github
   - Kinect
-  - moto
+  - Moto
 ---
 
 Here’s something I’m trying out – [Moto][moto] is now on [Github][moto github]. Crikey.

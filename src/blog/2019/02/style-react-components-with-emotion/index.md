@@ -6,7 +6,7 @@ excerpt: If we're not careful, styling React applications can get messy fast. In
 tags:
   - Tutorial
   - Net Magazine
-  - JS
+  - JavaScript
   - CSS
   - React
   - Emotion

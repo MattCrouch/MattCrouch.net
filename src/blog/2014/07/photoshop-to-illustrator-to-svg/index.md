@@ -3,11 +3,11 @@ title: Photoshop to Illustrator to SVG
 date: 2014-07-14 09:00:05
 featuredImage: editing-cave-image.png
 tags:
-  - cinolla
-  - graphics
-  - illustrator
-  - photoshop
-  - svg
+  - Cinolla
+  - Graphics
+  - Illustrator
+  - Photoshop
+  - SVG
 ---
 
 I'm not really a graphics guy. I pretty much stay away from the stuff unless I have to. But I decided to spruce up Cinolla's error pages with a bit more than it's current 'Something Went Wrong' message to something a bit more user-friendly.

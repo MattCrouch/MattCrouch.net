@@ -3,10 +3,10 @@ title: How to build a (pretty ropey) rocket ship in Unity 3D
 date: 2010-11-11 15:22:59
 featuredImage: rocket-diagram.png
 tags:
-  - particle
-  - rigidbody
-  - skinning
-  - spaceship
+  - Particle
+  - Rigidbody
+  - Skinning
+  - Spaceship
   - Unity
 ---
 

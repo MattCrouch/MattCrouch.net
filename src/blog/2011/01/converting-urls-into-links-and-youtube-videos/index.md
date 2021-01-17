@@ -3,9 +3,9 @@ title: Converting URLs into links and YouTube videos
 date: 2011-01-14 23:58:48
 featuredImage: 1000words-YouTube-embed.png
 tags:
-  - development
+  - Development
   - PHP
-  - video
+  - Video
 ---
 
 If you've played around with _1000words_ at all recently, you'll notice a neat little trick happens when you post a text message containing a YouTube URL:

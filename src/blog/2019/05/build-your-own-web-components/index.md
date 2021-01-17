@@ -7,7 +7,7 @@ tags:
   - Feature
   - API
   - CSS
-  - JS
+  - JavaScript
   - Web Designer
 ---
 

@@ -2,12 +2,12 @@
 title: Animating a SVG with CSS
 date: 2014-07-14 09:00:30
 tags:
-  - animation
-  - cinolla
-  - css
+  - Animation
+  - Cinolla
+  - CSS
   - CSS3
-  - illustrator
-  - photoshop
+  - Illustrator
+  - Photoshop
 ---
 
 In a [previous post][photoshop to illustrator to svg], I talked about how I was making a little character in SVG for Cinolla's 404 page. The page needed a bit more of a friendly face to it.

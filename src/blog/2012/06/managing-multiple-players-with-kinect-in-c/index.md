@@ -5,10 +5,10 @@ featuredImage: two-players.png
 tags:
   - C#
   - Kinect
-  - player
+  - Player
   - SDK
-  - skeleton
-  - tracking
+  - Skeleton
+  - Tracking
 ---
 
 I’m no C# expert – in fact, before making [Moto][moto] I had never touched it before – but I had the task of making a Kinect project which handled multiple players.

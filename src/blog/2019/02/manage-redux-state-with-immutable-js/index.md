@@ -6,11 +6,11 @@ tags:
   - Tutorial
   - Web Designer
   - Redux Series
-  - JS
+  - JavaScript
   - React
   - Redux
   - State
-  - immutable
+  - Immutable
 ---
 
 Redux is great for handling lots of moving parts within an application. Immutability is a big part of that - making sure that no object gets mutated, but a copy gets made with every change. Sometimes that can be easier said than done, but there are libraries out there that can help.

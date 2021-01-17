@@ -3,8 +3,8 @@ title: Making the Homepage
 date: 2009-11-15 18:23:58
 featuredImage: homepage.png
 tags:
-  - design
-  - development
+  - Design
+  - Development
 ---
 
 A while ago, I flirted with a few ideas for the homepage of my new personal site – The basic design and a few things it was to have on it, at least.

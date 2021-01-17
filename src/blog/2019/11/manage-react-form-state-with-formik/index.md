@@ -5,7 +5,7 @@ featuredImage: manage-react-form-state-with-formik-cover.jpg
 tags:
   - Tutorial
   - Net Magazine
-  - JS
+  - JavaScript
   - React
   - Form
   - Formik

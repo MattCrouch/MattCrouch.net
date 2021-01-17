@@ -3,13 +3,13 @@ title: On Organisation
 date: 2014-07-18 09:00:10
 featuredImage: post-its.jpg
 tags:
-  - clear
-  - notes
-  - organisation
-  - paper
+  - Clear
+  - Notes
+  - Organisation
+  - Paper
   - Post-It
-  - productivity
-  - web development
+  - Productivity
+  - Web Development
 ---
 
 I work from home. It's a pretty sweet deal, if you ignore all the infinite distractions you have about the house. As I write this now I've got a phone, an games console, two TVs and even a bed that I could quite easily absorb myself in if I didn't hold myself back. Heck, the Internet itself is enough of a distraction I'm sure for any web-based professional.

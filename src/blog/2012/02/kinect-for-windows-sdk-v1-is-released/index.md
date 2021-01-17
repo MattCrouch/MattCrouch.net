@@ -4,7 +4,7 @@ date: 2012-02-01 20:09:39
 featuredImage: kinect-for-windows-1.jpg
 tags:
   - Beta
-  - coding4fun
+  - Coding4Fun
   - Kinect
   - Microsoft
   - SDK

@@ -3,12 +3,12 @@ title: "Future Decoded 2015"
 date: 2015-11-11 19:11:00
 image: 2015-11-11-future-decoded/kinect-machine-learning.jpg
 tags:
-  - microsoft
-  - future decoded
-  - web
-  - js
-  - native
-  - conference
+  - Microsoft
+  - Future Decoded
+  - Web
+  - JavaScript
+  - Native
+  - Conference
   - Kevin Ashton
   - Scott Guthrie
   - Christian Heilmann

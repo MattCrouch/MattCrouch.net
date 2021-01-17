@@ -5,7 +5,7 @@ featuredImage: generate-dynamic-charts-with-victory-cover.jpg
 tags:
   - Tutorial
   - Net Magazine
-  - JS
+  - JavaScript
   - React
   - Victory
   - Chart

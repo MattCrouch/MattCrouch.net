@@ -2,10 +2,10 @@
 title: What makes Doritos Crash Course so playable?
 date: 2011-01-26 22:19:08
 tags:
-  - development
-  - fun
-  - game
-  - xbox
+  - Development
+  - Fun
+  - Game
+  - Xbox
 ---
 
 <div style="padding-bottom: 0px; padding-left: 0px; width: 448px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:a4e8ed17-b780-49ca-a81a-84e68ecceebe" class="wlWriterEditableSmartContent">

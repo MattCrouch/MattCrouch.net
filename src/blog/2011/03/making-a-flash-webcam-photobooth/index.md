@@ -4,7 +4,7 @@ date: 2011-03-16 12:00:00
 featuredImage: flash-booth-base.png
 tags:
   - AS3
-  - database
+  - Database
   - Flash
   - PHP
   - Spangles

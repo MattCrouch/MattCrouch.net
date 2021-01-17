@@ -4,8 +4,8 @@ date: 2016-06-30 22:30:00
 featuredImage: measuring-performance-with-javascript.jpg
 tags:
   - JavaScript
-  - performance
-  - article
+  - Performance
+  - Tutorial
 ---
 
 I've written a thing! It's all about JavaScript. You might have guessed that part.

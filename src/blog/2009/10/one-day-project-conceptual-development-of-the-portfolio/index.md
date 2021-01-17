@@ -3,9 +3,9 @@ title: One Day Project – Conceptual Development of the Portfolio
 date: 2009-10-20 11:50:36
 featuredImage: new-site-logo-design-1.jpg
 tags:
-  - development
-  - one day project
-  - portfolio
+  - Development
+  - One day project
+  - Portfolio
 ---
 
 At our university, we have these little challenges they'll set us called One Day Projects. It's not hard to grasp the fact that each challenge is – indeed – one day long. You're set some sort of brief and you'll need to use your quick thinking skills and design tips picked up through lectures and seminars to gear yourself through it.

@@ -3,8 +3,8 @@ title: Portfolio redesign – Typography
 date: 2010-02-18 22:55:39
 featuredImage: grid-lines.png
 tags:
-  - design
-  - typography
+  - Design
+  - Typography
 ---
 
 As time moves on, you’re most likely going to get bored with the designs of yesterday. It happens. Time moves fast, especially when you’re learning new design features every day. It’s time my portfolio got a little bit of a facelift. But what to do?

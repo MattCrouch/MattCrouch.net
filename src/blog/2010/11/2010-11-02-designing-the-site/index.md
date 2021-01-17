@@ -3,8 +3,8 @@ title: Designing the site
 date: 2010-11-02 15:01:49
 featuredImage: homepage.jpg
 tags:
-  - design
-  - development
+  - Design
+  - Development
   - 1000words
 ---
 

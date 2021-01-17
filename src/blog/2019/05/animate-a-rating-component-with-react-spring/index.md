@@ -5,7 +5,7 @@ featuredImage: animate-a-rating-component-with-react-spring-cover.jpg
 tags:
   - Tutorial
   - Web Designer
-  - JS
+  - JavaScript
   - React
   - Animation
 ---

@@ -3,10 +3,10 @@ title: Moving to London
 date: 2013-07-19 16:30:21
 featuredImage: adventure-may-kill-you.jpeg
 tags:
-  - job
+  - Job
   - London
-  - move
-  - work
+  - Move
+  - Work
 ---
 
 I'm about to go through a massive change in my day to day life. I'm moving to London. Crikey.

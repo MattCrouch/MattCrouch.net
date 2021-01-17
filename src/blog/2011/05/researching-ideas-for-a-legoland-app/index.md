@@ -3,13 +3,13 @@ title: Researching ideas for a Legoland app
 date: 2011-05-09 16:41:12
 featuredImage: thorpe-park-app.png
 tags:
-  - app
-  - disney
+  - App
+  - Disney
   - IMP
-  - lego
-  - legoland
-  - mobile
-  - research
+  - Lego
+  - Legoland
+  - Mobile
+  - Research
 ---
 
 A new term, a new brief. It's something a little different this time by way of a mobile app. The brief's pretty lenient in terms of what you can do for it and what platforms it's made for, so long as it's done for visitors to an event which doesn't already have it's own app.

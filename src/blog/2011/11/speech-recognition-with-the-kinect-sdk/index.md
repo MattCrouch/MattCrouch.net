@@ -4,12 +4,12 @@ date: 2011-11-21 18:41:40
 featuredImage: kinect-diagram.png
 tags:
   - C#
-  - development
+  - Development
   - Kinect
-  - recognition
+  - Recognition
   - SDK
   - Speech
-  - voice
+  - Voice
 ---
 
 Natural User Interfaces are great. They aren’t just an input method, but they adapt to who is using them or indeed how they are using them. We could go into the complexes of NUI here but I’m not going to. Instead I’m going to give you an alternative to the gesture-based user interface you’re used to with Kinect – speech recognition and voice navigation.

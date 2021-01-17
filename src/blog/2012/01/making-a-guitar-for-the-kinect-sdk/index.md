@@ -4,10 +4,10 @@ date: 2012-01-26 16:32:19
 featuredImage: guitar-mechanism-overview-1.png
 tags:
   - C#
-  - guitar
-  - instrument
+  - Guitar
+  - Instrument
   - Kinect
-  - moto
+  - Moto
   - SDK
   - WPF
 ---

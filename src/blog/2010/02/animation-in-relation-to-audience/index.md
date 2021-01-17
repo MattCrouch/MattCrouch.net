@@ -2,9 +2,9 @@
 title: Animation in relation to audience
 date: 2010-02-20 12:25:00
 tags:
-  - animation
-  - audience
-  - theory
+  - Animation
+  - Audience
+  - Theory
 ---
 
 We’ve got a new brief set… hooray…! This is a Flash-based project, however, so we’re batting at home on this one.

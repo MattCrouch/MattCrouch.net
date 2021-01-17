@@ -3,11 +3,11 @@ title: Hands-on with the BBC Micro:Bit
 date: 2016-07-24 09:00:00
 featuredImage: micro-bit-happy.jpg
 tags:
-  - bbc
-  - micro-bit
-  - coding
-  - hardware
-  - school
+  - BBC
+  - Micro-bit
+  - Coding
+  - Hardware
+  - School
 ---
 
 The BBC Micro:bit was finally released on sale to the general public last week and I snapped one up to see what it was all about.

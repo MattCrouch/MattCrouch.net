@@ -3,12 +3,12 @@ title: So I got a Fitbit Flex...
 date: 2013-07-01 22:11:06
 featuredImage: fitbit-flex.jpg
 tags:
-  - fitbit
-  - flex
-  - jawbone
-  - technology
-  - up
-  - wristband
+  - Fitbit
+  - Flex
+  - Jawbone
+  - Technology
+  - Up
+  - Wristband
 ---
 
 I'm easily swayed. I admit it. I was adamant there was no place in my life for Apple product any more. Then, a few months and a Macbook and Apple TV later, here I am.

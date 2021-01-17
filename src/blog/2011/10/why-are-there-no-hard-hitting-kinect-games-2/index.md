@@ -2,12 +2,12 @@
 title: Why are there no hard-hitting Kinect games?
 date: 2011-10-01 18:20:48
 tags:
-  - causal
-  - game
-  - hardcore
+  - Causal
+  - Game
+  - Hardcore
   - Kinect
-  - recognition
-  - voice
+  - Recognition
+  - Voice
 ---
 
 _Kinectimals_. _EA Sports Active 2_. _Dance Masters_. There’s a bunch of games available for Kinect at launch, but nothing that made a massive furore in the gaming market. There’s no stand out _Modern Warfare-_ or _Fable_-type game out there at the moment and there’s probably a good reason for that rather than just because it’s not had a chance to yet.

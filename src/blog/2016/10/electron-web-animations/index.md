@@ -4,7 +4,7 @@ date: 2016-10-30 12:00:00
 featuredImage: web-animations-api.jpg
 tags:
   - JavaScript
-  - tutorial
+  - Tutorial
   - Electron
   - Web animations
   - API

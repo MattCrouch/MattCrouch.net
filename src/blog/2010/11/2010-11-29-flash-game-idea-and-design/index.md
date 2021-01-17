@@ -4,9 +4,9 @@ date: 2010-11-29 22:04:54
 featuredImage: the-sun-game.jpg
 tags:
   - AS3
-  - design
+  - Design
   - Flash
-  - game
+  - Game
 ---
 
 Yes, you guessed it, it's work time again. This time the BA IMP gods that be have set us a lovely Flash task to fulfil. The brief? "Just make something in Flash". Oh, okay.

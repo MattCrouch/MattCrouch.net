@@ -3,14 +3,14 @@ title: Hacker Olympics 2014
 date: 2014-05-26 11:40:50
 featuredImage: hacker-olympics-cup-stack.jpg
 tags:
-  - code
-  - cups
-  - event
-  - hacker
+  - Code
+  - Cups
+  - Event
+  - Hacker
   - London
-  - olympics
-  - qwop
-  - shoreditch
+  - Olympics
+  - QWOP
+  - Shoreditch
 ---
 
 I must admit, 'hacker' events aren't really something I frequent. They're a nice idea in theory and I'm sure they're the best thing since the [light sabre bread knife][hitchhiker's guide - kitchen scene] for some nerds, but they're not my scene. My weekends are the time I get out and about, so I'd rather not do what I do every week day for my weekend too.

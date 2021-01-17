@@ -4,11 +4,11 @@ date: 2012-01-11 19:48:35
 featuredImage: kinect-adventures-feedback.jpg
 tags:
   - Dance Central
-  - development
+  - Development
   - Kinect
-  - testing
+  - Testing
   - UI
-  - usability
+  - Usability
 ---
 
 Kinect’s just over a year old, now. Despite earlier this week Microsoft telling us they sold [18 million units in it's first year][kinect - 18 million units], scenes like this are all too familiar...

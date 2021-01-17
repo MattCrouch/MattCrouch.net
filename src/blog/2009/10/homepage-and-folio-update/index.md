@@ -3,9 +3,9 @@ title: Homepage and folio update
 date: 2009-10-26 23:59:47
 featuredImage: folio.jpg
 tags:
-  - design
-  - development
-  - portfolio
+  - Design
+  - Development
+  - Portfolio
 ---
 
 The [One Day Project][one day project] was the springboard into the crash-pit of ideas. While it's a brilliant idea to get you thinking, it's not exactly a time where you come up with your best ideas.

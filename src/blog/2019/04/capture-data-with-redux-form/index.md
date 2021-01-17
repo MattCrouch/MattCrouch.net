@@ -6,7 +6,7 @@ tags:
   - Tutorial
   - Web Designer
   - Redux Series
-  - JS
+  - JavaScript
   - React
   - Redux
   - Form

@@ -3,7 +3,7 @@ title: Designing a site with database interaction
 date: 2010-11-01 17:16:42
 featuredImage: tumblr-dashboard.png
 tags:
-  - design
+  - Design
   - MySQL
   - PHP
 ---

@@ -2,12 +2,12 @@
 title: Kinect Banking App – What not to build
 date: 2011-10-17 23:28:18
 tags:
-  - bank
-  - gesture
+  - Bank
+  - Gesture
   - Kinect
   - NUI
   - UI
-  - video
+  - Video
 ---
 
 It takes a lot of courage for a newbie to the field of NUI such as myself to make as bold a statement as I’m about to, but I will.

@@ -3,9 +3,9 @@ title: Updates to Moto and other such things
 date: 2012-11-06 21:32:41
 featuredImage: moto-korea-class.jpeg
 tags:
-  - moto
-  - kinect
-  - update
+  - Moto
+  - Kinect
+  - Update
 ---
 
 It's been a while since this blog got updated. Mostly you have the end of my uni project to blame for that one. But I thought it best to update this blog to tell you where I'm at with Moto and development as a whole. Don't worry, I'll try and not make it dull.

@@ -4,10 +4,10 @@ date: 2016-07-24 15:30:00
 featuredImage: javascript-core-coding-techniques-about.jpg
 tags:
   - JavaScript
-  - article
-  - es6
-  - es2015
-  - babel
+  - Feature
+  - ES6
+  - ES2015
+  - Babel
 ---
 
 I've written another thing for [Web Designer][web designer]! This time it's all about getting to use ES2015 today thanks to the use of some nifty transpilers.

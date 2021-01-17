@@ -5,7 +5,7 @@ featuredImage: dev-screenshot.png
 tags:
   - AS2
   - Flash
-  - video
+  - Video
 ---
 
 As part of my course, we have to create a video channel website full of interesting and fun things to do on that site relating to a series of fictional and non-fictional video content. Our group’s project centres around creating a parody of already comical TV series [Gavin and Stacey][gavin and stacey].

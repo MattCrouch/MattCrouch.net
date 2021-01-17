@@ -6,7 +6,7 @@ tags:
   - Excel
   - Function
   - Kinect
-  - scaling
+  - Scaling
   - SDK
   - WPF
 ---

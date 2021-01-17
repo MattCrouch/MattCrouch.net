@@ -3,8 +3,8 @@ title: Popferret Storyboard
 date: 2010-02-27 22:39:16
 featuredImage: decisions.jpg
 tags:
-  - development
-  - storyboard
+  - Development
+  - Storyboard
 ---
 
 Obviously, if you’re going to tell a story, it’s a good idea to know what that story is before you go and tell it. So that’s why I’ve drawn up a storyboard. It helps to know exactly what you’re planning to do beforehand, rather than make it up as you go along. You don’t get as stuck then.

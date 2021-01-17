@@ -6,7 +6,7 @@ tags:
   - JavaScript
   - Feature
   - Performance
-  - jQuery
+  - JQuery
   - Interview
   - Functional Programming
 ---

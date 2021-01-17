@@ -4,8 +4,8 @@ date: 2011-06-16 22:56:57
 featuredImage: body-point-example.png
 tags:
   - C#
-  - code
-  - experiment
+  - Code
+  - Experiment
   - Kinect
   - SDK
 ---

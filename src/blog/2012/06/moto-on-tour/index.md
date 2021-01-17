@@ -4,8 +4,8 @@ date: 2012-06-04 15:57:03
 featuredImage: moto-setup.jpg
 tags:
   - Bournemouth Uni
-  - exhibition
-  - graduate
+  - Exhibition
+  - Graduate
   - IMP
   - Kinect
   - London

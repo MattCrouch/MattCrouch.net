@@ -4,9 +4,9 @@ date: 2016-09-01 18:00:00
 featuredImage: javascript-gamepad-api.jpg
 tags:
   - JavaScript
-  - tutorial
-  - gamepad
-  - api
+  - Tutorial
+  - Gamepad
+  - API
 ---
 
 In my latest tutorial for [Web Designer][web designer], I take you through all the ups and downs, left and rights, Bs, As and starts of the Gamepad API. It's all ready - plugin-free - in desktop and mobile browsers today.
