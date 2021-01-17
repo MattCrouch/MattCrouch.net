@@ -1,0 +1,23 @@
+---
+eleventyComputed:
+  title: Posts tagged “{{ tag }}”
+pagination:
+  alias: tag
+  data: collections
+  size: 1
+permalink: /blog/tags/{{ tag | slug }}/
+---
+
+<main class="grid tag">
+  <div>
+    <h1>{{ title | safe }}</h1>
+
+    {# TODO: Create nice looking post summary component #}
+    <ol>
+      {% set taglist = collections[ tag ] %}
+      {% for post in taglist | reverse %}
+        <li><a href="{{ post.url | url }}">{{ post.data.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </div>
+</main>

@@ -1,0 +1,23 @@
+---
+layout: layouts/blog-core
+---
+
+<article class="grid">
+  <header>
+    <h1>{{ title | safe }}</h1>
+
+    <div class="meta">
+      <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
+      {% if tags %}
+        <ul class="tags">
+          {% for tag in tags %}
+            <li><a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </header>
+  <main>
+    {{ content | safe }}
+  </main>
+</article>

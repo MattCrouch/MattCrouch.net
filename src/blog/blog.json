@@ -1,1 +1,1 @@
-{ "layout": "layouts/blog.njk" }
+{ "layout": "layouts/blog-post.njk" }
