@@ -1,5 +1,14 @@
+:root {
+  --background-color: #fdfffc;
+  --section-background-color: #11131c;
+  --section-highlight-color: #f96339;
+  --text-color: #000000;
+  --text-secondary-color: rgba(0, 0, 0, 0.7);
+}
+
 html {
   box-sizing: border-box;
+  font-size: 18px;
 }
 
 *,
@@ -10,7 +19,6 @@ html {
 
 body {
   font-family: Inter, sans-serif;
-  font-size: 18px;
   line-height: 1.5;
 }
 

@@ -13,13 +13,23 @@ title: Matt Crouch's Blog
     <link rel="stylesheet" href="/styles/blog.css">
   </head>
   <body>
-      <article>
-        <header>
-          <h1>{{ title | safe }}</h1>
-        </header>
-        <main>
-          {{ content | safe }}
-        </main>
-      </article>
+    <article>
+      <header>
+        <h1>{{ title | safe }}</h1>
+        <div class="meta">
+        <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
+          {% if tags %}
+            <ul class="tags">
+              {% for tag in tags %}
+                <li>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      </header>
+      <main>
+        {{ content | safe }}
+      </main>
+    </article>
   </body>
 </html>
