@@ -9,12 +9,12 @@ article {
 }
 
 article header {
-  grid-column: 2 / span 10;
-  line-height: 1.15;
+  grid-column: 3 / span 8;
+  line-height: 1.1;
 }
 
 article header h1 {
-  font-size: 6rem;
+  font-size: 4rem;
 }
 
 article main {
