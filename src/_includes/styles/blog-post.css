@@ -34,6 +34,7 @@ header ul.tags li a {
   border: 1px solid var(--text-secondary-color);
   border-radius: 2px;
   color: var(--text-secondary-color);
+  display: inline-block;
   font-size: 0.75rem;
   padding: 0.25rem 0.5rem;
   text-decoration: none;
@@ -49,7 +50,7 @@ header ul.tags li a:focus {
 }
 
 header ul.tags li:not(:last-child) {
-  margin-right: 0.5rem;
+  margin: 0 0.5rem 0.5rem 0;
 }
 
 main {
