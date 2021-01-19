@@ -53,6 +53,11 @@ header ul.tags li:not(:last-child) {
   margin: 0 0.5rem 0.5rem 0;
 }
 
+.featured-image {
+  grid-column: 1 / span 12;
+  max-height: 100vh;
+}
+
 main {
   grid-column: 3 / span 8;
   line-height: 1.8;
@@ -66,7 +71,7 @@ img {
 
 @media screen and (max-width: 600px) {
   header {
-    grid-column: 1 / span 12;
+    grid-column: 2 / span 10;
   }
 
   header h1 {
@@ -74,6 +79,6 @@ img {
   }
 
   main {
-    grid-column: 1 / span 12;
+    grid-column: 2 / span 10;
   }
 }
