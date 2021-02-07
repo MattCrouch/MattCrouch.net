@@ -2,8 +2,8 @@
   --background-color: rgb(253, 255, 252);
   --section-background-color: rgb(17, 19, 28);
   --section-highlight-color: rgb(249, 99, 57);
-  --text-color: rgb(0, 0, 0);
-  --text-secondary-color: rgba(0, 0, 0, 0.7);
+  --text-color: rgb(17, 19, 28);
+  --text-secondary-color: rgba(17, 19, 28, 0.7);
 }
 
 html {
