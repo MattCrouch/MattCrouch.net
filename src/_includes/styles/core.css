@@ -1,8 +1,8 @@
 :root {
-  --background-color: #fdfffc;
-  --section-background-color: #11131c;
-  --section-highlight-color: #f96339;
-  --text-color: #000000;
+  --background-color: rgb(253, 255, 252);
+  --section-background-color: rgb(17, 19, 28);
+  --section-highlight-color: rgb(249, 99, 57);
+  --text-color: rgb(0, 0, 0);
   --text-secondary-color: rgba(0, 0, 0, 0.7);
 }
 
@@ -18,6 +18,8 @@ html {
 }
 
 body {
+  background-color: var(--background-color);
+  color: var(--text-color);
   font-family: Inter, sans-serif;
   line-height: 1.5;
 }
@@ -26,4 +28,18 @@ h1,
 h2,
 h3 {
   font-weight: 600;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --background-color: rgb(17, 19, 28);
+    --section-background-color: rgb(17, 19, 28);
+    --section-highlight-color: rgb(134, 44, 19);
+    --text-color: rgb(253, 255, 252);
+    --text-secondary-color: rgba(253, 255, 252, 0.7);
+  }
+
+  body {
+    font-weight: 200;
+  }
 }
