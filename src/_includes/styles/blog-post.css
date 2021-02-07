@@ -77,7 +77,6 @@ iframe {
 }
 
 pre {
-  background-color: var(--section-background-color);
   border: 0.125rem solid var(--text-color);
   border-radius: 2px;
   overflow-y: auto;
