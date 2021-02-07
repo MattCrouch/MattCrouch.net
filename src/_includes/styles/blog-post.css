@@ -36,6 +36,7 @@ header ul.tags li a {
   color: var(--text-secondary-color);
   display: inline-block;
   font-size: 0.75rem;
+  font-weight: 400;
   padding: 0.25rem 0.5rem;
   text-decoration: none;
   transition: background-color 0.3s cubic-bezier(0, 0.55, 0.45, 1);
@@ -80,5 +81,11 @@ img {
 
   main {
     grid-column: 2 / span 10;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  header ul.tags li a {
+    font-weight: 200;
   }
 }

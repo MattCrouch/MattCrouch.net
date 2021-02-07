@@ -1,5 +1,6 @@
 :root {
   --background-color: rgb(253, 255, 252);
+  --link-color: rgb(204, 58, 18);
   --section-background-color: rgb(17, 19, 28);
   --section-highlight-color: rgb(249, 99, 57);
   --text-color: rgb(17, 19, 28);
@@ -30,9 +31,17 @@ h3 {
   font-weight: 600;
 }
 
+a {
+  color: var(--link-color);
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 1px;
+}
+
 @media screen and (prefers-color-scheme: dark) {
   :root {
     --background-color: rgb(17, 19, 28);
+    --link-color: rgb(249, 99, 57);
     --section-background-color: rgb(17, 19, 28);
     --section-highlight-color: rgb(134, 44, 19);
     --text-color: rgb(253, 255, 252);
@@ -41,5 +50,9 @@ h3 {
 
   body {
     font-weight: 200;
+  }
+
+  a {
+    font-weight: 400;
   }
 }
