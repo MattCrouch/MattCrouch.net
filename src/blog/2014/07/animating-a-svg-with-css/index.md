@@ -111,4 +111,4 @@ It's just a case of trial and error with your animations as per usual, but at le
 [svg styling properties]: http://www.w3.org/TR/SVG/styling.html
 [using css animations]: https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Using_CSS_animations
 [photoshop to illustrator to svg]: /blog/2014/07/photoshop-to-illustrator-to-svg
-[flash category]: /blog/category/flash
+[flash category]: /blog/tags/flash

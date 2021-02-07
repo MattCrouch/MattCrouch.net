@@ -53,5 +53,5 @@ All in all, great fun as always. Even if it meant an early start on a Saturday m
 [faith - owl chatbot]: faith-owls.jpg
 [martin reid - education]: martin-reid-education.jpg
 [sean tracey - ft ocr]: sean-tracey-ft.jpg
-[barcamp bournemouth 5]: /blog/2013/on-barcamp-bournemouth-5
+[barcamp bournemouth 5]: /blog/2013/03/on-barcamp-bournemouth-5
 [photo from my talk by @jemgillam]: https://twitter.com/jemgillam/status/797495979754852352
