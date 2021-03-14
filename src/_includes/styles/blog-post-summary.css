@@ -1,0 +1,21 @@
+.blog-post-summary {
+  background: center / cover no-repeat;
+  border-radius: 0.25rem; /* TODO: Houdini up some squircle */
+  padding: 1rem;
+}
+
+.blog-post-summary h2 {
+  background-color: var(--background-color);
+  border-radius: 0.125rem;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--text-color);
+  display: inline;
+  line-height: 2;
+  padding: 0.25rem 0.5rem;
+  word-break: break-word;
+}
+
+.blog-post-summary a {
+  text-decoration: none;
+}

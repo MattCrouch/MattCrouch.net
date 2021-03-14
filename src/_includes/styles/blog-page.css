@@ -1,3 +1,19 @@
 .tag div {
-  grid-column: 3 / span 8;
+  grid-column: 2 / span 10;
+}
+
+.tag ol {
+  display: grid;
+  gap: 2rem;
+  grid-auto-rows: minmax(16.6rem, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (max-width: 600px) {
+  .tag ol {
+    grid-template-columns: 100%;
+  }
 }

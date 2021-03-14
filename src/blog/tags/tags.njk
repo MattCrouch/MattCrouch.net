@@ -4,19 +4,19 @@ eleventyComputed:
 pagination:
   alias: tag
   data: collections
+  filter:
+    - all
   size: 1
 permalink: /blog/tags/{{ tag | slug }}/
 ---
 
 <main class="grid tag">
   <div>
-    <h1>{{ title | safe }}</h1>
-
-    {# TODO: Create nice looking post summary component #}
+    {# TODO: blog/tags/all/ includes... itself? #}
     <ol>
       {% set taglist = collections[ tag ] %}
       {% for post in taglist | reverse %}
-        <li><a href="{{ post.url | url }}">{{ post.data.title }}</a></li>
+        {% include "components/blog-post-summary.njk" %}
       {% endfor %}
     </ol>
   </div>
