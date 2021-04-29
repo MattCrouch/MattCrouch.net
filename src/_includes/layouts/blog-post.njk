@@ -3,23 +3,26 @@ layout: layouts/blog-core
 ---
 
 <article class="grid">
-  <header>
-    <h1>{{ title | safe }}</h1>
+  <header class="grid">
+    <div class="title">
+      <h1>{{ title | safe }}</h1>
 
-    <div class="meta">
-      <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
-      {% if tags %}
-        <ul class="tags">
-          {% for tag in tags %}
-            <li><a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a></li>
-          {% endfor %}
-        </ul>
-      {% endif %}
+      <div class="meta">
+        <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
+        {% if tags %}
+          <ul class="tags">
+            {% for tag in tags %}
+              <li><a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
     </div>
+
+    <img class="featured-image" src="{{ featuredImage }}" alt="" />
   </header>
 
-  <img class="featured-image" src="{{ featuredImage }}" alt="" />
-  
+
   <main>
     {{ content | safe }}
   </main>
