@@ -1,10 +1,8 @@
 :root {
   --background-color: rgb(253, 255, 252);
-  --link-color: rgb(204, 58, 18);
-  --section-background-color: rgb(17, 19, 28);
-  --section-highlight-color: rgb(249, 99, 57);
-  --text-color: rgb(17, 19, 28);
-  --text-secondary-color: rgba(17, 19, 28, 0.7);
+  --background-secondary-color: rgba(253, 255, 252, 0.8);
+  --text-color: rgb(34, 40, 49);
+  --text-secondary-color: rgba(34, 40, 49, 0.7);
 }
 
 html {
@@ -21,38 +19,46 @@ html {
 body {
   background-color: var(--background-color);
   color: var(--text-color);
-  font-family: Inter, sans-serif;
+  font-family: "Merriweather Sans", sans-serif;
+  font-weight: 300;
   line-height: 1.5;
 }
 
 h1,
 h2,
+h3,
+h4 {
+  font-family: "Merriweather", serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 3.052rem;
+}
+
+h2 {
+  font-size: 2.441rem;
+}
+
 h3 {
-  font-weight: 600;
+  font-size: 1.953rem;
+}
+
+h4 {
+  font-size: 1.563rem;
 }
 
 a {
-  color: var(--link-color);
-  font-weight: 600;
-  text-decoration-thickness: 2px;
+  color: inherit;
   text-underline-offset: 1px;
 }
 
 @media screen and (prefers-color-scheme: dark) {
   :root {
-    --background-color: rgb(17, 19, 28);
-    --link-color: rgb(249, 99, 57);
-    --section-background-color: rgb(17, 19, 28);
-    --section-highlight-color: rgb(134, 44, 19);
+    --background-color: rgb(34, 40, 49);
+    --background-secondary-color: rgba(34, 40, 49, 0.7);
     --text-color: rgb(253, 255, 252);
-    --text-secondary-color: rgba(253, 255, 252, 0.7);
-  }
-
-  body {
-    font-weight: 200;
-  }
-
-  a {
-    font-weight: 400;
+    --text-secondary-color: rgba(253, 255, 252, 0.8);
   }
 }

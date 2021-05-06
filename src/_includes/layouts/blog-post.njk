@@ -6,20 +6,11 @@ layout: layouts/blog-core
   <header class="grid">
     <div class="title">
       <h1>{{ title | safe }}</h1>
-
-      <div class="meta">
-        <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
-        {% if tags %}
-          <ul class="tags">
-            {% for tag in tags %}
-              <li><a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a></li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-      </div>
     </div>
-
-    <img class="featured-image" src="{{ featuredImage }}" alt="" />
+    <div class="divider"></div>
+    <div class="summary">
+      {{ excerpt | safe}}
+    </div>
   </header>
 
 

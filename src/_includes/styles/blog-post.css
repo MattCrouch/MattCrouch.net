@@ -1,72 +1,35 @@
-header.grid {
-  align-items: center;
+header {
+  background: var(--text-color);
+  color: var(--background-color);
   column-gap: 0;
   grid-column: 1 / span 12;
-  line-height: 1.1;
-  min-height: 26rem;
-}
-
-header > .title {
-  grid-column: 1 / span 6;
-  padding: 3rem 2rem; /* TODO: Line up with grid gutters? */
-}
-
-header > .featured-image {
-  grid-column: 7 / span 6;
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
+  padding: 6rem 0;
 }
 
 header h1 {
-  font-size: 2rem;
+  font-size: 3.05rem;
+  margin: 0;
 }
 
-header .meta {
-  font-size: 1rem;
-  color: var(--text-secondary-color);
+header > .title {
+  grid-column: 2 / span 8;
 }
 
-header .meta > *:not(:last-child) {
-  margin-bottom: 0.5rem;
+header > .divider {
+  border-top: 1px solid var(--background-color);
+  grid-column: 2 / span 6;
+  margin: 2rem 0;
 }
 
-header ul.tags {
-  list-style: none;
-  padding: 0;
-}
-
-header ul.tags li {
-  display: inline-block;
-}
-
-header ul.tags li a {
-  border: 1px solid var(--text-secondary-color);
-  border-radius: 2px;
-  color: var(--text-secondary-color);
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 400;
-  padding: 0.25rem 0.5rem;
-  text-decoration: none;
-  transition: background-color 0.3s cubic-bezier(0, 0.55, 0.45, 1);
-}
-
-header ul.tags li a:hover {
-  background-color: var(--section-highlight-color);
-}
-
-header ul.tags li a:focus {
-  outline-color: var(--section-highlight-color);
-}
-
-header ul.tags li:not(:last-child) {
-  margin: 0 0.5rem 0.5rem 0;
+header > .summary {
+  color: var(--background-secondary-color);
+  grid-column: 2 / span 8;
 }
 
 main {
   grid-column: 3 / span 8;
   line-height: 1.8;
+  margin: 3rem 0;
 }
 
 img {
@@ -90,12 +53,7 @@ pre {
 
 @media screen and (max-width: 600px) {
   header > .title {
-    grid-column: 1 / span 12;
-  }
-
-  header > .featured-image {
-    grid-column: 1 / span 12;
-    height: auto;
+    grid-column: 2 / span 10;
   }
 
   header h1 {
@@ -108,8 +66,17 @@ pre {
 }
 
 @media screen and (prefers-color-scheme: dark) {
-  header ul.tags li a {
-    font-weight: 200;
+  header {
+    background: var(--background-color);
+    color: var(--text-color);
+  }
+
+  header > .divider {
+    border-color: var(--text-color);
+  }
+
+  header > .summary {
+    color: var(--text-secondary-color);
   }
 
   pre {
