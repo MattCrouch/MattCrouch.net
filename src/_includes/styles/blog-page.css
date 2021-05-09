@@ -1,8 +1,8 @@
-.tag div {
+.tags div {
   grid-column: 2 / span 10;
 }
 
-.tag ol {
+.tags ol {
   display: grid;
   gap: 2rem;
   grid-auto-rows: minmax(16.6rem, 1fr);
@@ -13,7 +13,7 @@
 }
 
 @media screen and (max-width: 600px) {
-  .tag ol {
+  .tags ol {
     grid-template-columns: 100%;
   }
 }

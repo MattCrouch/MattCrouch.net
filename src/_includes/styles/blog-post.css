@@ -1,4 +1,4 @@
-header {
+.blog-post header {
   background: var(--text-color);
   color: var(--background-color);
   column-gap: 0;
@@ -6,45 +6,45 @@ header {
   padding: 6rem 0;
 }
 
-header h1 {
+.blog-post header h1 {
   font-size: 3.05rem;
   margin: 0;
 }
 
-header > .title {
+.blog-post header .title {
   grid-column: 2 / span 8;
 }
 
-header > .divider {
+.blog-post header .divider {
   border-top: 1px solid var(--background-color);
   grid-column: 2 / span 6;
   margin: 2rem 0;
 }
 
-header > .summary {
+.blog-post header .summary {
   color: var(--background-secondary-color);
   grid-column: 2 / span 8;
 }
 
-main {
+.blog-post main {
   grid-column: 3 / span 8;
   line-height: 1.8;
   margin: 3rem 0;
 }
 
-img {
+.blog-post img {
   max-width: 100%;
   display: block;
   margin: 0 auto;
 }
 
-iframe {
+.blog-post iframe {
   display: block;
   margin: 0 auto;
   max-width: 100%;
 }
 
-pre {
+.blog-post pre {
   border: 0.125rem solid var(--text-color);
   border-radius: 2px;
   overflow-y: auto;
@@ -52,34 +52,34 @@ pre {
 }
 
 @media screen and (max-width: 600px) {
-  header > .title {
+  .blog-post header .title {
     grid-column: 2 / span 10;
   }
 
-  header h1 {
+  .blog-post header h1 {
     font-size: 2.5rem;
   }
 
-  main {
+  .blog-post main {
     grid-column: 2 / span 10;
   }
 }
 
 @media screen and (prefers-color-scheme: dark) {
-  header {
+  .blog-post header {
     background: var(--background-color);
     color: var(--text-color);
   }
 
-  header > .divider {
+  .blog-post header .divider {
     border-color: var(--text-color);
   }
 
-  header > .summary {
+  .blog-post header .summary {
     color: var(--text-secondary-color);
   }
 
-  pre {
+  .blog-post pre {
     border-width: 0.0625rem;
   }
 }
