@@ -3,6 +3,7 @@
   --background-secondary-color: rgba(253, 255, 252, 0.8);
   --text-color: rgb(34, 40, 49);
   --text-secondary-color: rgba(34, 40, 49, 0.7);
+  --aside-color: rgba(34, 40, 49, 0.1);
 }
 
 html {
