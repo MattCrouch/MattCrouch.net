@@ -1,9 +1,13 @@
-<li class="blog-post-summary" style="background-image: url({{ post.url }}{{ post.data.featuredImage | url }})">
+<li class="blog-post-summary">
   <a href="{{ post.url | url }}">
     <article>
       <h2>
         {{ post.data.title }}
       </h2>
+
+      <div class="summary">
+        {{ post.data.excerpt }}
+      </div>
     </article>
   </a>
 </li>

@@ -14,7 +14,7 @@ permalink: /blog/tags/{{ tag | slug }}/
   <div>
     {# TODO: blog/tags/all/ includes... itself? #}
     <ol>
-      {% set taglist = collections[ tag ] %}
+      {% set taglist = collections[tag] %}
       {% for post in taglist | reverse %}
         {% include "components/blog-post-summary.njk" %}
       {% endfor %}
