@@ -1,9 +1,9 @@
 :root {
+  --aside-color: rgba(34, 40, 49, 0.1);
   --background-color: rgb(253, 255, 252);
   --background-secondary-color: rgba(253, 255, 252, 0.8);
-  --text-color: rgb(34, 40, 49);
-  --text-secondary-color: rgba(34, 40, 49, 0.7);
-  --aside-color: rgba(34, 40, 49, 0.1);
+  --main-color: rgb(34, 40, 49);
+  --secondary-color: rgba(34, 40, 49, 0.7);
 }
 
 html {
@@ -19,7 +19,7 @@ html {
 
 body {
   background-color: var(--background-color);
-  color: var(--text-color);
+  color: var(--main-color);
   font-family: "Merriweather Sans", sans-serif;
   font-weight: 300;
   line-height: 1.5;
@@ -59,7 +59,7 @@ a {
   :root {
     --background-color: rgb(34, 40, 49);
     --background-secondary-color: rgba(34, 40, 49, 0.7);
-    --text-color: rgb(253, 255, 252);
-    --text-secondary-color: rgba(253, 255, 252, 0.8);
+    --main-color: rgb(253, 255, 252);
+    --secondary-color: rgba(253, 255, 252, 0.8);
   }
 }
