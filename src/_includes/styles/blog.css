@@ -135,23 +135,23 @@
   margin: 0px auto;
 }
 
-.tags div {
+.tag-posts div {
   grid-column: 2 / span 10;
 }
 
-.tags ol {
+.tag-posts ol {
   display: grid;
   gap: 2rem;
   grid-auto-rows: minmax(16.6rem, 1fr);
-  grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+  grid-template-columns: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-@media screen and (max-width: 600px) {
-  .tags ol {
-    grid-template-columns: 100%;
+@media screen and (min-width: 600px) {
+  .tag-posts ol {
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
   }
 }
 
