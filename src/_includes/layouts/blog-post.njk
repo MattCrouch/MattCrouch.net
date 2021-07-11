@@ -21,7 +21,8 @@ layout: layouts/blog-core
     {% if tags %}
       <div class="tags">
           Tagged
-          <ul>
+          {#  #}
+        <ul>
           {% for tag in tags %}
             <li>
               <a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a>
