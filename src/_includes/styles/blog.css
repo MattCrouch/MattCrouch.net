@@ -62,9 +62,8 @@
   text-underline-offset: -0.05rem;
 }
 
-.blog-post .summary,
-.blog-post .featured-image {
-  margin: 1rem 0;
+.blog-post .summary {
+  margin-bottom: 1rem;
 }
 
 .blog-post main {
