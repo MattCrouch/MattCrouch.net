@@ -23,14 +23,20 @@ layout: layouts/blog-core
         </ul>
       </div>
     {% endif %}
-
-    <div class="summary">
-      {{ excerpt | safe}}
-    </div>
   </header>
 
   <main class="grid">
     <div class="content">
+      {% if excerpt %}
+        <aside class="summary">
+          {{ excerpt | safe}}
+        </aside>
+      {% endif %}
+
+      {% if featuredImage %}
+        <img class="featured-image" src="{{ featuredImage }}" alt=""/>
+      {% endif %}
+
       {{ content | safe }}
     </div>
   </main>
