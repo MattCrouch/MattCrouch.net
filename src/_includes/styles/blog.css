@@ -63,7 +63,12 @@
 }
 
 .blog-post .summary {
+  grid-column: 2 / span 10;
   margin-bottom: 1rem;
+}
+
+.blog-post .featured-image {
+  grid-column: 2 / span 10;
 }
 
 .blog-post main {

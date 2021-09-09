@@ -3,30 +3,32 @@ layout: layouts/blog-core
 ---
 
 <article class="blog-post">
-  <header class="grid">
-    <div class="date">
-      <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
-    </div>
-
-    <div class="title">
-      <h1>{{ title | safe }}</h1>
-    </div>
-
-    {% if tags %}
-      <div class="tags">
-        <ul>
-          {% for tag in tags %}
-            <li>
-              <a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a>
-            </li>
-          {% endfor %}
-        </ul>
+  <header>
+    <div class="grid">
+      <div class="date">
+        <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
       </div>
-    {% endif %}
+
+      <div class="title">
+        <h1>{{ title | safe }}</h1>
+      </div>
+
+      {% if tags %}
+        <div class="tags">
+          <ul>
+            {% for tag in tags %}
+              <li>
+                <a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+    </div>
   </header>
 
-  <main class="grid">
-    <div class="content">
+  <main>
+    <div class="grid">
       {% if excerpt %}
         <aside class="summary">
           {{ excerpt | safe}}
@@ -37,7 +39,9 @@ layout: layouts/blog-core
         <img class="featured-image" src="{{ featuredImage }}" alt=""/>
       {% endif %}
 
-      {{ content | safe }}
+      <div class="content">
+        {{ content | safe }}
+      </div>
     </div>
   </main>
 </article>
