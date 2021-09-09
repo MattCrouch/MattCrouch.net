@@ -1,0 +1,160 @@
+.blog-post header {
+  background: var(--header-color);
+  color: var(--header-text-color);
+  padding: 6rem 0;
+}
+
+.blog-post header {
+  gap: 0;
+}
+
+.blog-post header h1 {
+  font-size: 4.768rem;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.blog-post header .title {
+  grid-column: 2 / span 8;
+  word-break: break-word;
+}
+
+.blog-post header .date,
+.blog-post header .tags {
+  grid-column: 2 / span 10;
+}
+
+.blog-post header .date {
+  font-family: var(--header-font);
+  font-size: 1.25rem;
+}
+
+.blog-post header .tags {
+  margin-top: 2rem;
+}
+
+.blog-post .tags {
+  font-family: var(--header-font);
+  line-height: 1;
+}
+
+.blog-post .tags ul {
+  display: inline;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.blog-post .tags li {
+  display: inline-block;
+  margin-right: 0.125rem;
+  margin-bottom: 0.25rem;
+}
+
+.blog-post .tags a {
+  padding: 0.2rem;
+  text-decoration-thickness: 0.15rem;
+}
+
+.blog-post .tags a:focus,
+.blog-post .tags a:hover {
+  text-decoration-thickness: 0.25rem;
+  text-underline-offset: -0.05rem;
+}
+
+.blog-post .summary {
+  grid-column: 2 / span 10;
+  margin-bottom: 1rem;
+}
+
+.blog-post .featured-image {
+  grid-column: 2 / span 10;
+}
+
+.blog-post main {
+  padding: 4rem 0;
+}
+
+.blog-post main .content {
+  grid-column: 2 / span 10;
+  line-height: 1.8;
+}
+
+.blog-post img {
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+.blog-post iframe {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.blog-post pre {
+  border: 0.125rem solid var(--header-color); /* TODO: Change to better colour choice */
+  border-radius: 2px;
+  overflow-y: auto;
+  padding: 0.5rem 1rem;
+}
+
+.blog-post-summary h2 {
+  font-size: 1.5rem;
+}
+
+.blog-post-summary a {
+  text-decoration: none;
+}
+
+.blog-post-summary a:focus h2,
+.blog-post-summary a:hover h2 {
+  text-decoration: underline;
+}
+
+.grid {
+  max-width: 80rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 1rem;
+  margin: 0px auto;
+}
+
+.tag-posts div {
+  grid-column: 2 / span 10;
+}
+
+.tag-posts ol {
+  display: grid;
+  gap: 2rem;
+  grid-auto-rows: minmax(16.6rem, 1fr);
+  grid-template-columns: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media screen and (max-width: 500px) {
+  .blog-post header {
+    padding: 4rem 0;
+  }
+
+  .blog-post header .title {
+    grid-column: 2 / span 10;
+  }
+
+  .blog-post header h1 {
+    font-size: 3.052rem;
+  }
+
+  .blog-post main {
+    padding: 2rem 0;
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  img {
+    filter: brightness(0.8) contrast(1.2);
+  }
+}

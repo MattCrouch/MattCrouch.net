@@ -5,25 +5,16 @@ layout: layouts/blog-core
 <article class="blog-post">
   <header>
     <div class="grid">
+      <div class="date">
+        <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
+      </div>
+
       <div class="title">
         <h1>{{ title | safe }}</h1>
-      </div>
-      <div class="divider"></div>
-      <div class="summary">
-        {{ excerpt | safe}}
-      </div>
-    </div>
-  </header>
-
-  <div class="meta">
-    <div class="grid">
-      <div class="date">
-      Posted <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
       </div>
 
       {% if tags %}
         <div class="tags">
-          Tagged
           <ul>
             {% for tag in tags %}
               <li>
@@ -34,11 +25,23 @@ layout: layouts/blog-core
         </div>
       {% endif %}
     </div>
-  </div>
+  </header>
 
-  <main class="grid">
-    <div class="content">
-      {{ content | safe }}
+  <main>
+    <div class="grid">
+      {% if excerpt %}
+        <aside class="summary">
+          {{ excerpt | safe}}
+        </aside>
+      {% endif %}
+
+      {% if featuredImage %}
+        <img class="featured-image" src="{{ featuredImage }}" alt=""/>
+      {% endif %}
+
+      <div class="content">
+        {{ content | safe }}
+      </div>
     </div>
   </main>
 </article>

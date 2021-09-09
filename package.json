@@ -5,9 +5,9 @@
   "version": "0.2.0",
   "author": "Matthew Crouch <matt@mattcrouch.net>",
   "devDependencies": {
-    "@11ty/eleventy": "^0.11.1",
-    "date-fns": "^2.16.1",
-    "prettier": "^2.2.1"
+    "@11ty/eleventy": "^0.12.1",
+    "date-fns": "^2.23.0",
+    "prettier": "^2.4.0"
   },
   "keywords": [
     "11ty",
