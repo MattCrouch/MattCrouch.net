@@ -4,27 +4,25 @@ layout: layouts/blog-core
 
 <article class="blog-post">
   <header>
-    <div class="grid">
-      <div class="date">
-        <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
-      </div>
-
-      <div class="title">
-        <h1>{{ title | safe }}</h1>
-      </div>
-
-      {% if tags %}
-        <div class="tags">
-          <ul>
-            {% for tag in tags %}
-              <li>
-                <a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-      {% endif %}
+    <div class="date">
+      <time datetime="{{ date | date }}">{{ date | prettyDate }}</time>
     </div>
+
+    <div class="title">
+      <h1>{{ title | safe }}</h1>
+    </div>
+
+    {% if tags %}
+      <div class="tags">
+        <ul>
+          {% for tag in tags %}
+            <li>
+              <a href="{{ ['/blog/tags/', tag | slug] | join | url }}">{{ tag }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
   </header>
 
   <main>
