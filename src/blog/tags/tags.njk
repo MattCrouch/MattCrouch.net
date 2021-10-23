@@ -10,8 +10,8 @@ pagination:
 permalink: /blog/tags/{{ tag | slug }}/
 ---
 
-<main class="tag-posts grid">
-  <div>
+<article class="tag-posts grid">
+  <main>
     {# TODO: blog/tags/all/ includes... itself? #}
     <ol>
       {% set taglist = collections[tag] %}
@@ -19,5 +19,5 @@ permalink: /blog/tags/{{ tag | slug }}/
         {% include "components/blog-post-summary.njk" %}
       {% endfor %}
     </ol>
-  </div>
-</main>
+  </main>
+</article>

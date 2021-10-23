@@ -90,16 +90,11 @@
   padding: 0.5rem 1rem;
 }
 
-.blog-post-summary h2 {
-  font-size: 1.5rem;
-}
-
 .blog-post-summary a {
   text-decoration: none;
 }
 
-.blog-post-summary a:focus h2,
-.blog-post-summary a:hover h2 {
+.blog-post-summary a h2 {
   text-decoration: underline;
 }
 
@@ -112,18 +107,22 @@
   margin: 0px auto;
 }
 
-.tag-posts div {
+.tag-posts main {
   grid-column: 2 / span 10;
 }
 
 .tag-posts ol {
-  display: grid;
+  /* display: grid;
   gap: 2rem;
-  grid-auto-rows: minmax(16.6rem, 1fr);
-  grid-template-columns: 100%;
+  grid-auto-rows: 1fr;
+  grid-template-columns: 100%; */
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.tag-posts li:not(:last-child) {
+  margin-bottom: 3rem;
 }
 
 @media screen and (max-width: 500px) {
