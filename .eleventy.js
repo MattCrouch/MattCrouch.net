@@ -22,8 +22,8 @@ module.exports = (config) => {
     return date;
   });
 
-  // Pass through images for blog
-  config.setTemplateFormats(["md", "njk", "gif", "jpg", "jpeg", "png"]);
+  config.addPassthroughCopy("src/styles/**/*.css");
+  config.addPassthroughCopy("src/**/*.{gif,jpg,jpeg,png}");
 
   return {
     dir: {

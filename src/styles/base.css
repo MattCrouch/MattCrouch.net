@@ -1,0 +1,24 @@
+:root {
+  
+}
+
+html {
+  box-sizing: border-box;
+  font-size: 18px;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+body {
+  
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    /* TODO: Pallete swap for dark mode */
+  }
+}
