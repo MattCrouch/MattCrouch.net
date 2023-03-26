@@ -1,11 +1,22 @@
 import { getAllPostPaths, getPostData } from "../../../../utils/posts";
+import Head from "next/head";
 
 export const BlogPost = ({ postData }: any) => {
-  return <div>{postData.meta.title}</div>;
+  return (
+    <>
+      <Head>
+        <title>{postData.meta.title}</title>
+      </Head>
+      <div>
+        {postData.meta.title}
+        <div dangerouslySetInnerHTML={{ __html: postData.content }} />
+      </div>
+    </>
+  );
 };
 
 export const getStaticPaths = async () => {
-  const paths = getAllPostPaths();
+  const paths = await getAllPostPaths();
 
   return {
     paths,
@@ -14,7 +25,7 @@ export const getStaticPaths = async () => {
 };
 
 export const getStaticProps = async ({ params }: any) => {
-  const postData = getPostData(params.year, params.month, params.slug);
+  const postData = await getPostData(params.year, params.month, params.slug);
 
   return {
     props: {

@@ -1,10 +1,14 @@
-import { readFileSync } from "fs";
-import { globSync } from "glob";
+import { promises } from "fs";
+import { glob } from "glob";
 import matter from "gray-matter";
+import { remark } from "remark";
+import html from "remark-html";
 import { join } from "path";
 
-export const getAllPostPaths = () => {
-  const files = globSync("_posts/*/*/*");
+const { readFile } = promises;
+
+export const getAllPostPaths = async () => {
+  const files = await glob("_posts/*/*/*");
 
   return files.map((filePath) => {
     const [year, month, slug] = filePath.split("/").slice(1);
@@ -19,23 +23,27 @@ export const getAllPostPaths = () => {
   });
 };
 
-export const getPostData = (year: string, month: string, slug: string) => {
-  const file = readFileSync(
+export const getPostData = async (
+  year: string,
+  month: string,
+  slug: string
+) => {
+  const file = await readFile(
     join(process.cwd(), "_posts", year, month, slug, "index.md"),
     "utf-8"
   );
 
   const { data, content } = matter(file);
 
-  // TODO: Parse the content
-
-  // console.log(data, content);
+  const parsedContent = await remark().use(html).process(content);
+  const htmlContent = parsedContent.toString();
 
   return {
+    content: htmlContent,
     meta: {
+      date: data.date.toISOString(),
       slug,
       title: data.title,
-      date: data.date.toISOString(),
       // featuredImage: data.featuredImage,
       // tags: data.tags,
     },
