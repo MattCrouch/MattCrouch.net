@@ -1,5 +1,5 @@
-import { getAllPostPaths, getPostData } from "../../../../utils/posts";
 import Head from "next/head";
+import { getAllPostPaths, getPostData } from "../../../../utils/posts";
 
 export const BlogPost = ({ postData }: any) => {
   return (
