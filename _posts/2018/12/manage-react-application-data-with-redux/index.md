@@ -2,7 +2,6 @@
 title: Manage React application data with Redux
 date: 2018-12-11 12:00:00
 featuredImage: react-application-data-with-redux-cover.jpg
-excerpt: State is hard - Redux makes it a little easier. The first in a five-part series introduces the concepts of Redux to a beginner audience.
 tags:
   - Tutorial
   - Web Designer
@@ -11,6 +10,10 @@ tags:
   - React
   - Redux
   - State
+---
+
+State is hard - Redux makes it a little easier. The first in a five-part series introduces the concepts of Redux to a beginner audience.
+
 ---
 
 React is crying out for a good solution to application-wide state management. While the newer [context API][context api] provides a solution, but it might not be suitable to all projects.

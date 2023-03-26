@@ -1,7 +1,6 @@
 ---
 title: CSS Houdini
 date: 2019-10-15 12:00:00
-excerpt: CSS is the go-to technology for making sites look how we want. But there's a new box of tricks coming to JavaScript that could make styling that little bit more unique.
 featuredImage: css-houdini-cover.jpg
 tags:
   - CSS
@@ -9,6 +8,10 @@ tags:
   - API
   - Feature
   - Web Designer
+---
+
+CSS is the go-to technology for making sites look how we want. But there's a new box of tricks coming to JavaScript that could make styling that little bit more unique.
+
 ---
 
 CSS is great at handling all the visual bits of the web. With just a couple of lines, the browser knows exactly how we intend to layout the site. Changing one line can drastically change the appearance of hundreds of elements. It's possible to get pretty far on CSS alone by being very clever indeed.

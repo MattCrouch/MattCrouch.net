@@ -1,6 +1,6 @@
 import { promises } from "fs";
 import { glob } from "glob";
-import matter from "gray-matter";
+import matter, { GrayMatterFile, GrayMatterOption } from "gray-matter";
 import { join } from "path";
 import { remark } from "remark";
 import html from "remark-html";
@@ -19,17 +19,16 @@ export const getSortedPostsData = async () => {
         "utf-8"
       );
 
-      const { data, content } = matter(file);
-
-      // const parsedContent = await remark().use(html).process(content);
-      // const htmlContent = parsedContent.toString();
+      const { data, excerpt } = matter(file, {
+        excerpt: true,
+      });
 
       return {
         date: data.date.toISOString(),
-        // featuredImage,
+        featuredImage: data.featuredImage || null,
         path: `/blog/${year}/${month}/${slug}`,
-        summary: "TODO: Summary",
-        // tags,
+        summary: excerpt,
+        tags: data.tags,
         title: data.title,
       };
     })

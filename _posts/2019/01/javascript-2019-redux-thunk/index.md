@@ -2,7 +2,6 @@
 title: JavaScript in 2019 and working with Redux Thunk
 date: 2019-01-12 12:00:00
 featuredImage: javascript-2019-cover.jpg
-excerpt: It's a double header from me in this month's Web Designer. My choice of JavaScript APIs that are going to make an appearance in 2019, plus part two of my Redux series.
 tags:
   - Tutorial
   - Feature
@@ -14,6 +13,10 @@ tags:
   - Thunk
   - Frameworks
   - APIs
+---
+
+It's a double header from me in this month's Web Designer. My choice of JavaScript APIs that are going to make an appearance in 2019, plus part two of my Redux series.
+
 ---
 
 It's 2019! 🎉 While those dark January evenings continues to drag themselves out, now is a great time to start learning something new. It's a bit more fun than diet or exercise, anyway.

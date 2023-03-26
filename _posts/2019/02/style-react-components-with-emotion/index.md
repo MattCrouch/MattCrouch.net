@@ -2,7 +2,6 @@
 title: Style React components with Emotion
 date: 2019-02-24 12:00:00
 featuredImage: style-react-components-with-emotion-cover.jpg
-excerpt: If we're not careful, styling React applications can get messy fast. In the latest Net Magazine, we go through a library that aims to take the pain away.
 tags:
   - Tutorial
   - Net Magazine
@@ -10,6 +9,10 @@ tags:
   - CSS
   - React
   - Emotion
+---
+
+If we're not careful, styling React applications can get messy fast. In the latest Net Magazine, we go through a library that aims to take the pain away.
+
 ---
 
 Styling websites used to be so straightforward, right? You created an element, added some styling to a stylesheet and it just worked. I mean, it still does. As the needs of websites have changed over the past few years that approach doesn't scale any more.

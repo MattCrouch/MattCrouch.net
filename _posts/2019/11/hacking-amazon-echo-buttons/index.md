@@ -1,7 +1,6 @@
 ---
 title: Hacking Amazon Echo Buttons
 date: 2019-11-17 12:00:00
-excerpt: What can you do with some bluetooth buttons, web sockets and a spare weekend? Make a gameshow-style buzzer program, obviously...
 featuredImage: echo-buttons.jpg
 tags:
   - Hack
@@ -9,6 +8,10 @@ tags:
   - Project
   - Amazon
   - Quiz
+---
+
+What can you do with some bluetooth buttons, web sockets and a spare weekend? Make a gameshow-style buzzer program, obviously...
+
 ---
 
 These days I rarely get a chance to play around with something purely to see what happens. Once I had the opportunity to try something out without consequence if it didn't work out, I jumped at the chance.
