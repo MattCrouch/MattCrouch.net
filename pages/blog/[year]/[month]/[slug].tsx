@@ -1,6 +1,6 @@
 import Head from "next/head";
-import styles from "./styles.module.css";
 import { getAllPostPaths, getPostData } from "../../../../utils/posts";
+import styles from "./styles.module.css";
 
 export const BlogPost = ({ postData }: any) => {
   return (
@@ -8,10 +8,10 @@ export const BlogPost = ({ postData }: any) => {
       <Head>
         <title>{postData.meta.title}</title>
       </Head>
-      <div>
+      <main className={styles.main}>
         <h1 className={styles.title}>{postData.meta.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: postData.content }} />
-      </div>
+      </main>
     </>
   );
 };
