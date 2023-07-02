@@ -87,7 +87,7 @@ export const getPostData = async (
       slug,
       title: data.title,
       // featuredImage: data.featuredImage,
-      // tags: data.tags,
+      tags: data.tags,
     },
   };
 };

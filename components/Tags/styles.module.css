@@ -1,0 +1,17 @@
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.75rem;
+}
+
+.tag {
+  list-style: none;
+  line-height: 1;
+  padding: 0.5rem 0.625rem;
+  display: inline-block;
+  border: 1px solid black;
+  border-radius: 0.125rem;
+}

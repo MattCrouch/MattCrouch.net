@@ -1,4 +1,44 @@
 html {
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  /* Header font defined in _app.tsx */
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 4.209rem;
+  letter-spacing: -0.09375rem;
+}
+
+h2 {
+  font-size: 3.157rem;
+  letter-spacing: -0.03125rem;
+}
+
+h3 {
+  font-size: 2.369rem;
+}
+
+h4 {
+  font-size: 1.777rem;
+  letter-spacing: 0.015625rem;
+}
+
+h5 {
+  font-size: 1.333rem;
+}
+
+h6 {
+  font-size: 1rem;
 }
 
 /* @media (prefers-color-scheme: dark) {

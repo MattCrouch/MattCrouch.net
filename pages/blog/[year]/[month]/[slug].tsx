@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { getAllPostPaths, getPostData } from "../../../../utils/posts";
 import styles from "./styles.module.css";
+import Tags from "@/components/Tags/Tags";
 
 export const BlogPost = ({ postData }: any) => {
   return (
@@ -8,9 +9,17 @@ export const BlogPost = ({ postData }: any) => {
       <Head>
         <title>{postData.meta.title}</title>
       </Head>
-      <main className={styles.main}>
-        <h1 className={styles.title}>{postData.meta.title}</h1>
-        <div dangerouslySetInnerHTML={{ __html: postData.content }} />
+      <main>
+        <article>
+          <section className={styles.header}>
+            <div className={styles.image}></div>
+            <div className={styles.title}>
+              <h1>{postData.meta.title}</h1>
+              <Tags tags={postData.meta.tags} />
+            </div>
+          </section>
+          <div dangerouslySetInnerHTML={{ __html: postData.content }} />
+        </article>
       </main>
     </>
   );
