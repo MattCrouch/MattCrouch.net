@@ -18,7 +18,13 @@ export const BlogPost = ({ postData }: any) => {
               <Tags tags={postData.meta.tags} />
             </div>
           </section>
-          <div dangerouslySetInnerHTML={{ __html: postData.content }} />
+
+          {/* <div className={styles.wrapper}> */}
+          <div
+            className={styles.content}
+            dangerouslySetInnerHTML={{ __html: postData.content }}
+          />
+          {/* </div> */}
         </article>
       </main>
     </>
