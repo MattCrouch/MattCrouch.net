@@ -1,7 +1,7 @@
 ---
 title: Scaling instruments in Moto
 date: 2012-04-23 20:01:28
-featuredImage: excel-graph-equation.png
+featuredImage: /assets/2012/04/scaling-instruments-in-moto/excel-graph-equation.png
 tags:
   - Excel
   - Function
@@ -59,12 +59,12 @@ private double scaledWidth(MainWindow.Player player)
 
 So given the player’s Z position as X in the function it spits out a width for the function. In WPF supply a FrameworkObject a width or a height and it will scale it proportionally. Instant scaling. Sorted.
 
-[1 metre]: 1-metre.jpg
-[2 metres]: 2-metres.jpg
-[3 metres]: 3-metres.jpg
-[excel exponential]: excel-exponential.png
-[excel graph equation]: excel-graph-equation.png
-[guitar overlay]: guitar-overlay.png
-[photoshop pixel measure]: photoshop-pixel-measure.png
+[1 metre]: /assets/2012/04/scaling-instruments-in-moto/1-metre.jpg
+[2 metres]: /assets/2012/04/scaling-instruments-in-moto/2-metres.jpg
+[3 metres]: /assets/2012/04/scaling-instruments-in-moto/3-metres.jpg
+[excel exponential]: /assets/2012/04/scaling-instruments-in-moto/excel-exponential.png
+[excel graph equation]: /assets/2012/04/scaling-instruments-in-moto/excel-graph-equation.png
+[guitar overlay]: /assets/2012/04/scaling-instruments-in-moto/guitar-overlay.png
+[photoshop pixel measure]: /assets/2012/04/scaling-instruments-in-moto/photoshop-pixel-measure.png
 [moto]: http://www.mattcrouch.net/moto/
 [limb position snapshot github]: https://github.com/MattCrouch/Kinect-Limb-Position-Snapshot

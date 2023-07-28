@@ -1,7 +1,7 @@
 ---
 title: HTML Now!
 date: 2019-09-12 12:00:00
-featuredImage: html-now-cover.jpg
+featuredImage: /assets/2019/09/html-now/html-now-cover.jpg
 tags:
   - HTML
   - Feature
@@ -36,7 +36,7 @@ To prove how useful the right markup is, it can even be digested using tools lik
 
 ![Reader View][reader view]
 
-[html now]: html-now.jpg
-[reader view]: reader-view.png
+[html now]: /assets/2019/09/html-now/html-now.jpg
+[reader view]: /assets/2019/09/html-now/reader-view.png
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-292/
 [html now site]: https://mattcrouch.github.io/htmlin2019/

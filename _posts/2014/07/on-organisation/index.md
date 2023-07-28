@@ -1,7 +1,7 @@
 ---
 title: On Organisation
 date: 2014-07-18 09:00:10
-featuredImage: post-its.jpg
+featuredImage: /assets/2014/07/on-organisation/post-its.jpg
 tags:
   - Clear
   - Notes
@@ -32,6 +32,6 @@ I'm pretty terrible at remembering how dates work. The ones I need to select to
 
 Is there any way you prefer to keep on-track? I'm always interested to hear how best to make my day even slightly more productive.
 
-[post-its]: post-its.jpg
-[date calculation notes]: date-calculation-notes.jpg
+[post-its]: /assets/2014/07/on-organisation/post-its.jpg
+[date calculation notes]: /assets/2014/07/on-organisation/date-calculation-notes.jpg
 [clear]: http://realmacsoftware.com/clear

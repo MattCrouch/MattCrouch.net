@@ -72,7 +72,7 @@ The `use>svg` will pick up the internal `svg` tag and fill the contents of that 
 
 As always, [Stack Overflow][stack overflow] to the rescue! That issue isn't directly related, but the solution remains the same.
 
-[normal svg starburst]: svg-starburst-normal.gif
-[firefox svg starburst]: svg-starburst-firefox.gif
-[firefox css inspector]: firefox-dev-tools.png
+[normal svg starburst]: /assets/2016/02/firefox-svg-fill/svg-starburst-normal.gif
+[firefox svg starburst]: /assets/2016/02/firefox-svg-fill/svg-starburst-firefox.gif
+[firefox css inspector]: /assets/2016/02/firefox-svg-fill/firefox-dev-tools.png
 [stack overflow]: http://stackoverflow.com/questions/27866893/svg-fill-not-being-applied-in-firefox/27872310#27872310

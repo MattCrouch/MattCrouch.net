@@ -1,7 +1,7 @@
 ---
 title: Manage React application data with Redux
 date: 2018-12-11 12:00:00
-featuredImage: react-application-data-with-redux-cover.jpg
+featuredImage: /assets/2018/12/manage-react-application-data-with-redux/react-application-data-with-redux-cover.jpg
 tags:
   - Tutorial
   - Web Designer
@@ -34,6 +34,6 @@ Over the series we will be making PhotoShare - an application where users can co
 
 That's all waiting in [Web Designer 282][web designer] right now! Go pick up a copy!
 
-[manage react application data with redux]: react-application-data-with-redux.jpg
+[manage react application data with redux]: /assets/2018/12/manage-react-application-data-with-redux/react-application-data-with-redux.jpg
 [context api]: https://reactjs.org/docs/context.html
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-282/

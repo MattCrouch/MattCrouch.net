@@ -1,7 +1,7 @@
 ---
 title: One Day Project – Conceptual Development of the Portfolio
 date: 2009-10-20 11:50:36
-featuredImage: new-site-logo-design-1.jpg
+featuredImage: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/new-site-logo-design-1.jpg
 tags:
   - Development
   - One day project
@@ -101,15 +101,15 @@ The concept design is really the first thing that catches the eye. With more tex
 
 However, this is the nature of development. If at first you don't succeed, try try again. I'll be no doubt revisiting this project in the near future, where I'll readdress these issues before coming to the final design later on in the year.
 
-[danny blackman site 1]: danny-blackman-1.png
-[danny blackman site 2]: danny-blackman-2.png
-[danny blackman site 3]: danny-blackman-3.png
-[new logo]: new-logo.png
-[new site annotation]: new-site-annotation.jpg
-[new site logo design 1]: new-site-logo-design-1.jpg
-[new site logo design 2]: new-site-logo-design-2.jpg
-[new site logo design]: new-site-logo-design.jpg
-[new site mockup]: new-site-mockup.png
+[danny blackman site 1]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/danny-blackman-1.png
+[danny blackman site 2]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/danny-blackman-2.png
+[danny blackman site 3]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/danny-blackman-3.png
+[new logo]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/new-logo.png
+[new site annotation]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/new-site-annotation.jpg
+[new site logo design 1]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/new-site-logo-design-1.jpg
+[new site logo design 2]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/new-site-logo-design-2.jpg
+[new site logo design]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/new-site-logo-design.jpg
+[new site mockup]: /assets/2009/10/one-day-project-conceptual-development-of-the-portfolio/new-site-mockup.png
 [mattcrouch.net]: http://www.mattcrouch.net
 [dannyblackman.com]: http://www.dannyblackman.com/
 [red campaign]: http://en.wikipedia.org/wiki/Product_Red

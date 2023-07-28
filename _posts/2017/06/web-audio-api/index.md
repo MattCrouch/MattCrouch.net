@@ -1,7 +1,7 @@
 ---
 title: Build a Theremin with the Web Audio API
 date: 2017-06-25 12:00:00
-featuredImage: web-audio-api-tutorial.jpg
+featuredImage: /assets/2017/06/web-audio-api/web-audio-api-tutorial.jpg
 tags:
   - JavaScript
   - Tutorial

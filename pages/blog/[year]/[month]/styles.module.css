@@ -32,8 +32,10 @@
 }
 
 .content img {
-  display: block;
   background: #d8c4b6;
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .content p:has(img) {

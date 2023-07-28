@@ -1,7 +1,7 @@
 ---
 title: Build a Podcast Application that uses the Media Session API
 date: 2017-04-29 12:00:00
-featuredImage: media-session-api-tutorial.jpg
+featuredImage: /assets/2017/04/media-session-api/media-session-api-tutorial.jpg
 tags:
   - JavaScript
   - Tutorial

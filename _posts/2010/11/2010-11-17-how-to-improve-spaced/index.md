@@ -1,7 +1,7 @@
 ---
 title: How to improve Spaced
 date: 2010-11-17 15:30:37
-featuredImage: spaced-hud.jpg
+featuredImage: /assets/2010/11/2010-11-17-how-to-improve-spaced/spaced-hud.jpg
 tags:
   - Crit
   - Design
@@ -86,6 +86,6 @@ If I give it a narrative, I can give it a chance to fork on the narrative.Say, i
 
 It's something I'll have to test out. I know I've been saying that a lot, but I feel getting the basics above sorted beforehand is more important.
 
-[spaced hud]: spaced-hud.jpg
+[spaced hud]: /assets/2010/11/2010-11-17-how-to-improve-spaced/spaced-hud.jpg
 [technoid]: http://www.dafont.com/technoid.font?text=Spaced
 [good times]: http://www.dafont.com/good-times.font?text=Spaced

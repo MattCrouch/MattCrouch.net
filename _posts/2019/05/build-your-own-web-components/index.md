@@ -1,7 +1,7 @@
 ---
 title: Build your own web components
 date: 2019-05-02 12:00:00
-featuredImage: build-your-own-web-components-cover.jpg
+featuredImage: /assets/2019/05/build-your-own-web-components/build-your-own-web-components-cover.jpg
 tags:
   - HTML
   - Feature
@@ -40,6 +40,6 @@ There's all this and a load more in [Web Designer 287][web designer]. Go pick up
 </p>
 <script async src="https://static.codepen.io/assets/embed/ei.js"></script>
 
-[build your own web components]: build-your-own-web-components.jpg
+[build your own web components]: /assets/2019/05/build-your-own-web-components/build-your-own-web-components.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-287/
 [codepen - web components feature]: https://codepen.io/collection/DBePOG/

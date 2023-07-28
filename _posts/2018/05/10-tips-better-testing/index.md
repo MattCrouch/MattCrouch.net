@@ -1,7 +1,7 @@
 ---
 title: 10 Tips For Better Testing
 date: 2018-05-21 12:00:00
-featuredImage: 10-tips-for-better-testing-heading.jpg
+featuredImage: /assets/2018/05/10-tips-better-testing/10-tips-for-better-testing-heading.jpg
 tags:
   - JavaScript
   - Feature
@@ -26,5 +26,5 @@ Testing is the key to a successful project, whichever way you slice it. Nobody s
 
 This issue goes through ten tips scanning the whole field in regards to testing. Give it a read and decide which tools, tips and techniques could work for your project. Find it in the July edition of [Net magazine][net magazine].
 
-[10 tips for better testing]: 10-tips-for-better-testing-cover.jpg
+[10 tips for better testing]: /assets/2018/05/10-tips-better-testing/10-tips-for-better-testing-cover.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-july-2018-issue-307/

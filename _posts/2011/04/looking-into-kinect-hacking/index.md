@@ -1,7 +1,7 @@
 ---
 title: Looking into Kinect hacking
 date: 2011-04-17 19:16:22
-featuredImage: dance-central.jpg
+featuredImage: /assets/2011/04/looking-into-kinect-hacking/dance-central.jpg
 tags:
   - Hacking
   - IMP
@@ -42,7 +42,7 @@ Even if we go back to the likes of _Dance Dance Revolution_, people just love da
 
 So in summary, I think the route I want to go down is some sort of physical music making furore that isn't too challenging. Perhaps go a bit [Rowan Atkinson][rowan atkinson], who knows…
 
-[dance central]: dance-central.jpg
+[dance central]: /assets/2011/04/looking-into-kinect-hacking/dance-central.jpg
 [kinect]: http://www.xbox.com/en-GB/kinect
 [kinect hacks]: http://kinecthacks.net/
 [dance central video]: http://www.youtube.com/watch?v=OAwx-BfAQKk

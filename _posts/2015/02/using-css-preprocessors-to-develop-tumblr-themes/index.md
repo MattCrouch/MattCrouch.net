@@ -1,7 +1,7 @@
 ---
 title: Using CSS Preprocessors To Develop Tumblr Themes With Dropbox
 date: 2015-02-15 17:06:51
-featuredImage: dropbox-public-url.png
+featuredImage: /assets/2015/02/using-css-preprocessors-to-develop-tumblr-themes/dropbox-public-url.png
 tags:
   - Compass
   - Design
@@ -56,5 +56,5 @@ When you've finished developing your theme, make sure the CSS file from Dropbox 
 
 So as long as you're comfortable using Tumblr's HTML Theme Editor, using Dropbox to upload your parsed CSS allows you to keep using your favourite preprocessor for Tumblr themes, even when using an online HTML editor.
 
-[dropbox public url]: dropbox-public-url.png
-[tumblr asset upload]: tumblr-asset-upload.png
+[dropbox public url]: /assets/2015/02/using-css-preprocessors-to-develop-tumblr-themes/dropbox-public-url.png
+[tumblr asset upload]: /assets/2015/02/using-css-preprocessors-to-develop-tumblr-themes/tumblr-asset-upload.png

@@ -1,7 +1,7 @@
 ---
 title: Making a Flash webcam photobooth
 date: 2011-03-16 12:00:00
-featuredImage: flash-booth-base.png
+featuredImage: /assets/2011/03/making-a-flash-webcam-photobooth/flash-booth-base.png
 tags:
   - AS3
   - Database
@@ -145,12 +145,12 @@ require("connection.php");
 if(isset($GLOBALS["HTTP_RAW_POST_DATA"])){
   $jpg = $GLOBALS["HTTP_RAW_POST_DATA"];
   $spangleNo = $_GET["spangleNo"];
-  $filename = "images/". mktime(). ".jpg";
+  $filename = "images/". mktime(). "/assets/2011/03/making-a-flash-webcam-photobooth/.jpg";
 
   if ($spangleNo != 1 && $spangleNo != 2 && $spangleNo != 3 && $spangleNo != 4 && $spangleNo != 5) {
     $spangleNo = "watermark";
   }
-  $overlayimg = "images/" . $spangleNo .".png";
+  $overlayimg = "images/" . $spangleNo ."/assets/2011/03/making-a-flash-webcam-photobooth/.png";
 
   $icon = imagecreatefrompng($overlayimg);
   file_put_contents($filename, $jpg);
@@ -184,8 +184,8 @@ It then date-stamps the picture and SQLs it up to the database, before uploading
 
 And that's all I can really show you before you try it yourself and start adapting it for your project. Let us know how it goes for you!
 
-[flash booth base]: flash-booth-base.png
-[permission requests]: permission-requests.png
+[flash booth base]: /assets/2011/03/making-a-flash-webcam-photobooth/flash-booth-base.png
+[permission requests]: /assets/2011/03/making-a-flash-webcam-photobooth/permission-requests.png
 [flash webcam booth]: http://mattcrouch.net/experiments/flash-webcam-booth/
 [as3 core lib]: https://github.com/mikechambers/as3corelib
 [installing tweener]: /blog/2010/07/playing-with-the-tweener-class

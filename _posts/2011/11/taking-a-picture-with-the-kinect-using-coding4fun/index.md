@@ -1,7 +1,7 @@
 ---
 title: Taking a picture with the Kinect using Coding4Fun
 date: 2011-11-14 00:16:56
-featuredImage: moto-photo-example.jpg
+featuredImage: /assets/2011/11/taking-a-picture-with-the-kinect-using-coding4fun/moto-photo-example.jpg
 tags:
   - C#
   - Coding4Fun
@@ -43,7 +43,7 @@ private void btnCaptureImage_Click(object sender, RoutedEventArgs e)
 {
 BitmapSource image = (BitmapSource) userImage.Source;
 
-image.Save(DateTime.Now.ToString("ddMMyyyy HHmmss") + ".jpg", ImageFormat.Jpeg);
+image.Save(DateTime.Now.ToString("ddMMyyyy HHmmss") + "/assets/2011/11/taking-a-picture-with-the-kinect-using-coding4fun/.jpg", ImageFormat.Jpeg);
 }
 ```
 
@@ -53,8 +53,8 @@ What we’re doing here is extracting the source of our `userImage` as a `Bitmap
 
 That’s it really. Hope this helps someone!
 
-[capture button]: capture-button.png
-[moto photo example]: moto-photo-example.jpg
-[wpf capture form]: wpf-capture-form.png
+[capture button]: /assets/2011/11/taking-a-picture-with-the-kinect-using-coding4fun/capture-button.png
+[moto photo example]: /assets/2011/11/taking-a-picture-with-the-kinect-using-coding4fun/moto-photo-example.jpg
+[wpf capture form]: /assets/2011/11/taking-a-picture-with-the-kinect-using-coding4fun/wpf-capture-form.png
 [messing around with the kinect sdk]: http://www.mattcrouch.net/blog/2011/10/17/messing-around-with-the-kinect-sdk.html
 [coding4fun]: http://c4fkinect.codeplex.com/

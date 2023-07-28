@@ -1,7 +1,7 @@
 ---
 title: London Accessibility Meetup 7
 date: 2017-10-17 21:00:00
-featuredImage: london-accessibility-meetup-7.jpg
+featuredImage: /assets/2017/10/a11y-london-7/london-accessibility-meetup-7.jpg
 tags:
   - Accessibility
   - A11y
@@ -56,11 +56,11 @@ All in all, it was a very enjoyable event. It opened my eyes to what's out there
 
 ![Visitor Badge][visitor badge]
 
-[view from barclays hq]: view-from-barclays-hq.jpg
-[future accessibility talk]: future-accessibility-talk.jpg
-[gds autocomplete talk]: gds-autocomplete-talk.jpg
-[gds autocomplete testing]: gds-autocomplete-testing.jpg
-[visitor badge]: visitor-badge.jpg
+[view from barclays hq]: /assets/2017/10/a11y-london-7/view-from-barclays-hq.jpg
+[future accessibility talk]: /assets/2017/10/a11y-london-7/future-accessibility-talk.jpg
+[gds autocomplete talk]: /assets/2017/10/a11y-london-7/gds-autocomplete-talk.jpg
+[gds autocomplete testing]: /assets/2017/10/a11y-london-7/gds-autocomplete-testing.jpg
+[visitor badge]: /assets/2017/10/a11y-london-7/visitor-badge.jpg
 [meetup]: https://www.meetup.com/
 [london accessibility meetup]: https://www.meetup.com/London-Accessibility-Meetup/
 [alastair twitter]: https://twitter.com/alastc

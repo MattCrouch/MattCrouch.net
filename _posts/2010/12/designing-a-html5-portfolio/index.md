@@ -1,7 +1,7 @@
 ---
 title: Designing a HTML5 Portfolio
 date: 2010-12-12 19:52:44
-featuredImage: portfolio-redesign-html5-lightbox.png
+featuredImage: /assets/2010/12/designing-a-html5-portfolio/portfolio-redesign-html5-lightbox.png
 tags:
   - CSS3
   - Design
@@ -65,12 +65,12 @@ The contact bit I'm not sure how it's going to look nor what contact lines I sho
 
 So yeah, I'm aware right now it looks a bit like the default Wordpress theme, but it won't in the end I hope. The header was orange until right at the very end. So it's all still very much up in the air. We'll see how it goes!
 
-[amendment]: amendment.jpg
-[current portfolio problems]: current-portfolio-problems.png
-[eend cycle]: eend-cycle.png
-[eend top paragraph]: eend-top-paragraph.png
-[icaro ferracini gallery]: icaro-ferracini-gallery.png
-[keyzo it solutions slider]: keyzo-it-solutions-slider.png
-[portfolio design idea]: portfolio-design-idea.jpg
-[portfolio redesign html5 lightbox]: portfolio-redesign-html5-lightbox.png
-[portfolio redesign html5]: portfolio-redesign-html5.png
+[amendment]: /assets/2010/12/designing-a-html5-portfolio/amendment.jpg
+[current portfolio problems]: /assets/2010/12/designing-a-html5-portfolio/current-portfolio-problems.png
+[eend cycle]: /assets/2010/12/designing-a-html5-portfolio/eend-cycle.png
+[eend top paragraph]: /assets/2010/12/designing-a-html5-portfolio/eend-top-paragraph.png
+[icaro ferracini gallery]: /assets/2010/12/designing-a-html5-portfolio/icaro-ferracini-gallery.png
+[keyzo it solutions slider]: /assets/2010/12/designing-a-html5-portfolio/keyzo-it-solutions-slider.png
+[portfolio design idea]: /assets/2010/12/designing-a-html5-portfolio/portfolio-design-idea.jpg
+[portfolio redesign html5 lightbox]: /assets/2010/12/designing-a-html5-portfolio/portfolio-redesign-html5-lightbox.png
+[portfolio redesign html5]: /assets/2010/12/designing-a-html5-portfolio/portfolio-redesign-html5.png

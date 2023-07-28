@@ -1,7 +1,7 @@
 ---
 title: Capture data with Redux Form
 date: 2019-04-04 12:00:00
-featuredImage: capture-data-with-redux-form-cover.jpg
+featuredImage: /assets/2019/04/capture-data-with-redux-form/capture-data-with-redux-form-cover.jpg
 tags:
   - Tutorial
   - Web Designer
@@ -30,7 +30,7 @@ In this final tutorial in the Redux series, we look into what we can get out thi
 
 Grab a copy of [Web Designer 286][web designer] and see what we get up to - and finally complete that application!
 
-[capture data with redux form]: capture-data-with-redux-form.jpg
+[capture data with redux form]: /assets/2019/04/capture-data-with-redux-form/capture-data-with-redux-form.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-286/
 [redux form]: https://redux-form.com/
 [redux form docs]: https://redux-form.com/8.1.0/docs/api/

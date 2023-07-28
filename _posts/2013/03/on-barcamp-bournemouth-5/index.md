@@ -1,7 +1,7 @@
 ---
 title: On BarCamp Bournemouth 5
 date: 2013-03-12 23:14:21
-featuredImage: barcamp-talk-photo.jpg
+featuredImage: /assets/2013/03/on-barcamp-bournemouth-5/barcamp-talk-photo.jpg
 tags:
   - BarCamp
   - Bournemouth
@@ -31,7 +31,7 @@ While these things are all pretty awesome, I probably learned the most practical
 
 All in all, go to a BarCamp. Prepare a short talk on something you're passionate about. I can guarantee you'll get something out of the time you're there, and you'll find other people who will be just as interested in your thoughts. I came out of that weekend feeling like I educated a handful of people on Kinect development which otherwise would never have thought about it. That's a win in my books.
 
-[barcamp talk photo]: barcamp-talk-photo.jpg
+[barcamp talk photo]: /assets/2013/03/on-barcamp-bournemouth-5/barcamp-talk-photo.jpg
 [barcamp bournemouth]: http://barcampbournemouth.org/
 [barcamp twitter post]: https://twitter.com/bcbournemouth/status/310404788003151872/photo/1
 [@andytouch]: https://twitter.com/andytouch

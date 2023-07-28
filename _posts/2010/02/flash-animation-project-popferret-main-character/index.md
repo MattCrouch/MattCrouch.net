@@ -1,7 +1,7 @@
 ---
 title: Flash animation project – Popferret main character
 date: 2010-02-23 13:45:21
-featuredImage: popferret-test.png
+featuredImage: /assets/2010/02/flash-animation-project-popferret-main-character/popferret-test.png
 tags:
   - Character
   - Development
@@ -86,16 +86,16 @@ Steve will most likely have strips of colour, with a light brown (most likely th
 
 ![Character Drawing Colour][character drawing colour]
 
-[character drawing colour]: character-drawing-color.jpg
-[character shapes]: character-shapes.jpg
-[character states]: character-states.jpg
-[colour swatch]: colour-swatch.png
-[ferret 1]: ferret-1.jpg
-[ferret 2]: ferret-2.jpg
-[move left and right]: move-left-right.jpg
-[popferret movement]: popferret-movement.jpg
-[popferret test]: popferret-test.png
-[standing still]: standing-still.jpg
-[top down alley scene]: top-down-alley-scene.jpg
+[character drawing colour]: /assets/2010/02/flash-animation-project-popferret-main-character/character-drawing-color.jpg
+[character shapes]: /assets/2010/02/flash-animation-project-popferret-main-character/character-shapes.jpg
+[character states]: /assets/2010/02/flash-animation-project-popferret-main-character/character-states.jpg
+[colour swatch]: /assets/2010/02/flash-animation-project-popferret-main-character/colour-swatch.png
+[ferret 1]: /assets/2010/02/flash-animation-project-popferret-main-character/ferret-1.jpg
+[ferret 2]: /assets/2010/02/flash-animation-project-popferret-main-character/ferret-2.jpg
+[move left and right]: /assets/2010/02/flash-animation-project-popferret-main-character/move-left-right.jpg
+[popferret movement]: /assets/2010/02/flash-animation-project-popferret-main-character/popferret-movement.jpg
+[popferret test]: /assets/2010/02/flash-animation-project-popferret-main-character/popferret-test.png
+[standing still]: /assets/2010/02/flash-animation-project-popferret-main-character/standing-still.jpg
+[top down alley scene]: /assets/2010/02/flash-animation-project-popferret-main-character/top-down-alley-scene.jpg
 [the ball game]: http://www.raconteurblog.net/2009/10/the-ball-game-now-available-on-kongregate/
 [cat face]: http://www.youtube.com/watch?v=dBQNQ6qzCA0

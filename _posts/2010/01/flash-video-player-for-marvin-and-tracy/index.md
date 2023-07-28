@@ -1,7 +1,7 @@
 ---
 title: Flash Video Player for Marvin and Tracy
 date: 2010-01-13 20:42:50
-featuredImage: dev-screenshot.png
+featuredImage: /assets/2010/01/flash-video-player-for-marvin-and-tracy/dev-screenshot.png
 tags:
   - AS2
   - Flash
@@ -46,9 +46,9 @@ This is a screenshot from a working version of the video player, feeding from a 
 
 A bit of spit and polish and it should be up and shining as soon as we have the video content for it to serve. It’s easily dynamic, also, so I can use it in future projects if need be.
 
-[development screenshot]: dev-screenshot.png
-[marvin and tracey site design]: marvin-tracey-site-design.png
-[timeline]: timeline.png
-[video player in use]: video-player-in-use.png
-[drawn plan]: drawn-plan.jpg
+[development screenshot]: /assets/2010/01/flash-video-player-for-marvin-and-tracy/dev-screenshot.png
+[marvin and tracey site design]: /assets/2010/01/flash-video-player-for-marvin-and-tracy/marvin-tracey-site-design.png
+[timeline]: /assets/2010/01/flash-video-player-for-marvin-and-tracy/timeline.png
+[video player in use]: /assets/2010/01/flash-video-player-for-marvin-and-tracy/video-player-in-use.png
+[drawn plan]: /assets/2010/01/flash-video-player-for-marvin-and-tracy/drawn-plan.jpg
 [gavin and stacey]: http://en.wikipedia.org/wiki/Gavin_&_Stacey

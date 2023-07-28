@@ -1,7 +1,7 @@
 ---
 title: Flash - In Memoriam
 date: 2017-07-29 09:00:00
-featuredImage: click-to-enable-flash.png
+featuredImage: /assets/2017/07/flash-in-memoriam/click-to-enable-flash.png
 tags:
   - Flash
   - Project
@@ -71,10 +71,10 @@ All in all I had a lovely time working with Flash about a decade ago, but it's t
 
 Anyway. I better finish writing this post as all the Flash running while writing this has definitely drained my battery...
 
-[line rider image]: line-rider.png
-[click to enable flash]: click-to-enable-flash.png
-[nhs healthy eating]: nhs-healthy-eating.png
-[helen actionscript]: helen-actionscript.png
+[line rider image]: /assets/2017/07/flash-in-memoriam/line-rider.png
+[click to enable flash]: /assets/2017/07/flash-in-memoriam/click-to-enable-flash.png
+[nhs healthy eating]: /assets/2017/07/flash-in-memoriam/nhs-healthy-eating.png
+[helen actionscript]: /assets/2017/07/flash-in-memoriam/helen-actionscript.png
 [flash and the future of interactive content]: https://blogs.adobe.com/conversations/2017/07/adobe-flash-update.html
 [newgrounds]: http://www.newgrounds.com/
 [bbc iplayer]: http://www.bbc.co.uk/blogs/internet/entries/19d875b8-c966-465b-880a-e38c71900c4c

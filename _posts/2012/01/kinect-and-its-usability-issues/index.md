@@ -1,7 +1,7 @@
 ---
 title: Kinect and it’s usability issues
 date: 2012-01-11 19:48:35
-featuredImage: kinect-adventures-feedback.jpg
+featuredImage: /assets/2012/01/kinect-and-its-usability-issues/kinect-adventures-feedback.jpg
 tags:
   - Dance Central
   - Development
@@ -59,9 +59,9 @@ For Moto I’ve devised my own usability testing practice to achieve an answer m
 
 And that’s where I’ll leave this. No doubt looking back on a year’s time we’ll have solutions to all these problems, but until then we’ll keep having to grind down this block of wood until we’ve gotten a wheel...
 
-[dance central 2 menu]: dance-central-2-menu.jpg
-[dance central menu]: dance-central-menu.jpg
-[kinect adventures feedback]: kinect-adventures-feedback.jpg
+[dance central 2 menu]: /assets/2012/01/kinect-and-its-usability-issues/dance-central-2-menu.jpg
+[dance central menu]: /assets/2012/01/kinect-and-its-usability-issues/dance-central-menu.jpg
+[kinect adventures feedback]: /assets/2012/01/kinect-and-its-usability-issues/kinect-adventures-feedback.jpg
 [kinect - 18 million units]: http://www.telegraph.co.uk/technology/microsoft/9005667/Microsoft-chief-Ballmer-says-Kinect-sales-gathers-pace.html
 [worldwide telescope]: http://www.youtube.com/watch?v=_qvMHAvu-yc
 [kinect controller usability test]: http://www.slideshare.net/NoelKehoe/kinect-controller-usability-test

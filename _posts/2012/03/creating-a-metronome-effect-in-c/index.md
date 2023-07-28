@@ -125,7 +125,7 @@ It takes a time in milliseconds, sets the interval of metronome to that, restart
 
 And that’s that. It should create a nice and simple metronome effect. It’s aim is to be transferred into Moto and I’ll detail that in another post. But for now you’ve got the basic principles to make one for yourself in whatever situation you require!
 
-[metronome application]: metronome-application.png
+[metronome application]: /assets/2012/03/creating-a-metronome-effect-in-c/metronome-application.png
 [system.timers timer]: http://msdn.microsoft.com/en-us/library/system.timers.timer%28v=vs.71%29.aspx
 [system.windows.threading dispatchertimer]: http://msdn.microsoft.com/en-us/library/system.windows.threading.dispatchertimer.aspx
 [system.diagnostics stopwatch]: http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.aspx

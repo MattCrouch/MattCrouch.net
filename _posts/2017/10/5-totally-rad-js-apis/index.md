@@ -1,7 +1,7 @@
 ---
 title: 5 Totally Rad New JavaScript APIs
 date: 2017-10-16 12:00:00
-featuredImage: 5-totally-rad-js-apis.png
+featuredImage: /assets/2017/10/5-totally-rad-js-apis/5-totally-rad-js-apis.png
 tags:
   - BarCamp
   - Southampton

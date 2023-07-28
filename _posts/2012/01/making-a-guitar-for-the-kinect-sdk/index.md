@@ -1,7 +1,7 @@
 ---
 title: Making a guitar for the Kinect SDK
 date: 2012-01-26 16:32:19
-featuredImage: guitar-mechanism-overview-1.png
+featuredImage: /assets/2012/01/making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-1.png
 tags:
   - C#
   - Guitar
@@ -156,11 +156,11 @@ internal void checkStrum(Joint joint)
 
 That’s it really. Not _all_ that complex. That’s how it works! :)
 
-[guitar hero controllers]: guitar-hero-controllers.jpg
-[guitar mechanism overview 1]: guitar-mechanism-overview-1.png
-[guitar mechanism overview 2]: guitar-mechanism-overview-2.png
-[guitar mechanism overview 3]: guitar-mechanism-overview-3.png
-[guitar mechanism overview 4]: guitar-mechanism-overview-4.png
+[guitar hero controllers]: /assets/2012/01/making-a-guitar-for-the-kinect-sdk/guitar-hero-controllers.jpg
+[guitar mechanism overview 1]: /assets/2012/01/making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-1.png
+[guitar mechanism overview 2]: /assets/2012/01/making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-2.png
+[guitar mechanism overview 3]: /assets/2012/01/making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-3.png
+[guitar mechanism overview 4]: /assets/2012/01/making-a-guitar-for-the-kinect-sdk/guitar-mechanism-overview-4.png
 [moto]: http://www.mattcrouch.net/moto
 
 ```

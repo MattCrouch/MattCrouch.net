@@ -1,7 +1,7 @@
 ---
 title: 6 Ways To Get Into Creative Coding
 date: 2018-01-16 12:00:00
-featuredImage: 6-ways-to-get-into-creative-coding-cover.jpg
+featuredImage: /assets/2018/01/6-ways-to-get-into-creative-coding/6-ways-to-get-into-creative-coding-cover.jpg
 tags:
   - JavaScript
   - Feature
@@ -27,6 +27,6 @@ This article goes through six different ways you can start getting creative. Fro
 
 Pick up a copy and see what's possible with the tech of today - and tomorrow - and learn something new in the process. Win win, right?
 
-[creative coding cover]: 6-ways-to-get-into-creative-coding.jpg
+[creative coding cover]: /assets/2018/01/6-ways-to-get-into-creative-coding/6-ways-to-get-into-creative-coding.jpg
 [dwitter hello world]: https://www.dwitter.net/d/6113
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-270/

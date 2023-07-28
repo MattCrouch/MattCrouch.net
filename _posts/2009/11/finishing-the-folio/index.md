@@ -1,7 +1,7 @@
 ---
 title: Finishing the Folio
 date: 2009-11-06 15:09:39
-featuredImage: folio.png
+featuredImage: /assets/2009/11/finishing-the-folio/folio.png
 tags:
   - Design
   - Development
@@ -20,5 +20,5 @@ Not all of it's functional yet, because I've still got some stuff to work out. N
 
 After that, the next's step is to populate the rest of the pages, then it's on to the homepage!
 
-[folio]: folio.png
+[folio]: /assets/2009/11/finishing-the-folio/folio.png
 [mattcrouch.net]: http://www.mattcrouch.net/

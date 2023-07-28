@@ -1,7 +1,7 @@
 ---
 title: Styling React with Fela
 date: 2018-06-26 12:00:00
-featuredImage: style-react-apps-with-fela-cover.jpg
+featuredImage: /assets/2018/06/styling-react-with-fela/style-react-apps-with-fela-cover.jpg
 tags:
   - JavaScript
   - CSS
@@ -25,6 +25,6 @@ In this tutorial, we make a dynamically styled league table just in time for the
 
 While you may not be making a football league table any time soon, the tips in this post go through how Fela works, how to use it and what approaches should be used for CSS-in-JS tools in the future. Grab a copy and see what you can make!
 
-[styling react with fela]: style-react-apps-with-fela.jpg
+[styling react with fela]: /assets/2018/06/styling-react-with-fela/style-react-apps-with-fela.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-276/
 [fela]: http://fela.js.org/

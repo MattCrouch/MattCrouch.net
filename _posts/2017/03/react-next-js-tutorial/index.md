@@ -1,7 +1,7 @@
 ---
 title: Build a speedy Universal React site with Next.js
 date: 2017-03-05 12:00:00
-featuredImage: react-next-js-tutorial.jpg
+featuredImage: /assets/2017/03/react-next-js-tutorial/react-next-js-tutorial.jpg
 tags:
   - JavaScript
   - React

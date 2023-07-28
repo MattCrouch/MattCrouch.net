@@ -1,7 +1,7 @@
 ---
 title: Popferret – The ins and outs
 date: 2010-03-24 19:56:19
-featuredImage: timeline-of-mouth-movement-and-voices.png
+featuredImage: /assets/2010/03/popferret-the-ins-and-outs/timeline-of-mouth-movement-and-voices.png
 tags:
   - Animation
   - AS3
@@ -71,12 +71,12 @@ It’s all about random humour with my target audience, so alongside Steve getti
 
 So that’s Popferret. You can watch it around on places, but I’ll link you here when it’s completed alongside its Flash-based website. That could be fun…
 
-[backstage]: backstage.png
-[helen actionscript]: helen-actionscript.png
-[helen and steve]: helen-and-steve.png
-[helen attacking flies]: helen-attacking-flies.png
-[mouth graphic]: mouth-graphic.png
-[set design]: set-design.png
-[timeline of mouth movement and voices]: timeline-of-mouth-movement-and-voices.png
+[backstage]: /assets/2010/03/popferret-the-ins-and-outs/backstage.png
+[helen actionscript]: /assets/2010/03/popferret-the-ins-and-outs/helen-actionscript.png
+[helen and steve]: /assets/2010/03/popferret-the-ins-and-outs/helen-and-steve.png
+[helen attacking flies]: /assets/2010/03/popferret-the-ins-and-outs/helen-attacking-flies.png
+[mouth graphic]: /assets/2010/03/popferret-the-ins-and-outs/mouth-graphic.png
+[set design]: /assets/2010/03/popferret-the-ins-and-outs/set-design.png
+[timeline of mouth movement and voices]: /assets/2010/03/popferret-the-ins-and-outs/timeline-of-mouth-movement-and-voices.png
 [flash animation project - popferret main character]: /blog/2010/02/flash-animation-project-popferret-main-character
 [studio image]: http://www.919films.com/index.php?p=4

@@ -1,7 +1,7 @@
 ---
 title: JavaScript - Essential Solutions to Everyday Problems
 date: 2017-08-20 09:00:00
-featuredImage: js-questions-feature.jpg
+featuredImage: /assets/2017/08/js-essential-solutions-to-everyday-problems/js-questions-feature.jpg
 tags:
   - JavaScript
   - Feature
@@ -25,7 +25,7 @@ So pick up a copy, let me know your thoughts. Although please don't point out an
 
 ![Misprint][misprint]
 
-[misprint]: misprint.jpg
+[misprint]: /assets/2017/08/js-essential-solutions-to-everyday-problems/misprint.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-265/
 [shoptalk show - vanilla js with chris ferdinandi]: http://shoptalkshow.com/episodes/274-vanilla-js-chris-ferdinandi/
 [funfunfunction youtube channel]: https://www.youtube.com/c/mpjmevideos

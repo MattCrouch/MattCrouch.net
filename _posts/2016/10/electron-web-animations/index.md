@@ -1,7 +1,7 @@
 ---
 title: Electron app and Web Animations API tutorials
 date: 2016-10-30 12:00:00
-featuredImage: web-animations-api.jpg
+featuredImage: /assets/2016/10/electron-web-animations/web-animations-api.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -32,8 +32,8 @@ With the Web Animations API the browser opens up the same CSS animations experie
 
 This tutorial focuses on making a preloading animation. Granted, I'm no graphic designer, but the crude attempts at planets will orbit the sun at a speed depending on the progress made. It's a little bit [Space Jam][space jam], but it should help get the ideas across.
 
-[electron app image]: electron.jpg
-[web animations api image]: web-animations-api.jpg
+[electron app image]: /assets/2016/10/electron-web-animations/electron.jpg
+[web animations api image]: /assets/2016/10/electron-web-animations/web-animations-api.jpg
 [web designer]: http://www.webdesignermag.co.uk/
 [electron]: http://electron.atom.io/
 [space jam]: http://www.warnerbros.com/archive/spacejam/movie/jam.htm

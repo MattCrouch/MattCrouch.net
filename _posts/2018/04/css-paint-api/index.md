@@ -1,7 +1,7 @@
 ---
 title: Playing with the CSS Paint API
 date: 2018-04-31 12:00:00
-featuredImage: code-dynamic-backgrounds-cover.jpg
+featuredImage: /assets/2018/04/css-paint-api/code-dynamic-backgrounds-cover.jpg
 tags:
   - JavaScript
   - CSS
@@ -34,7 +34,7 @@ But I digress. The CSS Paint API is a lot of fun and it's going to completely ch
 
 ![CSS Paint API - Squiggle][css paint api - squiggle]
 
-[css paint api]: code-dynamic-backgrounds.jpg
-[css paint api - squiggle]: css-paint-api-squiggle.gif
+[css paint api]: /assets/2018/04/css-paint-api/code-dynamic-backgrounds.jpg
+[css paint api - squiggle]: /assets/2018/04/css-paint-api/css-paint-api-squiggle.gif
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-274/
 [houdini]: https://developers.google.com/web/updates/2016/05/houdini

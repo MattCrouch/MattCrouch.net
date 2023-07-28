@@ -1,7 +1,7 @@
 ---
 title: Leaving Cinolla
 date: 2018-03-16 17:30:00
-featuredImage: main_logo.png
+featuredImage: /assets/2018/03/leaving-cinolla/main_logo.png
 tags:
   - Cinolla
   - Beetleweb

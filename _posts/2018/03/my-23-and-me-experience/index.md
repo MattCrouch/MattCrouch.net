@@ -1,7 +1,7 @@
 ---
 title: My 23andMe Experience
 date: 2018-03-03 18:00:00
-featuredImage: 23andme-box.jpg
+featuredImage: /assets/2018/03/my-23-and-me-experience/23andme-box.jpg
 tags:
   - DNA
   - Genetics
@@ -89,12 +89,12 @@ I'm obviously not going to share _everything_ about my DNA for obvious reasons, 
 
 Was it worth it? I think so, but I'm a nerd. I find this kind of science-y numbers stuff fascinating. If that sounds like your kind of thing, then great! Try it out. If not, you won't miss out on anything ground-breaking.
 
-[23andme box]: 23andme-box.jpg
-[opened kit]: 23andme-opened-box.jpg
-[specimen tube]: 23andme-tube-kit.jpg
-[results email screenshot]: results-email-screenshot.png
-[chromosome highlight]: chromosome-highlight.png
-[amd variants]: amd-variants.png
-[widows peak]: widows-peak.png
+[23andme box]: /assets/2018/03/my-23-and-me-experience/23andme-box.jpg
+[opened kit]: /assets/2018/03/my-23-and-me-experience/23andme-opened-box.jpg
+[specimen tube]: /assets/2018/03/my-23-and-me-experience/23andme-tube-kit.jpg
+[results email screenshot]: /assets/2018/03/my-23-and-me-experience/results-email-screenshot.png
+[chromosome highlight]: /assets/2018/03/my-23-and-me-experience/chromosome-highlight.png
+[amd variants]: /assets/2018/03/my-23-and-me-experience/amd-variants.png
+[widows peak]: /assets/2018/03/my-23-and-me-experience/widows-peak.png
 [23andme]: https://www.23andme.com/
 [my ancestry report]: https://you.23andme.com/published/reports/f04867b13409432f/?share_id=4b8b1d65b6334053

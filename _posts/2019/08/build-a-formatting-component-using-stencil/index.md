@@ -1,7 +1,7 @@
 ---
 title: Build a format component using Stencil
 date: 2019-08-18 12:00:00
-featuredImage: build-a-formatting-component-using-stencil-cover.jpg
+featuredImage: /assets/2019/08/build-a-formatting-component-using-stencil/build-a-formatting-component-using-stencil-cover.jpg
 tags:
   - Tutorial
   - Web Designer
@@ -26,7 +26,7 @@ In this tutorial we build a code formatting component using Stencil. It highligh
 
 While the tutorial focuses on creating this component, it introduces many different Stencil concepts that are useful across many different components. Learn how to build this component and many more in [Web Designer 291][web designer], which is out now.
 
-[build a format component using stencil]: build-a-formatting-component-using-stencil.jpg
+[build a format component using stencil]: /assets/2019/08/build-a-formatting-component-using-stencil/build-a-formatting-component-using-stencil.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-291/
 [stencil]: https://stenciljs.com/
 [demo]: https://mattcrouch.github.io/stencilcodeformatter/

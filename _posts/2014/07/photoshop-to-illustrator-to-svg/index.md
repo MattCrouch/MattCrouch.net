@@ -1,7 +1,7 @@
 ---
 title: Photoshop to Illustrator to SVG
 date: 2014-07-14 09:00:05
-featuredImage: editing-cave-image.png
+featuredImage: /assets/2014/07/photoshop-to-illustrator-to-svg/editing-cave-image.png
 tags:
   - Cinolla
   - Graphics
@@ -71,9 +71,9 @@ I must admit I was surprised how neat the code looked (having never used a gener
 
 I'll do another post to sum up how to put SVGs into your web page, then how to animate them to look pretty funky. But that should get you using SVGs for things for now. They're great for simple graphics, icons or anything that would need to scale. [Browser support][can i use? svg] is pretty good right now. So why not give it a try?
 
-[cave 404]: cave-404.png
-[editing cave image]: editing-cave-image.png
-[illustrator svg settings]: illustrator-svg-settings.png
+[cave 404]: /assets/2014/07/photoshop-to-illustrator-to-svg/cave-404.png
+[editing cave image]: /assets/2014/07/photoshop-to-illustrator-to-svg/editing-cave-image.png
+[illustrator svg settings]: /assets/2014/07/photoshop-to-illustrator-to-svg/illustrator-svg-settings.png
 [photoshop pen tool]: https://www.google.co.uk/search?q=Photoshop+Pen+Tool
 [frontpage]: http://en.wikipedia.org/wiki/Microsoft_FrontPage
 [can i use? svg]: http://caniuse.com/svg

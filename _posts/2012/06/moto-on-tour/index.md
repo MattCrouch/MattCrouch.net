@@ -1,7 +1,7 @@
 ---
 title: Moto On Tour
 date: 2012-06-04 15:57:03
-featuredImage: moto-setup.jpg
+featuredImage: /assets/2012/06/moto-on-tour/moto-setup.jpg
 tags:
   - Bournemouth Uni
   - Exhibition
@@ -85,12 +85,12 @@ Our stay in London, while chilled, was great fun. Dare are great people not only
 
 Now that’s it. Moto v1 is done, but it is by no means finished. I start proper work Wednesday, but that doesn’t mean Moto is finished. Some more Kinect projects? Sure, those too. We shall see.
 
-[moto display]: moto-display.jpg
-[moto capture 1]: moto-capture-1.jpg
-[moto capture 2]: moto-capture-2.jpg
-[moto capture 3]: moto-capture-3.jpg
-[moto capture 4]: moto-capture-4.jpg
-[moto setup]: moto-setup.jpg
+[moto display]: /assets/2012/06/moto-on-tour/moto-display.jpg
+[moto capture 1]: /assets/2012/06/moto-on-tour/moto-capture-1.jpg
+[moto capture 2]: /assets/2012/06/moto-on-tour/moto-capture-2.jpg
+[moto capture 3]: /assets/2012/06/moto-on-tour/moto-capture-3.jpg
+[moto capture 4]: /assets/2012/06/moto-on-tour/moto-capture-4.jpg
+[moto setup]: /assets/2012/06/moto-on-tour/moto-setup.jpg
 [moto]: http://www.mattcrouch.net/moto/
 [launch 2012]: http://launch.bournemouth.ac.uk/
 [moto capture 1 link]: http://mattcrouch.net/moto/image/23

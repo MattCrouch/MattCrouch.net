@@ -1,7 +1,7 @@
 ---
 title: Spaced – The First Frontier
 date: 2010-10-24 23:12:29
-featuredImage: spaced-rocket.png
+featuredImage: /assets/2010/10/spacedthe-first-frontier/spaced-rocket.png
 tags:
   - 3D
   - Game
@@ -17,5 +17,5 @@ Now, in a week you're never going to make a brilliant game. But Spaced is my att
 
 So, this being a development blog, I thought I would share whatever gets updated within the game here. At some point I'll also go over how some of the current (read, basic) mechanisms work, so if you're a complete Unity 3D novice, you'll have some comfort realising what I found particularly challenging.
 
-[spaced ship]: spaced-rocket.png
+[spaced ship]: /assets/2010/10/spacedthe-first-frontier/spaced-rocket.png
 [unity]: http://unity3d.com/

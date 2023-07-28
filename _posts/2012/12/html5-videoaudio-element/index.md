@@ -1,7 +1,7 @@
 ---
 title: HTML5 video/audio - element
 date: 2012-12-29 12:45:45
-featuredImage: music-track-example.png
+featuredImage: /assets/2012/12/html5-videoaudio-element/music-track-example.png
 tags:
   - Audio
   - Chrome
@@ -97,5 +97,5 @@ That's it, really. The hard bit then is getting your .vtt file lined up appropri
 
 It's a great bit of tech, but the only problem being it's not properly implemented yet. Should see some good, and creative, things with this in the future.
 
-[music track example]: music-track-example.png
+[music track example]: /assets/2012/12/html5-videoaudio-element/music-track-example.png
 [music sync experiment]: http://mattcrouch.net/experiments/music-sync/

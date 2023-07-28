@@ -1,7 +1,7 @@
 ---
 title: Develop reusable React components with Storybook
 date: 2018-08-12 12:00:00
-featuredImage: develop-reusable-react-components-cover.jpg
+featuredImage: /assets/2018/08/develop-reusable-react-components-with-storybook/develop-reusable-react-components-cover.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -29,7 +29,7 @@ Take a look at the sort of thing we will be building over in my [Github][github]
 
 If you think it is, pick up a copy and give it a try. Hopefully the next redesign your company goes through Storybook can be introduced as part of that process and everyone can start to feel the benefits it can bring!
 
-[develop reusable react components]: develop-reusable-react-components.jpg
+[develop reusable react components]: /assets/2018/08/develop-reusable-react-components-with-storybook/develop-reusable-react-components.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-september-2018-issue-310/
 [storybook]: https://storybook.js.org/
 [github]: https://github.com/MattCrouch/storybook-tutorial

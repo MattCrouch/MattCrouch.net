@@ -1,7 +1,7 @@
 ---
 title: Build an Autocomplete component with Polymer
 date: 2016-09-17 18:00:00
-featuredImage: autocomplete-component-with-polymer.jpg
+featuredImage: /assets/2016/09/autocomplete-component-with-polymer/autocomplete-component-with-polymer.jpg
 tags:
   - JavaScript
   - Tutorial

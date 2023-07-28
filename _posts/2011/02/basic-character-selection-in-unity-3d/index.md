@@ -1,7 +1,7 @@
 ---
 title: Basic character selection in Unity 3D
 date: 2011-02-02 21:02:37
-featuredImage: animation-window.png
+featuredImage: /assets/2011/02/basic-character-selection-in-unity-3d/animation-window.png
 tags:
   - Development
   - Fun
@@ -87,7 +87,7 @@ Finally, the function startTheGame() starts the game when the user has made a ch
 
 And that's it, really. That's a simple, old-school character selection for you. Of course, this is bare bones work here. Nothing exciting happens. We'll continually develop it when we find more things to add to it, so don't take this for gospel, but feel free to pick bits and pieces for your own work. :)
 
-[character selection]: character-selection.png
-[animation window]: animation-window.png
+[character selection]: /assets/2011/02/basic-character-selection-in-unity-3d/character-selection.png
+[animation window]: /assets/2011/02/basic-character-selection-in-unity-3d/animation-window.png
 [what makes doritos crash course so playable]: /blog/2011/01/what-makes-doritos-crash-course-so-playable
 [unity 2d gameplay tutorial]: http://unity3d.com/support/resources/tutorials/2d-gameplay-tutorial

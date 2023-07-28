@@ -1,7 +1,7 @@
 ---
 title: Delivering First-Class JavaScript
 date: 2017-02-04 12:00:00
-featuredImage: first-class-js.jpg
+featuredImage: /assets/2017/02/first-class-js/first-class-js.jpg
 tags:
   - JavaScript
   - Webpack

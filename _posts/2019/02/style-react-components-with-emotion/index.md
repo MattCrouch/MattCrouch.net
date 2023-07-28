@@ -1,7 +1,7 @@
 ---
 title: Style React components with Emotion
 date: 2019-02-24 12:00:00
-featuredImage: style-react-components-with-emotion-cover.jpg
+featuredImage: /assets/2019/02/style-react-components-with-emotion/style-react-components-with-emotion-cover.jpg
 tags:
   - Tutorial
   - Net Magazine
@@ -39,7 +39,7 @@ Similarly [server-side rendering][emotion - ssr] just works. Like genuinely, no 
 
 If that all sounds interesting, there's a [demo][demo] up on my Github that goes over what we'll be making. The final code is up there too, but if you want a bit more explanation as to what's going on pick up a copy of [Net Magazine][net magazine] and follow along!
 
-[style react components with emotion]: style-react-components-with-emotion.jpg
+[style react components with emotion]: /assets/2019/02/style-react-components-with-emotion/style-react-components-with-emotion.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2019-issue-317/
 [emotion]: https://emotion.sh/
 [fela tutorial]: http://mattcrouch.github.io/blog/2018/06/styling-react-with-fela/

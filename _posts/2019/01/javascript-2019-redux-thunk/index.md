@@ -1,7 +1,7 @@
 ---
 title: JavaScript in 2019 and working with Redux Thunk
 date: 2019-01-12 12:00:00
-featuredImage: javascript-2019-cover.jpg
+featuredImage: /assets/2019/01/javascript-2019-redux-thunk/javascript-2019-cover.jpg
 tags:
   - Tutorial
   - Feature
@@ -59,8 +59,8 @@ This tutorial continues the work on PhotoShare and lifts off from where we left 
 
 There's plenty to keep thinking about through January! Pick up a copy of [Web Designer 283][web designer] and get learning!
 
-[javascript in 2019]: javascript-in-2019.jpg
-[manage actions with redux thunk]: manage-actions-with-redux-thunk.jpg
+[javascript in 2019]: /assets/2019/01/javascript-2019-redux-thunk/javascript-in-2019.jpg
+[manage actions with redux thunk]: /assets/2019/01/javascript-2019-redux-thunk/manage-actions-with-redux-thunk.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-283/
 [prettier]: https://prettier.io/
 [typescript]: https://www.typescriptlang.org/

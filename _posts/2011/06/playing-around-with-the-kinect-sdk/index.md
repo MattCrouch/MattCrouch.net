@@ -1,7 +1,7 @@
 ---
 title: Playing around with the Kinect SDK
 date: 2011-06-16 22:56:57
-featuredImage: body-point-example.png
+featuredImage: /assets/2011/06/playing-around-with-the-kinect-sdk/body-point-example.png
 tags:
   - C#
   - Code
@@ -28,8 +28,8 @@ Having avoided doing anything like C# before, it's a bit daunting, but like I me
 
 So one tip for you if you've never tried this before, just give it a go. Even if it's just watching the Channel 9 videos (which literally hold your hand through every step) or loading up an example document and changing a few lines of code to get a different results. Who knows, you could be [wob-wob-wob][kinect dubstep]'ing your way to the next big thing!
 
-[kinect]: kinect.jpg
-[body point example]: body-point-example.png
+[kinect]: /assets/2011/06/playing-around-with-the-kinect-sdk/kinect.jpg
+[body point example]: /assets/2011/06/playing-around-with-the-kinect-sdk/body-point-example.png
 [channel 9 kinect quickstarts]: http://channel9.msdn.com/series/KinectSDKQuickstarts/
 [kinect actionscript library]: http://www.blog.mpcreation.pl/as3-libraries-for-microsoft-kinect/
 [kinect dubstep]: http://www.youtube.com/watch?v=lqxUzhDIdqo

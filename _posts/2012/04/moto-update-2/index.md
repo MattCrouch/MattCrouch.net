@@ -1,7 +1,7 @@
 ---
 title: "Moto Update #2"
 date: 2012-04-19 00:34:18
-featuredImage: guitar-overlay.png
+featuredImage: /assets/2012/04/moto-update-2/guitar-overlay.png
 tags:
   - Kinect
   - Moto

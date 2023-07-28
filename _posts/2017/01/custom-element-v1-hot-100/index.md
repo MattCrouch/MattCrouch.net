@@ -1,7 +1,7 @@
 ---
 title: Custom Elements v1 and Hot 100 thoughts
 date: 2017-01-05 12:00:00
-featuredImage: reusable-tab-module-front.jpg
+featuredImage: /assets/2017/01/custom-element-v1-hot-100/reusable-tab-module-front.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -28,6 +28,6 @@ I dealt with the JavaScript side of things. I don't want to spoil it, but it bas
 
 Pick up an issue if you get the chance. There's plenty of great things to learn in this one, and even more things that you'll get to learn in the future!
 
-[custom elements v1 image]: reusable-tab-module.jpg
-[hot 100 image]: hot-100.jpg
+[custom elements v1 image]: /assets/2017/01/custom-element-v1-hot-100/reusable-tab-module.jpg
+[hot 100 image]: /assets/2017/01/custom-element-v1-hot-100/hot-100.jpg
 [web designer]: http://www.webdesignermag.co.uk/

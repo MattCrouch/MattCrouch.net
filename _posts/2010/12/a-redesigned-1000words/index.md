@@ -1,7 +1,7 @@
 ---
 title: A redesigned 1000words
 date: 2010-12-27 15:20:28
-featuredImage: redesign.png
+featuredImage: /assets/2010/12/a-redesigned-1000words/redesign.png
 tags:
   - 1000words
   - Design
@@ -42,6 +42,6 @@ Point scoring – It's not really there any more. Grew out of favour with the id
 
 But yeah. Next step, redesigning the PHP. Awesome. So much fun…
 
-[redesign]: redesign.png
-[1000words logo redesign]: 1000words-logo-redesign.png
+[redesign]: /assets/2010/12/a-redesigned-1000words/redesign.png
+[1000words logo redesign]: /assets/2010/12/a-redesigned-1000words/1000words-logo-redesign.png
 [how to improve 1000words]: /blog/2010/11/how-to-improve-1000words

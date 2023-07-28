@@ -1,7 +1,7 @@
 ---
 title: Cutting out a photo in Photoshop CS4
 date: 2010-11-15 01:49:09
-featuredImage: color-range.png
+featuredImage: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/color-range.png
 tags:
   - Editing
   - Fun
@@ -58,12 +58,12 @@ Finally – and perhaps most laborious – comes the remasking. We need to look 
 
 Then you're done! You can play around with the levels like I did (which you can see in more detail in the PSD) or just keep it how it is. You've just essentially created a cardboard cut-out of me. Please don't include me in any sort of stupid promotional stuff. If I see myself in [a shop window][czech front window] thanks very much.
 
-[color range]: color-range.png
-[layers panel]: layers-panel.png
-[mask edge]: mask-edge.png
-[masks window]: masks-window.png
-[plain photo]: plain-photo.jpg
-[transparent eyes]: transparent-eyes.png
-[troublesome area]: troublesome-area.png
+[color range]: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/color-range.png
+[layers panel]: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/layers-panel.png
+[mask edge]: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/mask-edge.png
+[masks window]: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/masks-window.png
+[plain photo]: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/plain-photo.jpg
+[transparent eyes]: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/transparent-eyes.png
+[troublesome area]: /assets/2010/11/2010-11-15-cutting-out-a-photo-in-photoshop-cs4/troublesome-area.png
 [editing me]: http://mattcrouch.net/experiments/editingme/
 [czech front window]: http://www.dailymail.co.uk/news/worldnews/article-1192296/U-S-familys-shock-Christmas-card-photo-winds-splashed-enormous-Czech-shop-window.html

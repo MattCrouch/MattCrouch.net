@@ -1,7 +1,7 @@
 ---
 title: JavaScript Core Coding Techniques
 date: 2016-07-24 15:30:00
-featuredImage: javascript-core-coding-techniques-about.jpg
+featuredImage: /assets/2016/07/javascript-core-coding-techniques/javascript-core-coding-techniques-about.jpg
 tags:
   - JavaScript
   - Feature

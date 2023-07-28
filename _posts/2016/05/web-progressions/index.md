@@ -1,7 +1,7 @@
 ---
 title: Web Progressions
 date: 2016-05-09 19:00:00
-featuredImage: pokemon-cipher.jpg
+featuredImage: /assets/2016/05/web-progressions/pokemon-cipher.jpg
 tags:
   - Conference
   - Campus London
@@ -56,8 +56,8 @@ There was plenty of other content all looking at various parts of the web at pre
 
 In all, a great event and one I'm glad I got to be a part of. Who knows what such a day could be filled with in a few years time?
 
-[bruce lawson - progressive web introduction]: brucel-talk.jpg
-[ilario gressi - physical web]: ilario-gressi-physical-web.jpg
+[bruce lawson - progressive web introduction]: /assets/2016/05/web-progressions/brucel-talk.jpg
+[ilario gressi - physical web]: /assets/2016/05/web-progressions/ilario-gressi-physical-web.jpg
 [web progressions]: https://webprogressions.org/
 [bruce lawson - post event drink]: https://twitter.com/brucel/status/729730156898717696
 [caniuse.com - service worker]: http://caniuse.com/#feat=serviceworkers

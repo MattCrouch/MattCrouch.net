@@ -1,7 +1,7 @@
 ---
 title: JavaScript - What's new?
 date: 2018-08-27 12:00:00
-featuredImage: javascript-whats-new-cover.jpg
+featuredImage: /assets/2018/08/javascript-whats-new/javascript-whats-new-cover.jpg
 tags:
   - JavaScript
   - Feature
@@ -33,6 +33,6 @@ But by far my favourite updates to any framework is Vue. Recent updates have not
 
 If all that sounds interesting, pick up a copy and we go into a load more detail. Find out not only what's new, but what they might be used for and their benefits for everyone. There's a right mix, so there's something for everyone!
 
-[javascript - what's new?]: javascript-whats-new.jpg
+[javascript - what's new?]: /assets/2018/08/javascript-whats-new/javascript-whats-new.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-278/
 [vue cli 3.0]: https://medium.com/the-vue-point/vue-cli-3-0-is-here-c42bebe28fbb

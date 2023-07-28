@@ -1,7 +1,7 @@
 ---
 title: Manage React form state with Formik
 date: 2019-11-25 12:00:00
-featuredImage: manage-react-form-state-with-formik-cover.jpg
+featuredImage: /assets/2019/11/manage-react-form-state-with-formik/manage-react-form-state-with-formik-cover.jpg
 tags:
   - Tutorial
   - Net Magazine
@@ -25,7 +25,7 @@ In this tutorial, we make a small voting application that takes a question and f
 
 If this all sounds like something that might help your next React project, the [tutorial files][github tutorial files] are online to look at. Better still, go and buy the latest issue of [Net Magazine][net magazine]. In there I go through making that component step by step.
 
-[manage react form state with formik]: manage-react-form-state-with-formik.jpg
+[manage react form state with formik]: /assets/2019/11/manage-react-form-state-with-formik/manage-react-form-state-with-formik.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-january-2020-issue-327/
 [redux-form]: https://redux-form.com/
 [formik]: https://jaredpalmer.com/formik

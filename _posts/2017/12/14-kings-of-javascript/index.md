@@ -1,7 +1,7 @@
 ---
 title: Kings of JavaScript
 date: 2017-12-14 12:00:00
-featuredImage: kings-of-javascript-cover.jpg
+featuredImage: /assets/2017/12/14-kings-of-javascript/kings-of-javascript-cover.jpg
 tags:
   - JavaScript
   - Feature
@@ -38,6 +38,6 @@ Polymer seems to be growing, although a lot slower than I thought it would. I do
 
 But anyway. If any of this sounds like something you might be interested in, [Web Designer][web designer] is out now so pick up a copy!
 
-[cinolla error boundary]: cinolla-error-boundary.png
-[kings of javascript]: kings-of-javascript.jpg
+[cinolla error boundary]: /assets/2017/12/14-kings-of-javascript/cinolla-error-boundary.png
+[kings of javascript]: /assets/2017/12/14-kings-of-javascript/kings-of-javascript.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-269/

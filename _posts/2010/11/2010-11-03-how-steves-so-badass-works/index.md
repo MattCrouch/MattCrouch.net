@@ -1,7 +1,7 @@
 ---
 title: How 'Steve's So Badass…' works
 date: 2010-11-03 15:24:43
-featuredImage: php-coding.png
+featuredImage: /assets/2010/11/2010-11-03-how-steves-so-badass-works/php-coding.png
 tags:
   - Birthday
   - Fun
@@ -60,6 +60,6 @@ So this, in short, says that if the random number is less than or equal to 7, th
 
 And that's it, really. That's how we find out why Steve's so badass. You can see for yourself why [Steve's So Badass][steve's so badass].
 
-[php code]: php-coding.png
+[php code]: /assets/2010/11/2010-11-03-how-steves-so-badass-works/php-coding.png
 [steve dacombe]: http://stevedacombe.com/
 [steve's so badass]: http://mattcrouch.net/experiments/stevessobadass/

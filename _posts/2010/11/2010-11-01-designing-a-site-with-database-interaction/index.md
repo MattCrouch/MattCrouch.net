@@ -1,7 +1,7 @@
 ---
 title: Designing a site with database interaction
 date: 2010-11-01 17:16:42
-featuredImage: tumblr-dashboard.png
+featuredImage: /assets/2010/11/2010-11-01-designing-a-site-with-database-interaction/tumblr-dashboard.png
 tags:
   - Design
   - MySQL
@@ -69,12 +69,12 @@ After playing around on a few sites related to those two main ones for a while, 
 
 I'll draw out some ideas and see what I come up with. See you later, alligator!
 
-[corner console]: corner-console.png
-[map location system]: map-location-system.png
-[mobile sharing]: mobile-sharing.png
-[moblog image]: moblog.png
-[tumblr dashboard]: tumblr-dashboard.png
-[tumblr post]: tumblr-post.png
+[corner console]: /assets/2010/11/2010-11-01-designing-a-site-with-database-interaction/corner-console.png
+[map location system]: /assets/2010/11/2010-11-01-designing-a-site-with-database-interaction/map-location-system.png
+[mobile sharing]: /assets/2010/11/2010-11-01-designing-a-site-with-database-interaction/mobile-sharing.png
+[moblog image]: /assets/2010/11/2010-11-01-designing-a-site-with-database-interaction/moblog.png
+[tumblr dashboard]: /assets/2010/11/2010-11-01-designing-a-site-with-database-interaction/tumblr-dashboard.png
+[tumblr post]: /assets/2010/11/2010-11-01-designing-a-site-with-database-interaction/tumblr-post.png
 [wordpress]: http://wordpress.com/
 [tumblr]: http://www.tumblr.com/
 [moblog]: http://moblog.net/

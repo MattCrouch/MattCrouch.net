@@ -1,7 +1,7 @@
 ---
 title: Speech Recognition with the Kinect SDK
 date: 2011-11-21 18:41:40
-featuredImage: kinect-diagram.png
+featuredImage: /assets/2011/11/speech-recognition-with-the-kinect-sdk/kinect-diagram.png
 tags:
   - C#
   - Development
@@ -69,8 +69,8 @@ If it detects what I said was a keyword for start or stop listening, then it wil
 
 That’s essentially is Moto’s current implementation of speech recognition. It’s not perfect and I’m not a C# expert but it’s getting there. I’ll let you know of further developments.
 
-[confirmation window]: confirmation-window.png
-[kinect diagram]: kinect-diagram.png
-[moto is listening]: moto-is-listening.png
-[voice code]: voice-code.png
+[confirmation window]: /assets/2011/11/speech-recognition-with-the-kinect-sdk/confirmation-window.png
+[kinect diagram]: /assets/2011/11/speech-recognition-with-the-kinect-sdk/kinect-diagram.png
+[moto is listening]: /assets/2011/11/speech-recognition-with-the-kinect-sdk/moto-is-listening.png
+[voice code]: /assets/2011/11/speech-recognition-with-the-kinect-sdk/voice-code.png
 [speech walkthrough pdf]: http://kinectforwindows.org/documents/Speech_Walkthrough.pdf

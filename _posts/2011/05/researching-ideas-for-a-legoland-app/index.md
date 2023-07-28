@@ -1,7 +1,7 @@
 ---
 title: Researching ideas for a Legoland app
 date: 2011-05-09 16:41:12
-featuredImage: thorpe-park-app.png
+featuredImage: /assets/2011/05/researching-ideas-for-a-legoland-app/thorpe-park-app.png
 tags:
   - App
   - Disney
@@ -50,7 +50,7 @@ Well, I guess I've got a lot of work ahead of this deadline next month. I've got
 
 But what needs to happen now is to draw up a few plans and navigation ideas to make sure the use of the app is seamless.
 
-[disneyland magic kingdom]: disneyland-magic-kingdom.jpg
-[thorpe park]: thorpe-park-app.png
+[disneyland magic kingdom]: /assets/2011/05/researching-ideas-for-a-legoland-app/disneyland-magic-kingdom.jpg
+[thorpe park]: /assets/2011/05/researching-ideas-for-a-legoland-app/thorpe-park-app.png
 [mobile magic]: http://disneyparksmobile.com/mobilemagic/
 [thorpe park app]: http://www.thorpepark.com/plan-your-visit/thorpe-park-official-app.aspx

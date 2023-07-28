@@ -1,7 +1,7 @@
 ---
 title: HTML5 Canvas Hack Night with Rob Hawkes
 date: 2010-12-05 13:27:09
-featuredImage: starry-sky.png
+featuredImage: /assets/2010/12/html5-canvas-hack-night-with-rob-hawkes/starry-sky.png
 tags:
   - Bournemouth Uni
   - HTML5
@@ -22,7 +22,7 @@ But we all had a good time, to be honest. Completely informal gathering of peopl
 
 So if you wanted to know what we got up to, we made a nice [starry sky][html5 space]. D'aww. It's all randomly generated when you run it. All it needs is some rockets and I've got an awesome idea for a game…
 
-[starry sky]: starry-sky.png
+[starry sky]: /assets/2010/12/html5-canvas-hack-night-with-rob-hawkes/starry-sky.png
 [html5 space]: http://www.mattcrouch.net/experiments/HTML5-space
 [rawkets]: http://rawkets.com/
 [ben nunney]: http://www.bennunney.com/

@@ -26,7 +26,7 @@ You know how to add an image to a page, right? It's pretty much the same, if you
 
 ```html
 <object type="image/svg+xml" data="my-fancy-image.svg">
-  <img src="my-fancy-image.png" alt="AWESOME SVG" />
+  <img src="/assets/2014/07/animating-a-svg-with-css/my-fancy-image.png" alt="AWESOME SVG" />
 </object>
 ```
 
@@ -107,7 +107,7 @@ That's just a snippet of the code. Thanks to vendor prefixes the entire code's a
 
 It's just a case of trial and error with your animations as per usual, but at least this way there's no compiling needed. Not like the [Flash days of yore][flash category].
 
-[cave 404]: cave-404.png
+[cave 404]: /assets/2014/07/animating-a-svg-with-css/cave-404.png
 [svg styling properties]: http://www.w3.org/TR/SVG/styling.html
 [using css animations]: https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Using_CSS_animations
 [photoshop to illustrator to svg]: /blog/2014/07/photoshop-to-illustrator-to-svg

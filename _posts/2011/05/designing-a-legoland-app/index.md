@@ -1,7 +1,7 @@
 ---
 title: Designing a Legoland App
 date: 2011-05-15 12:50:25
-featuredImage: shows.jpg
+featuredImage: /assets/2011/05/designing-a-legoland-app/shows.jpg
 tags:
   - App
   - Design
@@ -43,8 +43,8 @@ And that's about it. We only have a couple of weeks to make the thing, so we can
 
 See you on the other side, with any luck!
 
-[basic wireframes]: basic-wireframes.jpg
-[brainstorm]: brainstorm.jpg
-[home screen designs]: home-screen-designs.jpg
-[location aware wireframe]: location-aware-wireframe.jpg
-[shows]: shows.jpg
+[basic wireframes]: /assets/2011/05/designing-a-legoland-app/basic-wireframes.jpg
+[brainstorm]: /assets/2011/05/designing-a-legoland-app/brainstorm.jpg
+[home screen designs]: /assets/2011/05/designing-a-legoland-app/home-screen-designs.jpg
+[location aware wireframe]: /assets/2011/05/designing-a-legoland-app/location-aware-wireframe.jpg
+[shows]: /assets/2011/05/designing-a-legoland-app/shows.jpg

@@ -1,7 +1,7 @@
 ---
 title: Converting URLs into links and YouTube videos
 date: 2011-01-14 23:58:48
-featuredImage: 1000words-YouTube-embed.png
+featuredImage: /assets/2011/01/converting-urls-into-links-and-youtube-videos/1000words-YouTube-embed.png
 tags:
   - Development
   - PHP
@@ -94,7 +94,7 @@ Problem is, this code needs to be the `else` to your previous `if`statement if y
 
 But that's how it's done in _1000words_! I hope you find it useful and put it in your own projects. Also, if there's a better way, leave a link to it in the comments and I'll gladly update this post about it.
 
-[1000words youtube embed]: 1000words-YouTube-embed.png
-[iframe embed code]: iframe-embed-code.png
+[1000words youtube embed]: /assets/2011/01/converting-urls-into-links-and-youtube-videos/1000words-YouTube-embed.png
+[iframe embed code]: /assets/2011/01/converting-urls-into-links-and-youtube-videos/iframe-embed-code.png
 [youtube - pre-made player]: http://www.youtube.com/embed/l-DcYZZQlJw
 [regular expressions reference]: http://www.regular-expressions.info/reference.html

@@ -1,7 +1,7 @@
 ---
 title: My first Kinect app
 date: 2011-10-10 18:42:54
-featuredImage: my-first-app.png
+featuredImage: /assets/2011/10/my-first-kinect-app/my-first-app.png
 tags:
   - C#
   - Code
@@ -28,5 +28,5 @@ I think I’ve got the foundations of C# nailed. That is, I’m from a coding ba
 
 Baby steps, I know. But if I’m going to build the most awesome indie music game on the Kinect, then that’s the direction I’m to go!
 
-[my first app]: my-first-app.png
+[my first app]: /assets/2011/10/my-first-kinect-app/my-first-app.png
 [channel 9 quickstarts]: http://channel9.msdn.com/Series/KinectSDKQuickstarts

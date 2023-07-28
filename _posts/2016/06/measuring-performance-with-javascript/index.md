@@ -1,7 +1,7 @@
 ---
 title: Measuring Performance With JavaScript
 date: 2016-06-30 22:30:00
-featuredImage: measuring-performance-with-javascript.jpg
+featuredImage: /assets/2016/06/measuring-performance-with-javascript/measuring-performance-with-javascript.jpg
 tags:
   - JavaScript
   - Performance

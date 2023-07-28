@@ -1,7 +1,7 @@
 ---
 title: Gravitum (Previously The Sun Game) - Generating Orbits
 date: 2010-12-05 01:21:08
-featuredImage: mc-orbital-mc-ring.png
+featuredImage: /assets/2010/12/gravitum-previously-the-sun-gamegenerating-orbits/mc-orbital-mc-ring.png
 tags:
   - AS3
   - Development
@@ -109,4 +109,4 @@ That's pretty much it. When the user pushes the left and right arrow keys it's n
 
 And that's how they work. Nothing exciting, just how it works if anyone ever needs to make one.
 
-[mcorbital mcring]: mc-orbital-mc-ring.png
+[mcorbital mcring]: /assets/2010/12/gravitum-previously-the-sun-gamegenerating-orbits/mc-orbital-mc-ring.png

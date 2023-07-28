@@ -1,7 +1,7 @@
 ---
 title: Hot new HTML tags
 date: 2020-03-19 12:00:00
-featuredImage: hot-new-html-tags-cover.jpg
+featuredImage: /assets/2020/03/hot-new-html-tags/hot-new-html-tags-cover.jpg
 tags:
   - HTML
   - Element
@@ -27,5 +27,5 @@ For me, that was using different media queries inside `<picture>` elements to pr
 
 Pick up a copy of [Net Magazine][net magazine] today and see what you could learn!
 
-[hot new html tags]: hot-new-html-tags.jpg
+[hot new html tags]: /assets/2020/03/hot-new-html-tags/hot-new-html-tags.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-may-2020-issue-331/

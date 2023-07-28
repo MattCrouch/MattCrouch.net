@@ -1,7 +1,7 @@
 ---
 title: 30 HTML, CSS and JS APIs
 date: 2018-10-27 12:00:00
-featuredImage: 30-html-apis-cover.jpg
+featuredImage: /assets/2018/10/30-html-apis/30-html-apis-cover.jpg
 tags:
   - HTML
   - Feature
@@ -31,6 +31,6 @@ That's all in [Web Designer 280][web designer]. Go grab a copy!
 
 ![30 HTML APIs Quote][30 html apis quote]
 
-[30 html apis]: 30-html-apis-cover.jpg
-[30 html apis quote]: 30-html-apis-quote.jpg
+[30 html apis]: /assets/2018/10/30-html-apis/30-html-apis-cover.jpg
+[30 html apis quote]: /assets/2018/10/30-html-apis/30-html-apis-quote.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-280/

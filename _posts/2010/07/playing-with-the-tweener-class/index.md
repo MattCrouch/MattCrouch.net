@@ -1,7 +1,7 @@
 ---
 title: Playing with the Tweener class
 date: 2010-07-05 14:08:29
-featuredImage: actions-panel.png
+featuredImage: /assets/2010/07/playing-with-the-tweener-class/actions-panel.png
 tags:
   - Animation
   - AS3
@@ -72,10 +72,10 @@ There’s a cornucopia of different parameters and if you have no life you can [
 
 <object width="400" height="250"><param name="movie" value="epic.swf" /><embed src="epic.swf" width="400" height="250"></embed></object>
 
-[actions panel]: actions-panel.png
-[convert to symbol]: convert-to-symbol-mc-box.png
-[flash desktop screenshot]: flash-desktop-screenshot.png
-[flash save as]: flash-save-as.png
+[actions panel]: /assets/2010/07/playing-with-the-tweener-class/actions-panel.png
+[convert to symbol]: /assets/2010/07/playing-with-the-tweener-class/convert-to-symbol-mc-box.png
+[flash desktop screenshot]: /assets/2010/07/playing-with-the-tweener-class/flash-desktop-screenshot.png
+[flash save as]: /assets/2010/07/playing-with-the-tweener-class/flash-save-as.png
 [tweener]: http://code.google.com/p/tweener/
 [tweener transitions]: http://hosted.zeh.com.br/tweener/docs/en-us/misc/transitions.html
 [tweener docs]: http://hosted.zeh.com.br/tweener/docs/en-us/

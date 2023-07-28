@@ -1,7 +1,7 @@
 ---
 title: Create a static website with Gatsby
 date: 2018-12-02 12:00:00
-featuredImage: create-static-website-gatsby-cover.jpg
+featuredImage: /assets/2018/12/create-static-website-gatsby/create-static-website-gatsby-cover.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -29,7 +29,7 @@ The code behind the tutorial is up on [Github][github]. If you want to see the e
 
 If it taught _me_ anything, it's that this blog could become a Gatsby-powered one in the future. Right now it's Jekyll as Github Pages seems to love it. It's powered by Ruby, which is a little out of my wheelhouse. Giving it some React love might give it some life...
 
-[create a static website with gatsby]: create-static-website-gatsby.jpg
+[create a static website with gatsby]: /assets/2018/12/create-static-website-gatsby/create-static-website-gatsby.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-january-2019-issue-314/
 [gatsby]: https://gatsbyjs.org
 [graphql]: https://graphql.org/

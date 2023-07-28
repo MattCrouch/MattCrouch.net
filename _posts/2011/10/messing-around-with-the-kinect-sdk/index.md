@@ -1,7 +1,7 @@
 ---
 title: Messing Around with the Kinect SDK
 date: 2011-10-17 20:55:19
-featuredImage: perspective.png
+featuredImage: /assets/2011/10/messing-around-with-the-kinect-sdk/perspective.png
 tags:
   - C#
   - Development
@@ -46,7 +46,7 @@ Importantly, the _Coding4Fun_ library includes a handy function you can use here
 
 This is the bit where it shows just how noob-y I am at this sort of thing. To get a reference to the image, I just took the reference of `e` from the function itself. I’m sure there’s a better way but hey it works.
 
-`capturePicture()` is my own method. It essentially writes whatever variable it’s passed – here a bitmapSource of the Kinect’s RGB camera – to a file _new.jpg_. This is by no means my code, but it’s pretty standard code out there so I couldn’t attribute the owner. But hey, I’ll share it.
+`capturePicture()` is my own method. It essentially writes whatever variable it’s passed – here a bitmapSource of the Kinect’s RGB camera – to a file /assets/2011/10/messing-around-with-the-kinect-sdk/_new.jpg_. This is by no means my code, but it’s pretty standard code out there so I couldn’t attribute the owner. But hey, I’ll share it.
 
 ```csharp
 private void capturePicture(BitmapSource source)
@@ -62,7 +62,7 @@ private void capturePicture(BitmapSource source)
     // Creates a new empty image with the pre-defined palette
     BitmapSource image = source;
 
-    FileStream stream = new FileStream("new.jpg", FileMode.Create);
+    FileStream stream = new FileStream("/assets/2011/10/messing-around-with-the-kinect-sdk/new.jpg", FileMode.Create);
     JpegBitmapEncoder encoder = new JpegBitmapEncoder();
     encoder.QualityLevel = 50;
     encoder.Frames.Add(BitmapFrame.Create(image));
@@ -136,7 +136,7 @@ And that’s all that’s really taxing, here. It’s a bunch of stuff _somebody
 
 Hey ho, it’s off to work we go…
 
-[perspective]: perspective.png
-[example capture]: example-capture.jpg
+[perspective]: /assets/2011/10/messing-around-with-the-kinect-sdk/perspective.png
+[example capture]: /assets/2011/10/messing-around-with-the-kinect-sdk/example-capture.jpg
 [my first kinect app]: /blog/2011/10/my-first-kinect-app
 [kinect adventures flickr]: http://www.flickr.com/photos/clopin/5174195627/

@@ -1,7 +1,7 @@
 ---
 title: Popferret Storyboard
 date: 2010-02-27 22:39:16
-featuredImage: decisions.jpg
+featuredImage: /assets/2010/02/popferret-storyboard/decisions.jpg
 tags:
   - Development
   - Storyboard
@@ -25,5 +25,5 @@ Here’s all the storyboards if you want to have a look at them. They don’t lo
 
 Some things, like the third choice you can make – the bit where he keeps the dog – might not make it should the other two choices take longer than expected. It’s all very up in the air and up to fate to decide, really.
 
-[decisions]: decisions.jpg
-[info box]: info-box.jpg
+[decisions]: /assets/2010/02/popferret-storyboard/decisions.jpg
+[info box]: /assets/2010/02/popferret-storyboard/info-box.jpg

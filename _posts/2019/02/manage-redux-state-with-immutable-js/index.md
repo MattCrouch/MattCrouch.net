@@ -1,7 +1,7 @@
 ---
 title: Manage Redux state with Immutable.js
 date: 2019-02-11 12:00:00
-featuredImage: manage-redux-state-with-immutable-js-cover.jpg
+featuredImage: /assets/2019/02/manage-redux-state-with-immutable-js/manage-redux-state-with-immutable-js-cover.jpg
 tags:
   - Tutorial
   - Web Designer
@@ -29,7 +29,7 @@ My original plan was to also include [Normalizr][normalizr] at this point too. T
 
 If that sounds interesting, it's all in [Web Designer 284][web designer], which is out right now!
 
-[manage redux state with immutable.js]: manage-redux-state-with-immutable-js.jpg
+[manage redux state with immutable.js]: /assets/2019/02/manage-redux-state-with-immutable-js/manage-redux-state-with-immutable-js.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-284/
 [immutable.js]: https://facebook.github.io/immutable-js/
 [normalizr]: https://github.com/paularmstrong/normalizr

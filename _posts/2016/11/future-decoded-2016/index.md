@@ -1,7 +1,7 @@
 ---
 title: Future Decoded 2016
 date: 2016-11-02 18:00:00
-featuredImage: microsoft-screen.jpg
+featuredImage: /assets/2016/11/future-decoded-2016/microsoft-screen.jpg
 tags:
   - Microsoft
   - Future Decoded
@@ -51,9 +51,9 @@ All in all, it was another good show from Microsoft. Last year I came not knowin
 
 Oh, and now I want a Surface Pro 4. For reasons.
 
-[abe davis audio vibration]: abe-davis-audio-vibration.jpg
-[chris heilmann machine learning]: chris-heilmann-machine-learning.jpg
-[pete daukintis mixed reality]: pete-daukintis-hololens-mixed-reality.jpg
+[abe davis audio vibration]: /assets/2016/11/future-decoded-2016/abe-davis-audio-vibration.jpg
+[chris heilmann machine learning]: /assets/2016/11/future-decoded-2016/chris-heilmann-machine-learning.jpg
+[pete daukintis mixed reality]: /assets/2016/11/future-decoded-2016/pete-daukintis-hololens-mixed-reality.jpg
 [future decoded 2015]: /blog/2015/11/future-decoded
 [joseph sirosh]: https://twitter.com/josephsirosh
 [microsoft cognitive services - video api]: https://www.microsoft.com/cognitive-services/en-us/video-api

@@ -1,7 +1,7 @@
 ---
 title: Gravitum - Scoring Points
 date: 2010-12-05 01:57:29
-featuredImage: coin-map-and-enemy-map.png
+featuredImage: /assets/2010/12/gravitum-scoring-points/coin-map-and-enemy-map.png
 tags:
   - AS3
   - Development
@@ -87,4 +87,4 @@ Enemies are the same, but opposite. It will take a point off, and the player los
 
 And that's how points are calculated. It's nothing exciting, when you look at it, but I hope that's helped someone stuck with something similar – such as hit tests with multiple objects. That's a fun thing to do…
 
-[coinmap and enemymap]: coin-map-and-enemy-map.png
+[coinmap and enemymap]: /assets/2010/12/gravitum-scoring-points/coin-map-and-enemy-map.png

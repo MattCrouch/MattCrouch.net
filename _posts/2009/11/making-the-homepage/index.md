@@ -1,7 +1,7 @@
 ---
 title: Making the Homepage
 date: 2009-11-15 18:23:58
-featuredImage: homepage.png
+featuredImage: /assets/2009/11/making-the-homepage/homepage.png
 tags:
   - Design
   - Development
@@ -23,4 +23,4 @@ This was the final outcome of a day's novice attempt at getting my idea down ont
 
 It seemed like a good idea at the time, but now the large images changing seem off-putting and distracting. This design might change to something a little less… active in the near future.
 
-[homepage]: homepage.png
+[homepage]: /assets/2009/11/making-the-homepage/homepage.png

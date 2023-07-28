@@ -1,7 +1,7 @@
 ---
 title: Sticky Notes in CSS3
 date: 2010-10-24 23:40:11
-featuredImage: sticky-notes.png
+featuredImage: /assets/2010/10/sticky-notes-in-css3/sticky-notes.png
 tags:
   - CSS3
   - HTML5
@@ -22,7 +22,7 @@ The results came out as expected. When I first saw what the outcome would be (be
 
 It's the first addition to my 'Experiments' area I'm sure I mentioned briefly a few posts ago. There'll be a few fleeting little ideas popping up around in that folder which will be documented here. Of course, I would walk you through what I've done so far, but the linked tutorial does that pretty well. I'll play around with some code for a bit and see what I can come up with. See you on the flipside!
 
-[sticky notes]: sticky-notes.png
+[sticky notes]: /assets/2010/10/sticky-notes-in-css3/sticky-notes.png
 [rawkets development update]: http://rawkes.com/blog/2010/10/23/rawkets-development-update-1
 [html5 spec]: http://dev.w3.org/html5/spec/Overview.html
 [sticky note tutorial]: http://net.tutsplus.com/articles/news/create-a-sticky-note-effect-in-5-easy-steps-with-css3-and-html5/

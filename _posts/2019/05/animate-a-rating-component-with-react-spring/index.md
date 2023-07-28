@@ -1,7 +1,7 @@
 ---
 title: Animate a rating component with React Spring
 date: 2019-05-28 12:00:00
-featuredImage: animate-a-rating-component-with-react-spring-cover.jpg
+featuredImage: /assets/2019/05/animate-a-rating-component-with-react-spring/animate-a-rating-component-with-react-spring-cover.jpg
 tags:
   - Tutorial
   - Web Designer
@@ -36,8 +36,8 @@ We cover building out the card structure, the different components involved and 
 
 All of this is available in a tutorial inside [Web Designer 288][web designer]. It's out now, so pick up a copy!
 
-[animate a rating component with react spring]: animate-a-rating-component-with-react-spring.jpg
-[example]: example.png
+[animate a rating component with react spring]: /assets/2019/05/animate-a-rating-component-with-react-spring/animate-a-rating-component-with-react-spring.jpg
+[example]: /assets/2019/05/animate-a-rating-component-with-react-spring/example.png
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-288/
 [react spring]: https://www.react-spring.io/
 [demo]: https://mattcrouch.github.io/reactspring/

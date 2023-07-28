@@ -1,6 +1,6 @@
 ---
 title: Kinect for Windows release open source code samples
-featuredImage: open-source-code.png
+featuredImage: /assets/2013/03/kinect-for-windows-release-open-source-code-samples/open-source-code.png
 date: 2013-03-12 21:43:03
 tags:
   - Kinect

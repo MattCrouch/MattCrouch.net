@@ -1,7 +1,7 @@
 ---
 title: Barcamp Southampton 2016
 date: 2016-11-13 16:00:00
-featuredImage: barcamp-name-sticker.jpg
+featuredImage: /assets/2016/11/barcamp-southampton-2016/barcamp-name-sticker.jpg
 tags:
   - BarCamp
   - Southampton
@@ -50,8 +50,8 @@ There was plenty being talked about. On one end of the spectrum you've got a guy
 
 All in all, great fun as always. Even if it meant an early start on a Saturday morning. I can suffer for it afterwards.
 
-[faith - owl chatbot]: faith-owls.jpg
-[martin reid - education]: martin-reid-education.jpg
-[sean tracey - ft ocr]: sean-tracey-ft.jpg
+[faith - owl chatbot]: /assets/2016/11/barcamp-southampton-2016/faith-owls.jpg
+[martin reid - education]: /assets/2016/11/barcamp-southampton-2016/martin-reid-education.jpg
+[sean tracey - ft ocr]: /assets/2016/11/barcamp-southampton-2016/sean-tracey-ft.jpg
 [barcamp bournemouth 5]: /blog/2013/03/on-barcamp-bournemouth-5
 [photo from my talk by @jemgillam]: https://twitter.com/jemgillam/status/797495979754852352

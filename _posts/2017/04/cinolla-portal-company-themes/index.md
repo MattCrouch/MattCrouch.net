@@ -1,7 +1,7 @@
 ---
 title: Developing company themes for Cinolla's new React-Powered Portal
 date: 2017-04-26 12:00:00
-featuredImage: theme-result.png
+featuredImage: /assets/2017/04/cinolla-portal-company-themes/theme-result.png
 tags:
   - JavaScript
   - React
@@ -114,9 +114,9 @@ Theme files aren't something we would generate on a regular basis, so this can b
 
 It's far from elegant, but it works. It's a shame I couldn't work it into the Webpack flow but maybe that's one for the future.
 
-[theme files]: theme-files.png
-[theme result]: theme-files.png
-[context values]: context-values.png
+[theme files]: /assets/2017/04/cinolla-portal-company-themes/theme-files.png
+[theme result]: /assets/2017/04/cinolla-portal-company-themes/theme-files.png
+[context values]: /assets/2017/04/cinolla-portal-company-themes/context-values.png
 [cinolla]: http://www.cinolla.com
 [css modules]: https://github.com/css-modules/css-modules
 [context]: https://facebook.github.io/react/docs/context.html

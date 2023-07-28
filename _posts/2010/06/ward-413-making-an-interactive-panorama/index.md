@@ -1,7 +1,7 @@
 ---
 title: Ward 413 – Making an interactive panorama
 date: 2010-06-05 12:00:00
-featuredImage: panorama-image.jpg
+featuredImage: /assets/2010/06/ward-413-making-an-interactive-panorama/panorama-image.jpg
 tags:
   - AS3
   - Interactive
@@ -30,5 +30,5 @@ As a result, it glides across and it’s what you will see to some degree when t
 
 Other interactive elements within this project will follow, as soon as they’ve been designed and created. :)
 
-[panorama image]: panorama-image.jpg
-[stage and scrolling]: stage-and-scrolling.png
+[panorama image]: /assets/2010/06/ward-413-making-an-interactive-panorama/panorama-image.jpg
+[stage and scrolling]: /assets/2010/06/ward-413-making-an-interactive-panorama/stage-and-scrolling.png

@@ -1,7 +1,7 @@
 ---
 title: Homepage and folio update
 date: 2009-10-26 23:59:47
-featuredImage: folio.jpg
+featuredImage: /assets/2009/10/homepage-and-folio-update/folio.jpg
 tags:
   - Design
   - Development
@@ -42,8 +42,8 @@ The header and footer will carry some of the design elements through from the ho
 
 While this idea is very much still a work-in-progress, I'll leave it off of Photoshop until I've got more of an idea in terms of content and scalability. However, I do have some sort of idea about the CSS involved in this design, so I could get wire framing for the actual layout in HTML soon.
 
-[folio]: folio.jpg
-[home design]: home-design.jpg
-[rough home mockup]: rough-home-mockup.png
+[folio]: /assets/2009/10/homepage-and-folio-update/folio.jpg
+[home design]: /assets/2009/10/homepage-and-folio-update/home-design.jpg
+[rough home mockup]: /assets/2009/10/homepage-and-folio-update/rough-home-mockup.png
 [one day project]: /blog/2009/10/one-day-project-conceptual-development-of-the-portfolio
 [channel4.com]: http://www.channel4.com/

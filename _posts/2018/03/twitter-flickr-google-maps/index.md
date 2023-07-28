@@ -1,7 +1,7 @@
 ---
 title: Create a Data Mashup with Twitter, Flickr and Google Maps APIs
 date: 2018-03-09 12:00:00
-featuredImage: visualise-data-mashups.jpg
+featuredImage: /assets/2018/03/twitter-flickr-google-maps/visualise-data-mashups.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -27,6 +27,6 @@ We end up going through setting up different API libraries (working with their v
 
 It's a great tutorial even for a little bit of escapism. Who knows, you might find some juicy gossip or some stunning views in your local area you weren't even aware of!
 
-[visualise data mashups]: visualise-data-mashups.jpg
+[visualise data mashups]: /assets/2018/03/twitter-flickr-google-maps/visualise-data-mashups.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-272/
 [6 ways to get into creative coding]: /blog/2018/01/6-ways-to-get-into-creative-coding

@@ -1,7 +1,7 @@
 ---
 title: Web Performance workshop
 date: 2020-12-12 12:00:00
-featuredImage: cds-adventure.png
+featuredImage: /assets/2020/12/web-performance-workshop/cds-adventure.png
 tags:
   - Performance
   - Browser
@@ -88,11 +88,11 @@ Finally, by having the site's performance as a small set of metrics to track it 
 
 Performance improvements require everyone to be on board. By taking small steps everyone can start benefitting.
 
-[cds adventure]: cds-adventure.png
-[lcp timeline]: largest-contentful-paint.png
-[missile warning system]: missile-warning-system.gif
-[webpagetest run]: webpagetest.png
-[lighthouse run]: lighthouse.png
+[cds adventure]: /assets/2020/12/web-performance-workshop/cds-adventure.png
+[lcp timeline]: /assets/2020/12/web-performance-workshop/largest-contentful-paint.png
+[missile warning system]: /assets/2020/12/web-performance-workshop/missile-warning-system.gif
+[webpagetest run]: /assets/2020/12/web-performance-workshop/webpagetest.png
+[lighthouse run]: /assets/2020/12/web-performance-workshop/lighthouse.png
 [chrome dev summit]: https://developer.chrome.com/devsummit/
 [cds adventure website]: https://developer.chrome.com/devsummit/adventure/
 [cds 2020 playlist]: https://www.youtube.com/playlist?list=PLNYkxOF6rcIDzLmWaDwfHVZJl1Q5RFgOR

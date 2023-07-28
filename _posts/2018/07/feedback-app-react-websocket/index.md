@@ -1,7 +1,7 @@
 ---
 title: Creating a Feedback App with React and WebSockets
 date: 2018-07-28 12:00:00
-featuredImage: feedback-app-react-websockets-cover.jpg
+featuredImage: /assets/2018/07/feedback-app-react-websocket/feedback-app-react-websockets-cover.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -29,8 +29,8 @@ Pick up a copy if you're interested. It's a nice little app that can be used for
 
 ![WebSocket app on Xbox][websocket app on xbox]
 
-[create a feedback app with react and websockets]: feedback-app-react-websockets.jpg
-[websocket app on xbox]: websocket-app-xbox.jpg
+[create a feedback app with react and websockets]: /assets/2018/07/feedback-app-react-websocket/feedback-app-react-websockets.jpg
+[websocket app on xbox]: /assets/2018/07/feedback-app-react-websocket/websocket-app-xbox.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-277/
 [mad sad glad]: http://retrospectivewiki.org/index.php?title=Glad,_Sad,_Mad
 [ws]: https://www.npmjs.com/package/ws

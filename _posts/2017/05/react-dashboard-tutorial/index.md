@@ -1,7 +1,7 @@
 ---
 title: Build a React-powered Dashboard Application
 date: 2017-05-29 12:00:00
-featuredImage: react-dashboard-tutorial.jpg
+featuredImage: /assets/2017/05/react-dashboard-tutorial/react-dashboard-tutorial.jpg
 tags:
   - JavaScript
   - Tutorial

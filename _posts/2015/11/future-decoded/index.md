@@ -1,7 +1,7 @@
 ---
 title: "Future Decoded 2015"
 date: 2015-11-11 19:11:00
-image: 2015-11-11-future-decoded/kinect-machine-learning.jpg
+image: /assets/2015/11/future-decoded/2015-11-11-future-decoded/kinect-machine-learning.jpg
 tags:
   - Microsoft
   - Future Decoded
@@ -81,7 +81,7 @@ If you're smarter than me, they've opened up [Project Liquid][project liquid] to
 
 All in all, a very enjoyable day learning about some things I wasn't expecting to! If you get the chance I would recommend visiting next year. Who knows what we might be talking about then...
 
-[quantum logic gates]: brian-cox-logic-gates.jpg
+[quantum logic gates]: /assets/2015/11/future-decoded/brian-cox-logic-gates.jpg
 [future decoded]: https://futuredecoded.microsoft.com/
 [kevin ashton quote]: http://www.howtoflyahorse.com/
 [project oxford]: https://www.projectoxford.ai/

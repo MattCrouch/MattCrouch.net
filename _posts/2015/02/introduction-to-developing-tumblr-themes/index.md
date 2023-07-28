@@ -1,7 +1,7 @@
 ---
 title: Introduction To Developing Tumblr Themes
 date: 2015-02-15 16:26:38
-featuredImage: tumblr-theme-gallery.png
+featuredImage: /assets/2015/02/introduction-to-developing-tumblr-themes/tumblr-theme-gallery.png
 tags:
   - CSS
   - Design
@@ -78,9 +78,9 @@ Tumblr is growing bigger and bigger as a social media hotspot. It's a hotbed of 
 
 Learning to create Tumblr themes locally is no walk in the park, but they provide plenty of tools to make it as simple as possible requiring no specific tools on your end. You'll just need to give it a go!
 
-[tumblr theme gallery image]: tumblr-theme-gallery.png
-[tumblr theme editor image]: tumblr-theme-editor.png
-[tumblr asset upload image]: tumblr-asset-upload.png
+[tumblr theme gallery image]: /assets/2015/02/introduction-to-developing-tumblr-themes/tumblr-theme-gallery.png
+[tumblr theme editor image]: /assets/2015/02/introduction-to-developing-tumblr-themes/tumblr-theme-editor.png
+[tumblr asset upload image]: /assets/2015/02/introduction-to-developing-tumblr-themes/tumblr-asset-upload.png
 [tumblr theme gallery]: https://www.tumblr.com/themes
 [theme guide]: https://www.tumblr.com/docs/en/custom_themes
 [tumblrthemr]: http://tumblrthemr.icelab.com.au/

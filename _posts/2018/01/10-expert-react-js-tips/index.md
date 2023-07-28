@@ -1,7 +1,7 @@
 ---
 title: 10 Expert React JS Tips
 date: 2018-01-25 12:00:00
-featuredImage: 10-expert-react-js-tips.jpg
+featuredImage: /assets/2018/01/10-expert-react-js-tips/10-expert-react-js-tips.jpg
 tags:
   - JavaScript
   - Feature
@@ -26,6 +26,6 @@ Don't forget, go pick up a copy of [Net Magazine][net magazine] in... pretty muc
 
 Sidenote - _Really_ not a fan of the "expert" in that title. Their choice, not mine. My goal is to help build your React knowledge, not spout some "holier than thou" doctrine on to you. Do what works for you. If that's what is outlined here, then super! :)
 
-[react tips cover]: 10-expert-react-js-tips.jpg
+[react tips cover]: /assets/2018/01/10-expert-react-js-tips/10-expert-react-js-tips.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-march-2018-issue-303/
 [cinolla]: https://www.cinolla.com/

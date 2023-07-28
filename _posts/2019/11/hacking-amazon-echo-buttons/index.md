@@ -1,7 +1,7 @@
 ---
 title: Hacking Amazon Echo Buttons
 date: 2019-11-17 12:00:00
-featuredImage: echo-buttons.jpg
+featuredImage: /assets/2019/11/hacking-amazon-echo-buttons/echo-buttons.jpg
 tags:
   - Hack
   - Button
@@ -122,8 +122,8 @@ While we didn't end up using the buzzers in the end, I didn't want this little p
 
 If - by some miracle - you have your own Echo Buttons already, all that needs to change is the address in the server code and you're good to go!
 
-[echo buttons]: echo-buttons.jpg
-[button paired]: button-paired.png
+[echo buttons]: /assets/2019/11/hacking-amazon-echo-buttons/echo-buttons.jpg
+[button paired]: /assets/2019/11/hacking-amazon-echo-buttons/button-paired.png
 [websocket tutorial]: /blog/2018/07/feedback-app-react-websocket
 [echo buttons product page]: https://www.amazon.co.uk/Amazon-Echo-Buttons-Alexa-Echo-Gadget-Alexa/dp/B072C4KCQH
 [echo buttons teardown: no bluetooth low energy?]: https://medium.com/@decrocksam/amazon-echo-buttons-teardown-9f066a84f156

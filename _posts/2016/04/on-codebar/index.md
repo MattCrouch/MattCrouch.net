@@ -1,7 +1,7 @@
 ---
 title: On Codebar
 date: 2016-04-15 08:00:00
-featuredImage: codebar.jpg
+featuredImage: /assets/2016/04/on-codebar/codebar.jpg
 tags:
   - Codebar
   - London
@@ -33,7 +33,7 @@ Not sure you'll get anything out of it? There's plenty of [tutorials][codebar tu
 
 But what if you're already well versed in the tech industry? [Go along][codebar events]! There's always a need for more coaches, and there's always someone who needs to know what you know. Give one a try. I can't recommend them enough.
 
-[codebar logo]: codebar-logo.png
+[codebar logo]: /assets/2016/04/on-codebar/codebar-logo.png
 [codebar]: http://codebar.io
 [bournemouth codebar]: https://codebar.io/bournemouth
 [codebar events]: https://codebar.io/events

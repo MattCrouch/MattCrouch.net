@@ -1,7 +1,7 @@
 ---
 title: Hands-on with the BBC Micro:Bit
 date: 2016-07-24 09:00:00
-featuredImage: micro-bit-happy.jpg
+featuredImage: /assets/2016/07/hands-on-with-the-bbc-micro-bit/micro-bit-happy.jpg
 tags:
   - BBC
   - Micro-bit

@@ -1,7 +1,7 @@
 ---
 title: Unity 3D – Moving Platforms
 date: 2011-03-15 21:57:20
-featuredImage: animation.png
+featuredImage: /assets/2011/03/unity-3d-moving-platforms/animation.png
 tags:
   - Game
   - Spangles
@@ -53,5 +53,5 @@ Just click the object you want to animate, then head to Window –> Animation (O
 
 That's it! The game will be playable soon (I'm sure I'll let you know when) but for now, it's all about keeping you up to date with how stuff works!
 
-[moving platform]: moving-platform.png
-[animation]: animation.png
+[moving platform]: /assets/2011/03/unity-3d-moving-platforms/moving-platform.png
+[animation]: /assets/2011/03/unity-3d-moving-platforms/animation.png

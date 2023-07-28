@@ -1,7 +1,7 @@
 ---
 title: Designing the site
 date: 2010-11-02 15:01:49
-featuredImage: homepage.jpg
+featuredImage: /assets/2010/11/2010-11-02-designing-the-site/homepage.jpg
 tags:
   - Design
   - Development
@@ -40,9 +40,9 @@ Obviously, it's just a quick Photoshop mock-up and it will inevitably look compl
 
 Time to get building, then!
 
-[1000words - php site]: 1000words-php-site.png
-[1000words - sign up]: 1000words-sign-up.png
-[homepage]: homepage.jpg
-[logged in dashboard]: logged-in-dashboard.jpg
-[mobile]: mobile.jpg
-[sign-up]: sign-up.jpg
+[1000words - php site]: /assets/2010/11/2010-11-02-designing-the-site/1000words-php-site.png
+[1000words - sign up]: /assets/2010/11/2010-11-02-designing-the-site/1000words-sign-up.png
+[homepage]: /assets/2010/11/2010-11-02-designing-the-site/homepage.jpg
+[logged in dashboard]: /assets/2010/11/2010-11-02-designing-the-site/logged-in-dashboard.jpg
+[mobile]: /assets/2010/11/2010-11-02-designing-the-site/mobile.jpg
+[sign-up]: /assets/2010/11/2010-11-02-designing-the-site/sign-up.jpg

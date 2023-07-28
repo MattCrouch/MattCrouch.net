@@ -1,7 +1,7 @@
 ---
 title: How to build a (pretty ropey) rocket ship in Unity 3D
 date: 2010-11-11 15:22:59
-featuredImage: rocket-diagram.png
+featuredImage: /assets/2010/11/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket-diagram.png
 tags:
   - Particle
   - Rigidbody
@@ -136,5 +136,5 @@ The function names are pretty descriptive as to what they do, but if not what it
 
 And that's it. That's how the spaceship works in Unity. If it gets updated, so will you, so keep your ears pinned back!
 
-[rocket]: rocket.png
-[rocket diagram]: rocket-diagram.png
+[rocket]: /assets/2010/11/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket.png
+[rocket diagram]: /assets/2010/11/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d/rocket-diagram.png

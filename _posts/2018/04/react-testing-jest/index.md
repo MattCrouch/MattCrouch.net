@@ -1,7 +1,7 @@
 ---
 title: Testing React Components with Jest and Enzyme
 date: 2018-04-03 12:00:00
-featuredImage: test-react-with-jest-and-enzyme-cover.jpg
+featuredImage: /assets/2018/04/react-testing-jest/test-react-with-jest-and-enzyme-cover.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -26,5 +26,5 @@ In this tutorial, we make a `<Countdown />` component. It's written, but it does
 
 Unit tests are a small step on being totally sure the application works correctly. There's integration tests and end-to-end tests to deal with how everything works together, but also user testing, smoke testing and all sorts of other aspects that can (and should) be checked. This tutorial should get you in the right mindset to start checking over React components and write them in a way that's easily testable. Grab your copy now!
 
-[unit testing react applications]: test-react-with-jest-and-enzyme.jpg
+[unit testing react applications]: /assets/2018/04/react-testing-jest/test-react-with-jest-and-enzyme.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-273/

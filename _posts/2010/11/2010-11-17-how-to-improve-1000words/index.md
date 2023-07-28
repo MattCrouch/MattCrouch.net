@@ -1,7 +1,7 @@
 ---
 title: How to improve 1000words
 date: 2010-11-17 16:48:11
-featuredImage: basic-database-layout.png
+featuredImage: /assets/2010/11/2010-11-17-how-to-improve-1000words/basic-database-layout.png
 tags:
   - 1000words
   - Crit
@@ -74,5 +74,5 @@ The original plan was to create a mobile site too to update on the go but it wou
 
 So that's it. All I need to do now is to knuckle down and work on it flat out until Christmas. Yay!
 
-[basic database layout]: basic-database-layout.png
+[basic database layout]: /assets/2010/11/2010-11-17-how-to-improve-1000words/basic-database-layout.png
 [designing a site with database interaction]: http://mattcrouch.net/blog/2010/11/designing-a-site-with-database-interaction/

@@ -1,7 +1,7 @@
 ---
 title: Quick checkouts with the Payment Request API
 date: 2016-12-17 12:00:00
-featuredImage: payment-request-api.jpg
+featuredImage: /assets/2016/12/payment-request-api/payment-request-api.jpg
 tags:
   - JavaScript
   - Tutorial
@@ -22,6 +22,6 @@ In the tutorial we cover the basics of the API with a simulated coffee-based sto
 
 If it helps, I think it's a sure-fire hit for 2017. While it's only in Chrome for Android at time of writing, Chrome Desktop as well as Safari and Edge have all started adding support in their beta builds. The time to check it out is now, people!
 
-[payment request api image]: payment-request-api.jpg
+[payment request api image]: /assets/2016/12/payment-request-api/payment-request-api.jpg
 [web designer]: http://www.webdesignermag.co.uk/
 [imrg stats]: https://www.imrg.org/media-and-comment/press-releases/over-half-of-online-sales-now-made-through-mobile-devices/

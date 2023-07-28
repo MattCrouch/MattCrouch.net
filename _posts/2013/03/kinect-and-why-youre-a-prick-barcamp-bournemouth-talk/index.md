@@ -1,7 +1,7 @@
 ---
 title: Kinect and Why You're A Prick - BarCamp Bournemouth Talk
 date: 2013-03-09 14:50:38
-featuredImage: kinect-and-why-youre-a-prick.png
+featuredImage: /assets/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk/kinect-and-why-youre-a-prick.png
 tags:
   - Kinect
   - BarCamp

@@ -1,7 +1,7 @@
 ---
 title: Introduction to the Kinect for Windows SDK (v1)
 date: 2012-03-27 16:53:48
-featuredImage: kinect-for-windows-1.jpg
+featuredImage: /assets/2012/03/introduction-to-the-kinect-for-windows-sdk-v1/kinect-for-windows-1.jpg
 tags:
   - Development
   - Kinect
@@ -159,10 +159,10 @@ Try it. You should, provided all went well, see two images. You in typical colou
 
 You’ve made your first Kinect app. Woo!
 
-[visual studio add reference]: visual-studio-add-reference.png
-[visual studio loaded event]: visual-studio-loaded-event.png
-[visual studio new project]: visual-studio-new-project.png
-[visual studio toolbox image]: visual-studio-toolbox-image.png
+[visual studio add reference]: /assets/2012/03/introduction-to-the-kinect-for-windows-sdk-v1/visual-studio-add-reference.png
+[visual studio loaded event]: /assets/2012/03/introduction-to-the-kinect-for-windows-sdk-v1/visual-studio-loaded-event.png
+[visual studio new project]: /assets/2012/03/introduction-to-the-kinect-for-windows-sdk-v1/visual-studio-new-project.png
+[visual studio toolbox image]: /assets/2012/03/introduction-to-the-kinect-for-windows-sdk-v1/visual-studio-toolbox-image.png
 [beta 2]: http://www.youtube.com/watch?v=NTNLhyLbqFo
 [visual c# express]: http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-csharp-express
 [.net framework 4.0]: http://www.microsoft.com/download/en/details.aspx?id=17851

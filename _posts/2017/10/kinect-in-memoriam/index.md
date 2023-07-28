@@ -1,7 +1,7 @@
 ---
 title: Kinect - In Memoriam
 date: 2017-10-28 09:00:00
-featuredImage: kinect-for-windows-1.jpg
+featuredImage: /assets/2017/10/kinect-in-memoriam/kinect-for-windows-1.jpg
 tags:
   - Kinect
   - Microsoft
@@ -83,9 +83,9 @@ Ultimately, the Kinect was great at the time. While it didn't live up to its ori
 
 I hope that it's just another step towards changing the way we interact with technology. Kinect left a footprint that helped shape technology that's sitting in phones today. I can only hope the next big thing has such a profound impact in everyone's future, as well as mine.
 
-[kinect sdk]: download-the-sdk.png
-[korean class]: korean-class.jpg
-[barcamp talk]: barcamp-talk.jpg
+[kinect sdk]: /assets/2017/10/kinect-in-memoriam/download-the-sdk.png
+[korean class]: /assets/2017/10/kinect-in-memoriam/korean-class.jpg
+[barcamp talk]: /assets/2017/10/kinect-in-memoriam/barcamp-talk.jpg
 [microsoft closes the door on kinect]: https://www.engadget.com/2017/10/25/microsoft-closes-the-door-on-kinect/
 [flash - in memoriam]: /blog/2017/07/flash-in-memoriam
 [kinectimals]: https://youtu.be/BrcXV9_cQYw

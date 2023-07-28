@@ -1,7 +1,7 @@
 ---
 title: Flash Game - Idea and Design
 date: 2010-11-29 22:04:54
-featuredImage: the-sun-game.jpg
+featuredImage: /assets/2010/11/2010-11-29-flash-game-idea-and-design/the-sun-game.jpg
 tags:
   - AS3
   - Design
@@ -43,8 +43,8 @@ See there I've provided a list of power-ups. Not all the things will be bad. Any
 
 Tomorrow will see basic construction of the idea in Flash. Basic things such as orbits, the orbitals and the sun thing being main priority. So you should be able to see basically how it works soon!
 
-[power ups]: power-ups.jpg
-[screen construction]: screen-construction.jpg
-[the sun game idea]: the-sun-game.jpg
+[power ups]: /assets/2010/11/2010-11-29-flash-game-idea-and-design/power-ups.jpg
+[screen construction]: /assets/2010/11/2010-11-29-flash-game-idea-and-design/screen-construction.jpg
+[the sun game idea]: /assets/2010/11/2010-11-29-flash-game-idea-and-design/the-sun-game.jpg
 [the ball game]: http://www.kongregate.com/games/stupler/the-ball-game
 [the sun game]: 2009/12/the-sun-game-ideas-stage

@@ -1,7 +1,7 @@
 ---
 title: Hacker Olympics 2014
 date: 2014-05-26 11:40:50
-featuredImage: hacker-olympics-cup-stack.jpg
+featuredImage: /assets/2014/05/hacker-olympics-2014/hacker-olympics-cup-stack.jpg
 tags:
   - Code
   - Cups
@@ -35,7 +35,7 @@ I'm not really sure what I actually expected from the Hacker Olympics. But what 
 
 <script src="//platform.vine.co/static/scripts/embed.js" async="" charset="utf-8"></script>
 
-[hacker olympics cup stack]: hacker-olympics-cup-stack.jpg
+[hacker olympics cup stack]: /assets/2014/05/hacker-olympics-2014/hacker-olympics-cup-stack.jpg
 [hitchhiker's guide - kitchen scene]: http://youtu.be/3ttzWuaPGMo?t=1m0s
 [hacker olympics]: http://thehackerolympics.com/
 [@stve101]: https://twitter.com/stve101

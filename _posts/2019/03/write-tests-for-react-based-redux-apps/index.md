@@ -1,7 +1,7 @@
 ---
 title: Write tests for React-based Redux apps
 date: 2019-03-06 12:00:00
-featuredImage: write-tests-for-react-based-redux-apps-cover.jpg
+featuredImage: /assets/2019/03/write-tests-for-react-based-redux-apps/write-tests-for-react-based-redux-apps-cover.jpg
 tags:
   - Tutorial
   - Web Designer
@@ -30,7 +30,7 @@ Before you take a look, it may be worth taking a look at [Jest][jest] to get a g
 
 To take a look for yourself, get yourself a copy of [Web Designer 285][web designer] download the assets and get testing!
 
-[write tests for react-based redux apps]: write-tests-for-react-based-redux-apps.jpg
+[write tests for react-based redux apps]: /assets/2019/03/write-tests-for-react-based-redux-apps/write-tests-for-react-based-redux-apps.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-285/
 [jest]: https://jestjs.io/
 [immutable.js tutorial]: /blog/2019/02/manage-redux-state-with-immutable-js

@@ -1,6 +1,6 @@
 ---
 title: Kinect for Windows 1.7 Coming Monday
-featuredImage: kinect-fusion.jpg
+featuredImage: /assets/2013/03/kinect-for-windows-1-7-coming-monday/kinect-fusion.jpg
 date: 2013-03-16 23:48:17
 tags:
   - Kinect
@@ -22,6 +22,6 @@ The second important inclusion is Kinect Fusion - tech that was demoed a while b
 
 There's a couple of other things included, but they're what are being billed as the big hitters, and rightly too. All this coming to Kinect developers Monday morning, so don't forget to update! Any projects all the way back from v1.0 will still work, so it can't hurt to at least benefit from any performance updates it brings.
 
-[kinect fusion]: kinect-fusion.jpg
+[kinect fusion]: /assets/2013/03/kinect-for-windows-1-7-coming-monday/kinect-fusion.jpg
 [msdn - new version of kinect sdk]: http://blogs.msdn.com/b/kinectforwindows/archive/2013/03/16/kinect-for-windows-announces-new-version-of-sdk-coming-march-18.aspx
 [kinect and why you're a prick]: http://mattcrouch.net/blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk/

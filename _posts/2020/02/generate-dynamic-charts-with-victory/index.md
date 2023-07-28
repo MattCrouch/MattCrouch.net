@@ -1,7 +1,7 @@
 ---
 title: Generate Dynamic Charts with Victory
 date: 2020-02-18 12:00:00
-featuredImage: generate-dynamic-charts-with-victory-cover.jpg
+featuredImage: /assets/2020/02/generate-dynamic-charts-with-victory/generate-dynamic-charts-with-victory-cover.jpg
 tags:
   - Tutorial
   - Net Magazine
@@ -26,7 +26,7 @@ Victory is simple enough to get building pretty much straight away, but is also 
 
 To get started, grab a copy of the latest [Net Magazine][net magazine]. You can find the [tutorial files][github tutorial files] online to follow along and get building your own charts.
 
-[generate dynamic charts with victory]: generate-dynamic-charts-with-victory.jpg
+[generate dynamic charts with victory]: /assets/2020/02/generate-dynamic-charts-with-victory/generate-dynamic-charts-with-victory.jpg
 [net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2020-issue-330/
 [d3]: https://d3js.org/
 [victory]: https://formidable.com/open-source/victory/

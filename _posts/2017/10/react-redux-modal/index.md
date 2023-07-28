@@ -1,7 +1,7 @@
 ---
 title: Create a modal system with React and Redux
 date: 2017-10-19 12:00:00
-featuredImage: react-redux-modal.jpg
+featuredImage: /assets/2017/10/react-redux-modal/react-redux-modal.jpg
 tags:
   - JavaScript
   - Tutorial

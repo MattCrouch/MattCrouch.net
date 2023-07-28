@@ -1,7 +1,7 @@
 ---
 title: Migrating from Kinect for Windows SDK Beta 1 to Beta 2
 date: 2011-11-05 17:42:00
-featuredImage: download-the-sdk.png
+featuredImage: /assets/2011/11/migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/download-the-sdk.png
 tags:
   - Beta
   - C#
@@ -116,11 +116,11 @@ There’s tonnes more out there with the Kinect SDK, not just updated in Beta 2.
 
 Follow my development… developments on Twitter [@stupler][@stupler] and you’ll see where I’m at with my Kinect work there. Safe coding. :)
 
-[add new reference]: add-new-reference.png
-[coding4fun resource]: coding4fun-resource.png
-[download the sdk]: download-the-sdk.png
-[solution explorer error resources]: solution-explorer-error-resources.png
-[sound app]: sound-app.png
+[add new reference]: /assets/2011/11/migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/add-new-reference.png
+[coding4fun resource]: /assets/2011/11/migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/coding4fun-resource.png
+[download the sdk]: /assets/2011/11/migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/download-the-sdk.png
+[solution explorer error resources]: /assets/2011/11/migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/solution-explorer-error-resources.png
+[sound app]: /assets/2011/11/migrating-from-kinect-for-windows-sdk-beta-1-to-beta-2/sound-app.png
 [kinect for windows]: http://kinectforwindows.org/
 [codeplex]: http://c4fkinect.codeplex.com/
 [@stupler]: https://www.twitter.com/stupler

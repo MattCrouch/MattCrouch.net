@@ -1,7 +1,7 @@
 ---
 title: So I got a Fitbit Flex...
 date: 2013-07-01 22:11:06
-featuredImage: fitbit-flex.jpg
+featuredImage: /assets/2013/07/so-i-got-a-fitbit-flex/fitbit-flex.jpg
 tags:
   - Fitbit
   - Flex
@@ -51,8 +51,8 @@ Actually, while we're on the topic of wearing it always, I wear it in the shower
 
 But in conclusion, it's awesome and you should totally get one if you're a number-hoarder. The novelty hasn't worn off yet, but I am sure it no doubt will do. For the time being, it's nice to look back on how lazy I've not been for a change.
 
-[fitbit flex]: fitbit-flex.jpg
-[fitbit dashboard]: fitbit-dashboard.png
+[fitbit flex]: /assets/2013/07/so-i-got-a-fitbit-flex/fitbit-flex.jpg
+[fitbit dashboard]: /assets/2013/07/so-i-got-a-fitbit-flex/fitbit-dashboard.png
 [jawbone up]: https://jawbone.com/up
 [jawbone up app screenshots]: https://www.google.co.uk/search?q=Jawbone+Up+App+screenshot&bav=on.2,or.r_cp.r_qf.&bvm=bv.48572450,d.d2k&biw=1440&bih=723&um=1&ie=UTF-8&hl=en&tbm=isch&source=og&sa=N&tab=wi&ei=0-fRUZe3JISQ0AXr3oHgCA
 [fitbit api]: http://dev.fitbit.com/
