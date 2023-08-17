@@ -1,22 +1,29 @@
 .header {
   background: #f5efe7;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(12, 1fr);
+  padding: 6.25rem 0;
 }
 
-.header .image {
-  background: #d8c4b6;
+@keyframes scale {
+  0% {
+    font-weight: 400;
+  }
+  100% {
+    font-weight: 600;
+  }
 }
 
 .header .title {
-  align-self: center;
-  padding: 6.25rem 15% 6.25rem 5%;
+  grid-column: 4 / span 6;
 }
 
 .header h1 {
   margin: 0;
   margin-bottom: 1rem;
   text-wrap: balance;
+  font-weight: 600;
+  animation: 1.5s ease-out scale;
 }
 
 .content {

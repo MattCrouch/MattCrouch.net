@@ -1,7 +1,7 @@
-import Head from "next/head";
-import { getAllPostPaths, getPostData } from "../../../../utils/posts";
-import styles from "./styles.module.css";
 import Tags from "@/components/Tags/Tags";
+import { getAllPostPaths, getPostData } from "@/utils/posts";
+import Head from "next/head";
+import styles from "./styles.module.css";
 
 export const BlogPost = ({ postData }: any) => {
   return (
@@ -9,10 +9,10 @@ export const BlogPost = ({ postData }: any) => {
       <Head>
         <title>{postData.meta.title}</title>
       </Head>
+
       <main>
         <article>
           <section className={styles.header}>
-            <div className={styles.image}></div>
             <div className={styles.title}>
               <h1>{postData.meta.title}</h1>
               <Tags tags={postData.meta.tags} />
