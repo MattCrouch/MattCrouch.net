@@ -24,6 +24,7 @@
   text-wrap: balance;
   font-weight: 600;
   animation: 1.5s ease-out scale;
+  overflow-wrap: anywhere;
 }
 
 .content {
