@@ -41,5 +41,16 @@ h6 {
   font-size: 1rem;
 }
 
+a {
+  font-weight: 500;
+  color: inherit;
+  text-decoration-thickness: 0.15rem;
+}
+
+a:hover {
+  text-decoration-thickness: 0.2rem;
+  text-underline-offset: 0.05rem;
+}
+
 /* @media (prefers-color-scheme: dark) {
 } */
