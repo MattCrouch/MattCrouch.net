@@ -15,30 +15,57 @@ h6 {
 }
 
 h1 {
-  font-size: 4.209rem;
-  letter-spacing: -0.09375rem;
+  font-size: 2.488rem;
 }
 
 h2 {
-  font-size: 3.157rem;
-  letter-spacing: -0.03125rem;
+  font-size: 2.074rem;
 }
 
 h3 {
-  font-size: 2.369rem;
+  font-size: 1.728rem;
 }
 
 h4 {
-  font-size: 1.777rem;
-  letter-spacing: 0.015625rem;
+  font-size: 1.44rem;
 }
 
 h5 {
-  font-size: 1.333rem;
+  font-size: 1.2rem;
 }
 
 h6 {
   font-size: 1rem;
+}
+
+/* TODO: A size less arbitrary? */
+@media (min-width: 45rem) {
+  h1 {
+    font-size: 4.209rem;
+    letter-spacing: -0.09375rem;
+  }
+
+  h2 {
+    font-size: 3.157rem;
+    letter-spacing: -0.03125rem;
+  }
+
+  h3 {
+    font-size: 2.369rem;
+  }
+
+  h4 {
+    font-size: 1.777rem;
+    letter-spacing: 0.015625rem;
+  }
+
+  h5 {
+    font-size: 1.333rem;
+  }
+
+  h6 {
+    font-size: 1rem;
+  }
 }
 
 a {

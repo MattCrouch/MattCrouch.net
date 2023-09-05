@@ -15,7 +15,7 @@
 }
 
 .header .title {
-  grid-column: 4 / span 6;
+  grid-column: 2 / span 10;
 }
 
 .header h1 {
@@ -24,19 +24,17 @@
   text-wrap: balance;
   font-weight: 600;
   animation: 1.5s ease-out scale;
-  overflow-wrap: anywhere;
 }
 
 .content {
-  padding: 6.25rem 3.75rem 0;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  max-width: 112rem;
+  padding: 3.125rem 0 0;
   margin: 0 auto;
 }
 
 .content > * {
-  grid-column: 4 / span 6;
+  grid-column: 2 / span 10;
 }
 
 .content img {
@@ -47,5 +45,24 @@
 }
 
 .content p:has(img) {
-  grid-column: 3 / span 8;
+  grid-column: 1 / span 12;
+}
+
+@media (min-width: 30rem) {
+  .header .title {
+    grid-column: 3 / span 8;
+  }
+
+  .content {
+    padding: 6.25rem 0 0;
+    max-width: 112rem;
+  }
+
+  .content > * {
+    grid-column: 3 / span 8;
+  }
+
+  .content p:has(img) {
+    grid-column: 2 / span 10;
+  }
 }
