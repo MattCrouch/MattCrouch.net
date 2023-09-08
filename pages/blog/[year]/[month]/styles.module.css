@@ -1,5 +1,5 @@
 .header {
-  background: #f5efe7;
+  background-color: var(--heading-background-color);
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   padding: 6.25rem 0;
@@ -38,7 +38,7 @@
 }
 
 .content img {
-  background: #d8c4b6;
+  background: var(--heading-background-color);
   display: block;
   max-width: 100%;
   margin: 0 auto;
