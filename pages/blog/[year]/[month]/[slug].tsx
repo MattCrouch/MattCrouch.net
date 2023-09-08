@@ -1,7 +1,7 @@
 import Tags from "@/components/Tags/Tags";
+import styles from "@/styles/BlogPost.module.css";
 import { getAllPostPaths, getPostData } from "@/utils/posts";
 import Head from "next/head";
-import styles from "./styles.module.css";
 
 export const BlogPost = ({ postData }: any) => {
   return (
