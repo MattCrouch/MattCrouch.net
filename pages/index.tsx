@@ -20,7 +20,7 @@ export const Home = () => {
           <h1 className={styles.heading}>Matt Crouch</h1>
 
           <p>
-            Hey 👋 I'm busy porting my site at the moment, but here's some
+            Hey 👋 I’m busy porting my site at the moment, but here’s some
             interesting places to visit in the mean time.
           </p>
 
