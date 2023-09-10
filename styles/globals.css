@@ -1,5 +1,7 @@
 :root {
   --background-color: #ffffff;
+  --footer-background-color: #242424;
+  --footer-text-color: #f5efe7;
   --h1-size: 2.488rem;
   --h2-size: 2.074rem;
   --h3-size: 1.728rem;
@@ -69,8 +71,8 @@ h6 {
 }
 
 a {
-  font-weight: 500;
   color: inherit;
+  font-weight: 500;
   text-decoration-thickness: 0.15rem;
 }
 
@@ -91,6 +93,7 @@ a:hover {
 @media (prefers-color-scheme: dark) {
   :root {
     --background-color: #040d12;
+    --footer-background-color: #040d12;
     --heading-background-color: #040d12;
     --text-color: #faf0e6;
   }

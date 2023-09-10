@@ -1,3 +1,5 @@
+import Grid from "@/components/Grid/Grid";
+import Layout from "@/components/Layout/Layout";
 import Tags from "@/components/Tags/Tags";
 import styles from "@/styles/BlogPost.module.css";
 import { getAllPostPaths, getPostData } from "@/utils/posts";
@@ -7,10 +9,10 @@ export const BlogPost = ({ postData }: any) => {
   return (
     <>
       <Head>
-        <title>{postData.meta.title}</title>
+        <title>{`${postData.meta.title} | Matt Crouch's Blog`}</title>
       </Head>
 
-      <main>
+      <Layout>
         <article>
           <section className={styles.header}>
             <div className={styles.title}>
@@ -19,14 +21,12 @@ export const BlogPost = ({ postData }: any) => {
             </div>
           </section>
 
-          {/* <div className={styles.wrapper}> */}
-          <div
+          <Grid
             className={styles.content}
             dangerouslySetInnerHTML={{ __html: postData.content }}
           />
-          {/* </div> */}
         </article>
-      </main>
+      </Layout>
     </>
   );
 };

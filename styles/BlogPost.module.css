@@ -21,7 +21,6 @@
 }
 
 .content {
-  composes: grid from "./Grid.module.css";
   padding: 3.125rem 0 0;
 }
 

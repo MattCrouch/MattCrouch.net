@@ -5,6 +5,8 @@ import { join } from "path";
 import { remark } from "remark";
 import html from "remark-html";
 
+export const MAX_PER_PAGE = 10;
+
 const { readFile } = promises;
 
 export const getSortedPostsData = async () => {
@@ -47,6 +49,19 @@ export const getSortedPostsData = async () => {
   });
 
   return posts;
+};
+
+export const getPaginatedPostData = async (pageNumber: number) => {
+  const allPosts = await getSortedPostsData();
+
+  return allPosts.slice(
+    (pageNumber - 1) * MAX_PER_PAGE,
+    pageNumber * MAX_PER_PAGE
+  );
+};
+
+export const getTotalPageCount = async () => {
+  return Math.ceil((await getAllPostPaths()).length / MAX_PER_PAGE);
 };
 
 export const getAllPostPaths = async () => {

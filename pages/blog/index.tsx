@@ -1,30 +1,29 @@
-import Link from "next/link";
-import { getSortedPostsData } from "../../utils/posts";
+import BlogPaginationPage from "@/components/BlogPaginationPage";
+import Layout from "@/components/Layout/Layout";
+import { getPaginatedPostData, getTotalPageCount } from "@/utils/posts";
 
-export const Index = ({ allPostsData }: any) => {
+export const BlogIndex = ({ posts, totalPageCount }: any) => {
   return (
-    <div>
-      {allPostsData.map((post: any) => (
-        <section key={post.path}>
-          <h2>
-            <Link href={post.path}>{post.title}</Link>
-          </h2>
-          <div>{post.date}</div>
-          <div>{post.summary}</div>
-        </section>
-      ))}
-    </div>
+    <Layout>
+      <BlogPaginationPage
+        pageNumber={1}
+        posts={posts}
+        totalPageCount={totalPageCount}
+      />
+    </Layout>
   );
 };
 
 export const getStaticProps = async () => {
-  const allPostsData = await getSortedPostsData();
+  const posts = await getPaginatedPostData(1);
+  const totalPageCount = await getTotalPageCount();
 
   return {
     props: {
-      allPostsData,
+      posts,
+      totalPageCount,
     },
   };
 };
 
-export default Index;
+export default BlogIndex;

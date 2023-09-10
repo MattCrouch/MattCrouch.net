@@ -1,5 +1,5 @@
 .main {
-  composes: grid from "./Grid.module.css";
+  composes: grid from "../components/Grid/styles.module.css"; /* TODO: This is crap. There has to be a better way? */
   align-items: center;
   background-color: var(--heading-background-color);
   justify-content: center;
