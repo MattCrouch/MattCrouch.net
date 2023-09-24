@@ -1,6 +1,6 @@
 {
   "name": "mattcrouch",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,23 +9,23 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@types/react": "18.0.28",
-    "@types/react-dom": "18.0.11",
-    "eslint": "8.36.0",
-    "eslint-config-next": "13.2.4",
-    "glob": "^9.3.2",
+    "eslint": "^8.50.0",
+    "eslint-config-next": "^13.5.2",
+    "glob": "^10.3.6",
     "gray-matter": "^4.0.3",
-    "next": "13.2.4",
+    "next": "^13.5.2",
     "normalize.css": "^8.0.1",
-    "prettier": "^2.8.6",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "remark": "^14.0.2",
+    "prettier": "^3.0.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remark": "^14.0.3",
     "remark-html": "^15.0.2",
-    "typescript": "5.0.2"
+    "typescript": "^5.2.2"
   },
   "devDependencies": {
     "@types/node": "^18.15.5",
+    "@types/react": "^18.2.2",
+    "@types/react-dom": "^18.2.7",
     "typescript-plugin-css-modules": "^5.0.1"
   }
 }
