@@ -53,5 +53,5 @@ Overall it's not pretty but it worked. A miracle for any game written in Excel. 
 [deal or no deal promo shot]: /assets/2023/12/deal-or-no-deal/deal-or-no-deal.jpeg
 [excel]: /assets/2023/12/deal-or-no-deal/excel.png
 [code snippet]: /assets/2023/12/deal-or-no-deal/code-snippet.png
-[steven kay gif]: /assets/2023/12/deal-or-no-deal/steven-kay.png
+[steven kay gif]: /assets/2023/12/deal-or-no-deal/steven-kay.gif
 [hidden columns]: /assets/2023/12/deal-or-no-deal/hidden-columns.png
