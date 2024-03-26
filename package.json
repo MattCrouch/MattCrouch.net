@@ -9,23 +9,23 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "eslint": "^8.56.0",
-    "eslint-config-next": "^14.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.1.4",
     "glob": "^10.3.10",
     "gray-matter": "^4.0.3",
-    "next": "^14.1.0",
+    "next": "^14.1.4",
     "normalize.css": "^8.0.1",
-    "prettier": "^3.2.4",
+    "prettier": "^3.2.5",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "typescript": "^5.3.3"
+    "typescript": "^5.4.3"
   },
   "devDependencies": {
-    "@types/node": "^20.11.5",
-    "@types/react": "^18.2.48",
-    "@types/react-dom": "^18.2.18",
-    "typescript-plugin-css-modules": "^5.0.2"
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.2.72",
+    "@types/react-dom": "^18.2.22",
+    "typescript-plugin-css-modules": "^5.1.0"
   }
 }
