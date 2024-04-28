@@ -16,19 +16,17 @@ Every single application we have requires some form of authentication to access,
 
 ## What is a fixture?
 
-[Fixtures][fixtures documentation] help extract and share parts of the setup for tests. This allows the test file itself to focus purely on the steps of that test without having to worry about which browser to spin up, needing to create a new page or anything else that every test needs.
+[Fixtures][fixtures documentation] help extract and share setup between tests. This keeps the tests themselves lean - focusing purely on the assertions of each one.
 
-Playwright has a bunch of its own fixtures built in. The `page` object almost every test uses comes from a fixture, while `context` and `browser` fixtures are there to help build out the tests you'd like.
+Playwright has a bunch of its own built-in fixtures. They are used to build the `page` object almost every test uses, while the `context` and `browser` fixtures make working within those environments a whole lot easier.
 
-We can add our own fixtures in the mix to perform common actions for our own use-cases, or even extend existing ones. We can use `test.extend` to extend the test object itself and provide features that way.
+We can create our own fixtures to perform our own common actions. We can even extend existing ones. For example we can use `test.extend` to extend the test object itself and provide features that way.
 
 ## Logging in
 
-Vidsy has lots of different applications serving lots of different types of user and methods of authentication. In this example I'll use our creators application, which has a login consisting of an email address and password combination.
+Vidsy has lots of different applications serving many types of user - each with their own way of authenticating. In this example we will log in to our creators application, which consists of an email address and password combination.
 
 ![Login screen for creators application][creators login screen]
-
-Logging in is a case of entering the user's email address and password and clicking sign in. Pretty straightforward.
 
 ```ts
 const logInAsCreator = (page: Page) => {
@@ -46,13 +44,13 @@ const logInAsCreator = (page: Page) => {
 };
 ```
 
-There's a few problems with this approach however - the biggest of which is that we would need to repeat the process for every test that logs in. That's where fixtures come in.
+However, there are a few problems with this approach. The biggest is that we would need to repeat the process for every test that logs in. That's where fixtures come in.
 
 ## Log in fixture
 
-Every test we have makes use of Playwright's `test` object, alongside the `page` and associated `browser` and `context` that provides.
+Every test makes use of Playwright's `test` object, alongside the `page` and associated `browser` and `context` objects that provides.
 
-We have a dedicated `fixtures.ts` file that by default re-exports everything from `@playwright/test`. In there we export our own `test` object, which extends from the one provided by Playwright and add in all of our lovely fixtures.
+We have a dedicated `fixtures.ts` file that, by default, will re-export everything from `@playwright/test`. From there we export our own `test` object, which extends Playwright's own and add in all of our lovely fixtures.
 
 Every test file can then import and use that test object like normal.
 
@@ -64,7 +62,7 @@ test("home", async ({ page }) => {
 });
 ```
 
-With that set up it's time to add in the fixture. In this case we can extend the `context` from which the page spawns.
+It's time to add in the fixture. In this case we extend the `context` that spawns the page.
 
 ```ts
 export const test = baseTest.extend<IOptions>({
@@ -83,15 +81,15 @@ export const test = baseTest.extend<IOptions>({
 });
 ```
 
-In this context we create a new page and log in using the same approach we did before. The process of logging in saves a cookie, which is stored within the context. We then close this log in page ready for the test to open its own. Finally, the `await use(context)` tells Playwright it's ready to use.
+We create a new page and log in using the same approach we did before. The process of logging in saves a cookie, which is stored within the context. We then close this page ready for the test to open its own. Finally, the `await use(context)` tells Playwright it's ready to use.
 
-When Playwright runs the test, it will go through this context set up each time. That way we know each test will have a logged in user each time and they can be trimmed down to just what they're testing.
+All tests will pass through this context individually. This way we know that every test has logged in the same way and that no previous test run can affect another.
 
 ## Reuse session for next time
 
-Performing the same log in procedure each time is slow and not particularly useful. We've tested our login flow separately already, we don't need to keep doing it for each test.
+Performing the same log in procedure each time is slow and not particularly useful. Since we've tested our login flow separately, we don't need to keep doing it for each test.
 
-Thankfully we can reuse the cookies from the first test in all other tests after that by storing the state.
+Thankfully we can reuse the cookies from the first test in other tests by storing the state.
 
 ```ts
 const fileName = "path/to/storage.json";
@@ -116,7 +114,7 @@ if (fs.existsSync(fileName)) {
 }
 ```
 
-Fixtures run in isolation, but by giving Playwright a place to store the context state in JSON format on disk we can then pick it up and reuse it for subsequent tests.
+By giving Playwright a place to store the context state in JSON format on disk we can then reuse it for subsequent tests.
 
 The `storageState` method takes a path name to save it against. We can then check for the presence of that file and set up a new context using that state with the `storageState` option.
 
@@ -124,7 +122,7 @@ One crucial thing to remember is that we will need to refresh these stored state
 
 ## Summary
 
-Repeated actions slow down tests. We can optimise them away without too much fuss and make both Playwright and our developers happy.
+Repeated actions slow down tests. By using fixtures we can take those actions out each individual test and make both Playwright and our developers happy.
 
 Using a fixture to handle authentication means that every subsequent test after the first can shave a couple of seconds off of its run time. This soon starts adding up when you have multiple tests running in multiple browsers and builds a great foundation to build a test suite out in the future.
 
