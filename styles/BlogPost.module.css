@@ -35,6 +35,11 @@
   margin: 0 auto;
 }
 
+.content pre {
+  line-height: normal;
+  overflow: auto;
+}
+
 .content p:has(img) {
   grid-column: 1 / span 12;
 }
