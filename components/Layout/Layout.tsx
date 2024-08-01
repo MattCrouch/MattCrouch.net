@@ -4,10 +4,15 @@ import Link from "next/link";
 import Logo from "../../public/logo.svg";
 // import Menu from "../../public/menu.svg";
 import styles from "./styles.module.css";
+import Head from "next/head";
 
 export const Layout = ({ children }: any) => {
   return (
     <>
+      <Head>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
       <header className={styles.header}>
         <Grid>
           <Link className={styles.homeLink} href="/">
