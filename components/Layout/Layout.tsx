@@ -1,13 +1,21 @@
-import Link from "next/link";
-import styles from "./styles.module.css";
 import Grid from "@/components/Grid";
+import Image from "next/image";
+import Link from "next/link";
+import Logo from "../../public/logo.svg";
+// import Menu from "../../public/menu.svg";
+import styles from "./styles.module.css";
 
 export const Layout = ({ children }: any) => {
   return (
     <>
       <header className={styles.header}>
         <Grid>
-          <Link href="/">Home</Link>
+          <Link className={styles.homeLink} href="/">
+            <Image src={Logo} width={300} height={300} alt="Home" />
+          </Link>
+          {/* <Link className={styles.navLink} href="/">
+            <Image src={Menu} width={300} height={300} alt="Nav" />
+          </Link> */}
         </Grid>
       </header>
       <main>{children}</main>

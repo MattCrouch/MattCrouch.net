@@ -6,8 +6,18 @@
   width: 100%;
 }
 
-.header a {
-  grid-column: 2 / span 10;
+.homeLink {
+  grid-column: 2;
+}
+
+.homeLink img,
+.navLink img {
+  height: 2rem;
+  width: 2rem;
+}
+
+.navLink {
+  grid-column: 11;
 }
 
 .footer {
