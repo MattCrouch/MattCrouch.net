@@ -11,8 +11,7 @@ export const Home = () => {
       <Head>
         <title>Matt Crouch - Front End</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
       </Head>
 
       <main className={styles.main}>

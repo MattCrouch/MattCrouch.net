@@ -12,8 +12,7 @@ export const Layout = ({ children }: any) => {
   return (
     <>
       <Head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
       </Head>
       <header className={styles.header}>
         <Grid>
