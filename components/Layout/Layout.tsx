@@ -1,10 +1,12 @@
 import Grid from "@/components/Grid";
+import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
+import styles from "./styles.module.css";
+
+// TODO: Import these as inline SVGs to allow them to colour correctly based on light/dark mode
 import Logo from "../../public/logo.svg";
 // import Menu from "../../public/menu.svg";
-import styles from "./styles.module.css";
-import Head from "next/head";
 
 export const Layout = ({ children }: any) => {
   return (
