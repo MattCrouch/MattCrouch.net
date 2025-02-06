@@ -31,16 +31,21 @@ export const Home = () => {
               <Link href="/MattCrouchCV.pdf">CV</Link>
             </li>
             <li>
-              <a
-                href="http://uk.linkedin.com/in/mattcrouchuk"
-                rel="noopener noreferrer"
-              >
+              <a href="http://uk.linkedin.com/in/mattcrouchuk" rel="noreferrer">
                 LinkedIn
               </a>
             </li>
             <li>
-              <a href="https://github.com/MattCrouch" rel="noopener noreferrer">
+              <a href="https://github.com/MattCrouch" rel="noreferrer">
                 GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://bsky.app/profile/mattcrouch.net"
+                rel="noreferrer"
+              >
+                Bluesky
               </a>
             </li>
           </ul>

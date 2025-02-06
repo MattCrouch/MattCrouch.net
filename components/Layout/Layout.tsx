@@ -47,6 +47,14 @@ export const Layout = ({ children }: any) => {
                 GitHub
               </a>
             </li>
+            <li>
+              <a
+                href="https://bsky.app/profile/mattcrouch.net"
+                rel="noreferrer"
+              >
+                Bluesky
+              </a>
+            </li>
           </ul>
         </Grid>
       </footer>
