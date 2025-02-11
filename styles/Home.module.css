@@ -1,26 +1,22 @@
 .main {
-  composes: grid from "../components/Grid/styles.module.css"; /* TODO: This is crap. There has to be a better way? */
   align-items: center;
-  background-color: var(--heading-background-color);
+  background: black;
+  display: flex;
   justify-content: center;
   min-height: 100dvh;
-}
+  text-align: center;
 
-.content {
-  grid-column: 2 / span 10;
-}
-
-.content .heading,
-.content p {
-  margin: 0;
-}
-
-.heading :global {
-  animation: scale 1.5s ease-out;
-}
-
-@media (min-width: 30rem) {
-  .content {
-    grid-column: 3 / span 8;
+  & * {
+    all: unset;
   }
+}
+
+.screen {
+  aspect-ratio: 4 / 3;
+  background: rebeccapurple;
+  display: block;
+  height: auto;
+  max-height: 100dvh;
+  max-width: calc(100dvh * (4 / 3));
+  width: 100dvw;
 }

@@ -15,41 +15,7 @@ export const Home = () => {
       </Head>
 
       <main className={styles.main}>
-        <div className={styles.content}>
-          <h1 className={styles.heading}>Matt Crouch</h1>
-
-          <p>
-            Hey 👋 I’m busy porting my site at the moment, but here’s some
-            interesting places to visit in the mean time.
-          </p>
-
-          <ul>
-            <li>
-              <Link href="/blog">Blog</Link>
-            </li>
-            <li>
-              <Link href="/MattCrouchCV.pdf">CV</Link>
-            </li>
-            <li>
-              <a href="http://uk.linkedin.com/in/mattcrouchuk" rel="noreferrer">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/MattCrouch" rel="noreferrer">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://bsky.app/profile/mattcrouch.net"
-                rel="noreferrer"
-              >
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
+        <div className={styles.screen}>X</div>
       </main>
     </>
   );
