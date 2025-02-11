@@ -15,7 +15,9 @@ export const Home = () => {
       </Head>
 
       <main className={styles.main}>
-        <div className={styles.screen}>X</div>
+        <div className={styles.screen}>
+          <div className={styles.top}>X</div>
+        </div>
       </main>
     </>
   );

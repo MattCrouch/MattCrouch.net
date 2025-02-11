@@ -4,7 +4,6 @@
   display: flex;
   justify-content: center;
   min-height: 100dvh;
-  text-align: center;
 
   & * {
     all: unset;
@@ -14,9 +13,15 @@
 .screen {
   aspect-ratio: 4 / 3;
   background: rebeccapurple;
-  display: block;
+  display: grid;
+  grid-template-columns: repeat(40, 1fr);
+  grid-template-rows: repeat(24, 1fr);
   height: auto;
   max-height: 100dvh;
   max-width: calc(100dvh * (4 / 3));
   width: 100dvw;
+}
+
+.top {
+  grid-area: 1 / 1 / 2 / 41;
 }
