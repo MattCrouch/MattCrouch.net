@@ -10,12 +10,6 @@
   initial-value: 24;
 }
 
-@property --rows {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 24;
-}
-
 @font-face {
   font-family: "ModeSeven";
   src: local("Mode Seven");
@@ -54,4 +48,20 @@
 
 .top {
   grid-area: 1 / 1 / 2 / calc(var(--columns) + 1);
+}
+
+.yellow {
+  color: #ff0;
+}
+
+.blue {
+  color: #00f;
+}
+
+.green {
+  color: #0f0;
+}
+
+.red {
+  color: #f00;
 }
