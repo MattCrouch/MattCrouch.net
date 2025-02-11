@@ -10,34 +10,45 @@
   initial-value: 24;
 }
 
+@property --rows {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 24;
+}
+
+@font-face {
+  font-family: "ModeSeven";
+  src: local("Mode Seven");
+}
+
 .main {
   align-items: center;
   background: black;
   display: flex;
   justify-content: center;
   min-height: 100dvh;
-
-  & * {
-    all: unset;
-  }
 }
 
 .screen {
   aspect-ratio: 4 / 3;
-  background: rebeccapurple;
-  container-type: inline-size;
+  container-type: size;
+  color: white;
   display: grid;
-  font-family: monospace;
+  font-family: "ModeSeven", monospace;
+  font-smooth: never;
+  -webkit-font-smoothing: none;
   grid-template-columns: repeat(var(--columns), 1fr);
   grid-template-rows: repeat(var(--rows), 1fr);
   height: auto;
   line-height: 1;
   max-height: 100dvh;
   max-width: calc(100dvh * (4 / 3));
+  text-transform: uppercase;
   width: 100dvw;
 
   & * {
-    font-size: calc(100cqw / var(--columns));
+    font-size: calc(100cqh / var(--rows));
+    letter-spacing: 0.83cqh;
   }
 }
 

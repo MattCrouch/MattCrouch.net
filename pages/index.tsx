@@ -17,7 +17,7 @@ export const Home = () => {
       <main className={styles.main}>
         <div className={styles.screen}>
           <div className={styles.top}>
-            XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+            The quick brown fox jumps overthelazydog
           </div>
         </div>
       </main>
