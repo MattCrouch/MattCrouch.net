@@ -1,9 +1,9 @@
 import Head from "next/head";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import styles from "@/styles/Home.module.css";
 import Link from "next/link";
 
-const inter = Inter({ subsets: ["latin"] });
+const modeSeven = localFont({ src: "./modeseven.ttf" });
 
 export const Home = () => {
   return (
@@ -14,7 +14,7 @@ export const Home = () => {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
       </Head>
 
-      <main className={styles.main}>
+      <main className={[styles.main, modeSeven.className].join(" ")}>
         <div className={styles.screen}>
           <div className={styles.top}>
             The <span className={styles.blue}>quick</span>{" "}

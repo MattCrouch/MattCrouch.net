@@ -10,11 +10,6 @@
   initial-value: 24;
 }
 
-@font-face {
-  font-family: "ModeSeven";
-  src: local("Mode Seven");
-}
-
 .main {
   align-items: center;
   background: black;
