@@ -30,6 +30,7 @@
   grid-template-rows: repeat(var(--rows), 1fr);
   height: auto;
   line-height: 1;
+  padding: 1rem;
   max-height: 100dvh;
   max-width: calc(100dvh * (4 / 3));
   text-transform: uppercase;
@@ -43,6 +44,40 @@
 
 .top {
   grid-area: 1 / 1 / 2 / calc(var(--columns) + 1);
+}
+
+.bottom {
+  display: grid;
+  grid-area: calc(var(--rows)) / 1 / calc(var(--rows) + 1) /
+    calc(var(--columns) + 1);
+  grid-template-columns: subgrid;
+  text-align: center;
+
+  & a {
+    text-decoration: none;
+  }
+}
+
+.bottom1 {
+  color: #f00;
+  grid-column: 1 / calc((var(--columns) / 4) + 1);
+}
+
+.bottom2 {
+  color: #0f0;
+  grid-column: calc((var(--columns) / 4) + 1) /
+    calc(((var(--columns) / 4) * 2) + 1);
+}
+
+.bottom3 {
+  color: #ff0;
+  grid-column: calc(((var(--columns) / 4) * 2) + 1) /
+    calc(((var(--columns) / 4) * 3) + 1);
+}
+
+.bottom4 {
+  color: #00f;
+  grid-column: calc(((var(--columns) / 4) * 3) + 1) / calc((var(--columns)) + 1);
 }
 
 .yellow {

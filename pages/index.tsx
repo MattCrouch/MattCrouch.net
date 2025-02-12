@@ -22,6 +22,29 @@ export const Home = () => {
             <span className={styles.red}>fox</span>{" "}
             <span className={styles.yellow}>jumps</span> overthelazydog
           </div>
+
+          <nav className={styles.bottom}>
+            <Link className={styles.bottom1} href="/blog">
+              Blog
+            </Link>
+            <Link className={styles.bottom2} href="/MattCrouchCV.pdf">
+              CV
+            </Link>
+            <a
+              className={styles.bottom3}
+              href="http://uk.linkedin.com/in/mattcrouchuk"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              className={styles.bottom4}
+              href="https://github.com/MattCrouch"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </nav>
         </div>
       </main>
     </>

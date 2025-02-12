@@ -12,6 +12,12 @@
   --text-color: #242424;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   background-color: var(--background-color);
   color: var(--text-color);
