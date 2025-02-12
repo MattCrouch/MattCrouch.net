@@ -43,7 +43,18 @@
 }
 
 .top {
+  display: grid;
   grid-area: 1 / 1 / 2 / calc(var(--columns) + 1);
+  grid-template-columns: subgrid;
+}
+
+.topPage {
+  grid-column: 1 / 5;
+}
+
+.topTime {
+  grid-column: 6 / calc(var(--columns) + 1);
+  text-align: right;
 }
 
 .bottom {

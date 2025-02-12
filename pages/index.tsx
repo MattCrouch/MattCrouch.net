@@ -1,6 +1,7 @@
-import Head from "next/head";
-import localFont from "next/font/local";
+import DateOutput from "@/components/DateOutput";
 import styles from "@/styles/Home.module.css";
+import localFont from "next/font/local";
+import Head from "next/head";
 import Link from "next/link";
 
 const modeSeven = localFont({ src: "./modeseven.ttf" });
@@ -17,10 +18,10 @@ export const Home = () => {
       <main className={[styles.main, modeSeven.className].join(" ")}>
         <div className={styles.screen}>
           <div className={styles.top}>
-            The <span className={styles.blue}>quick</span>{" "}
-            <span className={styles.green}>brown</span>{" "}
-            <span className={styles.red}>fox</span>{" "}
-            <span className={styles.yellow}>jumps</span> overthelazydog
+            <div className={styles.topPage}>P123</div>
+            <div className={styles.topTime}>
+              CEEFAX 123 <DateOutput />
+            </div>
           </div>
 
           <nav className={styles.bottom}>
