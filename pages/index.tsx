@@ -36,21 +36,27 @@ export const Home = () => {
           </section>
 
           <nav className={styles.bottom}>
-            <Link className={styles.bottom1} href="/blog">
+            <Link
+              className={`${[styles.bottom1, styles.red].join(" ")}`}
+              href="/blog"
+            >
               Blog
             </Link>
-            <Link className={styles.bottom2} href="/MattCrouchCV.pdf">
+            <Link
+              className={`${[styles.bottom2, styles.green].join(" ")}`}
+              href="/MattCrouchCV.pdf"
+            >
               CV
             </Link>
             <a
-              className={styles.bottom3}
+              className={`${[styles.bottom3, styles.yellow].join(" ")}`}
               href="http://uk.linkedin.com/in/mattcrouchuk"
               rel="noopener noreferrer"
             >
               LinkedIn
             </a>
             <a
-              className={styles.bottom4}
+              className={`${[styles.bottom4, styles.blue].join(" ")}`}
               href="https://github.com/MattCrouch"
               rel="noopener noreferrer"
             >

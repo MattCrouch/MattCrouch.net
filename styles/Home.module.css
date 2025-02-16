@@ -90,39 +90,55 @@
 }
 
 .bottom1 {
-  color: #f00;
   grid-column: 1 / calc((var(--columns) / 4) + 1);
 }
 
 .bottom2 {
-  color: #0f0;
   grid-column: calc((var(--columns) / 4) + 1) /
     calc(((var(--columns) / 4) * 2) + 1);
 }
 
 .bottom3 {
-  color: #ff0;
   grid-column: calc(((var(--columns) / 4) * 2) + 1) /
     calc(((var(--columns) / 4) * 3) + 1);
 }
 
 .bottom4 {
-  color: #0ff;
   grid-column: calc(((var(--columns) / 4) * 3) + 1) / calc((var(--columns)) + 1);
 }
 
 .yellow {
   color: #ff0;
+
+  &:is(a):is(:hover, :focus-visible) {
+    background-color: #ff0;
+    color: black;
+  }
 }
 
 .blue {
-  color: #00f;
+  color: #0ff;
+
+  &:is(a):is(:hover, :focus-visible) {
+    background-color: #0ff;
+    color: black;
+  }
 }
 
 .green {
   color: #0f0;
+
+  &:is(a):is(:hover, :focus-visible) {
+    background-color: #0f0;
+    color: black;
+  }
 }
 
 .red {
   color: #f00;
+
+  &:is(a):is(:hover, :focus-visible) {
+    background-color: #f00;
+    color: black;
+  }
 }
