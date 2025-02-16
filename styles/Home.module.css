@@ -63,8 +63,17 @@
 }
 
 .left {
-  background: #f00;
   grid-area: 6 / 1 / calc(var(--rows) - 1) / calc((var(--columns) / 2) + 1);
+}
+
+.feedHeading {
+  display: flex;
+
+  & h3 {
+    font-family: inherit;
+    line-height: inherit;
+    margin: 0;
+  }
 }
 
 .right {
@@ -83,10 +92,6 @@
   grid-area: var(--rows) / 1 / calc(var(--rows) + 1) / calc(var(--columns) + 1);
   grid-template-columns: subgrid;
   text-align: center;
-
-  & a {
-    text-decoration: none;
-  }
 }
 
 .bottom1 {
@@ -110,35 +115,51 @@
 .yellow {
   color: #ff0;
 
-  &:is(a):is(:hover, :focus-visible) {
-    background-color: #ff0;
-    color: black;
+  &:is(a) {
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) {
+      background-color: #ff0;
+      color: black;
+    }
   }
 }
 
 .blue {
   color: #0ff;
 
-  &:is(a):is(:hover, :focus-visible) {
-    background-color: #0ff;
-    color: black;
+  &:is(a) {
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) {
+      background-color: #0ff;
+      color: black;
+    }
   }
 }
 
 .green {
   color: #0f0;
 
-  &:is(a):is(:hover, :focus-visible) {
-    background-color: #0f0;
-    color: black;
+  &:is(a) {
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) {
+      background-color: #0f0;
+      color: black;
+    }
   }
 }
 
 .red {
   color: #f00;
 
-  &:is(a):is(:hover, :focus-visible) {
-    background-color: #f00;
-    color: black;
+  &:is(a) {
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) {
+      background-color: #f00;
+      color: black;
+    }
   }
 }
