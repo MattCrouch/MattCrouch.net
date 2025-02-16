@@ -18,9 +18,9 @@ export const Home = () => {
       <main className={[styles.main, modeSeven.className].join(" ")}>
         <div className={styles.screen}>
           <div className={styles.top}>
-            <div className={styles.topPage}>P123</div>
+            <div className={styles.topPage}>P100</div>
             <div className={styles.topTime}>
-              MEEFAX 123 <DateOutput />
+              MEEFAX 100 <DateOutput />
             </div>
           </div>
 
@@ -34,19 +34,19 @@ export const Home = () => {
                 <span aria-hidden="true">.............101</span>
               </div>
 
-              <article>
+              <article className={styles.feedLink}>
                 <Link className={styles.blue} href="/blog/2025/01/ai-10k-coach">
                   Using AI as a 10K Training Coach
                 </Link>
               </article>
 
-              <article>
+              <article className={styles.feedLink}>
                 <Link className={styles.blue} href="/blog/2024/11/ffconf-2024">
                   FFConf 2024
                 </Link>
               </article>
 
-              <article>
+              <article className={styles.feedLink}>
                 <Link
                   className={styles.blue}
                   href="/blog/2024/05/clean-up-test-data-with-playwright-fixture"
@@ -58,11 +58,24 @@ export const Home = () => {
 
             <section>
               <div className={styles.feedHeading}>
+                <h3 className={styles.yellow}>Business</h3>
+                <span aria-hidden="true">.........120</span>
+              </div>
+
+              <article className={styles.feedLink}>
+                <a className={styles.blue} href="https://github.com/MattCrouch">
+                  Pushed to a private repository
+                </a>
+              </article>
+            </section>
+
+            <section>
+              <div className={styles.feedHeading}>
                 <h3 className={styles.yellow}>Sport</h3>
                 <span aria-hidden="true">............140</span>
               </div>
 
-              <article>
+              <article className={styles.feedLink}>
                 <a
                   className={styles.blue}
                   href="https://www.strava.com/activities/13642259558"
@@ -78,12 +91,12 @@ export const Home = () => {
                 <span aria-hidden="true">............170</span>
               </div>
 
-              <article>
+              <article className={styles.feedLink}>
                 <a
                   className={styles.blue}
                   href="https://www.last.fm/user/stupler/library"
                 >
-                  Listened to Drop Dead Cynical by Amaranthe
+                  Played Drop Dead Cynical by Amaranthe
                 </a>
               </article>
             </section>

@@ -58,7 +58,7 @@
 }
 
 .header {
-  background: #0ff;
+  background: #f00;
   grid-area: 2 / 1 / 5 / calc(var(--columns) + 1);
 }
 
@@ -74,6 +74,15 @@
     line-height: inherit;
     margin: 0;
   }
+}
+
+.feedLink {
+  color: #0ff;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .right {
