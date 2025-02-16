@@ -57,10 +57,25 @@
   text-align: right;
 }
 
+.header {
+  background: #0ff;
+  grid-area: 2 / 1 / 5 / calc(var(--columns) + 1);
+}
+
+.left {
+  background: #f00;
+  grid-area: 5 / 1 / var(--rows) / calc(var(--columns) / 2);
+}
+
+.right {
+  background: #ff0;
+  grid-area: 5 / calc(var(--columns) / 2) / var(--rows) /
+    calc(var(--columns) + 1);
+}
+
 .bottom {
   display: grid;
-  grid-area: calc(var(--rows)) / 1 / calc(var(--rows) + 1) /
-    calc(var(--columns) + 1);
+  grid-area: var(--rows) / 1 / calc(var(--rows) + 1) / calc(var(--columns) + 1);
   grid-template-columns: subgrid;
   text-align: center;
 
@@ -87,7 +102,7 @@
 }
 
 .bottom4 {
-  color: #00f;
+  color: #0ff;
   grid-column: calc(((var(--columns) / 4) * 3) + 1) / calc((var(--columns)) + 1);
 }
 

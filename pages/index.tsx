@@ -20,9 +20,15 @@ export const Home = () => {
           <div className={styles.top}>
             <div className={styles.topPage}>P123</div>
             <div className={styles.topTime}>
-              CEEFAX 123 <DateOutput />
+              MEFAX 123 <DateOutput />
             </div>
           </div>
+
+          <header className={styles.header}>{/* TODO: Header */}</header>
+
+          <section className={styles.left}>{/* TODO: News updates */}</section>
+
+          <section className={styles.right}>{/* TODO: Picture */}</section>
 
           <nav className={styles.bottom}>
             <Link className={styles.bottom1} href="/blog">
