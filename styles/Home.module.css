@@ -64,12 +64,12 @@
 
 .left {
   background: #f00;
-  grid-area: 5 / 1 / var(--rows) / calc(var(--columns) / 2);
+  grid-area: 5 / 1 / var(--rows) / calc((var(--columns) / 2) + 1);
 }
 
 .right {
   background: #ff0;
-  grid-area: 5 / calc(var(--columns) / 2) / var(--rows) /
+  grid-area: 5 / calc((var(--columns) / 2) + 1) / var(--rows) /
     calc(var(--columns) + 1);
 }
 
