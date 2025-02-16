@@ -20,7 +20,7 @@ export const Home = () => {
           <div className={styles.top}>
             <div className={styles.topPage}>P123</div>
             <div className={styles.topTime}>
-              MEFAX 123 <DateOutput />
+              MEEFAX 123 <DateOutput />
             </div>
           </div>
 
@@ -28,7 +28,12 @@ export const Home = () => {
 
           <section className={styles.left}>{/* TODO: News updates */}</section>
 
-          <section className={styles.right}>{/* TODO: Picture */}</section>
+          <section className={styles.right}>
+            <h2 className={styles.subheading}>Front end developer</h2>
+            Building the web
+            <br />
+            block by block
+          </section>
 
           <nav className={styles.bottom}>
             <Link className={styles.bottom1} href="/blog">

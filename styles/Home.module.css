@@ -68,9 +68,14 @@
 }
 
 .right {
-  background: #ff0;
-  grid-area: 5 / calc((var(--columns) / 2) + 1) / var(--rows) /
+  grid-area: 6 / calc((var(--columns) / 2) + 1) / var(--rows) /
     calc(var(--columns) + 1);
+}
+
+.subheading {
+  font-family: inherit;
+  line-height: inherit;
+  margin: 0;
 }
 
 .bottom {
