@@ -106,7 +106,7 @@ export const Home = () => {
             <h2 className={styles.subheading}>Front end developer</h2>
             Building the web
             <br />
-            block by block
+            <span className={styles.blink}>block by block</span>
           </section>
 
           <nav className={styles.bottom}>

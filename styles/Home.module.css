@@ -103,6 +103,20 @@
   text-align: center;
 }
 
+@keyframes blink {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1s steps(2, jump-none) infinite;
+}
+
 .bottom1 {
   grid-column: 1 / calc((var(--columns) / 4) + 1);
 }
