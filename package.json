@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@vercel/analytics": "^1.5.0",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.4",
     "glob": "^11.0.0",

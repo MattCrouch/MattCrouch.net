@@ -1,4 +1,5 @@
 import Grid from "@/components/Grid";
+import { Analytics } from "@vercel/analytics/react";
 import Head from "next/head";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +25,10 @@ export const Layout = ({ children }: any) => {
           </Link> */}
         </Grid>
       </header>
-      <main>{children}</main>
+      <main>
+        {children}
+        <Analytics />
+      </main>
       <footer className={styles.footer}>
         <Grid>
           <ul className={styles.footerLinks}>

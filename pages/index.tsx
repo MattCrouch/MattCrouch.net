@@ -1,6 +1,7 @@
-import Head from "next/head";
-import { Inter } from "next/font/google";
 import styles from "@/styles/Home.module.css";
+import { Analytics } from "@vercel/analytics/react";
+import { Inter } from "next/font/google";
+import Head from "next/head";
 import Link from "next/link";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -51,6 +52,7 @@ export const Home = () => {
           </ul>
         </div>
       </main>
+      <Analytics />
     </>
   );
 };
