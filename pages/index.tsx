@@ -1,5 +1,6 @@
 import DateOutput from "@/components/DateOutput";
 import styles from "@/styles/Home.module.css";
+import { Analytics } from "@vercel/analytics/react";
 import localFont from "next/font/local";
 import Head from "next/head";
 import Link from "next/link";
@@ -139,6 +140,7 @@ export const Home = () => {
           </nav>
         </div>
       </main>
+      <Analytics />
     </>
   );
 };
