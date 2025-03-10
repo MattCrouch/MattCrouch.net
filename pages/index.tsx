@@ -50,50 +50,50 @@ export const Home = ({ socials }: Props) => {
               ))}
             </section>
 
-            <section>
-              <div className={styles.feedHeading}>
-                <h3 className={styles.yellow}>Business</h3>
-                <span aria-hidden="true">.........120</span>
-              </div>
+            {socials.github && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>Business</h3>
+                  <span aria-hidden="true">.........120</span>
+                </div>
 
-              <article className={styles.feedLink}>
-                <a className={styles.blue} href="https://github.com/MattCrouch">
-                  Pushed to a private repository
-                </a>
-              </article>
-            </section>
+                <article className={styles.feedLink}>
+                  <a className={styles.blue} href={socials.github.path}>
+                    {socials.github.title}
+                  </a>
+                </article>
+              </section>
+            )}
 
-            <section>
-              <div className={styles.feedHeading}>
-                <h3 className={styles.yellow}>Sport</h3>
-                <span aria-hidden="true">............140</span>
-              </div>
+            {socials.strava && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>Sport</h3>
+                  <span aria-hidden="true">............140</span>
+                </div>
 
-              <article className={styles.feedLink}>
-                <a
-                  className={styles.blue}
-                  href="https://www.strava.com/activities/13642259558"
-                >
-                  Ran 10.85km on Sunday
-                </a>
-              </article>
-            </section>
+                <article className={styles.feedLink}>
+                  <a className={styles.blue} href={socials.strava.path}>
+                    {socials.strava.title}
+                  </a>
+                </article>
+              </section>
+            )}
 
-            <section>
-              <div className={styles.feedHeading}>
-                <h3 className={styles.yellow}>Music</h3>
-                <span aria-hidden="true">............170</span>
-              </div>
+            {socials.lastfm && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>Music</h3>
+                  <span aria-hidden="true">............170</span>
+                </div>
 
-              <article className={styles.feedLink}>
-                <a
-                  className={styles.blue}
-                  href="https://www.last.fm/user/stupler/library"
-                >
-                  Played Drop Dead Cynical by Amaranthe
-                </a>
-              </article>
-            </section>
+                <article className={styles.feedLink}>
+                  <a className={styles.blue} href={socials.lastfm.path}>
+                    {socials.lastfm.title}
+                  </a>
+                </article>
+              </section>
+            )}
           </section>
 
           <section className={styles.right}>

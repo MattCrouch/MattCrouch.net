@@ -1,7 +1,19 @@
 import { promises } from "fs";
 import { getPaginatedPostData } from "@/utils/posts";
 
-const getBlogPosts = async () => {
+interface Result {
+  path: string;
+  title: string;
+}
+
+interface GetSocialsResult {
+  blog: Result[];
+  lastfm: Result;
+  github: Result;
+  strava: Result;
+}
+
+const getBlogPosts = async (): Promise<Result[]> => {
   const posts = await getPaginatedPostData(1);
 
   return posts.slice(0, 3).map((post) => ({
@@ -10,15 +22,22 @@ const getBlogPosts = async () => {
   }));
 };
 
-export const getSocials = async () => {
+export const getSocials = async (): Promise<GetSocialsResult> => {
   const [blog] = await Promise.all([getBlogPosts()]);
 
-  const socials = {
+  return {
     blog,
-    lastfm: [],
-    github: [],
-    strava: [],
+    lastfm: {
+      path: "https://www.last.fm/user/stupler/library",
+      title: "Played Drop Dead Cynical by Amaranthe",
+    },
+    github: {
+      path: "https://github.com/MattCrouch",
+      title: "Pushed to a private repository",
+    },
+    strava: {
+      path: "https://www.strava.com/activities/13642259558",
+      title: "Ran 10.85km on Sunday",
+    },
   };
-
-  return socials;
 };
