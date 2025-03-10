@@ -1,13 +1,19 @@
 import DateOutput from "@/components/DateOutput";
 import styles from "@/styles/Home.module.css";
+import { getSocials } from "@/utils/socials";
 import { Analytics } from "@vercel/analytics/react";
+import type { GetStaticProps } from "next";
 import localFont from "next/font/local";
 import Head from "next/head";
 import Link from "next/link";
 
 const modeSeven = localFont({ src: "./modeseven.ttf" });
 
-export const Home = () => {
+interface Props {
+  socials: Awaited<ReturnType<typeof getSocials>>;
+}
+
+export const Home = ({ socials }: Props) => {
   return (
     <>
       <Head>
@@ -35,26 +41,13 @@ export const Home = () => {
                 <span aria-hidden="true">.............101</span>
               </div>
 
-              <article className={styles.feedLink}>
-                <Link className={styles.blue} href="/blog/2025/01/ai-10k-coach">
-                  Using AI as a 10K Training Coach
-                </Link>
-              </article>
-
-              <article className={styles.feedLink}>
-                <Link className={styles.blue} href="/blog/2024/11/ffconf-2024">
-                  FFConf 2024
-                </Link>
-              </article>
-
-              <article className={styles.feedLink}>
-                <Link
-                  className={styles.blue}
-                  href="/blog/2024/05/clean-up-test-data-with-playwright-fixture"
-                >
-                  Clean up test data with a Playwright fixture
-                </Link>
-              </article>
+              {socials.blog.map((post) => (
+                <article className={styles.feedLink} key={post.path}>
+                  <Link className={styles.blue} href={post.path}>
+                    {post.title}
+                  </Link>
+                </article>
+              ))}
             </section>
 
             <section>
@@ -143,6 +136,17 @@ export const Home = () => {
       <Analytics />
     </>
   );
+};
+
+export const getStaticProps: GetStaticProps<Props> = async () => {
+  const socials = await getSocials();
+
+  return {
+    props: {
+      socials,
+    },
+    revalidate: 600,
+  };
 };
 
 export default Home;
