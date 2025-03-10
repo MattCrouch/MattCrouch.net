@@ -34,21 +34,22 @@ export const Home = ({ socials }: Props) => {
           <header className={styles.header}>{/* TODO: Header */}</header>
 
           <section className={styles.left}>
-            {/* TODO: Make a live feed */}
-            <section>
-              <div className={styles.feedHeading}>
-                <h3 className={styles.yellow}>News</h3>
-                <span aria-hidden="true">.............101</span>
-              </div>
+            {socials.blog && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>News</h3>
+                  <span aria-hidden="true">.............101</span>
+                </div>
 
-              {socials.blog.map((post) => (
-                <article className={styles.feedLink} key={post.path}>
-                  <Link className={styles.blue} href={post.path}>
-                    {post.title}
-                  </Link>
-                </article>
-              ))}
-            </section>
+                {socials.blog.map((post) => (
+                  <article className={styles.feedLink} key={post.path}>
+                    <Link className={styles.blue} href={post.path}>
+                      {post.title}
+                    </Link>
+                  </article>
+                ))}
+              </section>
+            )}
 
             {socials.github && (
               <section>
