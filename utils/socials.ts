@@ -1,10 +1,6 @@
-import { promises } from "fs";
+import getLastFm from "@/utils/lastfm";
 import { getPaginatedPostData } from "@/utils/posts";
-
-interface Result {
-  path: string;
-  title: string;
-}
+import { Result } from "@/types/socials";
 
 interface GetSocialsResult {
   blog: Result[];
@@ -26,13 +22,6 @@ const getGithub = async (): Promise<Result> => {
   return {
     path: "https://github.com/MattCrouch",
     title: "Pushed to a private repository",
-  };
-};
-
-const getLastFm = async (): Promise<Result> => {
-  return {
-    path: "https://www.last.fm/user/stupler/library",
-    title: "Played Drop Dead Cynical by Amaranthe",
   };
 };
 
