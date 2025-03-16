@@ -5,9 +5,9 @@ import { Result } from "@/types/socials";
 
 interface GetSocialsResult {
   blog: Result[];
-  github: Result;
-  lastfm: Result;
-  strava: Result;
+  github: Result | null;
+  lastfm: Result | null;
+  strava: Result | null;
 }
 
 const getBlogPosts = async (): Promise<Result[]> => {

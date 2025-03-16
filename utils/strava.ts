@@ -10,14 +10,24 @@ const typeVerb = {
 const getAccessToken = async () => {
   const { data } = await supabase
     .from("API tokens")
-    .select("token_name,token,updated_at")
+    .select("token_name,token,expires_at")
     .eq("api_name", "strava");
 
+  const accessTokenRow = data?.find(
+    (entry) => entry.token_name === "access_token",
+  );
   const refreshToken = data?.find(
     (entry) => entry.token_name === "refresh_token",
   )?.token!;
 
-  // TODO: Handle all the errors
+  if (accessTokenRow) {
+    const { expires_at: expiresAt, token: accessToken } = accessTokenRow;
+
+    if (new Date(expiresAt) > new Date()) {
+      // Token still valid
+      return accessToken;
+    }
+  }
 
   const resToken = await fetch(
     `https://www.strava.com/api/v3/oauth/token?client_id=${process.env.STRAVA_API_CLIENT_ID}&client_secret=${process.env.STRAVA_API_CLIENT_SECRET}&grant_type=refresh_token&refresh_token=${refreshToken}`,
@@ -27,53 +37,71 @@ const getAccessToken = async () => {
   );
   const {
     access_token: newToken,
-    // refresh_token: newRefreshToken,
+    refresh_token: newRefreshToken,
+    expires_at: tokenExpiresAt,
   } = await resToken.json();
 
-  // TODO: Save access and refresh tokens to Supabase
-  // TODO: Use access token (and skip getting via refresh token) if it's still valid
+  const tokenExpiresAtDate = new Date(0);
+  tokenExpiresAtDate.setUTCSeconds(tokenExpiresAt);
+
+  await supabase
+    .from("API tokens")
+    .update({
+      token: newToken,
+      expires_at: tokenExpiresAtDate.toISOString(),
+    })
+    .eq("api_name", "strava")
+    .eq("token_name", "access_token");
+
+  await supabase
+    .from("API tokens")
+    .update({ token: newRefreshToken })
+    .eq("api_name", "strava")
+    .eq("token_name", "refresh_token");
 
   return newToken;
 };
 
-const getStrava = async (): Promise<Result> => {
-  const accessToken = await getAccessToken();
+const getStrava = async (): Promise<Result | null> => {
+  try {
+    const accessToken = await getAccessToken();
 
-  const activitiesResponse = await fetch(
-    "https://www.strava.com/api/v3/athlete/activities",
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
+    const activitiesResponse = await fetch(
+      "https://www.strava.com/api/v3/athlete/activities",
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
       },
-    },
-  );
-
-  const activities = await activitiesResponse.json();
-  const mostRecentActivity = activities[0];
-
-  console.log(mostRecentActivity);
-
-  let name = mostRecentActivity.name;
-
-  if (!name) {
-    const action = typeVerb[mostRecentActivity.type as keyof typeof typeVerb]
-      ? `${typeVerb[mostRecentActivity.type as keyof typeof typeVerb]} `
-      : "";
-
-    const distance = parseFloat(
-      (Math.round(mostRecentActivity.distance) / 1000).toFixed(2),
     );
 
-    name = `${action}${distance}km`;
+    const activities = await activitiesResponse.json();
+    const mostRecentActivity = activities[0];
+
+    let name = mostRecentActivity.name;
+
+    if (!name) {
+      const action = typeVerb[mostRecentActivity.type as keyof typeof typeVerb]
+        ? `${typeVerb[mostRecentActivity.type as keyof typeof typeVerb]} `
+        : "";
+
+      const distance = parseFloat(
+        (Math.round(mostRecentActivity.distance) / 1000).toFixed(2),
+      );
+
+      name = `${action}${distance}km`;
+    }
+
+    const date = new Date(mostRecentActivity.start_date_local);
+    const day = date.toLocaleDateString("en-GB", { weekday: "long" });
+
+    return {
+      path: `https://www.strava.com/activities/${mostRecentActivity.id}`,
+      title: `${name} on ${day}`,
+    };
+  } catch {
+    return null;
   }
-
-  const date = new Date(mostRecentActivity.start_date_local);
-  const day = date.toLocaleDateString("en-GB", { weekday: "long" });
-
-  return {
-    path: `https://www.strava.com/activities/${mostRecentActivity.id}`,
-    title: `${name} on ${day}`,
-  };
 };
 
 export default getStrava;

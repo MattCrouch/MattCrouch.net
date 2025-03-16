@@ -59,7 +59,12 @@ export const Home = ({ socials }: Props) => {
                 </div>
 
                 <article className={styles.feedLink}>
-                  <a className={styles.blue} href={socials.github.path}>
+                  <a
+                    className={styles.blue}
+                    href={socials.github.path}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {socials.github.title}
                   </a>
                 </article>
@@ -74,7 +79,12 @@ export const Home = ({ socials }: Props) => {
                 </div>
 
                 <article className={styles.feedLink}>
-                  <a className={styles.blue} href={socials.strava.path}>
+                  <a
+                    className={styles.blue}
+                    href={socials.strava.path}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {socials.strava.title}
                   </a>
                 </article>
@@ -89,7 +99,12 @@ export const Home = ({ socials }: Props) => {
                 </div>
 
                 <article className={styles.feedLink}>
-                  <a className={styles.blue} href={socials.lastfm.path}>
+                  <a
+                    className={styles.blue}
+                    href={socials.lastfm.path}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {socials.lastfm.title}
                   </a>
                 </article>
