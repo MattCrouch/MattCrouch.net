@@ -1,4 +1,5 @@
 import getLastFm from "@/utils/lastfm";
+import getStrava from "@/utils/strava";
 import { getPaginatedPostData } from "@/utils/posts";
 import { Result } from "@/types/socials";
 
@@ -22,13 +23,6 @@ const getGithub = async (): Promise<Result> => {
   return {
     path: "https://github.com/MattCrouch",
     title: "Pushed to a private repository",
-  };
-};
-
-const getStrava = async (): Promise<Result> => {
-  return {
-    path: "https://www.strava.com/activities/13642259558",
-    title: "Ran 10.85km on Sunday",
   };
 };
 
