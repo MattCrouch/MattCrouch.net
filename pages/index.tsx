@@ -4,6 +4,7 @@ import { getSocials } from "@/utils/socials";
 import { Analytics } from "@vercel/analytics/react";
 import type { GetStaticProps } from "next";
 import localFont from "next/font/local";
+import Image from "next/image";
 import Head from "next/head";
 import Link from "next/link";
 
@@ -31,7 +32,16 @@ export const Home = ({ socials }: Props) => {
             </div>
           </div>
 
-          <header className={styles.header}>{/* TODO: Header */}</header>
+          <header className={styles.header}>
+            <Image
+              alt="MDC Me-Fax"
+              className={styles.headerImage}
+              height="214"
+              priority={true}
+              src="/me-fax.svg"
+              width="1718"
+            />
+          </header>
 
           <section className={styles.left}>
             {socials.blog && (
@@ -120,6 +130,8 @@ export const Home = ({ socials }: Props) => {
               &nbsp;&nbsp;
               <span className={styles.blink}>block by block</span>
             </div>
+
+            {/* TODO: SVG of me */}
           </section>
 
           <nav className={styles.bottom}>

@@ -58,12 +58,16 @@
 }
 
 .header {
-  background: #f00;
-  grid-area: 2 / 1 / 5 / calc(var(--columns) + 1);
+  grid-area: 2 / 1 / 6 / calc(var(--columns) + 1);
+}
+
+.headerImage {
+  height: 100%;
+  width: 100%;
 }
 
 .left {
-  grid-area: 6 / 1 / calc(var(--rows) - 1) / calc((var(--columns) / 2) + 1);
+  grid-area: 7 / 1 / calc(var(--rows) - 2) / calc((var(--columns) / 2) + 1);
 }
 
 .feedHeading {
@@ -86,7 +90,7 @@
 }
 
 .right {
-  grid-area: 6 / calc((var(--columns) / 2) + 2) / calc(var(--rows) - 1) /
+  grid-area: 7 / calc((var(--columns) / 2) + 2) / calc(var(--rows) - 2) /
     calc(var(--columns) + 1);
 }
 
