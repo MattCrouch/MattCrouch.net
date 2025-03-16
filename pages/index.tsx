@@ -114,9 +114,12 @@ export const Home = ({ socials }: Props) => {
 
           <section className={styles.right}>
             <h2 className={styles.subheading}>Front end developer</h2>
-            Building the web
-            <br />
-            <span className={styles.blink}>block by block</span>
+            <div>
+              &nbsp;Building the web
+              <br />
+              &nbsp;&nbsp;
+              <span className={styles.blink}>block by block</span>
+            </div>
           </section>
 
           <nav className={styles.bottom}>
