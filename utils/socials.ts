@@ -1,3 +1,4 @@
+import getGithub from "@/utils/github";
 import getLastFm from "@/utils/lastfm";
 import getStrava from "@/utils/strava";
 import { getPaginatedPostData } from "@/utils/posts";
@@ -17,13 +18,6 @@ const getBlogPosts = async (): Promise<Result[]> => {
     path: post.path,
     title: post.title,
   }));
-};
-
-const getGithub = async (): Promise<Result> => {
-  return {
-    path: "https://github.com/MattCrouch",
-    title: "Pushed to a private repository",
-  };
 };
 
 export const getSocials = async (): Promise<GetSocialsResult> => {

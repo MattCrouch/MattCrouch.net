@@ -2,7 +2,7 @@ import { Result } from "@/types/socials";
 
 const API_KEY = process.env.LAST_FM_API_KEY!;
 
-const getLastFm = async (): Promise<Result> => {
+const getLastFm = async (): Promise<Result | null> => {
   try {
     const result = await fetch(
       `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=stupler&api_key=${API_KEY}&format=json&limit=1`,
@@ -19,10 +19,7 @@ const getLastFm = async (): Promise<Result> => {
       title,
     };
   } catch {
-    return {
-      path: "https://www.last.fm/user/stupler/library",
-      title: "Played Drop Dead Cynical by Amaranthe",
-    };
+    return null;
   }
 };
 
