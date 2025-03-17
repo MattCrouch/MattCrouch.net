@@ -124,14 +124,23 @@ export const Home = ({ socials }: Props) => {
 
           <section className={styles.right}>
             <h2 className={styles.subheading}>Front end developer</h2>
-            <div>
+            <div className={styles.caption}>
               &nbsp;Building the web
               <br />
               &nbsp;&nbsp;
               <span className={styles.blink}>block by block</span>
             </div>
 
-            {/* TODO: SVG of me */}
+            <div className={styles.headshot}>
+              <Image
+                alt="Image of Matt"
+                className={styles.headshotImage}
+                height="496"
+                priority={true}
+                src="/ceefax-matt.svg"
+                width="487"
+              />
+            </div>
           </section>
 
           <nav className={styles.bottom}>
