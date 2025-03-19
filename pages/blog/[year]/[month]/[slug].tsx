@@ -6,6 +6,7 @@ import { getAllPostPaths, getPostData } from "@/utils/posts";
 import Head from "next/head";
 
 export const BlogPost = ({ postData }: any) => {
+  console.log(postData.meta.summary);
   return (
     <>
       <Head>
