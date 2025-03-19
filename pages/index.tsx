@@ -1,12 +1,20 @@
+import DateOutput from "@/components/DateOutput";
 import styles from "@/styles/Home.module.css";
+import { getSocials } from "@/utils/socials";
 import { Analytics } from "@vercel/analytics/react";
-import { Inter } from "next/font/google";
+import type { GetStaticProps } from "next";
+import localFont from "next/font/local";
+import Image from "next/image";
 import Head from "next/head";
 import Link from "next/link";
 
-const inter = Inter({ subsets: ["latin"] });
+const modeSeven = localFont({ src: "./modeseven.ttf" });
 
-export const Home = () => {
+interface Props {
+  socials: Awaited<ReturnType<typeof getSocials>>;
+}
+
+export const Home = ({ socials }: Props) => {
   return (
     <>
       <Head>
@@ -15,46 +23,170 @@ export const Home = () => {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
       </Head>
 
-      <main className={styles.main}>
-        <div className={styles.content}>
-          <h1 className={styles.heading}>Matt Crouch</h1>
+      <main className={[styles.main, modeSeven.className].join(" ")}>
+        <div className={styles.screen}>
+          <div className={styles.top}>
+            <div className={styles.topPage}>P100</div>
+            <div className={styles.topTime}>
+              ME-FAX 100 <DateOutput />
+            </div>
+          </div>
 
-          <p>
-            Hey 👋 I’m busy porting my site at the moment, but here’s some
-            interesting places to visit in the mean time.
-          </p>
+          <header className={styles.header}>
+            <Image
+              alt="MDC Me-Fax"
+              className={styles.headerImage}
+              height="214"
+              priority={true}
+              src="/me-fax.svg"
+              width="1718"
+            />
+          </header>
 
-          <ul>
-            <li>
-              <Link href="/blog">Blog</Link>
-            </li>
-            <li>
-              <Link href="/MattCrouchCV.pdf">CV</Link>
-            </li>
-            <li>
-              <a href="http://uk.linkedin.com/in/mattcrouchuk" rel="noreferrer">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/MattCrouch" rel="noreferrer">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://bsky.app/profile/mattcrouch.net"
-                rel="noreferrer"
-              >
-                Bluesky
-              </a>
-            </li>
-          </ul>
+          <section className={styles.left}>
+            {socials.blog && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>News</h3>
+                  <span aria-hidden="true">.............101</span>
+                </div>
+
+                {socials.blog.map((post) => (
+                  <article className={styles.feedLink} key={post.path}>
+                    <Link className={styles.blue} href={post.path}>
+                      {post.title}
+                    </Link>
+                  </article>
+                ))}
+              </section>
+            )}
+
+            {socials.github && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>Business</h3>
+                  <span aria-hidden="true">.........120</span>
+                </div>
+
+                <article className={styles.feedLink}>
+                  <a
+                    className={styles.blue}
+                    href={socials.github.path}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {socials.github.title}
+                  </a>
+                </article>
+              </section>
+            )}
+
+            {socials.strava && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>Sport</h3>
+                  <span aria-hidden="true">............140</span>
+                </div>
+
+                <article className={styles.feedLink}>
+                  <a
+                    className={styles.blue}
+                    href={socials.strava.path}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {socials.strava.title}
+                  </a>
+                </article>
+              </section>
+            )}
+
+            {socials.lastfm && (
+              <section>
+                <div className={styles.feedHeading}>
+                  <h3 className={styles.yellow}>Music</h3>
+                  <span aria-hidden="true">............170</span>
+                </div>
+
+                <article className={styles.feedLink}>
+                  <a
+                    className={styles.blue}
+                    href={socials.lastfm.path}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {socials.lastfm.title}
+                  </a>
+                </article>
+              </section>
+            )}
+          </section>
+
+          <section className={styles.right}>
+            <h2 className={styles.subheading}>Front end developer</h2>
+            <div className={styles.caption}>
+              &nbsp;Building the web
+              <br />
+              &nbsp;&nbsp;
+              <span className={styles.blink}>block by block</span>
+            </div>
+
+            <div className={styles.headshot}>
+              <Image
+                alt="Image of Matt"
+                className={styles.headshotImage}
+                height="496"
+                priority={true}
+                src="/ceefax-matt.svg"
+                width="487"
+              />
+            </div>
+          </section>
+
+          <nav className={styles.bottom}>
+            <Link
+              className={`${[styles.bottom1, styles.red].join(" ")}`}
+              href="/blog"
+            >
+              Blog
+            </Link>
+            <Link
+              className={`${[styles.bottom2, styles.green].join(" ")}`}
+              href="/MattCrouchCV.pdf"
+            >
+              CV
+            </Link>
+            <a
+              className={`${[styles.bottom3, styles.yellow].join(" ")}`}
+              href="http://uk.linkedin.com/in/mattcrouchuk"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              className={`${[styles.bottom4, styles.blue].join(" ")}`}
+              href="https://github.com/MattCrouch"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </nav>
         </div>
       </main>
       <Analytics />
     </>
   );
+};
+
+export const getStaticProps: GetStaticProps<Props> = async () => {
+  const socials = await getSocials();
+
+  return {
+    props: {
+      socials,
+    },
+    revalidate: 600,
+  };
 };
 
 export default Home;
