@@ -93,6 +93,7 @@ export const getPostData = async (
   const { content, data, excerpt } = matter(file, {
     // TODO: Tidy up and share definition
     excerpt: (file: any) => {
+      console.log(file.content);
       file.excerpt = file.content
         .split("\n")
         .filter((line: string) => !!line)[0];
