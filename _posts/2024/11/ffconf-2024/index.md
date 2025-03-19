@@ -1,7 +1,7 @@
 ---
 title: FFConf 2024
 date: 2024-11-10 12:00:00
-featuredImage: /assets/2024/11/ffconf-2024/ffconf-badge.png
+featuredImage: /assets/2024/11/ffconf-2024/ffconf-badge.jpeg
 tags:
   - Brighton
   - Conference
