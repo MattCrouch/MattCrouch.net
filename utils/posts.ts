@@ -18,7 +18,7 @@ export const getSortedPostsData = async () => {
 
       const file = await readFile(
         join(process.cwd(), "_posts", year, month, slug, "index.md"),
-        "utf-8"
+        "utf-8",
       );
 
       const { data, excerpt } = matter(file, {
@@ -33,7 +33,7 @@ export const getSortedPostsData = async () => {
         tags: data.tags,
         title: data.title,
       };
-    })
+    }),
   );
 
   // Sort into date order
@@ -56,7 +56,7 @@ export const getPaginatedPostData = async (pageNumber: number) => {
 
   return allPosts.slice(
     (pageNumber - 1) * MAX_PER_PAGE,
-    pageNumber * MAX_PER_PAGE
+    pageNumber * MAX_PER_PAGE,
   );
 };
 
@@ -83,26 +83,26 @@ export const getAllPostPaths = async () => {
 export const getPostData = async (
   year: string,
   month: string,
-  slug: string
+  slug: string,
 ) => {
   const file = await readFile(
     join(process.cwd(), "_posts", year, month, slug, "index.md"),
-    "utf-8"
+    "utf-8",
   );
 
-  const { data, content } = matter(file);
+  const { content, data, excerpt } = matter(file, { excerpt: true });
 
   const parsedContent = await remark().use(html).process(content);
   const htmlContent = parsedContent.toString();
-
   return {
     content: htmlContent,
     meta: {
       date: data.date.toISOString(),
+      featuredImage: data.featuredImage || null,
       slug,
-      title: data.title,
-      // featuredImage: data.featuredImage,
+      summary: excerpt,
       tags: data.tags,
+      title: data.title,
     },
   };
 };

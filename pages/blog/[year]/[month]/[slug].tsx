@@ -10,6 +10,10 @@ export const BlogPost = ({ postData }: any) => {
     <>
       <Head>
         <title>{`${postData.meta.title} | Matt Crouch's Blog`}</title>
+        <meta name="description" content={postData.meta.summary} key="desc" />
+        <meta property="og:title" content={postData.meta.title} />
+        <meta property="og:description" content={postData.meta.summary} />
+        <meta property="og:image" content={postData.meta.featuredImage} />
       </Head>
 
       <Layout>
