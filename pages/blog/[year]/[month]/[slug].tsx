@@ -6,10 +6,24 @@ import { getAllPostPaths, getPostData } from "@/utils/posts";
 import Head from "next/head";
 
 export const BlogPost = ({ postData }: any) => {
+  console.log(postData.meta.summary);
   return (
     <>
       <Head>
         <title>{`${postData.meta.title} | Matt Crouch's Blog`}</title>
+        <meta name="description" content={postData.meta.summary} key="desc" />
+        <meta property="og:title" content={postData.meta.title} />
+        <meta property="og:description" content={postData.meta.summary} />
+        <meta
+          property="og:image"
+          content={`https://${process.env.NEXT_PUBLIC_VERCEL_URL}${postData.meta.featuredImage}`}
+        />
+        <meta property="og:site_name" content="Matt Crouch" />
+        <meta
+          property="og:url"
+          content={`https://${process.env.NEXT_PUBLIC_VERCEL_URL}${postData.meta.path}`}
+        />
+        <meta property="twitter:card" content="summary_large_image" />
       </Head>
 
       <Layout>
