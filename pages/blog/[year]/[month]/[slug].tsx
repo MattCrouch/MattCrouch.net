@@ -16,7 +16,7 @@ export const BlogPost = ({ postData }: any) => {
         <meta property="og:description" content={postData.meta.summary} />
         <meta
           property="og:image"
-          content={`${process.env.NEXT_PUBLIC_VERCEL_URL}${postData.meta.featuredImage}`}
+          content={`https://${process.env.NEXT_PUBLIC_VERCEL_URL}${postData.meta.featuredImage}`}
         />
       </Head>
 
