@@ -32,14 +32,14 @@ export const DateOutput = () => {
 
   useLayoutEffect(() => {
     calculateDate();
-  }, []);
+  }, [calculateDate]);
 
   useLayoutEffect(() => {
     const interval = setInterval(() => calculateDate(), 1000);
     return () => {
       clearInterval(interval);
     };
-  }, []);
+  }, [calculateDate]);
 
   if (value === null) {
     // Hold the space for the date/time when loaded
