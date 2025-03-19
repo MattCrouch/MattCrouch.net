@@ -18,6 +18,12 @@ export const BlogPost = ({ postData }: any) => {
           property="og:image"
           content={`https://${process.env.NEXT_PUBLIC_VERCEL_URL}${postData.meta.featuredImage}`}
         />
+        <meta property="og:site_name" content="Matt Crouch" />
+        <meta
+          property="og:url"
+          content={`https://${process.env.NEXT_PUBLIC_VERCEL_URL}${postData.meta.path}`}
+        />
+        <meta property="twitter:card" content="summary_large_image" />
       </Head>
 
       <Layout>

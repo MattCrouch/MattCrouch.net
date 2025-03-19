@@ -108,6 +108,7 @@ export const getPostData = async (
     meta: {
       date: data.date.toISOString(),
       featuredImage: data.featuredImage || null,
+      path: `/blog/${year}/${month}/${slug}`,
       slug,
       summary: excerpt,
       tags: data.tags,
