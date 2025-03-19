@@ -28,7 +28,7 @@ export const Home = ({ socials }: Props) => {
           <div className={styles.top}>
             <div className={styles.topPage}>P100</div>
             <div className={styles.topTime}>
-              MEEFAX 100 <DateOutput />
+              ME-FAX 100 <DateOutput />
             </div>
           </div>
 
