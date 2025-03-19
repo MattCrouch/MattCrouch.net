@@ -13,7 +13,10 @@ export const BlogPost = ({ postData }: any) => {
         <meta name="description" content={postData.meta.summary} key="desc" />
         <meta property="og:title" content={postData.meta.title} />
         <meta property="og:description" content={postData.meta.summary} />
-        <meta property="og:image" content={postData.meta.featuredImage} />
+        <meta
+          property="og:image"
+          content={`${process.env.VERCEL_URL}${postData.meta.featuredImage}`}
+        />
       </Head>
 
       <Layout>

@@ -90,7 +90,16 @@ export const getPostData = async (
     "utf-8",
   );
 
-  const { content, data, excerpt } = matter(file, { excerpt: true });
+  const { content, data, excerpt } = matter(file, {
+    // TODO: Tidy up and share definition
+    excerpt: (file: any) => {
+      file.excerpt = file.content
+        .split("\n")
+        .filter((line: string) => !!line)[0];
+
+      return file.excerpt;
+    },
+  });
 
   const parsedContent = await remark().use(html).process(content);
   const htmlContent = parsedContent.toString();
