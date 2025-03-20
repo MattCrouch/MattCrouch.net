@@ -1,12 +1,14 @@
 import DateOutput from "@/components/DateOutput";
+import PageCounter from "@/components/PageCounter";
 import styles from "@/styles/Home.module.css";
 import { getSocials } from "@/utils/socials";
 import { Analytics } from "@vercel/analytics/react";
 import type { GetStaticProps } from "next";
 import localFont from "next/font/local";
-import Image from "next/image";
 import Head from "next/head";
+import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 const modeSeven = localFont({ src: "./modeseven.ttf" });
 
@@ -15,6 +17,14 @@ interface Props {
 }
 
 export const Home = ({ socials }: Props) => {
+  const [isRunning, setIsRunning] = useState(false);
+
+  const startIncrementing = () => {
+    if (!isRunning) {
+      setIsRunning(true);
+    }
+  };
+
   return (
     <>
       <Head>
@@ -28,7 +38,9 @@ export const Home = ({ socials }: Props) => {
           <div className={styles.top}>
             <div className={styles.topPage}>P100</div>
             <div className={styles.topTime}>
-              ME-FAX 100 <DateOutput />
+              ME-FAX{" "}
+              <PageCounter isRunning={isRunning} setIsRunning={setIsRunning} />{" "}
+              <DateOutput />
             </div>
           </div>
 
@@ -53,7 +65,11 @@ export const Home = ({ socials }: Props) => {
 
                 {socials.blog.map((post) => (
                   <article className={styles.feedLink} key={post.path}>
-                    <Link className={styles.blue} href={post.path}>
+                    <Link
+                      className={styles.blue}
+                      href={post.path}
+                      onClick={startIncrementing}
+                    >
                       {post.title}
                     </Link>
                   </article>
@@ -72,6 +88,7 @@ export const Home = ({ socials }: Props) => {
                   <a
                     className={styles.blue}
                     href={socials.github.path}
+                    onClick={startIncrementing}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -92,6 +109,7 @@ export const Home = ({ socials }: Props) => {
                   <a
                     className={styles.blue}
                     href={socials.strava.path}
+                    onClick={startIncrementing}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -112,6 +130,7 @@ export const Home = ({ socials }: Props) => {
                   <a
                     className={styles.blue}
                     href={socials.lastfm.path}
+                    onClick={startIncrementing}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -147,18 +166,21 @@ export const Home = ({ socials }: Props) => {
             <Link
               className={`${[styles.bottom1, styles.red].join(" ")}`}
               href="/blog"
+              onClick={startIncrementing}
             >
               Blog
             </Link>
             <Link
               className={`${[styles.bottom2, styles.green].join(" ")}`}
               href="/MattCrouchCV.pdf"
+              onClick={startIncrementing}
             >
               CV
             </Link>
             <a
               className={`${[styles.bottom3, styles.yellow].join(" ")}`}
               href="http://uk.linkedin.com/in/mattcrouchuk"
+              onClick={startIncrementing}
               rel="noopener noreferrer"
             >
               LinkedIn
@@ -166,6 +188,7 @@ export const Home = ({ socials }: Props) => {
             <a
               className={`${[styles.bottom4, styles.blue].join(" ")}`}
               href="https://github.com/MattCrouch"
+              onClick={startIncrementing}
               rel="noopener noreferrer"
             >
               GitHub
