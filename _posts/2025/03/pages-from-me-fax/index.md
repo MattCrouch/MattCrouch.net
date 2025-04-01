@@ -19,9 +19,9 @@ I've long had the idea that I wanted to create a website that used all the newes
 
 After updating my website [back in 2023][New website blog post], my homepage has stayed as the same placeholder ever since. It's just been waiting for the right design at the right time. I've had a few goes, but nothing's ever quite clicked. It has been perpetually under construction. Perhaps I could dig out that old GIF.
 
-So yes. Of course my homepage has to be Ceefax.
+So yes. Of course [my homepage][my homepage] has to be Ceefax.
 
-![Screenshot of Me-fax homepage][screenshot of homepage]
+[![Screenshot of Me-fax homepage][screenshot of homepage]][my homepage]
 
 I mean - look at it! It's got blinking text and everything 👌
 
@@ -65,6 +65,7 @@ This was mostly just an exploratory exercise, but I ended up loving it. It's not
 
 [ceefax example]: /assets/2025/03/pages-from-me-fax/ceefax-example.jpg
 [bamboozle]: https://www.youtube.com/watch?v=sOJcq-kBjB0
+[my homepage]: https://www.mattcrouch.net
 [New website blog post]: /blog/2023/09/new-website
 [screenshot of homepage]: /assets/2025/03/pages-from-me-fax/screenshot-of-homepage.png
 [ModeSeven font]: https://www.fontspace.com/modeseven-font-f2369
