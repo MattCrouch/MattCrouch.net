@@ -1,6 +1,7 @@
 import { promises } from "fs";
 import { glob } from "glob";
-import matter, { GrayMatterFile, GrayMatterOption } from "gray-matter";
+import matter from "gray-matter";
+import removeMd from "remove-markdown";
 import { join } from "path";
 import { remark } from "remark";
 import html from "remark-html";
@@ -8,6 +9,17 @@ import html from "remark-html";
 export const MAX_PER_PAGE = 10;
 
 const { readFile } = promises;
+
+const getPostFromMarkdown = (file: string) =>
+  matter(file, {
+    excerpt: (file: any) => {
+      file.excerpt = removeMd(
+        file.content.split("\n").filter((line: string) => !!line)[0],
+      );
+
+      return file.excerpt;
+    },
+  });
 
 export const getSortedPostsData = async () => {
   const files = await glob("_posts/*/*/*");
@@ -21,9 +33,7 @@ export const getSortedPostsData = async () => {
         "utf-8",
       );
 
-      const { data, excerpt } = matter(file, {
-        excerpt: true,
-      });
+      const { data, excerpt } = getPostFromMarkdown(file);
 
       return {
         date: data.date.toISOString(),
@@ -90,16 +100,7 @@ export const getPostData = async (
     "utf-8",
   );
 
-  const { content, data, excerpt } = matter(file, {
-    // TODO: Tidy up and share definition
-    excerpt: (file: any) => {
-      file.excerpt = file.content
-        .split("\n")
-        .filter((line: string) => !!line)[0];
-
-      return file.excerpt;
-    },
-  });
+  const { content, data, excerpt } = getPostFromMarkdown(file);
 
   const parsedContent = await remark().use(html).process(content);
   const htmlContent = parsedContent.toString();
