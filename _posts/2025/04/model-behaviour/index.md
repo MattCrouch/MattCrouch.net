@@ -101,7 +101,7 @@ I think for 90% of people it would get them 90% of the way there. That's a massi
 
 However, it's not going to suit everyone. Nor is it it going to get people across the line. That's where a personal trainer is going to excel. They will know their client and where their strengths (and weaknesses) lie. If anything is going to get the best out of someone, it's a person who has trained for years just to do just that.
 
-If you've ever considered giving running a try, get an AI to help you out. Even if running's not your thing, it's shown me that it could encourage and help you improve on pretty much any activity as long as you give it the chance to. Sure, it could write your novel or paint that picture, but that's not going to improve you. That one's on you. But now, you don't have to be alone in that. That seems to me like a good thing.
+If you've ever considered giving running a try, get an AI to help you out. Even if running's not your thing, it's shown me that it could encourage and help you improve on pretty much any activity as long as you give it the chance to. Sure, it could write your novel or paint that picture, but that's not going to improve you. That one's on you. But now, you don't have to be alone in that. That seems to me like a good thing. x
 
 [![Me running the Southampton 10K. I am smiling and giving a thumbs up.][me running in Southampton]][me running in Southampton]
 
