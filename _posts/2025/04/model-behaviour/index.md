@@ -7,9 +7,11 @@ tags:
   - Training
 ---
 
+After training for my first 10K [guided solely by AI][Using AI as a 10K Training Coach blog post], not only did I complete it, but I also raced in another just two weeks later. Here's how it all unfolded.
+
 A few weeks back I shared I was going to [train for my first 10K guided only by AI][Using AI as a 10K Training Coach blog post]. So how'd it go? It went surprisingly well... so well I signed up for another one just two weeks after. Here's how it all unfolded.
 
-## Week 1 - Getting into the rhythm
+## Week 1 - Establishing the Routine
 
 Back in January I tasked ChatGPT to figure out how I - a guy who could just about plod his way to 5K - could train up to run the Bournemouth Bay Run 10K event. Giving a goal time of under 1 hour and a schedule when I could train, it generated me a nice mix of easy runs, long runs and speed sessions I could follow day by day.
 
@@ -31,7 +33,7 @@ It turned out to be both. Just giving it a short prompt it generated a set list 
 
 The only other tweak I made was to list any speeds in both mins/km and km/h. I prefer mins/km as I find that a bit easier to understand in the real world, but the treadmills at the gym work only in km/h. I asked and then every speed it gave me after that was converted next to it. One less thing to think about, which is ideal!
 
-## Week 5 - Push it further
+## Week 5 - Intensifying the Workouts
 
 I was firmly in training mode by the fifth week. I'd never committed to any kind of training plan before, but this one I could. I think it was a combination of the easier "base building" block of workouts with just the general novelty of it all.
 
@@ -51,9 +53,9 @@ The long runs had became progressively longer. They started at 6km and added 1km
 
 [![Trying to settle some confusion about the distance to run on the Sunday of week 5][9km or 10km]][9km or 10km]
 
-One of the quirks of AI chats is that they seem so eager to prove you right when asking a question. In this case I would have loved a clear answer, but any kind of follow up would change its answer to fit that follow up. Perhaps it's an issue with my prompting, but I would expect someone non-technical would just blindly take the answer they're given. It's a little bit of a concern.
+One of the quirks of AI chats is that they seem so eager to prove you right when asking a question. In this case I would have loved a clear answer, but any kind of follow up would change its answer to fit that follow up. Perhaps it's an issue with my prompting, but I would expect someone non-technical would just blindly take the answer they're given. It's a little bit of a concern. In the end I went with 10km because I felt I could do it. No AI help needed.
 
-## Week 9 - Race prep
+## Week 9 - Final Preparations
 
 This was the beginning of the end of the training. I was supposed to be as good as I was going to get and just needed to get the legs used to the distance - and to be honest it felt that way too!
 
@@ -100,6 +102,8 @@ I had a blast with this challenge. It helped me learn more about AI, about runni
 I think for 90% of people it would get them 90% of the way there. That's a massive impact. Instead of just guessing at it or downloading some generic training plan from the internet, everyday people like me can get tailored training plans for free and instantaneously. It's a little eager to please, but I'll take that over some screaming PT that's really not getting my energy.
 
 However, it's not going to suit everyone. Nor is it it going to get people across the line. That's where a personal trainer is going to excel. They will know their client and where their strengths (and weaknesses) lie. If anything is going to get the best out of someone, it's a person who has trained for years just to do just that.
+
+When I started this experiment it's safe to say I was skeptical. But after sticking with it for 3 months, I began to understand it more. I would get more out of this process if I put more in. If I learned how AI could help, I could choose my questions and structure my prompts to get the best results for me. It's solidified my thoughts that AI is a tool and not just a replacement for everything.
 
 If you've ever considered giving running a try, get an AI to help you out. Even if running's not your thing, it's shown me that it could encourage and help you improve on pretty much any activity as long as you give it the chance to. Sure, it could write your novel or paint that picture, but that's not going to improve you. That one's on you. But now, you don't have to be alone in that. That seems to me like a good thing.
 
