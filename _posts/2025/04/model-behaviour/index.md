@@ -1,13 +1,14 @@
 ---
 title: "Model behaviour: AI coaching after the 10K"
 date: 2025-04-13 12:00:00
+featuredImage: /assets/2025/04/model-behaviour/matt-running-southampton-10k.jpg
 tags:
   - Running
   - AI
   - Training
 ---
 
-After training for my first 10K [guided solely by AI][Using AI as a 10K Training Coach blog post], not only did I complete it, but I also raced in another just two weeks later. Here's how it all unfolded.
+After training for my first 10K [guided solely by AI][Using AI as a 10K Training Coach blog post] not only did I complete it but I also raced in another just two weeks later. Here's how it all unfolded.
 
 ## Week 1 - Establishing the Routine
 
