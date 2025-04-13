@@ -9,8 +9,6 @@ tags:
 
 After training for my first 10K [guided solely by AI][Using AI as a 10K Training Coach blog post], not only did I complete it, but I also raced in another just two weeks later. Here's how it all unfolded.
 
-A few weeks back I shared I was going to [train for my first 10K guided only by AI][Using AI as a 10K Training Coach blog post]. So how'd it go? It went surprisingly well... so well I signed up for another one just two weeks after. Here's how it all unfolded.
-
 ## Week 1 - Establishing the Routine
 
 Back in January I tasked ChatGPT to figure out how I - a guy who could just about plod his way to 5K - could train up to run the Bournemouth Bay Run 10K event. Giving a goal time of under 1 hour and a schedule when I could train, it generated me a nice mix of easy runs, long runs and speed sessions I could follow day by day.
