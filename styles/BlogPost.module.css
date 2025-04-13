@@ -28,6 +28,13 @@
   grid-column: 2 / span 10;
 }
 
+.content blockquote {
+  border-left: 0.25rem solid var(--footer-background-color);
+  margin: 0;
+  padding: 0 1rem;
+  grid-column: 1 / span 12;
+}
+
 .content img {
   background: var(--heading-background-color);
   display: block;
@@ -54,7 +61,8 @@
     max-width: 112rem;
   }
 
-  .content > * {
+  .content > *,
+  .content blockquote {
     grid-column: 3 / span 8;
   }
 
