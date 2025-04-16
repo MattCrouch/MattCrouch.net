@@ -108,7 +108,7 @@ If you've ever considered giving running a try, get an AI to help you out. Even 
 
 [![Me running the Southampton 10K. I am smiling and giving a thumbs up.][me running in Southampton]][me running in Southampton]
 
-[Using AI as a 10K Training Coach blog post]: blog/2025/01/ai-10k-coach
+[Using AI as a 10K Training Coach blog post]: /blog/2025/01/ai-10k-coach
 [Bournemouth Bay Run]: https://www.strava.com/activities/13961749248
 [ABP Southampton 10K]: https://www.strava.com/activities/14095353001
 [MattGPT - Southampton 10K]: https://open.spotify.com/playlist/0GPkq3STBH5RdOkthlS7Pv?si=eb11c50aa9be4cd9
