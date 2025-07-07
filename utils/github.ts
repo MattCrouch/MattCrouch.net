@@ -153,7 +153,61 @@ const getGithub = async (): Promise<Result | null> => {
       username: "MattCrouch",
     });
 
-    return createResultForEvent(result.data[0]);
+    // Prioritise events that are positive or neutral
+    const priorityOrder = [
+      "PublicEvent",
+      "IssuesEvent",
+      "PullRequestReviewEvent",
+      "PullRequestReviewCommentEvent",
+      "PullRequestReviewThreadEvent",
+      "CreateEvent",
+      "PushEvent",
+      "PullRequestEvent",
+      "CommitCommentEvent",
+      "ReleaseEvent",
+      "WatchEvent",
+      "IssueCommentEvent",
+      "ForkEvent",
+      "GollumEvent",
+      "MemberEvent",
+      "DeleteEvent",
+    ];
+
+    const prioritisedEvents = [...result.data].sort((a, b) => {
+      const aIndex = priorityOrder.indexOf(a.type!);
+      const bIndex = priorityOrder.indexOf(b.type!);
+
+      if (aIndex === -1 && bIndex === -1) {
+        // If both events are not in the priority list, sort by date
+        return (
+          new Date(b.created_at!).getTime() - new Date(a.created_at!).getTime()
+        );
+      }
+      if (aIndex === -1) {
+        // If only a is not in the priority list, b is more important
+        return 1;
+      }
+      if (bIndex === -1) {
+        // If only b is not in the priority list, a is more important
+        return -1;
+      }
+
+      if (aIndex < bIndex) {
+        // a is more important than b
+        return -1;
+      }
+      if (aIndex > bIndex) {
+        // b is more important than a
+        return 1;
+      }
+
+      // If both are the same priority, sort by date
+      return (
+        new Date(b.created_at!).getTime() - new Date(a.created_at!).getTime()
+      );
+    });
+
+    return createResultForEvent(prioritisedEvents[0]);
   } catch {
     return null;
   }
