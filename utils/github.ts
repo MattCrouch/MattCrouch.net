@@ -75,7 +75,33 @@ const actions: { [type: string]: { [action: string]: string } | string } = {
   },
 };
 
-const getAction = (type: string | null, action: string | undefined): string => {
+const getContext = (event: Event): string | null => {
+  // Types for the payload are not well defined 😬
+  const payload = event.payload as any;
+
+  switch (event.type) {
+    case "CreateEvent":
+      if (payload.ref_type === "tag") {
+        return "a tag";
+      }
+      if (payload.ref_type === "branch") {
+        return "a branch";
+      }
+      return "a repository";
+    case "DeleteEvent":
+      if (payload.ref_type === "tag") {
+        return "a tag";
+      }
+      return "a branch";
+  }
+
+  return null;
+};
+
+const getAction = (event: Event): string => {
+  const type = event.type;
+  const action = event.payload.action;
+
   if (type === null || !actions[type]) {
     throw new Error("Unknown type provided by GitHub");
   }
@@ -85,7 +111,10 @@ const getAction = (type: string | null, action: string | undefined): string => {
       throw new Error("Unknown action provided by GitHub");
     }
 
-    return actions[type][action];
+    const actionString = actions[type][action];
+    const actionContext = getContext(event);
+
+    return [actionString, actionContext].join(" ");
   } else {
     if (typeof actions[type] === "object") {
       throw new Error(
@@ -93,12 +122,15 @@ const getAction = (type: string | null, action: string | undefined): string => {
       );
     }
 
-    return actions[type];
+    const actionString = actions[type];
+    const actionContext = getContext(event);
+
+    return [actionString, actionContext].join(" ");
   }
 };
 
 const createResultForEvent = (event: Event): Result => {
-  const action = getAction(event.type, event.payload.action);
+  const action = getAction(event);
 
   let target = "a private repository";
 
