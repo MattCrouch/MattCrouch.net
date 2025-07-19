@@ -3,6 +3,7 @@ import PageCounter from "@/components/PageCounter";
 import styles from "@/styles/Home.module.css";
 import { getSocials } from "@/utils/socials";
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { GetStaticProps } from "next";
 import localFont from "next/font/local";
 import Head from "next/head";
@@ -197,6 +198,7 @@ export const Home = ({ socials }: Props) => {
         </div>
       </main>
       <Analytics />
+      <SpeedInsights />
     </>
   );
 };
@@ -204,12 +206,7 @@ export const Home = ({ socials }: Props) => {
 export const getStaticProps: GetStaticProps<Props> = async () => {
   const socials = await getSocials();
 
-  return {
-    props: {
-      socials,
-    },
-    revalidate: 600,
-  };
+  return { props: { socials }, revalidate: 600 };
 };
 
 export default Home;
