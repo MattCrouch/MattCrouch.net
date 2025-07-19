@@ -9,28 +9,28 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@octokit/core": "^6.1.4",
-    "@supabase/ssr": "^0.5.2",
-    "@supabase/supabase-js": "^2.49.1",
+    "@octokit/core": "^7.0.3",
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.52.0",
     "@vercel/analytics": "^1.5.0",
-    "eslint": "^9.17.0",
-    "eslint-config-next": "^15.1.4",
-    "glob": "^11.0.0",
+    "eslint": "^9.31.0",
+    "eslint-config-next": "^15.4.2",
+    "glob": "^11.0.3",
     "gray-matter": "^4.0.3",
-    "next": "^15.1.4",
+    "next": "^15.4.2",
     "normalize.css": "^8.0.1",
-    "prettier": "^3.4.2",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "prettier": "^3.6.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
     "remark": "^15.0.1",
     "remark-html": "^16.0.1",
-    "remove-markdown": "^0.6.0",
-    "typescript": "^5.7.2"
+    "remove-markdown": "^0.6.2",
+    "typescript": "^5.8.3"
   },
   "devDependencies": {
-    "@types/node": "^22.10.5",
-    "@types/react": "^19.0.3",
-    "@types/react-dom": "^19.0.2",
+    "@types/node": "^24.0.15",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
     "typescript-plugin-css-modules": "^5.1.0"
   }
 }
