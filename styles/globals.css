@@ -87,15 +87,6 @@ a:hover {
   text-underline-offset: 0.05rem;
 }
 
-@keyframes scale {
-  0% {
-    font-weight: 400;
-  }
-  100% {
-    font-weight: 600;
-  }
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background-color: #040d12;

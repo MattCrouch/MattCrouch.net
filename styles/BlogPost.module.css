@@ -1,3 +1,12 @@
+@keyframes scale {
+  0% {
+    font-weight: 400;
+  }
+  100% {
+    font-weight: 600;
+  }
+}
+
 .header {
   background-color: var(--heading-background-color);
   display: grid;
@@ -10,14 +19,10 @@
 }
 
 .header h1 {
+  animation: scale 1.5s ease-out;
   margin: 0;
   margin-bottom: 1rem;
   text-wrap: balance;
-}
-
-/* TODO: This seems shit. Is there a better way? */
-.header h1 :global {
-  animation: scale 1.5s ease-out;
 }
 
 .content {
