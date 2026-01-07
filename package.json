@@ -18,7 +18,7 @@
     "eslint-config-next": "^15.4.2",
     "glob": "^11.0.3",
     "gray-matter": "^4.0.3",
-    "next": "^15.4.2",
+    "next": "15.4.10",
     "normalize.css": "^8.0.1",
     "prettier": "^3.6.2",
     "react": "^19.1.0",
