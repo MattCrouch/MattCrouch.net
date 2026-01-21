@@ -47,7 +47,7 @@ export const getStaticPaths = async () => {
     fallback: false,
     // Render paths 2 to total page count
     paths: Array.from({ length: totalPageCount - 1 }).map(
-      (_, i) => `/blog/page/${i + 2}`
+      (_, i) => `/blog/page/${i + 1}`,
     ),
   };
 };
