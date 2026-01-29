@@ -1,5 +1,5 @@
 ---
-title: Understanding the <geolocation> element
+title: Understanding the geolocation element
 date: 2026-01-29 12:00:00
 tags:
   - HTML
