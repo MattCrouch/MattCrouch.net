@@ -1,6 +1,7 @@
 ---
 title: Understanding the geolocation element
 date: 2026-01-29 12:00:00
+featuredImage: /assets/2026/01/understanding-the-geolocation-element/geolocation-element-button.png
 tags:
   - HTML
   - Geolocation
