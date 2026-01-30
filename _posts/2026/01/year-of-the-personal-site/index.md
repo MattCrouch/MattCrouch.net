@@ -1,6 +1,7 @@
 ---
 title: Year of the personal site
 date: 2026-01-07 12:00:00
+featuredImage: /assets/2026/01/year-of-the-personal-site/screenshot-of-homepage.png
 tags:
   - Internet
   - Web
