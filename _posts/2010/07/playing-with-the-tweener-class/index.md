@@ -34,7 +34,7 @@ Now I’ve only been messing around with it moving pointless boxes around, so I�
 
 But first, as ever with AS3, there’s some classes to import. For the basics at least there’s just the one line:
 
-```as3
+```actionscript
 import caurina.transitions.Tweener;
 ```
 
@@ -52,7 +52,7 @@ That’s it for the set up. Time for some ActionScript! (hooraaaaaayyyy…)
 
 Pop back to where you put that ‘import’ code and a couple of lines down put this in:
 
-```as3
+```actionscript
 Tweener.addTween(mcBox, {x:100, time:4, transition:&quot;easeOutElastic&quot;});
 ```
 

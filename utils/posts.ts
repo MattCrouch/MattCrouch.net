@@ -5,6 +5,7 @@ import removeMd from "remove-markdown";
 import { join } from "path";
 import { remark } from "remark";
 import remarkRehype from "remark-rehype";
+import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import rehypeStringify from "rehype-stringify";
 import rehypePrism from "rehype-prism-plus";
 
@@ -104,9 +105,30 @@ export const getPostData = async (
 
   const { content, data, excerpt } = getPostFromMarkdown(file);
 
+  // Allow the minimal Prism classes needed for syntax highlighting while keeping HTML sanitization enabled.
+  const prismSchema = {
+    ...defaultSchema,
+    attributes: {
+      ...defaultSchema.attributes,
+      code: [
+        ...(defaultSchema.attributes?.code || []),
+        ["className", /^language-/],
+      ],
+      pre: [
+        ...(defaultSchema.attributes?.pre || []),
+        ["className", /^language-/],
+      ],
+      span: [
+        ...(defaultSchema.attributes?.span || []),
+        ["className", /^[\\w-]+$/],
+      ],
+    },
+  };
+
   const parsedContent = await remark()
     .use(remarkRehype)
-    .use(rehypePrism)
+    .use(rehypePrism, { ignoreMissing: true })
+    .use(rehypeSanitize, prismSchema)
     .use(rehypeStringify)
     .process(content);
   const htmlContent = parsedContent.toString();

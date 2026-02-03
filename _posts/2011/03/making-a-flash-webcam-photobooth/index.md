@@ -36,7 +36,7 @@ We're doing some dirty coding straight on the timeline, here. Ideally, you would
 
 Our first line is rather important, but has nothing to do with Flash at all, really.
 
-```as3
+```actionscript
 import com.adobe.images.JPGEncoder;
 ```
 
@@ -46,7 +46,7 @@ That's importing a set of important scripts to make it so we can upload and mani
 
 So we need some webcam input, right? There's a code block for that.
 
-```as3
+```actionscript
 var cam:Camera = Camera.getCamera();
 cam.setMode(320,240,15);
 var video:Video = new Video(320,240);
@@ -66,7 +66,7 @@ That will make it so you can see the person sitting at their computer assuming t
 
 The next chunk of code is where the captured image will sit. You're basically placing a piece of paper to develop on the stage.
 
-```as3
+```actionscript
 import flash.display.Bitmap;
 import flash.display.BitmapData;
 
@@ -90,7 +90,7 @@ Couple of quirks you might notice – we're setting the height and width again a
 
 Unless you're a ActionScript 3 noob, you'll know what this does.
 
-```as3
+```actionscript
 capture_mc.addEventListener(MouseEvent.CLICK,captureImage);
 
 upload_mc.visible = false;
@@ -103,7 +103,7 @@ So when the user clicks the capture button, the function `captureImage` will run
 
 This function simply draws the image on display from the webcam at the moment the button is pressed, then displays the upload button. Simple, really.
 
-```as3
+```actionscript
 function captureImage(e:MouseEvent):void {
   bitmapData.draw(video);
   upload_mc.visible = true;
@@ -114,7 +114,7 @@ function captureImage(e:MouseEvent):void {
 
 Unfortunately, `uploadImage` isn't as simple.
 
-```as3
+```actionscript
 function uploadImage(e:MouseEvent):void {
   upload_mc.visible = false;
   var myEncoder:JPGEncoder = new JPGEncoder(100);

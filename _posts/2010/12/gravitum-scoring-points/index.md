@@ -17,7 +17,7 @@ Before I get to the scoring points bit, I best mention a bit about how each leve
 
 With this information, it will then run two other functions – `placeCoins` and `placeEnemies`. These both practically do the same thing, so I'll only go into `placeCoins`. You can use your imagination to do the other. Ooh, creativity!
 
-```as3
+```actionscript
 public function placeCoins():void {
   addChildAt(coinMap,getChildIndex(mcBG)+1);
   var coin:MovieClip;
@@ -46,7 +46,7 @@ That's all well and good, but how do you actually score points? That's where hit
 
 We use arrays to store the amount of coins, enemies and orbits there are in the current level. Every time one is generated, it will be pushed to an array. It essentially contains a list of what's on the stage right now that needs to have hit tests run against it.
 
-```as3
+```actionscript
 public function hitTester(event:Event):void {
   if (coinsCollected>=noOfCoins) {
     nextLevel();

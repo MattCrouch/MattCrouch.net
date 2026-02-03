@@ -23,7 +23,7 @@ In the Library there's a movieclip called `mcOrbit`. In it, sit two other moviec
 
 Jump back to our `main.as` ActionScript (which holds the class for the main timeline), we've got a lot of variables, but let's just jump to an important section first…
 
-```as3
+```actionscript
 private function releaseOrbit():void {
   var orbit:MovieClip;
   orbit=new mcOrbit(this);
@@ -42,7 +42,7 @@ private function releaseOrbit():void {
 
 This function is called every time the timer ticks a specific number of times (depending on the level) but that'll be covered in another post. You'll just have to keep tuning in for that one, I'm afraid. What this is doing is creating a blank movieclip, loading into that an instance of `mcOrbit` (which is defined earlier on in the script), gives it a unique name based on it's position in the array (which is used for hittesting, which we'll come to), places it and positions it in the centre of the stage, puts it into the array, does a couple of traces (to show it's done it all) resets the timer and adds an event listener which runs every frame to make sure it tests hits on it. Phew, that's a lot of stuff it's doing at once, but it's necessary to get that all out the way so we can generate countless orbits when the game gets harder with more than one orbital. So now we've got an orbit on the stage. But it's not going to move unless we tell it to. This is where `mcOrbit.as` comes into play, which loads every time `mcOrbit` does.
 
-```as3
+```actionscript
 package {
    import flash.display.MovieClip;
    import flash.events.*;
