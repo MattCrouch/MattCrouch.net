@@ -5,6 +5,8 @@ import removeMd from "remove-markdown";
 import { join } from "path";
 import { remark } from "remark";
 import html from "remark-html";
+import prism from "remark-prism";
+import { defaultSchema } from "hast-util-sanitize";
 
 export const MAX_PER_PAGE = 10;
 
@@ -102,7 +104,34 @@ export const getPostData = async (
 
   const { content, data, excerpt } = getPostFromMarkdown(file);
 
-  const parsedContent = await remark().use(html).process(content);
+  // Allow the minimal Prism classes needed for syntax highlighting while keeping HTML sanitization enabled.
+  const prismSchema = {
+    ...defaultSchema,
+    attributes: {
+      ...defaultSchema.attributes,
+      code: [
+        ...(defaultSchema.attributes?.code || []),
+        ["className", /^language-/],
+      ],
+      pre: [
+        ...(defaultSchema.attributes?.pre || []),
+        ["className", /^language-/],
+      ],
+      span: [
+        ...(defaultSchema.attributes?.span || []),
+        ["className", /^[\w-]+$/],
+      ],
+      div: [
+        ...(defaultSchema.attributes?.div || []),
+        ["className", "remark-highlight"],
+      ],
+    },
+  };
+
+  const parsedContent = await remark()
+    .use(prism)
+    .use(html, { sanitize: prismSchema })
+    .process(content);
   const htmlContent = parsedContent.toString();
   return {
     content: htmlContent,

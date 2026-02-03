@@ -1,4 +1,5 @@
 import "normalize.css";
+import "prismjs/themes/prism.css";
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import { DM_Sans, League_Spartan } from "next/font/google";

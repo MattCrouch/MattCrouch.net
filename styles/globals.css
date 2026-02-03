@@ -1,5 +1,7 @@
 :root {
   --background-color: #fdfdfd;
+  --code-background-color: #f5f2f0;
+  --code-foreground-color: #242424;
   --footer-background-color: #242424;
   --footer-text-color: #f5efe7;
   --h1-size: 2.488rem;
@@ -90,6 +92,8 @@ a:hover {
 @media (prefers-color-scheme: dark) {
   :root {
     --background-color: #040d12;
+    --code-background-color: #0b1824;
+    --code-foreground-color: #eef3f7;
     --footer-background-color: #040d12;
     --heading-background-color: #040d12;
     --text-color: #faf0e6;
@@ -98,4 +102,85 @@ a:hover {
   img {
     filter: brightness(0.8) contrast(1.2);
   }
+
+  /* Prism dark-mode overrides for readability */
+  code[class*="language-"],
+  pre[class*="language-"] {
+    color: var(--code-foreground-color);
+    text-shadow: none;
+  }
+
+  :not(pre) > code[class*="language-"] {
+    background: var(--code-background-color);
+    color: var(--code-foreground-color);
+  }
+
+  .token.comment,
+  .token.prolog,
+  .token.doctype,
+  .token.cdata {
+    color: #8aa1b3;
+  }
+
+  .token.punctuation {
+    color: #c7d2df;
+  }
+
+  .token.property,
+  .token.tag,
+  .token.boolean,
+  .token.number,
+  .token.constant,
+  .token.symbol,
+  .token.deleted {
+    color: #ff7ab2;
+  }
+
+  .token.selector,
+  .token.attr-name,
+  .token.string,
+  .token.char,
+  .token.builtin,
+  .token.inserted {
+    color: #a6e22e;
+  }
+
+  .token.operator,
+  .token.entity,
+  .token.url,
+  .language-css .token.string,
+  .style .token.string {
+    color: #f8f8f2;
+    background: transparent;
+  }
+
+  .token.atrule,
+  .token.attr-value,
+  .token.keyword {
+    color: #66d9ef;
+  }
+
+  .token.function,
+  .token.class-name {
+    color: #ffd76a;
+  }
+
+  .token.regex,
+  .token.important,
+  .token.variable {
+    color: #ffb86c;
+  }
+}
+
+pre[class*="language-"] {
+  background: var(--code-background-color);
+  color: var(--code-foreground-color);
+}
+
+code[class*="language-"] {
+  color: var(--code-foreground-color);
+}
+
+pre[class*="language-"] .token {
+  background: transparent;
 }

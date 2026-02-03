@@ -35,21 +35,34 @@
 
 .content blockquote {
   border-left: 0.25rem solid var(--footer-background-color);
+  grid-column: 1 / span 12;
   margin: 0;
   padding: 0 1rem;
-  grid-column: 1 / span 12;
 }
 
 .content img {
   background: var(--heading-background-color);
   display: block;
-  max-width: 100%;
   margin: 0 auto;
+  max-width: 100%;
 }
 
 .content pre {
+  border-radius: 0.5rem;
   line-height: normal;
   overflow: auto;
+  padding: 1.125rem 1.25rem;
+}
+
+.content :not(pre) > code {
+  background: var(--heading-background-color);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.content pre code {
+  background: transparent;
+  padding: 0;
 }
 
 .content p:has(img) {
@@ -62,8 +75,8 @@
   }
 
   .content {
-    padding: 6.25rem 0 0;
     max-width: 112rem;
+    padding: 6.25rem 0 0;
   }
 
   .content > *,
@@ -73,5 +86,12 @@
 
   .content p:has(img) {
     grid-column: 2 / span 10;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .content :not(pre) > code {
+    background: var(--code-background-color);
+    color: var(--code-foreground-color);
   }
 }
