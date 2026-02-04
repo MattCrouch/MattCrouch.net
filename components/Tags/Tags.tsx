@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { slugifyTag } from "@/utils/tags";
 import styles from "./styles.module.css";
 
 export interface TagProps {
@@ -9,7 +11,9 @@ export const Tags = ({ tags }: TagProps) => {
     <ul className={styles.tags}>
       {tags.map((tag) => (
         <li className={styles.tag} key={tag}>
-          {tag}
+          <Link className={styles.tagLink} href={`/blog/tag/${slugifyTag(tag)}`}>
+            {tag}
+          </Link>
         </li>
       ))}
     </ul>

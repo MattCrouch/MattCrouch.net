@@ -15,3 +15,14 @@
   border: 1px solid var(--text-color);
   border-radius: 0.125rem;
 }
+
+.tagLink {
+  color: inherit;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.tagLink:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1rem;
+}

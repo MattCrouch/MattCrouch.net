@@ -1,0 +1,52 @@
+.heading {
+  grid-column: 2 / span 10;
+  margin-top: 4rem;
+}
+
+.blogPost {
+  grid-column: 2 / span 10;
+  margin-bottom: 4rem;
+}
+
+.blogPost a {
+  text-decoration: none;
+}
+
+.title {
+  margin: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 0.15rem;
+}
+
+.blogPost a:hover .title {
+  text-decoration-thickness: 0.2rem;
+}
+
+.pagination {
+  display: flex;
+  grid-column: 2 / span 10;
+  justify-content: space-between;
+}
+
+.prev {
+  align-self: flex-start;
+}
+
+.next {
+  align-self: flex-end;
+}
+
+@media (min-width: 30rem) {
+  .heading {
+    grid-column: 3 / span 6;
+  }
+
+  .blogPost {
+    grid-column: 3 / span 6;
+    margin-bottom: 6rem;
+  }
+
+  .pagination {
+    grid-column: 3 / span 8;
+  }
+}

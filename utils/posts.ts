@@ -7,6 +7,7 @@ import { remark } from "remark";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypePrism from "rehype-prism-plus";
+import { normalizeTag, slugifyTag } from "@/utils/tags";
 
 export const MAX_PER_PAGE = 10;
 
@@ -70,6 +71,73 @@ export const getPaginatedPostData = async (pageNumber: number) => {
     (pageNumber - 1) * MAX_PER_PAGE,
     pageNumber * MAX_PER_PAGE,
   );
+};
+
+export const getAllTags = async () => {
+  const allPosts = await getSortedPostsData();
+  const tagSet = new Set<string>();
+
+  allPosts.forEach((post) => {
+    if (!post.tags) {
+      return;
+    }
+
+    post.tags.forEach((tag: string) => tagSet.add(tag));
+  });
+
+  return Array.from(tagSet).sort((a, b) =>
+    a.localeCompare(b, "en", { sensitivity: "base" }),
+  );
+};
+
+export const getTagSlugMap = async () => {
+  const tags = await getAllTags();
+  const slugMap = new Map<string, string>();
+
+  tags.forEach((tag) => {
+    const slug = slugifyTag(tag);
+    const existing = slugMap.get(slug);
+
+    if (existing) {
+      slugMap.set(slug, [existing, tag].sort((a, b) => a.localeCompare(b))[0]);
+      return;
+    }
+
+    slugMap.set(slug, tag);
+  });
+
+  return slugMap;
+};
+
+export const getTagFromSlug = async (slug: string) => {
+  const slugMap = await getTagSlugMap();
+
+  return slugMap.get(slug) || null;
+};
+
+export const getPostsByTag = async (tag: string) => {
+  const allPosts = await getSortedPostsData();
+  const normalizedTag = normalizeTag(tag);
+
+  return allPosts.filter((post) =>
+    post.tags?.some((postTag: string) => normalizeTag(postTag) === normalizedTag),
+  );
+};
+
+export const getPaginatedPostsByTag = async (
+  tag: string,
+  pageNumber: number,
+) => {
+  const taggedPosts = await getPostsByTag(tag);
+
+  return taggedPosts.slice(
+    (pageNumber - 1) * MAX_PER_PAGE,
+    pageNumber * MAX_PER_PAGE,
+  );
+};
+
+export const getTagPageCount = async (tag: string) => {
+  return Math.ceil((await getPostsByTag(tag)).length / MAX_PER_PAGE);
 };
 
 export const getTotalPageCount = async () => {
