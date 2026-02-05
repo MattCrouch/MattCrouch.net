@@ -1,7 +1,7 @@
 ---
 title: Trying out the Codex app
 date: 2026-02-04 12:00:00
-featuredImage: /assets/2026/02/trying-out-the-codex-app/placeholder.svg
+featuredImage: /assets/2026/02/trying-out-the-codex-app/codex-diffing-tool.png
 tags:
   - AI
   - Codex
