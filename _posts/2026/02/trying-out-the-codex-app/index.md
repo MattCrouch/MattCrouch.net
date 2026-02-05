@@ -78,7 +78,7 @@ For example, over the years I’ve found it harder to keep up with all of the ch
 
 I took an existing automation and adapted it so that it could give me a digest of all new changes to our front end monorepo each morning. When I log in for the day, I get a quick message about what went on in my inbox.
 
-![Screenshot of Codex automation summarising changes from the previous day][Codex diffing tool]
+![Screenshot of Codex automation summarising changes from the previous day][Commit summary]
 
 At their heart, they’re just repeatable prompts that send themselves automatically. But on top of that, there’s added context from previous runs, and it can react to results and failures across multiple dimensions. This allows it to circle in on and fix repeating problematic patterns, such as flaky tests or common errors in logs, without needing human intervention.
 
