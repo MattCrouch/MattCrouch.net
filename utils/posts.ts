@@ -173,9 +173,9 @@ export const getPostData = async (
   const { content, data, excerpt } = getPostFromMarkdown(file);
 
   const parsedContent = await remark()
-    .use(remarkRehype)
+    .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypePrism)
-    .use(rehypeStringify)
+    .use(rehypeStringify, { allowDangerousHtml: true })
     .process(content);
   const htmlContent = parsedContent.toString();
   return {

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+  <style>
+    svg {
+      --cards-scale: 0.82;
+      --cards-tx: -220px;
+      --cards-ty: 12px;
+      --labels-display: none;
+      --number-size: 56px;
+    }
+
+    .card-shape {
+      fill: url(#cardFill);
+      filter: url(#softShadow);
+      stroke: rgba(201, 208, 241, 0.28);
+      stroke-width: 2;
+    }
+
+    .card-number {
+      dominant-baseline: middle;
+      fill: #f3f5fb;
+      font-family: "Plus Jakarta Sans", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      font-size: var(--number-size);
+      font-weight: 700;
+      text-anchor: middle;
+    }
+
+    .label {
+      fill: #f3f5fb;
+      font-family: "Plus Jakarta Sans", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .labels {
+      display: var(--labels-display);
+    }
+
+    .cards {
+      transform: translate(var(--cards-tx), var(--cards-ty)) scale(var(--cards-scale));
+      transform-origin: center;
+    }
+
+    @media (min-width: 641px) {
+      svg {
+        --cards-scale: 0.93;
+        --cards-tx: -160px;
+        --cards-ty: 0px;
+        --number-size: 66px;
+      }
+    }
+
+    @media (min-width: 901px) {
+      svg {
+        --cards-scale: 1;
+        --cards-tx: 0px;
+        --cards-ty: 0px;
+        --labels-display: initial;
+        --number-size: 76px;
+      }
+    }
+  </style>
+
+  <title id="title">Layered Stack Animation</title>
+  <desc id="desc">A four-layer stacked diamond-card visualization with subtle breathing motion.</desc>
+
+  <defs>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="rgba(59, 63, 84, 0.55)" />
+      <stop offset="100%" stop-color="rgba(31, 35, 50, 0.72)" />
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="rgba(0, 0, 0, 0.35)" />
+    </filter>
+    <g id="cardTile">
+      <rect class="card-shape" x="-150" y="-150" width="300" height="300" rx="56" />
+    </g>
+  </defs>
+
+  <g class="labels" aria-hidden="true">
+    <text class="label" x="80" y="170"><tspan x="80" dy="0">Top Layer</tspan><tspan x="80" dy="50">Primary Context</tspan></text>
+    <text class="label" x="80" y="390"><tspan x="80" dy="0">Upper-Middle Layer</tspan><tspan x="80" dy="50">Supporting Detail</tspan></text>
+    <text class="label" x="80" y="610"><tspan x="80" dy="0">Lower-Middle Layer</tspan><tspan x="80" dy="50">System Signals</tspan></text>
+    <text class="label" x="80" y="830"><tspan x="80" dy="0">Bottom Layer</tspan><tspan x="80" dy="50">Foundational State</tspan></text>
+  </g>
+
+  <g class="cards" aria-hidden="true">
+    <g class="layer layer-4">
+      <g class="motion">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 18; 0 0" dur="8.2s" repeatCount="indefinite" />
+        <g transform="translate(760 875) rotate(45)">
+          <use href="#cardTile" />
+          <text class="card-number" x="0" y="5">4</text>
+        </g>
+      </g>
+    </g>
+    <g class="layer layer-3">
+      <g class="motion">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 7; 0 0" dur="8.2s" repeatCount="indefinite" />
+        <g transform="translate(760 655) rotate(45)">
+          <use href="#cardTile" />
+          <text class="card-number" x="0" y="5">3</text>
+        </g>
+      </g>
+    </g>
+    <g class="layer layer-2">
+      <g class="motion">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 -7; 0 0" dur="8.2s" repeatCount="indefinite" />
+        <g transform="translate(760 435) rotate(45)">
+          <use href="#cardTile" />
+          <text class="card-number" x="0" y="5">2</text>
+        </g>
+      </g>
+    </g>
+    <g class="layer layer-1">
+      <g class="motion">
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 -18; 0 0" dur="8.2s" repeatCount="indefinite" />
+        <g transform="translate(760 215) rotate(45)">
+          <use href="#cardTile" />
+          <text class="card-number" x="0" y="5">1</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
