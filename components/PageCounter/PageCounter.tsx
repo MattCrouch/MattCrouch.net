@@ -38,7 +38,7 @@ export const PageCounter = ({ isRunning, setIsRunning }: Props) => {
         timerRef.current = null;
       }
     };
-  }, [isRunning, count]);
+  }, [isRunning, count, setIsRunning]);
 
   return 100 + count;
 };
