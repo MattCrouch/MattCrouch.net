@@ -1,5 +1,5 @@
 import { Result } from "@/types/socials";
-import supabase from "@/utils//supabase";
+import supabase from "@/utils/supabase-server";
 
 const typeVerb = {
   Run: "Ran",
