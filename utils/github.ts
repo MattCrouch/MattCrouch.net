@@ -76,20 +76,21 @@ const actions: { [type: string]: { [action: string]: string } | string } = {
 };
 
 const getContext = (event: Event): string | null => {
-  // Types for the payload are not well defined 😬
-  const payload = event.payload as any;
+  if (!("ref_type" in event.payload)) {
+    return null;
+  }
 
   switch (event.type) {
     case "CreateEvent":
-      if (payload.ref_type === "tag") {
+      if (event.payload.ref_type === "tag") {
         return "a tag";
       }
-      if (payload.ref_type === "branch") {
+      if (event.payload.ref_type === "branch") {
         return "a branch";
       }
       return "a repository";
     case "DeleteEvent":
-      if (payload.ref_type === "tag") {
+      if (event.payload.ref_type === "tag") {
         return "a tag";
       }
       return "a branch";
@@ -100,7 +101,7 @@ const getContext = (event: Event): string | null => {
 
 const getAction = (event: Event): string => {
   const type = event.type;
-  const action = event.payload.action;
+  const action = "action" in event.payload ? event.payload.action : undefined;
 
   if (type === null || !actions[type]) {
     throw new Error("Unknown type provided by GitHub");
