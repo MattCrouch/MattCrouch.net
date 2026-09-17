@@ -1,16 +1,17 @@
 ---
 title: Wisdom of the Crowd
-date: 2026-09-01 12:00:00
+date: 2026-09-18 12:00:00
+featuredImage: /assets/2026/09/wisdom-of-the-crowd/wisdom-of-the-crowd.jpg
 tags:
+  - BBC
   - Gameshow
   - TV
+  - Wisdom of the Crowd
 ---
-
-<!-- TODO: Update post, date and directory to reflect release date when known -->
 
 So yeah. I was on a game show.
 
-<!-- TODO: Image still from show titles? -->
+![Wisdom of the Crowd title card][Wisdom of the Crowd title card]
 
 For a very surreal few days back in March, I was up in Manchester filming a brand new Saturday night game show for the BBC called [Wisdom of the Crowd][Wisdom of the Crowd iPlayer link] presented by John Bishop.
 
@@ -72,18 +73,14 @@ At the end of each episode we all have to decide if we want to take the chance t
 
 They only went and won it for themselves though! Disaster. £30K for a couple of hours work. We're all there booing the guy, but I think we're all secretly wishing we had gone for it ourselves.
 
-<!-- TODO: Update episode timings when known -->
-
-If you want to see if I either win loads of money or make an idiot of myself on prime-time TV, then the [first episode][first episode iPlayer link] is on iPlayer right now, or you can catch it every Saturday night at **XPM** on BBC One.
+If you want to see if I either win loads of money or make an idiot of myself on prime-time TV, then the [first episode][first episode iPlayer link] is on iPlayer right now, or you can catch it every Saturday night on BBC One. The first episode is broadcast tonight at **9:15pm**.
 
 ![Matt with John Bishop just before the final episode][Matt with John]
 
+[Wisdom of the Crowd title card]: /assets/2026/09/wisdom-of-the-crowd/wisdom-of-the-crowd.jpg
 [Mic Queue]: /assets/2026/09/wisdom-of-the-crowd/mic-queue.jpg
 [Crowd 150]: /assets/2026/09/wisdom-of-the-crowd/crowd-150.jpg
 [Norman Wisdom photo]: /assets/2026/09/wisdom-of-the-crowd/norman-wisdom.jpg
 [Matt with John]: /assets/2026/09/wisdom-of-the-crowd/matt-john.jpg
-
-<!-- TODO: Update link to point to iPlayer -->
-
-[Wisdom of the Crowd iPlayer link]: https://www.bbc.co.uk/programmes/p01dt3ly
-[first episode iPlayer link]: https://www.bbc.co.uk/programmes/p01dt3ly
+[Wisdom of the Crowd iPlayer link]: https://www.bbc.co.uk/programmes/m002zl70
+[first episode iPlayer link]: https://www.bbc.co.uk/programmes/m002zl72
