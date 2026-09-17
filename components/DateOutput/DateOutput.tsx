@@ -31,10 +31,12 @@ export const DateOutput = () => {
   }, []);
 
   useLayoutEffect(() => {
+    /* Deliberately client-only: server and client render at different
+       instants, so the initial value must come from an effect to avoid
+       a hydration mismatch. */
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     calculateDate();
-  }, [calculateDate]);
 
-  useLayoutEffect(() => {
     const interval = setInterval(() => calculateDate(), 1000);
     return () => {
       clearInterval(interval);
