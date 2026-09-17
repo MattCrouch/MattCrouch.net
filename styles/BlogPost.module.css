@@ -43,8 +43,11 @@
 .content img {
   background: var(--heading-background-color);
   display: block;
+  height: auto;
   margin: 0 auto;
+  max-height: 75vh;
   max-width: 100%;
+  width: auto;
 }
 
 .content pre {
