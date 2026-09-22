@@ -145,7 +145,12 @@ const createResultForEvent = (event: Event): Result => {
   };
 };
 
-const getGithub = async (): Promise<Result | null> => {
+const fallback: Result = {
+  path: "https://github.com/MattCrouch",
+  title: "Browse the latest projects on GitHub",
+};
+
+const getGithub = async (): Promise<Result> => {
   try {
     const result = await octokit.request("GET /users/{username}/events", {
       headers: {
@@ -210,7 +215,7 @@ const getGithub = async (): Promise<Result | null> => {
 
     return createResultForEvent(prioritisedEvents[0]);
   } catch {
-    return null;
+    return fallback;
   }
 };
 

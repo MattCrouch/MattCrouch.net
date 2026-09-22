@@ -62,7 +62,12 @@ const getAccessToken = async () => {
   return newToken;
 };
 
-const getStrava = async (): Promise<Result | null> => {
+const fallback: Result = {
+  path: "https://www.strava.com/athletes/28765108",
+  title: "Runs, races and parkruns on Strava",
+};
+
+const getStrava = async (): Promise<Result> => {
   try {
     const accessToken = await getAccessToken();
 
@@ -100,7 +105,7 @@ const getStrava = async (): Promise<Result | null> => {
       title: `${name} on ${day}`,
     };
   } catch {
-    return null;
+    return fallback;
   }
 };
 
