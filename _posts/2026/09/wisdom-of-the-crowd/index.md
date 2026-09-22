@@ -67,13 +67,13 @@ One crowd member - Lee - even got a signed picture of Norman Wisdom to give to J
 
 ![Signed photo of Norman Wisdom][Norman Wisdom photo]
 
-Now I'm allowed to talk about it - what a great first show! We built up the maximum amount for the crowd fund to get us up for a perfect run throughout the series.
+Now I'm allowed to talk about it - what a great first show! We built up a good chunk of money for the crowd fund to set us up for a great payout at the end of the series.
 
 At the end of each episode we all have to decide if we want to take the chance to steal that episode's slice of the crowd fund and the highest ranking player gets a chance to do it. I will never know if I was ever in contention, but there was no chance I was going to potentially leave this experience so early, so I decided against it at that point.
 
-They only went and won it for themselves though! Disaster. £30K for a couple of hours work. We're all there booing the guy, but I think we're all secretly wishing we had gone for it ourselves.
+Kris only went and won it for himself though! Disaster. £21.5K for a couple of hours work. We're all there booing the guy, but I think we're all secretly wishing we had gone for it ourselves.
 
-If you want to see if I either win loads of money or make an idiot of myself on prime-time TV, then the [first episode][first episode iPlayer link] is on iPlayer right now, or you can catch it every Saturday night on BBC One. The first episode is broadcast tonight at **9:15pm**.
+If you want to see if I either win loads of money or make an idiot of myself on prime-time TV, then the [first episode][first episode iPlayer link] is on iPlayer right now, or you can catch it every Saturday night on BBC One. The next episode is broadcast Saturday at **8:45pm**.
 
 ![Matt with John Bishop just before the final episode][Matt with John]
 
