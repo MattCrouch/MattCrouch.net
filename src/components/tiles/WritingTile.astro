@@ -1,5 +1,4 @@
 ---
-import TagSticker from "#components/TagSticker.astro";
 import { formatDate, getPosts, getSummary, postPath, postTransitionName } from "#lib/posts.ts";
 
 const posts = (await getPosts()).slice(0, 4);
@@ -20,13 +19,6 @@ const colours = ["lemon", "sky", "mint", "peach"];
             <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
             {i === 0 && <span class="ex">{getSummary(post)}</span>}
           </a>
-          {post.data.tags.length > 0 && (
-            <div class="ptags" aria-hidden="true">
-              {post.data.tags.slice(0, 2).map((tag) => (
-                <TagSticker tag={tag} static />
-              ))}
-            </div>
-          )}
         </li>
       ))
     }

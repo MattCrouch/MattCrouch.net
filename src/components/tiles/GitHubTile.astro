@@ -10,7 +10,7 @@ const project = await getLatestProject();
 
 {
   project ? (
-    <section class="tile t-git" aria-labelledby="git-heading">
+    <section class="tile t-git" aria-labelledby="git-heading" style={`--chars:${Math.min(project.commit?.length ?? 0, 60)}`}>
       <h3 id="git-heading">
         GitHub <small>latest project</small>
       </h3>
@@ -37,7 +37,7 @@ const project = await getLatestProject();
       <div class="gitmeta">
         {project.commit && (
           <p class="commit">
-            <span class="hand">last commit</span> {project.commit}
+            <span class="hand">last commit</span> <span class="msg">{project.commit}</span>
           </p>
         )}
         <p class="when">

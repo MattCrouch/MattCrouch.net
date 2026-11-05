@@ -151,34 +151,6 @@
   color: var(--muted);
   line-height: 1.45;
 }
-.t-write .ptags {
-  position: absolute;
-  right: -10px;
-  top: -14px;
-  display: flex;
-  gap: 6px;
-  pointer-events: none;
-  z-index: 3;
-}
-.t-write .ptags .sticker-tag {
-  opacity: 0;
-  transform: scale(1.7) rotate(calc(var(--r) * -1.5));
-  transition: transform 0.38s var(--ease-spring), opacity 0.14s;
-}
-.t-write .ptags .sticker-tag:nth-child(2) {
-  transition-delay: 0.07s;
-}
-.t-write li:hover .ptags .sticker-tag,
-.t-write li:has(a:focus-visible) .ptags .sticker-tag {
-  opacity: 1;
-  transform: scale(1) rotate(var(--r));
-}
-@media (hover: none) {
-  .t-write .ptags {
-    display: none;
-  }
-}
-
 /* Music */
 .t-music .rec {
   position: absolute;
@@ -344,6 +316,30 @@
   background: currentColor;
   opacity: calc(0.9 - var(--i) * 0.22);
   margin-right: 6px;
+}
+.t-git .bar i,
+.t-git .langs li {
+  transition: opacity 0.25s, scale 0.25s var(--ease-spring);
+}
+.t-git .langs li {
+  cursor: default;
+}
+.t-git:has(.langs li:hover) .bar i,
+.t-git .langs:has(li:hover) li {
+  opacity: 0.2;
+}
+.t-git:has(.langs li:nth-child(1):hover) .bar i:nth-child(1),
+.t-git:has(.langs li:nth-child(2):hover) .bar i:nth-child(2),
+.t-git:has(.langs li:nth-child(3):hover) .bar i:nth-child(3),
+.t-git:has(.langs li:nth-child(4):hover) .bar i:nth-child(4),
+.t-git .langs:has(li:hover) li:hover {
+  opacity: 0.95;
+}
+.t-git:has(.langs li:nth-child(1):hover) .bar i:nth-child(1),
+.t-git:has(.langs li:nth-child(2):hover) .bar i:nth-child(2),
+.t-git:has(.langs li:nth-child(3):hover) .bar i:nth-child(3),
+.t-git:has(.langs li:nth-child(4):hover) .bar i:nth-child(4) {
+  scale: 1 1.4;
 }
 .t-git .langs li span {
   font-weight: 400;
@@ -642,6 +638,40 @@
       from { opacity: 0; }
     }
 
+    /* GitHub: the bar fills segment by segment, the legend pops in, then the
+       last commit types itself out. */
+    .t-git {
+      view-timeline: --git;
+    }
+    .t-git .bar i {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: --git;
+      animation-range: entry calc(35% + var(--i) * 12%) entry calc(55% + var(--i) * 12%);
+    }
+    @keyframes grow-x {
+      from { transform: scaleX(0); }
+    }
+    .t-git .langs li {
+      animation: pop linear both;
+      animation-timeline: --git;
+      animation-range: entry calc(55% + var(--i) * 8%) entry calc(70% + var(--i) * 8%);
+    }
+    /* No end keyframe, so the hover fade above still applies afterwards. */
+    @keyframes pop {
+      0% { opacity: 0; scale: 0.6; }
+      70% { scale: 1.08; }
+    }
+    .t-git .commit .msg {
+      animation: type steps(var(--chars, 40)) both;
+      animation-timeline: --git;
+      animation-range: entry 70% entry 100%;
+    }
+    @keyframes type {
+      from { clip-path: inset(0 100% 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+
     .t-tags {
       view-timeline: --tags;
     }
@@ -672,8 +702,5 @@
   .tile {
     grid-column: auto !important;
     grid-row: auto !important;
-  }
-  .t-write .ptags {
-    display: none;
   }
 }
