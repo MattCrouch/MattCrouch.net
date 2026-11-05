@@ -410,7 +410,6 @@
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1 2;
 }
 .t-arch .yrs {
   display: flex;
@@ -619,25 +618,16 @@
       from { background-size: 0% 100%; color: var(--ink); }
     }
 
-    .t-arch {
-      view-timeline: --arch;
+    /* Archive: the running total wipes in from left to right, like the
+       GitHub language bar. */
+    .t-arch .growth svg {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 100% entry calc(100% + 220px);
     }
-    .t-arch .growth .line {
-      animation: draw linear both;
-      animation-timeline: --arch;
-      animation-range: entry 30% entry 100%;
-    }
-    @keyframes draw {
-      from { stroke-dashoffset: 1; }
-      to { stroke-dashoffset: 0; }
-    }
-    .t-arch .growth .area {
-      animation: fade-in linear both;
-      animation-timeline: --arch;
-      animation-range: entry 60% entry 100%;
-    }
-    @keyframes fade-in {
-      from { opacity: 0; }
+    @keyframes wipe {
+      from { clip-path: inset(-4px 100% -4px -4px); }
+      to { clip-path: inset(-4px -4px -4px -4px); }
     }
 
     /* GitHub: the bar fills segment by segment, the legend pops in, then the
