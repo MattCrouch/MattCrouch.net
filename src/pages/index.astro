@@ -8,6 +8,7 @@ import WritingTile from "#components/tiles/WritingTile.astro";
 import MusicTile from "../components/tiles/MusicTile.astro";
 import RunTile from "../components/tiles/RunTile.astro";
 import GitHubTile from "../components/tiles/GitHubTile.astro";
+import BlueskyTile from "../components/tiles/BlueskyTile.astro";
 import ArchiveTile from "#components/tiles/ArchiveTile.astro";
 import TagsTile from "#components/tiles/TagsTile.astro";
 import TileFallback from "#components/tiles/TileFallback.astro";
@@ -18,12 +19,13 @@ import TileFallback from "#components/tiles/TileFallback.astro";
   <main class="wrap">
     <div class="shead">
       <h2><span>Lately</span></h2>
-      <p class="hand">what I've been writing, playing and running</p>
+      <p class="hand">what I've been writing, building, sharing and running</p>
     </div>
     <div class="bento">
       <WritingTile />
       <MusicTile server:defer><TileFallback kind="music" loading slot="fallback" /></MusicTile>
       <RunTile server:defer><TileFallback kind="run" loading slot="fallback" /></RunTile>
+      <BlueskyTile server:defer><TileFallback kind="bsky" loading slot="fallback" /></BlueskyTile>
       <GitHubTile server:defer><TileFallback kind="git" loading slot="fallback" /></GitHubTile>
       <ArchiveTile />
       <TagsTile />

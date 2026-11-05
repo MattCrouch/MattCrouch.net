@@ -1,20 +1,12 @@
 ---
 import TileFallback from "./TileFallback.astro";
 import { getLatestTrack } from "#lib/live/lastfm.ts";
+import { ago } from "#lib/time.ts";
 
 // Server island: cached at the edge for a minute, so "now playing" stays fresh.
 Astro.response.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
 
 const track = await getLatestTrack();
-
-const ago = (date: Date) => {
-  const mins = Math.round((Date.now() - date.getTime()) / 60000);
-  if (mins < 60) return `${mins} min ago`;
-  const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
-  const days = Math.round(hours / 24);
-  return `${days} day${days === 1 ? "" : "s"} ago`;
-};
 ---
 
 {

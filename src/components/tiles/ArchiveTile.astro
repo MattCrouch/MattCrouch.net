@@ -1,37 +1,56 @@
 ---
-import { getPostsPerYear } from "#lib/posts.ts";
+import { getPosts, getPostsPerYear, postPath } from "#lib/posts.ts";
 
+const posts = await getPosts();
 const years = await getPostsPerYear();
-const total = years.reduce((sum, { count }) => sum + count, 0);
-const peak = Math.max(...years.map(({ count }) => count));
-const resting = `posts since ${years[0].year}<br />hover a year`;
+const total = posts.length;
+const first = years[0].year;
+const last = years.at(-1)!.year;
+
+// Running total: one point per year, so the line only ever goes up. Drawn at
+// roughly its size on screen, so stretching it to fit barely distorts the stroke.
+const W = 560;
+const H = 72;
+let sum = 0;
+const points = years.map(({ count }, i) => {
+  sum += count;
+  return [(i / (years.length - 1)) * W, H - (sum / total) * (H - 4)] as const;
+});
+const line = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+const area = `${line} L${W} ${H} L0 ${H} Z`;
+
+// "From the archive": anything older than the posts in the Writing tile.
+// The page shows one picked at build time; the script swaps in a random one.
+const picks = posts.slice(3).map((post) => ({
+  year: post.data.date.getFullYear(),
+  title: post.data.title,
+  href: postPath(post),
+}));
+const initial = picks[Math.floor(picks.length / 2)];
 ---
 
-<section class="tile t-arch" aria-labelledby="archive-heading" data-archive data-resting={resting}>
+<section class="tile t-arch" aria-labelledby="archive-heading" data-archive>
   <h3 id="archive-heading">The archive</h3>
   <div class="top">
-    <div class="big count" style={`--to:${total}`}><span>{total}</span></div>
-    <output aria-live="polite" set:html={resting} />
+    <div class="big count" data-to={total}>{total}</div>
+    <p>posts since {first},<br />and counting</p>
   </div>
-  <ol class="hist" aria-label="Posts per year">
-    {
-      years.map(({ year, count }, i) => (
-        <li>
-          <button
-            type="button"
-            aria-label={`${year}: ${count} post${count === 1 ? "" : "s"}`}
-            data-year={year}
-            data-count={count}
-            data-peak={count === peak ? "" : undefined}
-            data-empty={count === 0 ? "" : undefined}
-          >
-            <span style={`--i:${i}; --h:${Math.max(3, (count / peak) * 100)}%`} />
-          </button>
-        </li>
-      ))
-    }
-  </ol>
-  <div class="yrs" aria-hidden="true">
-    <span>{years[0].year}</span><span>{years.at(-1)!.year}</span>
+  <div class="growth" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+      <path class="area" d={area} />
+      <path class="line" d={line} pathLength="1" />
+    </svg>
+    <div class="yrs"><span>{first}</span><span>{last}</span></div>
   </div>
+  <div class="pick">
+    <p class="hand">from the archive</p>
+    <a href={initial.href} data-pick>
+      <span class="yr">{initial.year}</span>
+      <span class="pt">{initial.title}</span>
+    </a>
+    <button type="button" data-shuffle aria-label="Show another old post">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" /></svg>
+    </button>
+  </div>
+  <script type="application/json" data-picks set:html={JSON.stringify(picks).replaceAll("<", "\\u003c")} />
 </section>

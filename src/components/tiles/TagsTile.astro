@@ -2,7 +2,7 @@
 import TagSticker from "#components/TagSticker.astro";
 import { getTagCounts } from "#lib/posts.ts";
 
-const tags = (await getTagCounts()).slice(0, 8);
+const tags = (await getTagCounts()).slice(0, 12);
 ---
 
 <section class="tile t-tags" aria-labelledby="tags-heading">

@@ -1,28 +1,50 @@
 ---
 import TileFallback from "./TileFallback.astro";
-import { getGitHubActivity, GITHUB_PROFILE } from "#lib/live/github.ts";
+import { getLatestProject, GITHUB_PROFILE } from "#lib/live/github.ts";
+import { ago } from "#lib/time.ts";
 
 Astro.response.headers.set("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
 
-const activity = await getGitHubActivity();
+const project = await getLatestProject();
 ---
 
 {
-  activity ? (
-    <section class="tile t-git" aria-labelledby="git-heading" data-git>
-      <h3 id="git-heading">GitHub <small>last six months</small></h3>
-      <div class="grid" aria-hidden="true">
-        {activity.days.map((day) => (
-          <i data-l={day.level} title={`${day.count} on ${day.date}`} />
-        ))}
-      </div>
-      <div class="gitrow">
-        <a class="big count" href={GITHUB_PROFILE} style={`--to:${activity.total}`}>
-          <span>{activity.total}</span>
-        </a>
-        <p>
-          contributions.
-          {activity.latest && ` Most recently: ${activity.latest.charAt(0).toLowerCase()}${activity.latest.slice(1)}.`}
+  project ? (
+    <section class="tile t-git" aria-labelledby="git-heading">
+      <h3 id="git-heading">
+        GitHub <small>latest project</small>
+      </h3>
+      <a class="big repo" href={project.url}>
+        {project.name}
+      </a>
+      {project.description && <p class="desc">{project.description}</p>}
+      {project.languages.length > 0 && (
+        <div class="langs">
+          <div class="bar" aria-hidden="true">
+            {project.languages.map((language, i) => (
+              <i style={`--w:${language.percent}%; --i:${i}`} />
+            ))}
+          </div>
+          <ul aria-label="Languages">
+            {project.languages.map((language, i) => (
+              <li style={`--i:${i}`}>
+                {language.name} <span>{language.percent}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div class="gitmeta">
+        {project.commit && (
+          <p class="commit">
+            <span class="hand">last commit</span> {project.commit}
+          </p>
+        )}
+        <p class="when">
+          Updated {ago(project.pushedAt)}
+          {project.stars > 0 && ` · ★ ${project.stars}`}
+          {" · "}
+          <a href={GITHUB_PROFILE}>All projects →</a>
         </p>
       </div>
     </section>
