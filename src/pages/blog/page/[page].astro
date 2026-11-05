@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogListing from "#components/BlogListing.astro";
+import { getPosts, pageCount, pageSlice } from "#lib/posts.ts";
+
+// Page 1 lives at /blog; later pages at /blog/page/2, /blog/page/3, ...
+export const getStaticPaths = (async () => {
+  const total = pageCount(await getPosts());
+  return Array.from({ length: total - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}) satisfies GetStaticPaths;
+
+const page = Number(Astro.params.page);
+const posts = await getPosts();
+---
+
+<BlogListing posts={pageSlice(posts, page)} page={page} total={pageCount(posts)} base="/blog" postCount={posts.length} />

@@ -1,0 +1,29 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogListing from "#components/BlogListing.astro";
+import { getPostsByTag, getTagSlugMap, pageCount, pageSlice } from "#lib/posts.ts";
+
+export const getStaticPaths = (async () => {
+  const paths = [];
+  for (const [slug, tag] of await getTagSlugMap()) {
+    const total = pageCount(await getPostsByTag(tag));
+    for (let page = 2; page <= total; page++) {
+      paths.push({ params: { tag: slug, page: String(page) }, props: { tag } });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const { tag } = Astro.props;
+const page = Number(Astro.params.page);
+const posts = await getPostsByTag(tag);
+---
+
+<BlogListing
+  posts={pageSlice(posts, page)}
+  page={page}
+  total={pageCount(posts)}
+  base={`/blog/tag/${Astro.params.tag}`}
+  tag={tag}
+  postCount={posts.length}
+/>

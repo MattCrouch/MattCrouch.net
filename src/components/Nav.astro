@@ -1,0 +1,86 @@
+---
+interface Props {
+  current?: "writing" | "about" | null;
+}
+const { current = null } = Astro.props;
+
+const links = [
+  { key: "writing", label: "Writing", href: "/blog" },
+  { key: "about", label: "About", href: "/#about" },
+  { key: "cv", label: "CV", href: "/MattCrouchCV.pdf" },
+] as const;
+---
+
+<nav class="nav" aria-label="Main">
+  <a class="mark" href="/" aria-label="Matt Crouch, home">mc.</a>
+  <ul>
+    {
+      links.map((link) => (
+        <li>
+          <a href={link.href} aria-current={current === link.key ? "page" : undefined}>
+            {link.label}
+            <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" d="M8 22 C 6 6, 90 2, 95 18 C 99 34, 20 40, 6 26 C 2 20, 30 8, 60 9" />
+            </svg>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-block: 18px;
+  }
+  .mark {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 1.375rem;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  ul {
+    display: flex;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  a:not(.mark) {
+    position: relative;
+    display: inline-block;
+    padding: 6px 12px;
+    text-decoration: none;
+  }
+  svg {
+    position: absolute;
+    inset: -4px -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 8px);
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.45s var(--ease-out);
+  }
+  a:hover path,
+  a:focus-visible path,
+  a[aria-current] path {
+    stroke-dashoffset: 0;
+  }
+</style>

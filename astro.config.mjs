@@ -10,9 +10,9 @@ import { rehypeFigures } from "./src/lib/markdown/rehype-figures.ts";
 export default defineConfig({
   site: "https://mattcrouch.net",
   // Old Next URLs had no trailing slash, and every one of them has to keep working.
+  // (The Vercel adapter writes /blog/foo as blog/foo/index.html and 308s /blog/foo/ to /blog/foo.)
   trailingSlash: "never",
-  build: { format: "file" },
-  adapter: vercel({ webAnalytics: { enabled: true } }),
+  adapter: vercel(),
   integrations: [
     sitemap({
       // The share-card endpoints are images, not pages.

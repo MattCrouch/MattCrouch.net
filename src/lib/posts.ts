@@ -1,0 +1,100 @@
+import { getCollection, type CollectionEntry } from "astro:content";
+import removeMd from "remove-markdown";
+import { normalizeTag, slugifyTag } from "./tags.ts";
+
+export type Post = CollectionEntry<"posts">;
+
+export const MAX_PER_PAGE = 10;
+
+let sorted: Post[] | undefined;
+
+/** Every post, newest first. */
+export const getPosts = async (): Promise<Post[]> => {
+  sorted ??= (await getCollection("posts")).sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+  );
+  return sorted;
+};
+
+export const postPath = (post: Post) => `/blog/${post.id}`;
+
+export const postParams = (post: Post) => {
+  const [year, month, slug] = post.id.split("/");
+  return { year, month, slug };
+};
+
+/** Used for view-transition-name, so a post's title can morph between pages. */
+export const postTransitionName = (post: Post) => `post-${post.id.replaceAll("/", "-")}`;
+
+/** The frontmatter summary if there is one, otherwise the first line of the post as plain text. */
+export const getSummary = (post: Post) => {
+  if (post.data.summary) return post.data.summary;
+  const firstLine = (post.body ?? "").split("\n").filter((line) => !!line)[0] ?? "";
+  return removeMd(firstLine).trim();
+};
+
+export const readingTime = (post: Post) => {
+  const words = removeMd(post.body ?? "").split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 230));
+};
+
+export const pageCount = (items: unknown[]) => Math.ceil(items.length / MAX_PER_PAGE);
+
+export const pageSlice = <T>(items: T[], page: number) =>
+  items.slice((page - 1) * MAX_PER_PAGE, page * MAX_PER_PAGE);
+
+/** Tag slug -> display name. When two spellings share a slug, the alphabetically-first one wins. */
+export const getTagSlugMap = async () => {
+  const tags = new Set<string>();
+  (await getPosts()).forEach((post) => post.data.tags.forEach((tag) => tags.add(tag)));
+
+  const map = new Map<string, string>();
+  [...tags]
+    .sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))
+    .forEach((tag) => {
+      const slug = slugifyTag(tag);
+      const existing = map.get(slug);
+      map.set(slug, existing ? [existing, tag].sort((a, b) => a.localeCompare(b))[0] : tag);
+    });
+  return map;
+};
+
+export const getPostsByTag = async (tag: string) => {
+  const wanted = normalizeTag(tag);
+  return (await getPosts()).filter((post) =>
+    post.data.tags.some((postTag) => normalizeTag(postTag) === wanted),
+  );
+};
+
+/** Tags with how many posts use them, most-used first. */
+export const getTagCounts = async () => {
+  const counts = new Map<string, { tag: string; slug: string; count: number }>();
+  const names = await getTagSlugMap();
+  (await getPosts()).forEach((post) => {
+    new Set(post.data.tags.map(slugifyTag)).forEach((slug) => {
+      const entry = counts.get(slug) ?? { tag: names.get(slug) ?? slug, slug, count: 0 };
+      entry.count++;
+      counts.set(slug, entry);
+    });
+  });
+  return [...counts.values()].sort((a, b) => b.count - a.count);
+};
+
+/** Number of posts per calendar year, including empty years. */
+export const getPostsPerYear = async () => {
+  const posts = await getPosts();
+  const years = posts.map((post) => post.data.date.getFullYear());
+  const counts = new Map<number, number>();
+  for (let y = Math.min(...years); y <= Math.max(...years); y++) counts.set(y, 0);
+  years.forEach((y) => counts.set(y, (counts.get(y) ?? 0) + 1));
+  return [...counts.entries()].map(([year, count]) => ({ year, count }));
+};
+
+export const tagPath = (tag: string) => `/blog/tag/${slugifyTag(tag)}`;
+
+export const formatDate = (date: Date, style: "long" | "short" = "long") =>
+  date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: style === "long" ? "long" : "short",
+    year: "numeric",
+  });

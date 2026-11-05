@@ -1,0 +1,74 @@
+/*
+ * Ink and Highlighter: design tokens.
+ * A flat editorial page; personality comes from highlighter marks, a little
+ * handwriting and die-cut stickers. Depth rule: everything is flat except
+ * stickers, which lie almost flat at rest (--rest) and lift when touched (--raised).
+ */
+@property --num {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --paper: #f5f6fa;
+  --surface: #ffffff;
+  --ink: #17182c;
+  --muted: #585a72;
+  --rule: #dfe1ea;
+
+  --pink: #ff9fd0;
+  --peach: #ffcf9f;
+  --lemon: #fff07a;
+  --mint: #b6eabf;
+  --sky: #a6d6f6;
+  --lilac: #cdbdf8;
+
+  /* Text that sits on a highlighter colour: dark in both themes. */
+  --on-hl: #17182c;
+  --hero: var(--pink);
+  --hero-ink: #17182c;
+
+  --die: #ffffff;
+  --face: #fffdf8;
+  --lift: rgb(23 24 44 / 0.22);
+  --rest: 0 1px 0 rgb(23 24 44 / 0.14), 0 2px 3px var(--lift);
+  --raised: 0 1px 0 rgb(23 24 44 / 0.12), 0 16px 24px var(--lift);
+
+  --f-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --f-hand: "Caveat", "Marker Felt", cursive;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* Caveat has a small x-height, so it's scaled up to sit with the other faces. */
+  --hand-scale: 1.25;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+
+  --measure: 65ch;
+  --wrap: 1180px;
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121326;
+    --surface: #1b1c33;
+    --ink: #efeef8;
+    --muted: #a6a7c0;
+    --rule: #272943;
+
+    --pink: #f58fc4;
+    --peach: #f2bf8c;
+    --lemon: #f3e166;
+    --mint: #9fdcab;
+    --sky: #8ec7ec;
+    --lilac: #b9a7f0;
+
+    --lift: rgb(0 0 0 / 0.45);
+    color-scheme: dark;
+  }
+}

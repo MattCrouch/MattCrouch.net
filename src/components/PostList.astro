@@ -1,0 +1,183 @@
+---
+import { Image } from "astro:assets";
+import TagSticker from "./TagSticker.astro";
+import { formatDate, getSummary, postPath, postTransitionName, type Post } from "#lib/posts.ts";
+
+interface Props {
+  posts: Post[];
+  /** Show the featured image as a taped-in thumbnail. */
+  thumbnails?: boolean;
+}
+const { posts, thumbnails = true } = Astro.props;
+const highlight = ["lemon", "sky", "mint", "peach", "lilac", "pink"];
+---
+
+<ol class="posts">
+  {
+    posts.map((post, i) => (
+      <li style={`--c: var(--${highlight[i % highlight.length]})`}>
+        <a href={postPath(post)}>
+          <div class="text">
+            <h2 class="title" style={`view-transition-name: ${postTransitionName(post)}`}>
+              <span>{post.data.title}</span>
+            </h2>
+            <p class="summary">{getSummary(post)}</p>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
+          </div>
+          {thumbnails && post.data.featuredImage && (
+            <div class="thumb" style={`--tilt:${i % 2 ? 2 : -2}deg`}>
+              <span class="tape" aria-hidden="true" />
+              <Image src={post.data.featuredImage} alt="" width={220} height={150} fit="cover" loading="lazy" />
+            </div>
+          )}
+        </a>
+        {post.data.tags.length > 0 && (
+          <div class="tags" aria-hidden="true">
+            {post.data.tags.slice(0, 2).map((tag) => (
+              <TagSticker tag={tag} static />
+            ))}
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .posts {
+    list-style: none;
+    padding: 0;
+  }
+  li {
+    position: relative;
+    border-top: 1.5px solid var(--rule);
+  }
+  li:last-child {
+    border-bottom: 1.5px solid var(--rule);
+  }
+  a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: center;
+    padding-block: 26px;
+    text-decoration: none;
+  }
+  .text {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  .title {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    width: fit-content;
+  }
+  .title span {
+    background: linear-gradient(transparent 55%, var(--c) 55%, var(--c) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+    transition: background-size 0.45s var(--ease-out);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  a:hover .title span,
+  a:focus-visible .title span {
+    background-size: 100% 100%;
+    color: var(--on-hl);
+  }
+  .summary {
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    max-width: var(--measure);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  time {
+    font-family: var(--f-display);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .thumb {
+    position: relative;
+    width: 180px;
+    background: var(--surface);
+    border: 1.5px solid var(--rule);
+    border-radius: 4px;
+    padding: 6px;
+    transform: rotate(var(--tilt));
+    transition: transform 0.4s var(--ease-spring);
+  }
+  .thumb img {
+    width: 100%;
+    aspect-ratio: 22 / 15;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+  .tape {
+    position: absolute;
+    width: 64px;
+    height: 20px;
+    top: -9px;
+    left: 50%;
+    translate: -50% 0;
+    rotate: -4deg;
+    background: var(--c);
+    opacity: 0.85;
+    border-radius: 2px;
+    z-index: 1;
+  }
+  a:hover .thumb {
+    transform: rotate(0) scale(1.03);
+  }
+
+  /* Tag stickers slapped on when a row is hovered */
+  .tags {
+    position: absolute;
+    right: 200px;
+    top: -14px;
+    display: flex;
+    gap: 6px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tags :global(.sticker-tag) {
+    opacity: 0;
+    transform: scale(1.7) rotate(calc(var(--r) * -1.5));
+    transition:
+      transform 0.38s var(--ease-spring),
+      opacity 0.14s;
+  }
+  .tags :global(.sticker-tag:nth-child(2)) {
+    transition-delay: 0.07s;
+  }
+  li:hover .tags :global(.sticker-tag),
+  li:has(a:focus-visible) .tags :global(.sticker-tag) {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r));
+  }
+  li:not(:has(.thumb)) .tags {
+    right: 0;
+  }
+
+  @media (hover: none), (max-width: 640px) {
+    .tags {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    a {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: 14px;
+      align-items: start;
+    }
+    .thumb {
+      width: 96px;
+      padding: 4px;
+    }
+  }
+</style>
