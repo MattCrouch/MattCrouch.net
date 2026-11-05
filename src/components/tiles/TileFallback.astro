@@ -1,0 +1,20 @@
+---
+/** Shown while a live tile loads, and if its data source is unavailable. */
+interface Props {
+  kind: "music" | "run" | "git";
+  loading?: boolean;
+}
+const { kind, loading = false } = Astro.props;
+
+const tiles = {
+  music: { label: "Listening", cls: "t-music", href: "https://www.last.fm/user/stupler", text: "See what I've been listening to on Last.fm" },
+  run: { label: "Last run", cls: "t-run", href: "https://www.strava.com/athletes/28765108", text: "Runs, races and parkruns on Strava" },
+  git: { label: "GitHub", cls: "t-git", href: "https://github.com/MattCrouch", text: "Browse the latest projects on GitHub" },
+} as const;
+const tile = tiles[kind];
+---
+
+<section class:list={["tile", tile.cls, { "is-loading": loading }]} aria-label={tile.label} aria-busy={loading ? "true" : undefined}>
+  <h3>{tile.label}</h3>
+  <p class="fallback-link"><a href={tile.href}>{tile.text} →</a></p>
+</section>

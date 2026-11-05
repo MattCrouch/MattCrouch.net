@@ -1,0 +1,73 @@
+---
+import Base from "#layouts/Base.astro";
+import Nav from "#components/Nav.astro";
+import Footer from "#components/Footer.astro";
+---
+
+<Base title="Page not found | Matt Crouch">
+  <div class="wrap">
+    <Nav />
+    <main>
+      <p class="code">404</p>
+      <h1>This page has <span>gone walkabout</span>.</h1>
+      <p class="hand">it might've moved, or I might've tidied it away years ago</p>
+      <p class="links"><a href="/">Go home</a> <a href="/blog">Browse the writing</a></p>
+    </main>
+  </div>
+  <Footer />
+</Base>
+
+<style>
+  main {
+    padding-block: 64px 24px;
+  }
+  .code {
+    display: inline-block;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    padding: 6px 14px;
+    background: var(--lemon);
+    color: var(--on-hl);
+    border: 4px solid var(--die);
+    border-radius: 12px;
+    box-shadow: var(--rest);
+    rotate: -6deg;
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    margin-top: 28px;
+    max-width: 12ch;
+  }
+  h1 span {
+    background: linear-gradient(transparent var(--hl-from), var(--pink) var(--hl-from), var(--pink) var(--hl-to), transparent var(--hl-to));
+    color: var(--on-hl);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .hand {
+    --hs: 1.5rem;
+    color: var(--muted);
+    margin-top: 20px;
+    rotate: -1deg;
+    transform-origin: left;
+  }
+  .links {
+    display: flex;
+    gap: 22px;
+    margin-top: 32px;
+    font-family: var(--f-display);
+    font-weight: 500;
+  }
+  .links a {
+    text-decoration: none;
+    border-bottom: 2px solid currentColor;
+  }
+  .links a:hover {
+    border-bottom-style: wavy;
+  }
+</style>

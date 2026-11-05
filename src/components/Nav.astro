@@ -1,12 +1,11 @@
 ---
 interface Props {
-  current?: "writing" | "about" | null;
+  current?: "writing" | null;
 }
 const { current = null } = Astro.props;
 
 const links = [
   { key: "writing", label: "Writing", href: "/blog" },
-  { key: "about", label: "About", href: "/#about" },
   { key: "cv", label: "CV", href: "/MattCrouchCV.pdf" },
 ] as const;
 ---

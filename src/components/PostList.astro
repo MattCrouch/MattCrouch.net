@@ -27,7 +27,7 @@ const highlight = ["lemon", "sky", "mint", "peach", "lilac", "pink"];
           {thumbnails && post.data.featuredImage && (
             <div class="thumb" style={`--tilt:${i % 2 ? 2 : -2}deg`}>
               <span class="tape" aria-hidden="true" />
-              <Image src={post.data.featuredImage} alt="" width={220} height={150} fit="cover" loading="lazy" />
+              <Image src={post.data.featuredImage} alt="" width={180} height={123} densities={[1, 2]} fit="cover" loading="lazy" />
             </div>
           )}
         </a>
@@ -77,7 +77,7 @@ const highlight = ["lemon", "sky", "mint", "peach", "lilac", "pink"];
     width: fit-content;
   }
   .title span {
-    background: linear-gradient(transparent 55%, var(--c) 55%, var(--c) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+    background: linear-gradient(transparent var(--hl-from), var(--c) var(--hl-from), var(--c) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
     transition: background-size 0.45s var(--ease-out);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;

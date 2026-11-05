@@ -12,6 +12,8 @@ export default defineConfig({
   // Old Next URLs had no trailing slash, and every one of them has to keep working.
   // (The Vercel adapter writes /blog/foo as blog/foo/index.html and 308s /blog/foo/ to /blog/foo.)
   trailingSlash: "never",
+  // Astro 7's default ("jsx") drops whitespace between inline elements, which glues words together in prose.
+  compressHTML: true,
   adapter: vercel(),
   integrations: [
     sitemap({

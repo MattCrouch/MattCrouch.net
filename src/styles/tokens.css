@@ -26,6 +26,10 @@
 
   /* Text that sits on a highlighter colour: dark in both themes. */
   --on-hl: #17182c;
+  /* Highlighter band stops: a lower-half marker in light mode, full height in dark
+     mode so text never sits half on the dark page and half on the highlight. */
+  --hl-from: 52%;
+  --hl-to: 92%;
   --hero: var(--pink);
   --hero-ink: #17182c;
 
@@ -69,6 +73,8 @@
     --lilac: #b9a7f0;
 
     --lift: rgb(0 0 0 / 0.45);
+    --hl-from: 6%;
+    --hl-to: 96%;
     color-scheme: dark;
   }
 }

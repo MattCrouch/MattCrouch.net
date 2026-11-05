@@ -1,0 +1,37 @@
+---
+import { getPostsPerYear } from "#lib/posts.ts";
+
+const years = await getPostsPerYear();
+const total = years.reduce((sum, { count }) => sum + count, 0);
+const peak = Math.max(...years.map(({ count }) => count));
+const resting = `posts since ${years[0].year}<br />hover a year`;
+---
+
+<section class="tile t-arch" aria-labelledby="archive-heading" data-archive data-resting={resting}>
+  <h3 id="archive-heading">The archive</h3>
+  <div class="top">
+    <div class="big count" style={`--to:${total}`}><span>{total}</span></div>
+    <output aria-live="polite" set:html={resting} />
+  </div>
+  <ol class="hist" aria-label="Posts per year">
+    {
+      years.map(({ year, count }, i) => (
+        <li>
+          <button
+            type="button"
+            aria-label={`${year}: ${count} post${count === 1 ? "" : "s"}`}
+            data-year={year}
+            data-count={count}
+            data-peak={count === peak ? "" : undefined}
+            data-empty={count === 0 ? "" : undefined}
+          >
+            <span style={`--i:${i}; --h:${Math.max(3, (count / peak) * 100)}%`} />
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="yrs" aria-hidden="true">
+    <span>{years[0].year}</span><span>{years.at(-1)!.year}</span>
+  </div>
+</section>

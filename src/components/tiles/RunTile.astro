@@ -1,0 +1,31 @@
+---
+import TileFallback from "./TileFallback.astro";
+import { getLatestActivity } from "#lib/live/strava.ts";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
+
+const run = await getLatestActivity();
+---
+
+{
+  run ? (
+    <section class="tile t-run" aria-labelledby="run-heading" data-run>
+      <h3 id="run-heading">Last {run.type === "Run" ? "run" : "activity"}</h3>
+      {run.route && (
+        <svg class="route" viewBox="0 0 120 100" aria-hidden="true">
+          <path pathLength="1" d={run.route} />
+        </svg>
+      )}
+      <a class="big km" href={run.url}>
+        {run.distanceKm}
+        <small> km</small>
+      </a>
+      <div class="runmeta">
+        {run.movingTime}
+        {run.pace && ` · ${run.pace}/km`} · {run.day}
+      </div>
+    </section>
+  ) : (
+    <TileFallback kind="run" />
+  )
+}

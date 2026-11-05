@@ -1,0 +1,35 @@
+---
+import TagSticker from "#components/TagSticker.astro";
+import { formatDate, getPosts, getSummary, postPath, postTransitionName } from "#lib/posts.ts";
+
+const posts = (await getPosts()).slice(0, 4);
+const total = (await getPosts()).length;
+const colours = ["lemon", "sky", "mint", "peach"];
+---
+
+<section class="tile t-write" aria-labelledby="writing-heading">
+  <h3 id="writing-heading">Writing <small>{total} posts</small></h3>
+  <ol>
+    {
+      posts.map((post, i) => (
+        <li style={`--c: var(--${colours[i]})`}>
+          <a href={postPath(post)}>
+            <span class="pt" style={`view-transition-name: ${postTransitionName(post)}`}>
+              <span>{post.data.title}</span>
+            </span>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
+            {i === 0 && <span class="ex">{getSummary(post)}</span>}
+          </a>
+          {post.data.tags.length > 0 && (
+            <div class="ptags" aria-hidden="true">
+              {post.data.tags.slice(0, 2).map((tag) => (
+                <TagSticker tag={tag} static />
+              ))}
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+  <p class="more"><a href="/blog">All writing →</a></p>
+</section>

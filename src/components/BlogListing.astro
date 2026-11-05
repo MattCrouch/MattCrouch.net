@@ -78,7 +78,8 @@ const title = [tag ? `Posts tagged ${tag}` : "Writing", page > 1 ? `page ${page}
     margin-bottom: 10px;
   }
   .hl {
-    background: linear-gradient(transparent 52%, var(--lemon) 52%, var(--lemon) 90%, transparent 90%) no-repeat 0 0 / 0% 100%;
+    background: linear-gradient(transparent var(--hl-from), var(--lemon) var(--hl-from), var(--lemon) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+    color: var(--ink);
     padding-inline: 0.06em;
     animation: swipe 0.7s var(--ease-out) 0.2s forwards;
     box-decoration-break: clone;
@@ -87,6 +88,7 @@ const title = [tag ? `Posts tagged ${tag}` : "Writing", page > 1 ? `page ${page}
   @keyframes swipe {
     to {
       background-size: 100% 100%;
+      color: var(--on-hl);
     }
   }
   .hand {

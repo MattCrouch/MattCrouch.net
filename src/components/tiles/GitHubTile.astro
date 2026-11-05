@@ -1,0 +1,32 @@
+---
+import TileFallback from "./TileFallback.astro";
+import { getGitHubActivity, GITHUB_PROFILE } from "#lib/live/github.ts";
+
+Astro.response.headers.set("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
+
+const activity = await getGitHubActivity();
+---
+
+{
+  activity ? (
+    <section class="tile t-git" aria-labelledby="git-heading" data-git>
+      <h3 id="git-heading">GitHub <small>last six months</small></h3>
+      <div class="grid" aria-hidden="true">
+        {activity.days.map((day) => (
+          <i data-l={day.level} title={`${day.count} on ${day.date}`} />
+        ))}
+      </div>
+      <div class="gitrow">
+        <a class="big count" href={GITHUB_PROFILE} style={`--to:${activity.total}`}>
+          <span>{activity.total}</span>
+        </a>
+        <p>
+          contributions.
+          {activity.latest && ` Most recently: ${activity.latest.charAt(0).toLowerCase()}${activity.latest.slice(1)}.`}
+        </p>
+      </div>
+    </section>
+  ) : (
+    <TileFallback kind="git" />
+  )
+}

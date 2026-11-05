@@ -1,5 +1,37 @@
 ---
+import "#styles/home.css";
 import Base from "#layouts/Base.astro";
+import Footer from "#components/Footer.astro";
+import Hero from "#components/home/Hero.astro";
+import WritingTile from "#components/tiles/WritingTile.astro";
+// Server islands need relative imports: Astro 7 cannot resolve "#" specifiers for them.
+import MusicTile from "../components/tiles/MusicTile.astro";
+import RunTile from "../components/tiles/RunTile.astro";
+import GitHubTile from "../components/tiles/GitHubTile.astro";
+import ArchiveTile from "#components/tiles/ArchiveTile.astro";
+import TagsTile from "#components/tiles/TagsTile.astro";
+import TileFallback from "#components/tiles/TileFallback.astro";
 ---
 
-<Base title="Matt Crouch, front end developer"><main class="wrap"><h1>Homepage coming soon</h1></main></Base>
+<Base title="Matt Crouch, front end developer">
+  <Hero />
+  <main class="wrap">
+    <div class="shead">
+      <h2><span>Lately</span></h2>
+      <p class="hand">what I've been writing, playing and running</p>
+    </div>
+    <div class="bento">
+      <WritingTile />
+      <MusicTile server:defer><TileFallback kind="music" loading slot="fallback" /></MusicTile>
+      <RunTile server:defer><TileFallback kind="run" loading slot="fallback" /></RunTile>
+      <GitHubTile server:defer><TileFallback kind="git" loading slot="fallback" /></GitHubTile>
+      <ArchiveTile />
+      <TagsTile />
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import "../scripts/tiles.ts";
+</script>

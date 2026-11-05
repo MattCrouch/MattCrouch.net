@@ -1,0 +1,41 @@
+---
+import TileFallback from "./TileFallback.astro";
+import { getLatestTrack } from "#lib/live/lastfm.ts";
+
+// Server island: cached at the edge for a minute, so "now playing" stays fresh.
+Astro.response.headers.set("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+
+const track = await getLatestTrack();
+
+const ago = (date: Date) => {
+  const mins = Math.round((Date.now() - date.getTime()) / 60000);
+  if (mins < 60) return `${mins} min ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  const days = Math.round(hours / 24);
+  return `${days} day${days === 1 ? "" : "s"} ago`;
+};
+---
+
+{
+  track ? (
+    <section
+      class:list={["tile", "t-music", { "is-playing": track.nowPlaying }]}
+      aria-labelledby="music-heading"
+      style={track.art ? `--art: url("${track.art}")` : undefined}
+    >
+      <h3 id="music-heading">
+        {track.nowPlaying ? "Listening now" : "Last listened"}
+      </h3>
+      <a href={track.url}>
+        <div class="track">{track.name}</div>
+        <div class="artist">{track.artist}</div>
+      </a>
+      <div class="eq" aria-hidden="true"><i /><i /><i /><i /></div>
+      {!track.nowPlaying && track.playedAt && <div class="when">{ago(track.playedAt)}</div>}
+      <div class="rec" aria-hidden="true" />
+    </section>
+  ) : (
+    <TileFallback kind="music" />
+  )
+}

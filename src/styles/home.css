@@ -1,0 +1,523 @@
+/* Homepage bento tiles. Global (not scoped) so server-island tiles pick it up too. */
+
+.shead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-block: 56px 18px;
+}
+.shead h2 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.shead h2 span {
+  background: linear-gradient(transparent var(--hl-from), var(--lemon) var(--hl-from), var(--lemon) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 100% 100%;
+  color: var(--on-hl);
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.shead p {
+  --hs: 1.375rem;
+  color: var(--muted);
+  rotate: -1.5deg;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(200px, auto);
+  gap: 14px;
+}
+.tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 22px;
+  padding: 20px 22px;
+  overflow: hidden;
+  color: var(--on-hl);
+}
+.tile h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.tile h3 small {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+.tile a {
+  text-decoration: none;
+}
+.tile .big {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.tile .more {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1rem;
+}
+.tile .more a:hover {
+  text-decoration: underline wavy;
+}
+.tile .fallback-link {
+  margin-top: auto;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.tile .fallback-link a:hover {
+  text-decoration: underline wavy;
+}
+
+.t-write { grid-column: span 2; grid-row: span 2; background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); overflow: visible; }
+.t-music { background: var(--pink); }
+.t-run { background: var(--mint); }
+.t-git { grid-column: span 2; background: var(--sky); }
+.t-arch { grid-column: span 2; background: var(--lemon); }
+.t-tags { grid-column: span 2; background: var(--lilac); }
+
+/* Writing */
+.t-write ol {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+}
+.t-write li {
+  position: relative;
+  border-top: 1.5px solid var(--rule);
+}
+.t-write li:first-child {
+  border-top: 0;
+}
+.t-write li > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding-block: 16px;
+}
+.t-write .pt {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.t-write .pt span {
+  background: linear-gradient(transparent var(--hl-from), var(--c, var(--lemon)) var(--hl-from), var(--c, var(--lemon)) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.45s var(--ease-out);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.t-write a:hover .pt span,
+.t-write a:focus-visible .pt span {
+  background-size: 100% 100%;
+  color: var(--on-hl);
+}
+.t-write time {
+  font-family: var(--f-display);
+  font-size: 0.875rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.t-write .ex {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.t-write .ptags {
+  position: absolute;
+  right: -10px;
+  top: -14px;
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+.t-write .ptags .sticker-tag {
+  opacity: 0;
+  transform: scale(1.7) rotate(calc(var(--r) * -1.5));
+  transition: transform 0.38s var(--ease-spring), opacity 0.14s;
+}
+.t-write .ptags .sticker-tag:nth-child(2) {
+  transition-delay: 0.07s;
+}
+.t-write li:hover .ptags .sticker-tag,
+.t-write li:has(a:focus-visible) .ptags .sticker-tag {
+  opacity: 1;
+  transform: scale(1) rotate(var(--r));
+}
+@media (hover: none) {
+  .t-write .ptags {
+    display: none;
+  }
+}
+
+/* Music */
+.t-music .rec {
+  position: absolute;
+  right: -38px;
+  bottom: -38px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #17182c 0 2px, #26283f 2px 4px);
+  z-index: -1;
+  animation: spin 4s linear infinite paused;
+  transition: translate 0.5s var(--ease-spring);
+}
+.t-music.is-playing .rec {
+  animation-play-state: running;
+}
+.t-music .rec::after {
+  content: "";
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: var(--peach) var(--art, none) center / cover;
+  box-shadow: 0 0 0 3px #17182c inset;
+}
+.t-music:hover .rec {
+  translate: -18px -14px;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.t-music .track {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  max-width: 10ch;
+  overflow-wrap: anywhere;
+}
+.t-music .artist {
+  font-size: 1rem;
+  margin-top: 4px;
+  max-width: 14ch;
+}
+.t-music .eq {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 16px;
+  margin-top: auto;
+}
+.t-music .eq i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.t-music.is-playing .eq i {
+  animation: eq 0.9s ease-in-out infinite;
+}
+.t-music .eq i:nth-child(2) { animation-delay: 0.15s; }
+.t-music .eq i:nth-child(3) { animation-delay: 0.3s; }
+.t-music .eq i:nth-child(4) { animation-delay: 0.45s; }
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+.t-music .when {
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  margin-top: 6px;
+}
+
+/* Run */
+.t-run .route {
+  position: absolute;
+  right: 10px;
+  top: 34px;
+  width: 58%;
+  height: 66%;
+  z-index: -1;
+  overflow: visible;
+}
+.t-run .route path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.t-run.replay .route path {
+  animation: redraw 1.6s var(--ease-out);
+}
+@keyframes redraw {
+  from { stroke-dashoffset: 1; }
+}
+.t-run .km {
+  font-size: 3.375rem;
+  margin-top: auto;
+}
+.t-run .km small {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.t-run .runmeta {
+  font-size: 0.9375rem;
+}
+
+/* GitHub */
+.t-git .grid {
+  display: grid;
+  grid-template-rows: repeat(7, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 3px;
+  margin-top: 6px;
+}
+.t-git .grid i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: currentColor;
+  opacity: 0.12;
+  transition: transform 0.25s var(--ease-spring);
+}
+.t-git .grid i[data-l="1"] { opacity: 0.35; }
+.t-git .grid i[data-l="2"] { opacity: 0.55; }
+.t-git .grid i[data-l="3"] { opacity: 0.75; }
+.t-git .grid i[data-l="4"] { opacity: 0.95; }
+.t-git .gitrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.t-git .gitrow .big {
+  font-size: 2.5rem;
+}
+.t-git .gitrow p {
+  font-size: 0.9375rem;
+  max-width: 34ch;
+}
+
+/* Archive */
+.t-arch .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.t-arch .top .big {
+  font-size: 3.375rem;
+}
+.t-arch output {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: right;
+  min-height: 2.6em;
+  line-height: 1.3;
+}
+.t-arch .hist {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 92px;
+  margin-top: auto;
+  padding-top: 10px;
+  list-style: none;
+  padding-inline: 0;
+}
+.t-arch .hist li {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+}
+.t-arch .hist button {
+  all: unset;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  cursor: pointer;
+}
+.t-arch .hist button span {
+  display: block;
+  width: 100%;
+  height: var(--h);
+  background: currentColor;
+  border-radius: 3px 3px 0 0;
+  transform-origin: bottom;
+  transition: transform 0.3s var(--ease-spring);
+}
+.t-arch .hist button[data-empty] span {
+  opacity: 0.25;
+}
+.t-arch .hist button:hover span,
+.t-arch .hist button:focus-visible span {
+  transform: scaleY(1.08);
+}
+.t-arch .hist button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.t-arch .yrs {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-display);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+/* Tags */
+.t-tags .tagcloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+  margin-top: auto;
+  padding-top: 6px;
+  list-style: none;
+  padding-inline: 0;
+}
+
+/* Loading state for server islands */
+.tile.is-loading .shimmer {
+  margin-top: auto;
+  height: 1.4em;
+  width: 70%;
+  border-radius: 6px;
+  background: currentColor;
+  opacity: 0.12;
+}
+
+/*
+ * Scroll-driven: tiles get slapped down like stickers, then their contents play in.
+ * Every range ends by "entry 100%" (fully on screen), so tiles at the very bottom
+ * of the page still finish even though they can't scroll further.
+ * CSS only; browsers without support (and reduced motion) just show everything.
+ */
+.bento > section:nth-of-type(1) { --tr: -3deg; }
+.bento > section:nth-of-type(2) { --tr: 6deg; }
+.bento > section:nth-of-type(3) { --tr: -7deg; }
+.bento > section:nth-of-type(4) { --tr: 3deg; }
+.bento > section:nth-of-type(5) { --tr: -5deg; }
+.bento > section:nth-of-type(6) { --tr: 5deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tile {
+      animation: tile-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .bento > section:nth-of-type(even) {
+      animation-range: entry 12% entry 100%;
+    }
+    @keyframes tile-in {
+      0% { transform: translateY(180px) rotate(var(--tr, -3deg)) scale(0.82); }
+      80% { transform: translateY(-10px) rotate(calc(var(--tr, -3deg) * -0.2)) scale(1.015); }
+      100% { transform: none; }
+    }
+
+    .shead h2 span {
+      animation: hl-in linear both;
+      animation-timeline: view();
+      animation-range: entry 40% entry 100%;
+    }
+    @keyframes hl-in {
+      from { background-size: 0% 100%; color: var(--ink); }
+    }
+
+    .t-arch {
+      view-timeline: --arch;
+    }
+    .t-arch .hist button span {
+      animation: bar-in linear both;
+      animation-timeline: --arch;
+      animation-range: entry calc(40% + var(--i) * 2%) entry calc(70% + var(--i) * 1.5%);
+    }
+    @keyframes bar-in {
+      from { scale: 1 0; }
+    }
+
+    .t-tags {
+      view-timeline: --tags;
+    }
+    .t-tags .tagcloud li {
+      animation: slap linear both;
+      animation-timeline: --tags;
+      animation-range: entry calc(40% + var(--i) * 6%) entry calc(55% + var(--i) * 6%);
+    }
+    @keyframes slap {
+      0% { scale: 1.8; opacity: 0; }
+      60% { opacity: 1; }
+      85% { scale: 0.94; }
+      100% { scale: 1; }
+    }
+
+    .count > span {
+      display: none;
+    }
+    .count::after {
+      content: counter(num);
+      counter-reset: num var(--num);
+    }
+    .count {
+      animation: count linear both;
+      animation-timeline: view();
+      animation-range: entry 20% entry 100%;
+    }
+    @keyframes count {
+      from { --num: 0; }
+      to { --num: var(--to); }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+  .t-git .grid i:nth-child(-n + 56) {
+    display: none;
+  }
+  .t-write .ptags {
+    display: none;
+  }
+}

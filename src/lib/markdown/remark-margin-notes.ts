@@ -1,4 +1,7 @@
 import type { Root } from "mdast";
+// Type augmentations: data.hName / hProperties (to-hast) and the directive node types.
+import type {} from "mdast-util-to-hast";
+import type {} from "mdast-util-directive";
 import { visit } from "unist-util-visit";
 
 /**
