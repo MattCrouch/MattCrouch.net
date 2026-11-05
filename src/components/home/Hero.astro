@@ -2,12 +2,7 @@
 import Nav from "#components/Nav.astro";
 import { stickers } from "#data/stickers.ts";
 
-const links = [
-  { label: "Read the blog", href: "/blog" },
-  { label: "GitHub", href: "https://github.com/MattCrouch" },
-  { label: "LinkedIn", href: "https://uk.linkedin.com/in/mattcrouchuk" },
-  { label: "CV", href: "/MattCrouchCV.pdf" },
-];
+const LINKEDIN = "https://uk.linkedin.com/in/mattcrouchuk";
 const tilts = [-8, 6, -4, 10, 3, -6];
 ---
 
@@ -28,13 +23,11 @@ const tilts = [-8, 6, -4, 10, 3, -6];
     <div class="body">
       <div>
         <p class="intro">
-          A front end developer in the UK. I write about
-          <span class="hl" style="--delay:.9s">CSS, browsers and the web</span>, plus the occasional
-          <span class="hl" style="--hlc:var(--mint);--delay:1.15s">half marathon</span>.
+          A <a class="plain" href="/MattCrouchCV.pdf">front end developer</a> in the UK. I write about
+          <a class="hl" href="/blog" style="--delay:.9s">CSS, browsers and the web</a>, plus the occasional
+          <a class="hl" href="/blog/2026/05/half-marathon-tips" style="--hlc:var(--mint);--delay:1.15s">half marathon</a>.
         </p>
-        <ul class="links">
-          {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-        </ul>
+        <p class="hello"><a href={LINKEDIN}>Say hello on LinkedIn →</a></p>
         <p class="note hand" aria-hidden="true">
           go on, throw those about
           <svg viewBox="0 0 64 34"><path pathLength="1" d="M2 24 C 18 34, 40 30, 58 10 M58 10 L 46 12 M58 10 L 56 22"></path></svg>
@@ -141,24 +134,42 @@ const tilts = [-8, 6, -4, 10, 3, -6];
       background-size: 100% 100%;
     }
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    list-style: none;
-    padding: 0;
+  .intro a {
+    text-decoration: none;
+  }
+  .intro .plain {
+    border-bottom: 2px solid currentColor;
+  }
+  .intro .plain:hover,
+  .intro .plain:focus-visible {
+    border-bottom-style: dotted;
+  }
+  .intro a.hl:hover,
+  .intro a.hl:focus-visible {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.12em;
+  }
+  .hello {
     margin-top: 30px;
     font-family: var(--f-display);
-    font-size: 0.9375rem;
-    font-weight: 500;
+    font-size: 1.125rem;
+    font-weight: 600;
   }
-  .links a {
+  .hello a {
+    display: inline-block;
     text-decoration: none;
-    border-bottom: 2px solid currentColor;
-    padding-bottom: 1px;
+    /* The hero stays pink in both themes, so the button stays dark on it. */
+    background: var(--hero-ink);
+    color: var(--hero);
+    padding: 10px 18px;
+    border-radius: 999px;
+    rotate: -1deg;
+    transition: rotate 0.35s var(--ease-spring);
   }
-  .links a:hover {
-    border-bottom-style: wavy;
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 1.5deg;
   }
   .note {
     --hs: 1.5rem;
