@@ -12,7 +12,7 @@ const icons = {
 };
 
 const LINKEDIN = "https://uk.linkedin.com/in/mattcrouchuk";
-const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 7];
+const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
 ---
 
 <header class="hero" id="hero">
@@ -56,7 +56,22 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 7];
                       </defs>
                       <text><textPath href={`#ring-${i}`}>{sticker.ring}</textPath></text>
                     </svg>
-                    <b aria-hidden="true">{sticker.centre}</b>
+                    {sticker.flag === "uk" ? (
+                      <svg class="flag" viewBox="15 0 30 30" aria-hidden="true">
+                        <defs>
+                          <clipPath id={`saltire-${i}`}>
+                            <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+                          </clipPath>
+                        </defs>
+                        <rect width="60" height="30" fill="#012169" />
+                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+                        <path d="M0,0 L60,30 M60,0 L0,30" clip-path={`url(#saltire-${i})`} stroke="#C8102E" stroke-width="4" />
+                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+                      </svg>
+                    ) : (
+                      <b aria-hidden="true">{sticker.centre}</b>
+                    )}
                     <span class="visually-hidden">{sticker.ring.split(" · ")[0]} {sticker.centre}</span>
                   </span>
                 )}
@@ -74,20 +89,6 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 7];
                         <path class="cut-back" d={icons[sticker.icon].icon.path} style={`stroke:${icons[sticker.icon].backing}`} />
                       )}
                       <path class="cut-logo" d={icons[sticker.icon].icon.path} style={`fill:#${icons[sticker.icon].icon.hex}`} />
-                    </svg>
-                  </span>
-                )}
-                {sticker.kind === "e" && (
-                  <span class="cut e-logo" role="img" aria-label={sticker.label}>
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
-                      <g transform="rotate(-24 50 52)">
-                        <ellipse class="ring-cut" cx="50" cy="52" rx="46" ry="19" />
-                      </g>
-                      <text class="e-cut" x="50" y="76" text-anchor="middle">e</text>
-                      {/* The ring passes behind the letter at the top and in front at the bottom. */}
-                      <path class="ring back" d="M96 52 A46 19 0 0 0 4 52" transform="rotate(-24 50 52)" />
-                      <text class="e-letter" x="50" y="76" text-anchor="middle">e</text>
-                      <path class="ring" d="M4 52 A46 19 0 0 0 96 52" transform="rotate(-24 50 52)" />
                     </svg>
                   </span>
                 )}
@@ -390,36 +391,6 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 7];
     border-radius: 12px;
   }
 
-  /* The "e": a fat letter with a gold ring round it, on a white cut line. */
-  .e-logo text {
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-size: 92px;
-  }
-  .e-cut {
-    fill: var(--die);
-    stroke: var(--die);
-    stroke-width: 16;
-    stroke-linejoin: round;
-  }
-  .e-letter {
-    fill: #1e6fd9;
-  }
-  .ring-cut {
-    fill: none;
-    stroke: var(--die);
-    stroke-width: 20;
-  }
-  .ring {
-    fill: none;
-    stroke: #f2b705;
-    stroke-width: 8;
-    stroke-linecap: round;
-  }
-  .ring.back {
-    stroke: #d99a00;
-  }
-
   /* An 88×31 web button, circa 2004: grey bevel, chunky type. */
   .web-button {
     background: linear-gradient(#f4f4f4, #c9c9c9);
@@ -545,6 +516,20 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 7];
   .c-lilac { background: var(--lilac); }
   .c-peach { background: var(--peach); }
   .c-surface { background: var(--face); }
+  .c-navy {
+    background: #012169;
+    color: #fff;
+  }
+  /* The flag fills the middle of the roundel, inside the lettering. */
+  .round .flag {
+    position: static;
+    width: 54%;
+    height: 54%;
+    inset: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #fff;
+    rotate: 0deg !important;
+  }
   .c-ink {
     background: var(--hero-ink);
     color: var(--face);
