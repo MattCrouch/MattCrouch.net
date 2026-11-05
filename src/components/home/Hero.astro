@@ -527,17 +527,19 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
     border-radius: 50%;
     rotate: 0deg !important;
   }
+  /* Lettering as on the other roundels (dark ink), outlined in white so it
+     sits cleanly on the flag. */
   .flagged text {
-    fill: #fff;
-    stroke: #012169;
-    stroke-width: 3px;
+    fill: var(--hero-ink);
+    stroke: #fff;
+    stroke-width: 3.5px;
     stroke-linejoin: round;
     paint-order: stroke;
   }
   .flagged b {
     position: relative;
-    color: #fff;
-    -webkit-text-stroke: 5px #012169;
+    color: var(--hero-ink);
+    -webkit-text-stroke: 6px #fff;
     paint-order: stroke fill;
   }
   .c-ink {
