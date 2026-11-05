@@ -42,7 +42,9 @@
   min-width: 0;
   border-radius: 22px;
   padding: 20px 22px;
-  overflow: hidden;
+  /* clip, not hidden: hidden would make each tile a scroll container, and
+     scroll-driven animations inside it would track the (unscrolling) tile. */
+  overflow: clip;
   color: var(--on-hl);
 }
 .tile h3 {
@@ -354,7 +356,7 @@
 .t-git .commit {
   font-size: 0.9375rem;
   line-height: 1.35;
-  overflow: hidden;
+  overflow: clip;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -639,23 +641,23 @@
     }
 
     /* GitHub: the bar fills segment by segment, the legend pops in, then the
-       last commit types itself out. */
-    .t-git {
-      view-timeline: --git;
-    }
+       last commit types itself out. Each part tracks its own view() rather than
+       a named timeline on the tile, because the tile arrives later as a server
+       island. Ranges are a fixed amount of scrolling after the part is fully on
+       screen, which is always reachable as more tiles sit below this one. */
     .t-git .bar i {
       transform-origin: left;
       animation: grow-x linear both;
-      animation-timeline: --git;
-      animation-range: entry calc(35% + var(--i) * 12%) entry calc(55% + var(--i) * 12%);
+      animation-timeline: view();
+      animation-range: entry calc(100% + var(--i) * 50px) entry calc(100% + 120px + var(--i) * 50px);
     }
     @keyframes grow-x {
       from { transform: scaleX(0); }
     }
     .t-git .langs li {
       animation: pop linear both;
-      animation-timeline: --git;
-      animation-range: entry calc(55% + var(--i) * 8%) entry calc(70% + var(--i) * 8%);
+      animation-timeline: view();
+      animation-range: entry calc(100% + 80px + var(--i) * 30px) entry calc(100% + 150px + var(--i) * 30px);
     }
     /* No end keyframe, so the hover fade above still applies afterwards. */
     @keyframes pop {
@@ -664,8 +666,8 @@
     }
     .t-git .commit .msg {
       animation: type steps(var(--chars, 40)) both;
-      animation-timeline: --git;
-      animation-range: entry 70% entry 100%;
+      animation-timeline: view();
+      animation-range: entry 100% entry calc(100% + 160px);
     }
     @keyframes type {
       from { clip-path: inset(0 100% 0 0); }
