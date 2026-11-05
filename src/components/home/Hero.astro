@@ -1,13 +1,18 @@
 ---
 import Nav from "#components/Nav.astro";
 import { stickers } from "#data/stickers.ts";
-import { siAstro, siCss, siTypescript } from "simple-icons";
+import { siAstro, siReact, siTypescript } from "simple-icons";
 
-// Logo stickers use each brand's own colour, with the logo knocked out in white.
-const icons = { css: siCss, typescript: siTypescript, astro: siAstro };
+// Die-cut logo stickers: the logo in its brand colour on a backing that follows
+// its outline. React gets its usual dark backing inside the white cut line.
+const icons = {
+  react: { icon: siReact, backing: "#20232a" },
+  typescript: { icon: siTypescript, backing: null },
+  astro: { icon: siAstro, backing: null },
+};
 
 const LINKEDIN = "https://uk.linkedin.com/in/mattcrouchuk";
-const tilts = [-8, 6, -4, 10, 3, -6, 8];
+const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
 ---
 
 <header class="hero" id="hero">
@@ -62,15 +67,20 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8];
                   </span>
                 )}
                 {sticker.kind === "logo" && (
-                  <span
-                    class:list={["face", "logo", sticker.shape ?? "circle"]}
-                    style={`--brand:#${icons[sticker.icon].hex}`}
-                    role="img"
-                    aria-label={sticker.label}
-                  >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d={icons[sticker.icon].path} />
+                  <span class="cut" role="img" aria-label={sticker.label}>
+                    <svg viewBox="-4 -4 32 32" aria-hidden="true">
+                      <path class="cut-line" d={icons[sticker.icon].icon.path} />
+                      {icons[sticker.icon].backing && (
+                        <path class="cut-back" d={icons[sticker.icon].icon.path} style={`stroke:${icons[sticker.icon].backing}`} />
+                      )}
+                      <path class="cut-logo" d={icons[sticker.icon].icon.path} style={`fill:#${icons[sticker.icon].icon.hex}`} />
                     </svg>
+                  </span>
+                )}
+                {sticker.kind === "button" && (
+                  <span class="face web-button">
+                    <small>{sticker.small}</small>
+                    <b>{sticker.big}</b>
                   </span>
                 )}
                 {sticker.kind === "bib" && (
@@ -323,26 +333,76 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8];
     font-size: 1.625rem;
     letter-spacing: -0.03em;
   }
-  /* Logo stickers: brand colour, white logo. */
-  .logo {
-    display: grid;
-    place-items: center;
-    width: 84px;
-    height: 84px;
-    padding: 0;
-    background: var(--brand);
-    color: #fff;
+  /* Die-cut logos: a thick white stroke behind the logo is the cut line (it also
+     fills small gaps, like a real sticker's backing); big gaps show through. */
+  .cut {
+    display: block;
+    width: 88px;
+    height: 88px;
+    filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.14)) drop-shadow(0 2px 3px var(--lift));
+    transition:
+      transform 0.35s var(--ease-spring),
+      filter 0.35s var(--ease-out);
   }
-  .logo.circle {
-    border-radius: 50%;
+  .cut svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
   }
-  .logo.square {
-    border-radius: 18px;
+  .cut path {
+    stroke-linejoin: round;
+    stroke-linecap: round;
   }
-  .logo svg {
-    width: 52%;
-    height: 52%;
-    fill: currentColor;
+  .cut-line {
+    fill: var(--die);
+    stroke: var(--die);
+    stroke-width: 5;
+  }
+  .cut-back {
+    fill: none;
+    stroke-width: 2.6;
+  }
+  .sticker:hover .cut {
+    transform: translateY(-4px) rotate(-3deg) scale(1.04);
+    filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
+  }
+  :global(.is-dragging) .cut {
+    transform: scale(1.08);
+    filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
+  }
+  .sticker:focus-visible .cut {
+    outline: 3px solid var(--hero-ink);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+
+  /* An 88×31 web button, circa 2004: grey bevel, chunky type. */
+  .web-button {
+    background: linear-gradient(#f4f4f4, #c9c9c9);
+    color: #111;
+    border-radius: 3px;
+    padding: 5px 10px 6px;
+    box-shadow:
+      inset 1px 1px 0 #fff,
+      inset -1px -1px 0 #7a7a7a,
+      var(--rest);
+    font-family: Verdana, Tahoma, sans-serif;
+    text-align: left;
+  }
+  .web-button small {
+    font-family: inherit;
+    font-size: 0.5625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 1px;
+  }
+  .web-button b {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #c4161c;
   }
 
   /* Race bib: white card, coloured band, pin holes punched through to the hero. */
@@ -451,7 +511,7 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8];
       grid-template-columns: minmax(0, 1fr);
     }
     sticker-board {
-      min-height: 270px;
+      min-height: 300px;
     }
     .note svg {
       rotate: 60deg;
@@ -466,9 +526,9 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8];
       width: 92px;
       height: 92px;
     }
-    .logo {
-      width: 70px;
-      height: 70px;
+    .cut {
+      width: 72px;
+      height: 72px;
     }
     .bib {
       width: 110px;
