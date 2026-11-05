@@ -49,29 +49,28 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
             stickers.map((sticker, i) => (
               <li class="sticker" tabindex="0" data-tilt={tilts[i % tilts.length]} style={`--tilt:${tilts[i % tilts.length]}deg`}>
                 {sticker.kind === "round" && (
-                  <span class:list={["face", "round", `c-${sticker.colour}`]}>
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <span class:list={["face", "round", `c-${sticker.colour}`, { flagged: sticker.flag }]}>
+                    {sticker.flag === "uk" && (
+                      <svg class="flag" viewBox="15 0 30 30" aria-hidden="true">
+                          <defs>
+                            <clipPath id={`saltire-${i}`}>
+                              <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+                            </clipPath>
+                          </defs>
+                          <rect width="60" height="30" fill="#012169" />
+                          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+                          <path d="M0,0 L60,30 M60,0 L0,30" clip-path={`url(#saltire-${i})`} stroke="#C8102E" stroke-width="4" />
+                          <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+                          <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+                        </svg>
+                    )}
+                    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
                       <defs>
                         <path id={`ring-${i}`} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
                       </defs>
                       <text><textPath href={`#ring-${i}`}>{sticker.ring}</textPath></text>
                     </svg>
-                    {sticker.flag === "uk" ? (
-                      <svg class="flag" viewBox="15 0 30 30" aria-hidden="true">
-                        <defs>
-                          <clipPath id={`saltire-${i}`}>
-                            <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
-                          </clipPath>
-                        </defs>
-                        <rect width="60" height="30" fill="#012169" />
-                        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
-                        <path d="M0,0 L60,30 M60,0 L0,30" clip-path={`url(#saltire-${i})`} stroke="#C8102E" stroke-width="4" />
-                        <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
-                        <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
-                      </svg>
-                    ) : (
-                      <b aria-hidden="true">{sticker.centre}</b>
-                    )}
+                    <b aria-hidden="true">{sticker.centre}</b>
                     <span class="visually-hidden">{sticker.ring.split(" · ")[0]} {sticker.centre}</span>
                   </span>
                 )}
@@ -520,15 +519,26 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
     background: #012169;
     color: #fff;
   }
-  /* The flag fills the middle of the roundel, inside the lettering. */
+  /* The flag fills the whole roundel, with the lettering over it. */
   .round .flag {
-    position: static;
-    width: 54%;
-    height: 54%;
-    inset: auto;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    box-shadow: 0 0 0 2px #fff;
     rotate: 0deg !important;
+  }
+  .flagged text {
+    fill: #fff;
+    stroke: #012169;
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  .flagged b {
+    position: relative;
+    color: #fff;
+    -webkit-text-stroke: 5px #012169;
+    paint-order: stroke fill;
   }
   .c-ink {
     background: var(--hero-ink);
