@@ -1,9 +1,13 @@
 ---
 import Nav from "#components/Nav.astro";
 import { stickers } from "#data/stickers.ts";
+import { siAstro, siCss, siTypescript } from "simple-icons";
+
+// Logo stickers use each brand's own colour, with the logo knocked out in white.
+const icons = { css: siCss, typescript: siTypescript, astro: siAstro };
 
 const LINKEDIN = "https://uk.linkedin.com/in/mattcrouchuk";
-const tilts = [-8, 6, -4, 10, 3, -6];
+const tilts = [-8, 6, -4, 10, 3, -6, 8];
 ---
 
 <header class="hero" id="hero">
@@ -37,9 +41,9 @@ const tilts = [-8, 6, -4, 10, 3, -6];
       <sticker-board bounds=".hero" aria-label="Some things about me. Use arrow keys to move a sticker.">
         <ul role="list">
           {
-            stickers.map((sticker, i) =>
-              sticker.kind === "round" ? (
-                <li class="sticker" tabindex="0" data-tilt={tilts[i]} style={`--tilt:${tilts[i]}deg`}>
+            stickers.map((sticker, i) => (
+              <li class="sticker" tabindex="0" data-tilt={tilts[i % tilts.length]} style={`--tilt:${tilts[i % tilts.length]}deg`}>
+                {sticker.kind === "round" && (
                   <span class:list={["face", "round", `c-${sticker.colour}`]}>
                     <svg viewBox="0 0 100 100" aria-hidden="true">
                       <defs>
@@ -47,19 +51,48 @@ const tilts = [-8, 6, -4, 10, 3, -6];
                       </defs>
                       <text><textPath href={`#ring-${i}`}>{sticker.ring}</textPath></text>
                     </svg>
-                    <b>{sticker.centre}</b>
+                    <b aria-hidden="true">{sticker.centre}</b>
                     <span class="visually-hidden">{sticker.ring.split(" · ")[0]} {sticker.centre}</span>
                   </span>
-                </li>
-              ) : (
-                <li class="sticker" tabindex="0" data-tilt={tilts[i]} style={`--tilt:${tilts[i]}deg`}>
+                )}
+                {sticker.kind === "label" && (
                   <span class:list={["face", `c-${sticker.colour}`, { pill: sticker.pill }]}>
                     {sticker.small && <small>{sticker.small}</small>}
                     {sticker.text}
                   </span>
-                </li>
-              ),
-            )
+                )}
+                {sticker.kind === "logo" && (
+                  <span
+                    class:list={["face", "logo", sticker.shape ?? "circle"]}
+                    style={`--brand:#${icons[sticker.icon].hex}`}
+                    role="img"
+                    aria-label={sticker.label}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={icons[sticker.icon].path} />
+                    </svg>
+                  </span>
+                )}
+                {sticker.kind === "bib" && (
+                  <span class="face bib">
+                    <span class="holes" aria-hidden="true"><i /><i /><i /><i /></span>
+                    <small>{sticker.event}</small>
+                    <b>{sticker.number}</b>
+                  </span>
+                )}
+                {sticker.kind === "tv" && (
+                  <span class="face tv" role="img" aria-label={sticker.label}>
+                    <svg class="aerial" viewBox="0 0 40 18" aria-hidden="true">
+                      <path d="M20 17 L8 2 M20 17 L32 4" />
+                    </svg>
+                    <span class="screen" aria-hidden="true">
+                      <small>{sticker.small}</small>
+                      <b>{sticker.big}</b>
+                    </span>
+                  </span>
+                )}
+              </li>
+            ))
           }
         </ul>
       </sticker-board>
@@ -290,6 +323,118 @@ const tilts = [-8, 6, -4, 10, 3, -6];
     font-size: 1.625rem;
     letter-spacing: -0.03em;
   }
+  /* Logo stickers: brand colour, white logo. */
+  .logo {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    padding: 0;
+    background: var(--brand);
+    color: #fff;
+  }
+  .logo.circle {
+    border-radius: 50%;
+  }
+  .logo.square {
+    border-radius: 18px;
+  }
+  .logo svg {
+    width: 52%;
+    height: 52%;
+    fill: currentColor;
+  }
+
+  /* Race bib: white card, coloured band, pin holes punched through to the hero. */
+  .bib {
+    position: relative;
+    background: var(--face);
+    border-radius: 8px;
+    padding: 0 0 8px;
+    width: 128px;
+    overflow: hidden;
+  }
+  .bib small {
+    display: block;
+    background: var(--mint);
+    padding: 5px 0 4px;
+    margin: 0 0 4px;
+    font-size: 0.625rem;
+  }
+  .bib b {
+    display: block;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    padding-inline: 14px;
+  }
+  .bib .holes i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--hero);
+    box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.25);
+  }
+  .bib .holes i:nth-child(1) { top: 28px; left: 6px; }
+  .bib .holes i:nth-child(2) { top: 28px; right: 6px; }
+  .bib .holes i:nth-child(3) { bottom: 6px; left: 6px; }
+  .bib .holes i:nth-child(4) { bottom: 6px; right: 6px; }
+
+  /* Telly: peach cabinet, dark screen, rabbit-ear aerial. */
+  .tv {
+    position: relative;
+    background: var(--peach);
+    border-radius: 16px;
+    padding: 9px 26px 9px 9px;
+    overflow: visible;
+  }
+  .tv::after {
+    /* The knobs */
+    content: "";
+    position: absolute;
+    right: 9px;
+    top: 14px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--hero-ink);
+    box-shadow: 0 16px 0 var(--hero-ink);
+  }
+  .tv .screen {
+    display: block;
+    background: var(--hero-ink);
+    color: var(--face);
+    border-radius: 12px / 16px;
+    padding: 8px 14px 9px;
+  }
+  .tv .screen small {
+    font-size: 0.625rem;
+    margin-bottom: 1px;
+  }
+  .tv .screen b {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+  }
+  .tv .aerial {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 2px);
+    width: 44px;
+    translate: -60% 0;
+    overflow: visible;
+  }
+  .tv .aerial path {
+    fill: none;
+    stroke: var(--hero-ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
   .c-lemon { background: var(--lemon); }
   .c-sky { background: var(--sky); }
   .c-mint { background: var(--mint); }
@@ -306,7 +451,7 @@ const tilts = [-8, 6, -4, 10, 3, -6];
       grid-template-columns: minmax(0, 1fr);
     }
     sticker-board {
-      min-height: 230px;
+      min-height: 270px;
     }
     .note svg {
       rotate: 60deg;
@@ -320,6 +465,16 @@ const tilts = [-8, 6, -4, 10, 3, -6];
     .round {
       width: 92px;
       height: 92px;
+    }
+    .logo {
+      width: 70px;
+      height: 70px;
+    }
+    .bib {
+      width: 110px;
+    }
+    .bib b {
+      font-size: 1.875rem;
     }
   }
 </style>
