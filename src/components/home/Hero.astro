@@ -23,9 +23,9 @@ const tilts = [-8, 6, -4, 10, 3, -6];
     <div class="body">
       <div>
         <p class="intro">
-          A <a class="plain" href="/MattCrouchCV.pdf">front end developer</a> in the UK. I write about
-          <a class="hl" href="/blog" style="--delay:.9s">CSS, browsers and the web</a>, plus the occasional
-          <a class="hl" href="/blog/2026/05/half-marathon-tips" style="--hlc:var(--mint);--delay:1.15s">half marathon</a>.
+          A front end developer in the UK. I write about
+          <span class="hl" style="--delay:.9s">CSS, browsers and the web</span>, plus the occasional
+          <span class="hl" style="--hlc:var(--mint);--delay:1.15s">half marathon</span>.
         </p>
         <p class="hello"><a href={LINKEDIN}>Say hello on LinkedIn →</a></p>
         <p class="note hand" aria-hidden="true">
@@ -133,22 +133,6 @@ const tilts = [-8, 6, -4, 10, 3, -6];
     to {
       background-size: 100% 100%;
     }
-  }
-  .intro a {
-    text-decoration: none;
-  }
-  .intro .plain {
-    border-bottom: 2px solid currentColor;
-  }
-  .intro .plain:hover,
-  .intro .plain:focus-visible {
-    border-bottom-style: dotted;
-  }
-  .intro a.hl:hover,
-  .intro a.hl:focus-visible {
-    text-decoration: underline wavy;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.12em;
   }
   .hello {
     margin-top: 30px;
