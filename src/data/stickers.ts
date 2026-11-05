@@ -18,7 +18,7 @@ export const stickers: Sticker[] = [
   { kind: "logo", icon: "react", label: "React" },
   { kind: "bib", number: "13.1", event: "Half marathon" },
   { kind: "logo", icon: "typescript", label: "TypeScript" },
-  { kind: "round", ring: "Made in the · United Kingdom ·", centre: "UK", colour: "navy", flag: "uk" },
+  { kind: "round", ring: "Made in the · United Kingdom ·", centre: "UK", colour: "surface", flag: "uk" },
   { kind: "tv", small: "As seen on", big: "TV", label: "As seen on TV, on a game show" },
   { kind: "logo", icon: "astro", label: "Astro" },
   { kind: "button", small: "Best viewed with", big: "Flash Player 8" },

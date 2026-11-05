@@ -515,32 +515,20 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
   .c-lilac { background: var(--lilac); }
   .c-peach { background: var(--peach); }
   .c-surface { background: var(--face); }
-  .c-navy {
-    background: #012169;
-    color: #fff;
-  }
-  /* The flag fills the whole roundel, with the lettering over it. */
+  /* The flag sits in the middle; the lettering runs round a white band. */
   .round .flag {
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: 21%;
+    width: 58%;
+    height: 58%;
     border-radius: 50%;
     rotate: 0deg !important;
   }
-  /* Lettering as on the other roundels (dark ink), outlined in white so it
-     sits cleanly on the flag. */
-  .flagged text {
-    fill: var(--hero-ink);
-    stroke: #fff;
-    stroke-width: 3.5px;
-    stroke-linejoin: round;
-    paint-order: stroke;
+  .flagged {
+    background: var(--face);
+    color: var(--hero-ink);
   }
   .flagged b {
-    position: relative;
-    color: var(--hero-ink);
-    -webkit-text-stroke: 6px #fff;
-    paint-order: stroke fill;
+    display: none;
   }
   .c-ink {
     background: var(--hero-ink);
