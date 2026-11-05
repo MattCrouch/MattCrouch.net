@@ -1,0 +1,42 @@
+// @ts-check
+import { defineConfig, envField } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
+import vercel from "@astrojs/vercel";
+import sitemap from "@astrojs/sitemap";
+import remarkDirective from "remark-directive";
+import { remarkMarginNotes } from "./src/lib/markdown/remark-margin-notes.ts";
+import { rehypeFigures } from "./src/lib/markdown/rehype-figures.ts";
+
+export default defineConfig({
+  site: "https://mattcrouch.net",
+  // Old Next URLs had no trailing slash, and every one of them has to keep working.
+  trailingSlash: "never",
+  build: { format: "file" },
+  adapter: vercel({ webAnalytics: { enabled: true } }),
+  integrations: [
+    sitemap({
+      // The share-card endpoints are images, not pages.
+      filter: (page) => !page.includes("/og/"),
+    }),
+  ],
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkDirective, remarkMarginNotes],
+      rehypePlugins: [rehypeFigures],
+    }),
+    shikiConfig: {
+      themes: { light: "github-light", dark: "github-dark-dimmed" },
+      wrap: false,
+    },
+  },
+  env: {
+    schema: {
+      GITHUB_PAT: envField.string({ context: "server", access: "secret", optional: true }),
+      LAST_FM_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      STRAVA_API_CLIENT_ID: envField.string({ context: "server", access: "secret", optional: true }),
+      STRAVA_API_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
+      UPSTASH_REDIS_REST_URL: envField.string({ context: "server", access: "secret", optional: true }),
+      UPSTASH_REDIS_REST_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
+    },
+  },
+});
