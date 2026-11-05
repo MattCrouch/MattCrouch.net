@@ -35,6 +35,15 @@ export const remarkAsides = () => (tree: Root) => {
       if (first?.type === "paragraph" && first.data && "directiveLabel" in first.data) {
         first.data.hName = "b";
       }
+
+      // Wrap the contents, so the aside can take no height in the post grid while
+      // the visible note (border and all) hangs inside it.
+      const body = {
+        type: "noteBody",
+        data: { hName: "div", hProperties: { className: ["margin-body"] } },
+        children: node.children,
+      };
+      node.children = [body as unknown as (typeof node.children)[number]];
       return;
     }
 
