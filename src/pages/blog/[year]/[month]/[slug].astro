@@ -259,30 +259,57 @@ const { title, date, tags } = post.data;
     background: var(--rule);
     margin-block: 2em;
   }
+  /* Quotes: body type with a highlighter stroke down the side and a scrawled
+     quote mark, so they read well at any length and in runs. */
   .prose blockquote {
+    position: relative;
+    font-size: 1.125em;
+    line-height: 1.55;
+    padding: 0.1em 0 0.1em 1.15em;
+  }
+  .prose blockquote::before {
+    content: "";
+    position: absolute;
+    inset: 0.15em auto 0.1em 0;
+    width: 0.34em;
+    background: var(--pink);
+    border-radius: 0.25em 0.4em 0.2em 0.45em;
+    rotate: 0.5deg;
+  }
+  .prose blockquote::after {
+    content: "\201C";
+    position: absolute;
+    top: -0.42em;
+    left: -0.32em;
+    font-family: var(--f-hand);
+    font-size: 2.8em;
+    line-height: 1;
+    color: var(--ink);
+    rotate: -8deg;
+    pointer-events: none;
+  }
+  .prose blockquote > * + * {
+    margin-top: 0.6em;
+  }
+  .prose blockquote + blockquote {
+    margin-top: 1.4em;
+  }
+
+  /* Pull quotes (:::pull): a short line set big with the highlighter over it. */
+  .prose blockquote.pull {
     font-family: var(--f-display);
     font-weight: 700;
     font-size: clamp(1.625rem, 3.4vw, 2.25rem);
     line-height: 1.12;
     letter-spacing: -0.025em;
     margin-block: 1.4em;
+    padding: 0;
   }
-  .prose blockquote > * + * {
-    margin-top: 0.6em;
+  .prose blockquote.pull::before,
+  .prose blockquote.pull::after {
+    content: none;
   }
-  .prose blockquote p {
-    width: fit-content;
-  }
-  .prose blockquote p > * {
-    font-family: inherit;
-  }
-  .prose blockquote p {
-    background: none;
-  }
-  .prose blockquote p::first-line {
-    background: none;
-  }
-  .prose blockquote p {
+  .prose blockquote.pull p {
     display: inline;
     background: var(--pink);
     color: var(--on-hl);

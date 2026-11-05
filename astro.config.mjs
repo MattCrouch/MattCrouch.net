@@ -4,7 +4,7 @@ import { unified } from "@astrojs/markdown-remark";
 import vercel from "@astrojs/vercel";
 import sitemap from "@astrojs/sitemap";
 import remarkDirective from "remark-directive";
-import { remarkMarginNotes } from "./src/lib/markdown/remark-margin-notes.ts";
+import { remarkAsides } from "./src/lib/markdown/remark-asides.ts";
 import { rehypeFigures } from "./src/lib/markdown/rehype-figures.ts";
 
 export default defineConfig({
@@ -23,7 +23,7 @@ export default defineConfig({
   ],
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkDirective, remarkMarginNotes],
+      remarkPlugins: [remarkDirective, remarkAsides],
       rehypePlugins: [rehypeFigures],
     }),
     shikiConfig: {

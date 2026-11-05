@@ -5,16 +5,25 @@ import type {} from "mdast-util-directive";
 import { visit } from "unist-util-visit";
 
 /**
- * Turns a `:::note` container into a margin note.
+ * Container directives for post asides.
+ *
+ * A margin note, which sits in the margin on wide screens:
  *
  *   :::note[Optional label]
- *   Text that sits in the margin on wide screens.
+ *   Text for the margin.
+ *   :::
+ *
+ * A pull quote, set big with the highlighter over it. Keep these short;
+ * ordinary `>` quotes are for anything longer.
+ *
+ *   :::pull
+ *   The line you want to shout about.
  *   :::
  *
  * Any other directives (e.g. a stray "::" in prose) are turned back into text,
  * so old posts aren't affected by remark-directive being enabled.
  */
-export const remarkMarginNotes = () => (tree: Root) => {
+export const remarkAsides = () => (tree: Root) => {
   visit(tree, (node, index, parent) => {
     if (node.type === "containerDirective" && node.name === "note") {
       const data = (node.data ??= {});
@@ -26,6 +35,13 @@ export const remarkMarginNotes = () => (tree: Root) => {
       if (first?.type === "paragraph" && first.data && "directiveLabel" in first.data) {
         first.data.hName = "b";
       }
+      return;
+    }
+
+    if (node.type === "containerDirective" && node.name === "pull") {
+      const data = (node.data ??= {});
+      data.hName = "blockquote";
+      data.hProperties = { className: ["pull"] };
       return;
     }
 
