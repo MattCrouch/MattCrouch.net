@@ -10,6 +10,7 @@ import RunTile from "../components/tiles/RunTile.astro";
 import GitHubTile from "../components/tiles/GitHubTile.astro";
 import BlueskyTile from "../components/tiles/BlueskyTile.astro";
 import ArchiveTile from "#components/tiles/ArchiveTile.astro";
+import FromArchiveTile from "#components/tiles/FromArchiveTile.astro";
 import TagsTile from "#components/tiles/TagsTile.astro";
 import TileFallback from "#components/tiles/TileFallback.astro";
 ---
@@ -28,6 +29,7 @@ import TileFallback from "#components/tiles/TileFallback.astro";
       <BlueskyTile server:defer><TileFallback kind="bsky" loading slot="fallback" /></BlueskyTile>
       <GitHubTile server:defer><TileFallback kind="git" loading slot="fallback" /></GitHubTile>
       <ArchiveTile />
+      <FromArchiveTile />
       <TagsTile />
     </div>
   </main>

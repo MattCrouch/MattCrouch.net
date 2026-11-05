@@ -97,7 +97,8 @@
 .t-run { background: var(--mint); }
 .t-bsky { grid-column: span 2; background: var(--peach); }
 .t-git { grid-column: span 2; background: var(--sky); }
-.t-arch { grid-column: span 2; background: var(--lemon); }
+.t-arch { background: var(--lemon); }
+.t-pick { background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); }
 .t-tags { grid-column: 1 / -1; background: var(--lilac); min-height: 0; }
 
 /* Writing */
@@ -376,8 +377,9 @@
 /* Archive: running total and a random old post */
 .t-arch .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
-  gap: 14px;
+  gap: 4px 14px;
 }
 .t-arch .top .big {
   font-size: 3.375rem;
@@ -391,7 +393,8 @@
   padding-bottom: 4px;
 }
 .t-arch .growth {
-  margin-top: 12px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 .t-arch .growth svg {
   display: block;
@@ -418,89 +421,40 @@
   font-size: 0.75rem;
   margin-top: 4px;
 }
-.t-arch .pick {
-  position: relative;
-  margin-top: auto;
-  padding-top: 18px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 2px 10px;
-}
-.t-arch .pick .hand {
-  --hs: 1.125rem;
-  grid-column: 1 / -1;
-  rotate: -1.5deg;
+/* From the archive */
+.t-pick .ago {
+  --hs: 1.375rem;
+  color: var(--muted);
+  rotate: -2deg;
   transform-origin: left;
 }
-/* The pick is a sticker: flat on the tile, lifting when touched. */
-.t-arch [data-pick] {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-  background: var(--face);
-  border: 3px solid var(--die);
-  border-radius: 12px;
-  padding: 10px 14px;
-  box-shadow: var(--rest);
-  rotate: -0.8deg;
-  transition: rotate 0.35s var(--ease-spring), translate 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-out);
-}
-.t-arch [data-pick]:hover,
-.t-arch [data-pick]:focus-visible {
-  rotate: 0deg;
-  translate: 0 -2px;
-  box-shadow: var(--raised);
-}
-.t-arch [data-pick].is-new {
-  animation: pick-in 0.45s var(--ease-spring);
-}
-@keyframes pick-in {
-  from { scale: 1.12; opacity: 0; rotate: 3deg; }
-}
-.t-arch .yr {
-  font-family: var(--f-display);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--on-hl);
-  opacity: 0.65;
-}
-.t-arch .pt {
+.t-pick .pt {
   font-family: var(--f-display);
   font-weight: 700;
-  font-size: 1.125rem;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  color: var(--on-hl);
+  font-size: 1.375rem;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin-top: 6px;
   overflow-wrap: anywhere;
+  width: fit-content;
 }
-.t-arch [data-shuffle] {
-  all: unset;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: rotate 0.5s var(--ease-spring), background-color 0.2s;
+.t-pick .pt {
+  background: linear-gradient(transparent var(--hl-from), var(--lemon) var(--hl-from), var(--lemon) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.45s var(--ease-out);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
-.t-arch [data-shuffle]:hover {
-  background: rgb(23 24 44 / 0.08);
-  rotate: 180deg;
+.t-pick .pt:hover,
+.t-pick .pt:focus-visible {
+  background-size: 100% 100%;
+  color: var(--on-hl);
 }
-.t-arch [data-shuffle]:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.t-arch [data-shuffle] svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.t-pick .when {
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
 /* Bluesky */
@@ -639,7 +593,8 @@
 .bento > section:nth-of-type(4) { --tr: 3deg; }
 .bento > section:nth-of-type(5) { --tr: -5deg; }
 .bento > section:nth-of-type(6) { --tr: 5deg; }
-.bento > section:nth-of-type(7) { --tr: -2deg; }
+.bento > section:nth-of-type(7) { --tr: 4deg; }
+.bento > section:nth-of-type(8) { --tr: -2deg; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

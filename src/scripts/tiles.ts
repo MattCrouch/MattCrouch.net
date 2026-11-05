@@ -17,31 +17,25 @@ document.addEventListener(
   true,
 );
 
-// Archive: show a random old post, and another each time the button is pressed.
+// From the archive: a random old post on each visit.
 interface ArchivePick {
-  year: number;
+  date: string;
+  shown: string;
   title: string;
   href: string;
 }
-const showPick = (tile: Element, animate: boolean) => {
+document.querySelectorAll("[data-from-archive]").forEach((tile) => {
   const picks: ArchivePick[] = JSON.parse(tile.querySelector("[data-picks]")?.textContent ?? "[]");
-  const link = tile.querySelector<HTMLAnchorElement>("[data-pick]");
-  if (!link || picks.length < 2) return;
-  const others = picks.filter((pick) => pick.href !== link.getAttribute("href"));
-  const pick = others[Math.floor(Math.random() * others.length)];
+  const pick = picks[Math.floor(Math.random() * picks.length)];
+  if (!pick) return;
+  const link = tile.querySelector<HTMLAnchorElement>("[data-pick]")!;
   link.href = pick.href;
-  link.querySelector(".yr")!.textContent = String(pick.year);
-  link.querySelector(".pt")!.textContent = pick.title;
-  if (animate && !reduce.matches) {
-    link.classList.remove("is-new");
-    void link.offsetWidth;
-    link.classList.add("is-new");
-  }
-};
-document.querySelectorAll("[data-archive]").forEach((tile) => showPick(tile, false));
-document.addEventListener("click", (event) => {
-  const button = (event.target as Element).closest?.("[data-archive] [data-shuffle]");
-  if (button) showPick(button.closest("[data-archive]")!, true);
+  link.textContent = pick.title;
+  const when = tile.querySelector("[data-when]")!;
+  when.setAttribute("datetime", pick.date);
+  when.textContent = pick.shown;
+  const years = new Date().getFullYear() - new Date(pick.date).getFullYear();
+  tile.querySelector("[data-ago]")!.textContent = years < 2 ? "Not that long ago…" : `${years} years ago…`;
 });
 
 // Count-ups: numbers in `.count` (with data-to) tick up from 0 when they scroll
