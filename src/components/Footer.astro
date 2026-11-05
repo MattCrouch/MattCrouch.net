@@ -1,9 +1,4 @@
 ---
-interface Props {
-  signoff?: string;
-}
-const { signoff = "thanks for stopping by" } = Astro.props;
-
 const elsewhere = [
   { label: "LinkedIn", href: "https://uk.linkedin.com/in/mattcrouchuk" },
   { label: "GitHub", href: "https://github.com/MattCrouch" },
@@ -13,13 +8,9 @@ const elsewhere = [
 ---
 
 <footer class="wrap">
-  <div class="row">
-    <span>© {new Date().getFullYear()} Matt Crouch</span>
-    <ul>
-      {elsewhere.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-    </ul>
-    <span class="hand">{signoff}</span>
-  </div>
+  <ul class="row" aria-label="Elsewhere">
+    {elsewhere.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+  </ul>
 </footer>
 
 <style>
@@ -30,29 +21,18 @@ const elsewhere = [
     border-top: 1.5px solid var(--rule);
     padding-block: 28px 40px;
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
     flex-wrap: wrap;
-    gap: 12px 24px;
+    gap: 8px 22px;
+    list-style: none;
+    padding-inline: 0;
     font-family: var(--f-display);
     font-size: 0.9375rem;
     color: var(--muted);
-  }
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    list-style: none;
-    padding: 0;
   }
   a {
     text-decoration: none;
   }
   a:hover {
     text-decoration: underline wavy;
-  }
-  .hand {
-    --hs: 1.375rem;
-    color: var(--ink);
   }
 </style>
