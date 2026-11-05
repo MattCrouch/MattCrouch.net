@@ -15,4 +15,6 @@ export const GET: APIRoute = async ({ site }) =>
       categories: post.data.tags,
     })),
     customData: "<language>en-gb</language>",
+    // Post URLs have no trailing slash.
+    trailingSlash: false,
   });
