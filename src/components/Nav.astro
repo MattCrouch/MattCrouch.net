@@ -73,8 +73,10 @@ const links = [
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    /* A gap longer than the path, offset a touch past the end, so the round
+       cap doesn't leave a dot behind when the circle is hidden. */
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.1;
     transition: stroke-dashoffset 0.45s var(--ease-out);
   }
   a:hover path,
