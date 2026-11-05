@@ -392,11 +392,8 @@ const { title, date, tags } = post.data;
     border: 1.5px solid var(--rule);
     border-radius: 6px;
     padding: 10px;
-    rotate: -0.6deg;
+    rotate: var(--tilt, -0.6deg);
     transition: rotate 0.5s var(--ease-spring), scale 0.5s var(--ease-spring);
-  }
-  .prose .shot:nth-of-type(even) .frame {
-    rotate: 0.6deg;
   }
   .prose .shot:hover .frame {
     rotate: 0deg;
@@ -409,23 +406,76 @@ const { title, date, tags } = post.data;
   .prose .shot img {
     margin-inline: auto;
   }
+  /* Tape strips. rehype-figures picks a layout (a to d) and two colours per
+     figure, so a post full of screenshots doesn't repeat itself. */
   .prose .tape {
     position: absolute;
     width: 90px;
     height: 26px;
-    background: var(--lemon);
+    background: var(--tape-1, var(--lemon));
     opacity: 0.85;
     top: -11px;
     left: 22px;
     rotate: -8deg;
-    border-radius: 2px;
     z-index: 1;
+    /* Torn ends */
+    clip-path: polygon(2% 0, 98% 4%, 100% 22%, 97% 50%, 100% 78%, 97% 100%, 3% 96%, 0 74%, 3% 46%, 0 20%);
   }
-  .prose .tape-r {
+  .prose .tape-2 {
     left: auto;
     right: 26px;
     rotate: 6deg;
-    background: var(--sky);
+    background: var(--tape-2, var(--sky));
+    clip-path: polygon(0 4%, 97% 0, 100% 26%, 96% 54%, 100% 80%, 98% 100%, 2% 97%, 4% 70%, 0 44%, 3% 18%);
+  }
+  /* b: one long strip across the top middle */
+  .prose .tape-b .tape {
+    width: 130px;
+    left: 50%;
+    translate: -50% 0;
+    rotate: -2deg;
+  }
+  .prose .tape-b .tape-2 {
+    display: none;
+  }
+  /* c: opposite corners, top left and bottom right */
+  .prose .tape-c .tape {
+    left: -14px;
+    top: 6px;
+    rotate: -38deg;
+  }
+  .prose .tape-c .tape-2 {
+    top: auto;
+    bottom: 10px;
+    left: auto;
+    right: -14px;
+    rotate: -38deg;
+  }
+  .prose .tape-c:has(figcaption) .tape-2 {
+    bottom: calc(10px + 2.6rem);
+  }
+  /* d: a single short piece holding the top right corner */
+  .prose .tape-d .tape {
+    width: 76px;
+    left: auto;
+    right: -12px;
+    top: 4px;
+    rotate: 40deg;
+    background: var(--tape-2, var(--sky));
+  }
+  .prose .tape-d .tape-2 {
+    display: none;
+  }
+  @media (max-width: 600px) {
+    .prose .tape-c .tape,
+    .prose .tape-d .tape {
+      left: -6px;
+    }
+    .prose .tape-c .tape-2,
+    .prose .tape-d .tape {
+      left: auto;
+      right: -6px;
+    }
   }
   .prose figcaption {
     --hs: 1.2rem;
