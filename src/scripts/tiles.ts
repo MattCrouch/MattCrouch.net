@@ -45,7 +45,7 @@ const tick = (el: HTMLElement) => {
   const to = Number(el.dataset.to);
   const start = performance.now();
   const step = (now: number) => {
-    const t = Math.min(1, (now - start) / 1100);
+    const t = Math.min(1, Math.max(0, (now - start) / 1100));
     el.textContent = String(Math.round(to * (1 - (1 - t) ** 3)));
     if (t < 1) requestAnimationFrame(step);
   };
@@ -55,7 +55,7 @@ const counting = new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
       const el = entry.target as HTMLElement;
-      if (!el.dataset.armed) {
+      if (!("armed" in el.dataset)) {
         // First report: already visible means leave it alone; otherwise wait.
         if (entry.isIntersecting) {
           counting.unobserve(el);
