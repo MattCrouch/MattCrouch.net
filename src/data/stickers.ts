@@ -6,6 +6,8 @@ export type Sticker =
   | { kind: "label"; text: string; small?: string; colour: string; pill?: boolean }
   /** A die-cut logo from Simple Icons (see src/components/home/Hero.astro for the list). */
   | { kind: "logo"; icon: "react" | "typescript" | "astro"; label: string }
+  /** A hand-drawn nod to a certain blue "e" browser. */
+  | { kind: "e"; label: string }
   /** An old-school 88×31 web button. */
   | { kind: "button"; small: string; big: string }
   /** A race number, pinned on. */
@@ -22,4 +24,5 @@ export const stickers: Sticker[] = [
   { kind: "tv", small: "As seen on", big: "TV", label: "As seen on TV, on a game show" },
   { kind: "logo", icon: "astro", label: "Astro" },
   { kind: "button", small: "Best viewed with", big: "Flash Player 8" },
+  { kind: "e", label: "Survived Internet Explorer" },
 ];
