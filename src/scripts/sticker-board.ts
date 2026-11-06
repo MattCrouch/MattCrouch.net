@@ -142,7 +142,6 @@ class StickerBoard extends HTMLElement {
           hold = null;
           if (!start) return;
           pickUp(start.id, start.x, start.y);
-          navigator.vibrate?.(8);
         }, HOLD_MS),
       };
     });

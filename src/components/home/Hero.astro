@@ -313,9 +313,13 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
       transform 0.35s var(--ease-spring),
       box-shadow 0.35s var(--ease-out);
   }
-  .sticker:hover .face {
-    transform: translateY(-4px) rotate(-3deg) scale(1.04);
-    box-shadow: var(--raised);
+  /* Hover lift only where hover is real: on touch, a tap counts as hover, and
+     stickers should only lift once a press-and-hold picks them up. */
+  @media (hover: hover) {
+    .sticker:hover .face {
+      transform: translateY(-4px) rotate(-3deg) scale(1.04);
+      box-shadow: var(--raised);
+    }
   }
   :global(.is-dragging) .face {
     transform: scale(1.08);
@@ -348,8 +352,10 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
     height: calc(100% - 8px);
     transition: rotate 1.2s var(--ease-out);
   }
-  .sticker:hover .round svg {
-    rotate: 90deg;
+  @media (hover: hover) {
+    .sticker:hover .round svg {
+      rotate: 90deg;
+    }
   }
   .round text {
     font-family: var(--f-display);
@@ -392,9 +398,11 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
     fill: none;
     stroke-width: 2.6;
   }
-  .sticker:hover .cut {
-    transform: translateY(-4px) rotate(-3deg) scale(1.04);
-    filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
+  @media (hover: hover) {
+    .sticker:hover .cut {
+      transform: translateY(-4px) rotate(-3deg) scale(1.04);
+      filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
+    }
   }
   :global(.is-dragging) .cut {
     transform: scale(1.08);
@@ -492,8 +500,10 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
     height: 100%;
     border-radius: 50%;
   }
-  .sticker:hover .round.flag svg {
-    rotate: none;
+  @media (hover: hover) {
+    .sticker:hover .round.flag svg {
+      rotate: none;
+    }
   }
   .round.pokeball {
     background: #fff;
