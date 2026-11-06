@@ -1,4 +1,5 @@
 ---
+import Arrow from "./Arrow.astro";
 interface Props {
   page: number;
   total: number;
@@ -17,7 +18,7 @@ const pages = [...new Set([1, page - 1, page, page + 1, total])]
 {
   total > 1 && (
     <nav class="pagination" aria-label="Pages">
-      {page > 1 ? <a class="step" href={href(page - 1)} rel="prev">← Newer</a> : <span class="step" />}
+      {page > 1 ? <a class="step" href={href(page - 1)} rel="prev"><Arrow back /> Newer</a> : <span class="step" />}
       <ol>
         {pages.map((n, i) => (
           <>
@@ -28,7 +29,7 @@ const pages = [...new Set([1, page - 1, page, page + 1, total])]
           </>
         ))}
       </ol>
-      {page < total ? <a class="step" href={href(page + 1)} rel="next">Older →</a> : <span class="step" />}
+      {page < total ? <a class="step" href={href(page + 1)} rel="next">Older <Arrow /></a> : <span class="step" />}
     </nav>
   )
 }

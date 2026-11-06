@@ -163,3 +163,28 @@ a {
     opacity: 0.78;
   }
 }
+
+/* Arrow icons in links (Arrow.astro). They nudge the way they point on hover. */
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s var(--ease-spring);
+}
+.arrow.back {
+  scale: -1 1;
+}
+a:hover > .arrow,
+a:hover > * > .arrow {
+  translate: 3px 0;
+}
+a:hover > .arrow.back,
+a:hover > * > .arrow.back {
+  translate: -3px 0;
+}

@@ -1,4 +1,5 @@
 ---
+import Arrow from "./Arrow.astro";
 import Base from "#layouts/Base.astro";
 import Nav from "./Nav.astro";
 import Footer from "./Footer.astro";
@@ -28,7 +29,7 @@ const title = [tag ? `Posts tagged ${tag}` : "Writing", page > 1 ? `page ${page}
     <Nav current="writing" />
     <main id="content">
       <header>
-        {tag && <a class="up" href="/blog">← All writing</a>}
+        {tag && <a class="up" href="/blog"><Arrow back /> All writing</a>}
         <h1>
           {tag && <span class="eyebrow">Tagged</span>}
           <span class="hl">{heading}</span>

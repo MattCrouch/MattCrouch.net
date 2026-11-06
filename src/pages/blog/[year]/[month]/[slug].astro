@@ -1,4 +1,5 @@
 ---
+import Arrow from "#components/Arrow.astro";
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import "#styles/prose.css";
@@ -41,7 +42,7 @@ const { title, date, tags } = post.data;
     <Nav current="writing" />
     <main id="content">
       <header class="post-head">
-        <a class="back" href="/blog">← All writing</a>
+        <a class="back" href="/blog"><Arrow back /> All writing</a>
         <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
         <div class="meta">
           <time datetime={date.toISOString()}>{formatDate(date)}</time>
@@ -71,7 +72,7 @@ const { title, date, tags } = post.data;
           <nav class="next" aria-label="More posts">
             {older ? (
               <a href={postPath(older)} class="older">
-                <small>← Older</small>
+                <small><Arrow back /> Older</small>
                 {older.data.title}
               </a>
             ) : (
@@ -79,7 +80,7 @@ const { title, date, tags } = post.data;
             )}
             {newer && (
               <a href={postPath(newer)} class="newer">
-                <small>Newer →</small>
+                <small>Newer <Arrow /></small>
                 {newer.data.title}
               </a>
             )}

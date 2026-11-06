@@ -1,4 +1,5 @@
 ---
+import Arrow from "../Arrow.astro";
 import { formatDate, getPosts, getSummary, postPath, postTransitionName } from "#lib/posts.ts";
 import { HIGHLIGHTS } from "#data/site.ts";
 
@@ -24,5 +25,5 @@ const total = all.length;
       ))
     }
   </ol>
-  <p class="more"><a href="/blog">All writing →</a></p>
+  <p class="more"><a href="/blog">All writing <Arrow /></a></p>
 </section>

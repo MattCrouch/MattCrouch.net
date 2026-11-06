@@ -1,4 +1,5 @@
 ---
+import Arrow from "../Arrow.astro";
 import TileFallback from "./TileFallback.astro";
 import PlatformLink from "./PlatformLink.astro";
 import { getLatestSkeet } from "#lib/live/bluesky.ts";
@@ -45,7 +46,7 @@ const stats = skeet
             {count === 1 ? one : many}
           </span>
         ))}
-        <a href={skeet.url}>View post →</a>
+        <a href={skeet.url}>View post <Arrow /></a>
       </p>
       <PlatformLink platform="bluesky" />
     </section>
