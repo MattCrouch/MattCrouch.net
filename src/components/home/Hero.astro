@@ -49,34 +49,12 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
             stickers.map((sticker, i) => (
               <li class="sticker" tabindex="0" data-tilt={tilts[i % tilts.length]} style={`--tilt:${tilts[i % tilts.length]}deg`}>
                 {sticker.kind === "round" && (
-                  <span class:list={["face", "round", `c-${sticker.colour}`, { flagged: sticker.flag }]}>
-                    {sticker.flag === "uk" && (
-                      <svg class="flag" viewBox="15 0 30 30" aria-hidden="true">
-                          <defs>
-                            <clipPath id={`saltire-${i}`}>
-                              <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
-                            </clipPath>
-                          </defs>
-                          <rect width="60" height="30" fill="#012169" />
-                          <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
-                          <path d="M0,0 L60,30 M60,0 L0,30" clip-path={`url(#saltire-${i})`} stroke="#C8102E" stroke-width="4" />
-                          <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
-                          <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
-                        </svg>
-                    )}
+                  <span class:list={["face", "round", `c-${sticker.colour}`]}>
                     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
                       <defs>
-                        <path
-                          id={`ring-${i}`}
-                          d={sticker.flag ? "M50 50 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0" : "M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"}
-                        />
+                        <path id={`ring-${i}`} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
                       </defs>
-                      <text>
-                        {/* The flag roundel's ring is wider, so its text is spread to fill it. */}
-                        <textPath href={`#ring-${i}`} textLength={sticker.flag ? 266 : undefined} lengthAdjust="spacing">
-                          {sticker.ring}
-                        </textPath>
-                      </text>
+                      <text><textPath href={`#ring-${i}`}>{sticker.ring}</textPath></text>
                     </svg>
                     <b aria-hidden="true">{sticker.centre}</b>
                     <span class="visually-hidden">{sticker.ring.split(" · ")[0]} {sticker.centre}</span>
@@ -112,15 +90,32 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
                     <b>{sticker.number}</b>
                   </span>
                 )}
-                {sticker.kind === "tv" && (
-                  <span class="face tv" role="img" aria-label={sticker.label}>
-                    <svg class="aerial" viewBox="0 0 40 18" aria-hidden="true">
-                      <path d="M20 17 L8 2 M20 17 L32 4" />
+                {sticker.kind === "flag" && (
+                  <span class="face round flag" role="img" aria-label={sticker.label}>
+                    <svg viewBox="15 0 30 30" aria-hidden="true">
+                      <defs>
+                        <clipPath id={`saltire-${i}`}>
+                          <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+                        </clipPath>
+                      </defs>
+                      <rect width="60" height="30" fill="#012169" />
+                      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+                      <path d="M0,0 L60,30 M60,0 L0,30" clip-path={`url(#saltire-${i})`} stroke="#C8102E" stroke-width="4" />
+                      <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+                      <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
                     </svg>
-                    <span class="screen" aria-hidden="true">
-                      <small>{sticker.small}</small>
-                      <b>{sticker.big}</b>
-                    </span>
+                  </span>
+                )}
+                {sticker.kind === "pokeball" && (
+                  <span class="face round pokeball" role="img" aria-label={sticker.label}>
+                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                      <path d="M4 50 a46 46 0 0 1 92 0 Z" fill="#e3350d" />
+                      <path d="M4 50 a46 46 0 0 0 92 0 Z" fill="#fff" />
+                      <circle cx="50" cy="50" r="46" fill="none" stroke="#17182c" stroke-width="6" />
+                      <rect x="4" y="46" width="92" height="8" fill="#17182c" />
+                      <circle cx="50" cy="50" r="15" fill="#fff" stroke="#17182c" stroke-width="6" />
+                      <circle cx="50" cy="50" r="6.5" fill="#fff" stroke="#d7d7de" stroke-width="2" />
+                    </svg>
                   </span>
                 )}
               </li>
@@ -464,57 +459,23 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
   .bib .holes i:nth-child(3) { bottom: 6px; left: 6px; }
   .bib .holes i:nth-child(4) { bottom: 6px; right: 6px; }
 
-  /* Telly: peach cabinet, dark screen, rabbit-ear aerial. */
-  .tv {
-    position: relative;
-    background: var(--peach);
-    border-radius: 16px;
-    padding: 9px 26px 9px 9px;
-    overflow: visible;
+  /* Flag and Poké Ball: the artwork fills the whole roundel. */
+  .round.flag,
+  .round.pokeball {
+    overflow: hidden;
   }
-  .tv::after {
-    /* The knobs */
-    content: "";
-    position: absolute;
-    right: 9px;
-    top: 14px;
-    width: 9px;
-    height: 9px;
+  .round.flag svg,
+  .round.pokeball svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
-    background: var(--hero-ink);
-    box-shadow: 0 16px 0 var(--hero-ink);
   }
-  .tv .screen {
-    display: block;
-    background: var(--hero-ink);
-    color: var(--face);
-    border-radius: 12px / 16px;
-    padding: 8px 14px 9px;
+  .sticker:hover .round.flag svg {
+    rotate: none;
   }
-  .tv .screen small {
-    font-size: 0.625rem;
-    margin-bottom: 1px;
-  }
-  .tv .screen b {
-    display: block;
-    font-size: 1.75rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    line-height: 1;
-  }
-  .tv .aerial {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% - 2px);
-    width: 44px;
-    translate: -60% 0;
-    overflow: visible;
-  }
-  .tv .aerial path {
-    fill: none;
-    stroke: var(--hero-ink);
-    stroke-width: 2.5;
-    stroke-linecap: round;
+  .round.pokeball {
+    background: #fff;
   }
 
   .c-lemon { background: var(--lemon); }
@@ -523,21 +484,6 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
   .c-lilac { background: var(--lilac); }
   .c-peach { background: var(--peach); }
   .c-surface { background: var(--face); }
-  /* The flag sits in the middle; the lettering runs round a white band. */
-  .round .flag {
-    inset: 16%;
-    width: 68%;
-    height: 68%;
-    border-radius: 50%;
-    rotate: 0deg !important;
-  }
-  .flagged {
-    background: var(--face);
-    color: var(--hero-ink);
-  }
-  .flagged b {
-    display: none;
-  }
   .c-ink {
     background: var(--hero-ink);
     color: var(--face);
