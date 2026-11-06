@@ -14,7 +14,7 @@ I can't not mention [CDS Adventure][cds adventure website] - a virtual conferenc
 
 There's collectible hats, too. I'm sold.
 
-[![CDS Adventure][cds adventure]][cds adventure]
+[![CDS Adventure: a cartoon virtual conference room where attendees' avatars walk between desks and a blackboard][cds adventure]][cds adventure]
 
 There were lots of great talks about all sorts of web-based topics. There's quite a focus on the Chrome browser and the things it does well, but there is plenty of content applicable across the web. They're all up on [their YouTube channel][cds 2020 playlist] and I thoroughly recommend picking out the ones that interest you and giving them a watch.
 

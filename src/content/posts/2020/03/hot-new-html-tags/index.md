@@ -13,7 +13,7 @@ All the momentum is with JavaScript these days. Granted, frameworks are enabling
 
 It's often more capable than we realise. There's some great elements out there that provide complex functionality without a single line of JavaScript. In the latest issue of [Net Magazine][net magazine] we go over some of those unsung heroes.
 
-![Hot New HTML Tags][hot new html tags]
+![Net magazine feature spread "Hot new HTML tags", in graffiti style on a brick wall][hot new html tags]
 
 Using the right element for the job is of great importance. One problem with frameworks is that they make using the wrong one too easy. React can just as easily bind a click event to a `<div>` or a `<button>`, but only one of these is keyboard-focusable by default. Without even thinking, we could be excluding a whole set of visitors from ever viewing our sites and applications.
 
