@@ -580,10 +580,15 @@
 }
 
 /*
- * Scroll-driven: tiles get slapped down like stickers, then their contents play in.
- * Every range ends by "entry 100%" (fully on screen), so tiles at the very bottom
- * of the page still finish even though they can't scroll further.
- * CSS only; browsers without support (and reduced motion) just show everything.
+ * Reveals: tiles get slapped down like stickers, then their contents play in,
+ * once, when each tile scrolls into view, and then on their own time (they don't
+ * pause if you stop scrolling).
+ *
+ * - The animations only exist under :root.reveal, which tiles.ts adds. No
+ *   JavaScript, or reduced motion, means everything simply shows.
+ * - Browsers with CSS scroll-triggered animations (timeline-trigger) start them
+ *   natively.
+ * - Elsewhere they wait, paused, until tiles.ts marks the tile .is-in.
  */
 .bento > section:nth-of-type(1) { --tr: -3deg; }
 .bento > section:nth-of-type(2) { --tr: 6deg; }
@@ -595,95 +600,100 @@
 .bento > section:nth-of-type(8) { --tr: -2deg; }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .tile {
-      animation: tile-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 100%;
-    }
-    .bento > section:nth-of-type(even) {
-      animation-range: entry 12% entry 100%;
-    }
-    @keyframes tile-in {
-      0% { transform: translateY(180px) rotate(var(--tr, -3deg)) scale(0.82); }
-      80% { transform: translateY(-10px) rotate(calc(var(--tr, -3deg) * -0.2)) scale(1.015); }
-      100% { transform: none; }
-    }
+  :root.reveal .tile {
+    animation: tile-in 0.8s var(--ease-out) both;
+  }
+  :root.reveal .bento > section:nth-of-type(even) {
+    animation-delay: 0.08s;
+  }
+  @keyframes tile-in {
+    0% { transform: translateY(120px) rotate(var(--tr, -3deg)) scale(0.82); }
+    70% { transform: translateY(-8px) rotate(calc(var(--tr, -3deg) * -0.2)) scale(1.015); }
+    100% { transform: none; }
+  }
 
-    .shead h2 span {
-      animation: hl-in linear both;
-      animation-timeline: view();
-      animation-range: entry 40% entry 100%;
-    }
-    @keyframes hl-in {
-      from { background-size: 0% 100%; color: var(--ink); }
-    }
+  :root.reveal .shead h2 span {
+    animation: hl-in 0.7s var(--ease-out) 0.15s both;
+  }
+  @keyframes hl-in {
+    from { background-size: 0% 100%; color: var(--ink); }
+  }
 
-    /* Archive: the running total wipes in from left to right, like the
-       GitHub language bar. */
-    .t-arch .growth svg {
-      animation: wipe linear both;
-      animation-timeline: view();
-      animation-range: entry 100% entry calc(100% + 220px);
-    }
-    @keyframes wipe {
-      from { clip-path: inset(-4px 100% -4px -4px); }
-      to { clip-path: inset(-4px -4px -4px -4px); }
-    }
+  /* Archive: the running total wipes in from left to right. */
+  :root.reveal .t-arch .growth svg {
+    animation: wipe 1s var(--ease-out) 0.45s both;
+  }
+  @keyframes wipe {
+    from { clip-path: inset(-4px 100% -4px -4px); }
+    to { clip-path: inset(-4px -4px -4px -4px); }
+  }
 
-    /* GitHub: the bar fills segment by segment, the legend pops in, then the
-       last commit types itself out. Each part tracks its own view() rather than
-       a named timeline on the tile, because the tile arrives later as a server
-       island. Ranges are a fixed amount of scrolling after the part is fully on
-       screen, which is always reachable as more tiles sit below this one. */
-    .t-git .bar i {
-      transform-origin: left;
-      animation: grow-x linear both;
-      animation-timeline: view();
-      animation-range: entry calc(100% + var(--i) * 50px) entry calc(100% + 120px + var(--i) * 50px);
-    }
-    @keyframes grow-x {
-      from { transform: scaleX(0); }
-    }
-    .t-git .langs li {
-      animation: pop linear both;
-      animation-timeline: view();
-      animation-range: entry calc(100% + 80px + var(--i) * 30px) entry calc(100% + 150px + var(--i) * 30px);
-    }
-    /* No end keyframe, so the hover fade above still applies afterwards. */
-    @keyframes pop {
-      0% { opacity: 0; scale: 0.6; }
-      70% { scale: 1.08; }
-    }
-    /* On the whole line, not the message inside it: the line is its own clipping
-       box, so a view() timeline inside it would never move. */
-    .t-git .commit {
-      animation: type steps(var(--chars, 40)) both;
-      animation-timeline: view();
-      /* Across a good stretch of the line's time on screen (a "cover" range),
-         so the typing is slow enough to notice. */
-      animation-range: cover 12% cover 38%;
-    }
-    @keyframes type {
-      from { clip-path: inset(0 100% 0 0); }
-      to { clip-path: inset(0 0 0 0); }
-    }
+  /* GitHub: the bar fills segment by segment, the legend pops in, then the
+     last commit types itself out. */
+  :root.reveal .t-git .bar i {
+    transform-origin: left;
+    animation: grow-x 0.6s var(--ease-out) calc(0.4s + var(--i) * 0.2s) both;
+  }
+  @keyframes grow-x {
+    from { transform: scaleX(0); }
+  }
+  :root.reveal .t-git .langs li {
+    animation: pop 0.4s var(--ease-spring) calc(0.75s + var(--i) * 0.08s) both;
+  }
+  /* No end keyframe, so the hover fade still applies afterwards. */
+  @keyframes pop {
+    0% { opacity: 0; scale: 0.6; }
+    70% { scale: 1.08; }
+  }
+  :root.reveal .t-git .commit {
+    animation: type 0.9s steps(var(--chars, 40)) 1s both;
+  }
+  @keyframes type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
 
-    .t-tags {
-      view-timeline: --tags;
-    }
-    .t-tags .tagcloud li {
-      animation: slap linear both;
-      animation-timeline: --tags;
-      animation-range: entry calc(40% + var(--i) * 6%) entry calc(55% + var(--i) * 6%);
-    }
-    @keyframes slap {
-      0% { scale: 1.8; opacity: 0; }
-      60% { opacity: 1; }
-      85% { scale: 0.94; }
-      100% { scale: 1; }
-    }
+  /* Topics: stickers land one after another. */
+  :root.reveal .t-tags .tagcloud li {
+    animation: slap 0.45s var(--ease-out) calc(0.35s + var(--i) * 0.06s) both;
+  }
+  @keyframes slap {
+    0% { scale: 1.8; opacity: 0; }
+    60% { opacity: 1; }
+    85% { scale: 0.94; }
+    100% { scale: 1; }
+  }
 
+  /* Native: each tile (and the section heading) is a trigger for its own
+     reveals. Listed explicitly so other tile animations (the spinning record,
+     the run route replay) aren't affected. This comes after the animation
+     shorthands above, which would otherwise reset animation-trigger. */
+  @supports (timeline-trigger: --t view()) {
+    :root.reveal :is(.tile, .shead) {
+      timeline-trigger: --in view() entry 25% exit 100%;
+      trigger-scope: --in;
+    }
+    :root.reveal :is(
+        .tile,
+        .shead h2 span,
+        .t-arch .growth svg,
+        .t-git .bar i,
+        .t-git .langs li,
+        .t-git .commit,
+        .t-tags .tagcloud li
+      ) {
+      animation-trigger: --in play-once;
+    }
+  }
+
+  /* Fallback: hold the reveals at their first frame until tiles.ts sees the
+     tile (or heading) come into view. */
+  @supports not (timeline-trigger: --t view()) {
+    :root.reveal :is(.tile, .shead):not(.is-in),
+    :root.reveal :is(.tile, .shead):not(.is-in)
+      :is(h2 span, .growth svg, .bar i, .langs li, .commit, .tagcloud li) {
+      animation-play-state: paused;
+    }
   }
 }
 

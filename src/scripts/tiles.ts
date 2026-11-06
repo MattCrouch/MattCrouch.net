@@ -81,3 +81,30 @@ if (!reduce.matches) {
   // Live tiles arrive later as server islands.
   new MutationObserver(() => watchCounts(document)).observe(document.body, { childList: true, subtree: true });
 }
+
+// Reveals (see home.css): turn the reveal animations on, and where the browser
+// can't trigger them natively from CSS, play each tile's once it scrolls into view.
+if (!reduce.matches) {
+  document.documentElement.classList.add("reveal");
+  if (!CSS.supports("timeline-trigger", "--t view()")) {
+    const revealing = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          revealing.unobserve(entry.target);
+        }
+      },
+      // Roughly a quarter of the way in, matching the native trigger.
+      { threshold: 0, rootMargin: "0px 0px -20% 0px" },
+    );
+    const watchReveals = () =>
+      document.querySelectorAll(".bento > .tile:not([data-reveal]), .shead:not([data-reveal])").forEach((el) => {
+        el.setAttribute("data-reveal", "");
+        revealing.observe(el);
+      });
+    watchReveals();
+    // Live tiles arrive later as server islands.
+    new MutationObserver(watchReveals).observe(document.body, { childList: true, subtree: true });
+  }
+}
