@@ -32,7 +32,7 @@ Here's a preview of the sort of thing you'll be making (assuming you're on a bro
 
 But I digress. The CSS Paint API is a lot of fun and it's going to completely change the way we work with CSS. It's worth picking up a copy of [Web Designer][web designer] and getting in on the ground floor. It's a lot of fun!
 
-![CSS Paint API - Squiggle][css paint api - squiggle]
+![Animated CSS Paint API demo: small turquoise squiggles scattered over a purple background behind the words "CSS PAINT API"][css paint api - squiggle]
 
 [css paint api]: ./code-dynamic-backgrounds.jpg
 [css paint api - squiggle]: ./css-paint-api-squiggle.gif

@@ -15,7 +15,7 @@ The best pieces of code are the ones that aren't written. Making generic, reusab
 
 Getting through a project without writing any new components would be a dream. All us as developers would need to do is join the dots. In the latest edition of [Net magazine][net magazine] we go through how best to make that dream a reality.
 
-![Develop reusable React components][develop reusable react components]
+![Net magazine tutorial spread "Develop reusable React components", about building UI components with Storybook][develop reusable react components]
 
 [Storybook][storybook] is an environment designed to help develop UI components in isolation. The idea being that their look and feel comes solely from the data passed to it in whatever way is necessary. Developers can make their components here away from the concerns of the main project and know as soon as it comes to connecting it altogether there won't be any loose ends.
 

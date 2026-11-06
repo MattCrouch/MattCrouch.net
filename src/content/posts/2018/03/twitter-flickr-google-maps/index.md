@@ -15,7 +15,7 @@ tags:
 
 If you're looking for a way to get into JavaScript, work with a new API or just want to flex your muscles then the latest edition of [Web Designer][web designer] has you covered.
 
-![Visualise Data Mashups][visualise data mashups]
+![Web Designer magazine tutorial spread "Visualise data mashups with APIs", showing a map of London with photo pins][visualise data mashups]
 
 The day-to-day life of a front end developer can sometimes be a bit of a drag. After your umpteenth CRUD application you want to try something different - something that doesn't just leave you on autopilot. Scouring for tutorials are always a good way to learn a new skill, but there's something to be said about just going rogue and mashing something together.
 

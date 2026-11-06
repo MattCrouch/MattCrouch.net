@@ -11,7 +11,7 @@ tags:
 
 I started writing this post way back in December. It was just after Christmas and with a horde of Amazon vouchers in my hand I pull the trigger on a little present to me - that I can't really ask anyone else for as it's kind of creepy.
 
-![23andMe Box][23andme box]
+![The 23andMe Personal Genome Service saliva collection kit box][23andme box]
 
 I ordered a [23andMe][23andme] DNA testing kit. Yep.
 
@@ -41,11 +41,11 @@ So after ploughing through a cold, I managed to get this thing filled (...ew) an
 
 It wasn't until this afternoon where I got a rather unexpected email pop up on my phone.
 
-![Results Email Screenshot][results email screenshot]
+![23andMe email on a phone saying "Matthew, welcome to you!" with a "View your reports!" button][results email screenshot]
 
 Until now, the website had just described which part of this long process my spit was at. It seemed to linger quite a lot at the extraction phase. It was probably full of phlegm. Sorry about that.
 
-![Chromosome Highlight][chromosome highlight]
+![23andMe results banner highlighting chromosome pair 1 and a variant linked to smelling asparagus][chromosome highlight]
 
 But now as I visit it it's a wealth of information! The bar that used to show the progress now gives you a overview of the clearest information it can give you. Apparently I can smell asparagus pee. Who knew.
 
@@ -63,7 +63,7 @@ It might not surprise you to learn I'm apparently full of neanderthal. I share 3
 
 ### Health
 
-![AMD Variants][amd variants]
+![23andMe health report saying Matt has both tested variants linked to a slightly increased risk of AMD][amd variants]
 
 On the health front, thankfully there's no massive surprises. The tests it does for things like cystic fibrosis, sickle cell anemia and something called Usher disease (which I feel I'm more happy with not doing any more research into...). I've not got any specific variant that says I'm more likely to get them. It doesn't mean I don't or won't ever get it, just that I'm not predisposed to as-is.
 
@@ -71,7 +71,7 @@ It does however outline a slight increased risk for age-related macular degenera
 
 ### Other traits
 
-![Widows Peak][widows peak]
+![23andMe traits result saying Matt is unlikely to have a widow's peak][widows peak]
 
 The rest of 23andMe is just full of other stuff it can pull out of your DNA. Stuff like eye colour, height, that kind of thing.
 

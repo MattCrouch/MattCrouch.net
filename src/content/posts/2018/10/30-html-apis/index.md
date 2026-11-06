@@ -29,7 +29,7 @@ There's plenty more on top of that, as well as stuff that's not even new but jus
 
 That's all in [Web Designer 280][web designer]. Go grab a copy!
 
-![30 HTML APIs Quote][30 html apis quote]
+![Pull quote from Matt in Web Designer: semantic markup is vital for accessibility, so treat CSS and JavaScript as an enhancement][30 html apis quote]
 
 [30 html apis]: ./30-html-apis-cover.jpg
 [30 html apis quote]: ./30-html-apis-quote.jpg
