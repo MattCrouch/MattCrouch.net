@@ -5,8 +5,7 @@ import {
 import type { Redis } from "@upstash/redis";
 import { polylineToPath } from "../polyline.ts";
 import { redis } from "./redis.ts";
-
-export const STRAVA_PROFILE = "https://www.strava.com/athletes/28765108";
+import { TIMEOUT_MS } from "./cache.ts";
 
 const KEYS = {
   access: "strava:access_token",
@@ -14,10 +13,7 @@ const KEYS = {
   refresh: "strava:refresh_token",
 } as const;
 
-const typeVerb: Record<string, string> = { Run: "Ran", Walk: "Walked", Swim: "Swam", Ride: "Rode" };
-
 export interface Activity {
-  name: string;
   type: string;
   distanceKm: number;
   /** "52:14" or "1:52:14" */
@@ -29,8 +25,6 @@ export interface Activity {
   /** SVG path data for the route, normalised to a 120×100 box, if the activity has a map. */
   route: string | null;
 }
-
-
 
 /** Strava access tokens last six hours; refresh tokens rotate on every refresh, so both are stored. */
 const getAccessToken = async (store: Redis) => {
@@ -44,6 +38,7 @@ const getAccessToken = async (store: Redis) => {
 
   const response = await fetch("https://www.strava.com/api/v3/oauth/token", {
     method: "POST",
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     body: new URLSearchParams({
       client_id: STRAVA_API_CLIENT_ID,
       client_secret: STRAVA_API_CLIENT_SECRET,
@@ -79,6 +74,7 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
 
     const response = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=1", {
       headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!response.ok) return null;
     const [activity] = await response.json();
@@ -88,7 +84,6 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
     const onFoot = ["Run", "Walk", "Hike", "TrailRun"].includes(activity.type);
 
     return {
-      name: activity.name || `${typeVerb[activity.type] ?? ""} ${distanceKm}km`.trim(),
       type: activity.type,
       distanceKm,
       movingTime: formatDuration(activity.moving_time),

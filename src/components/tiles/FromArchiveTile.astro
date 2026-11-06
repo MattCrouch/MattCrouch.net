@@ -1,15 +1,22 @@
 ---
 import { formatDate, getPosts, postPath } from "#lib/posts.ts";
 
-// Anything older than the posts in the Writing tile. The page shows one picked at
-// build time; the script swaps in a random one on each visit.
-const picks = (await getPosts()).slice(3).map((post) => ({
+// Anything older than the posts in the Writing tile. Each build ships a random sample
+// (not the whole archive, to keep the homepage light); the page shows the first, and
+// the script swaps in a random one from the sample on each visit.
+const SAMPLE = 30;
+const older = (await getPosts()).slice(4);
+for (let i = older.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [older[i], older[j]] = [older[j], older[i]];
+}
+const picks = older.slice(0, SAMPLE).map((post) => ({
   date: post.data.date.toISOString(),
   shown: formatDate(post.data.date),
   title: post.data.title,
   href: postPath(post),
 }));
-const initial = picks[Math.floor(picks.length / 2)];
+const initial = picks[0];
 const yearsAgo = (iso: string) => new Date().getFullYear() - new Date(iso).getFullYear();
 ---
 

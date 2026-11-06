@@ -1,5 +1,3 @@
-export const normalizeTag = (tag: string) => tag.trim().toLowerCase();
-
 export const slugifyTag = (tag: string) =>
   tag
     .trim()

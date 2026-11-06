@@ -1,6 +1,7 @@
 ---
 import Nav from "#components/Nav.astro";
 import { stickers } from "#data/stickers.ts";
+import { PROFILES } from "#data/site.ts";
 import { siAstro, siReact, siTypescript } from "simple-icons";
 
 // Die-cut logo stickers: the logo in its brand colour on a backing that follows
@@ -11,7 +12,6 @@ const icons = {
   astro: { icon: siAstro, backing: null },
 };
 
-const LINKEDIN = "https://uk.linkedin.com/in/mattcrouchuk";
 const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
 ---
 
@@ -36,7 +36,7 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
           <span class="hl" style="--delay:.9s">CSS, browsers and the web</span>, plus the occasional
           <span class="hl" style="--hlc:var(--mint);--delay:1.15s">half marathon</span>.
         </p>
-        <p class="hello"><a href={LINKEDIN}>Say hello on LinkedIn →</a></p>
+        <p class="hello"><a href={PROFILES.linkedin}>Say hello on LinkedIn →</a></p>
         <p class="note hand" aria-hidden="true">
           go on, throw those about
           <svg viewBox="0 0 64 34"><path pathLength="1" d="M2 24 C 18 34, 40 30, 58 10 M58 10 L 46 12 M58 10 L 56 22"></path></svg>
@@ -196,9 +196,10 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
     border-radius: 0.2em 0.5em 0.3em 0.6em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
-    animation: swipe 0.7s var(--ease-out) var(--delay) forwards;
+    animation: intro-swipe 0.7s var(--ease-out) var(--delay) forwards;
   }
-  @keyframes swipe {
+  /* Keyframe names aren't scoped, so each one gets a name unique to the site. */
+  @keyframes intro-swipe {
     to {
       background-size: 100% 100%;
     }

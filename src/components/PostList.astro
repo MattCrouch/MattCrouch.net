@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import TagSticker from "./TagSticker.astro";
+import { HIGHLIGHTS } from "#data/site.ts";
 import { formatDate, getSummary, postPath, postTransitionName, type Post } from "#lib/posts.ts";
 
 interface Props {
@@ -9,13 +10,12 @@ interface Props {
   thumbnails?: boolean;
 }
 const { posts, thumbnails = true } = Astro.props;
-const highlight = ["lemon", "sky", "mint", "peach", "lilac", "pink"];
 ---
 
 <ol class="posts">
   {
     posts.map((post, i) => (
-      <li style={`--c: var(--${highlight[i % highlight.length]})`}>
+      <li style={`--c: var(--${HIGHLIGHTS[i % HIGHLIGHTS.length]})`}>
         <div class="text">
           <h2 class="title" style={`view-transition-name: ${postTransitionName(post)}`}>
             {/* The link stretches over the whole row; tag links sit above it. */}

@@ -2,6 +2,7 @@
 import "#styles/global.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
+import { Font, fontData } from "astro:assets";
 
 interface Props {
   title: string;
@@ -20,7 +21,13 @@ const {
   publishedTime,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Preload only each family's upright Latin file: every page uses those. <Font preload> can't pick
+// by subset for local fonts, but each family lists Latin first (src/lib/fonts.mjs), so take the first.
+const fontPreloads = (["--font-display", "--font-body", "--font-hand"] as const).map(
+  (cssVariable) => fontData[cssVariable][0].src[0].url,
+);
+
+const canonical =new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
 ---
 
@@ -30,6 +37,10 @@ const image = new URL(ogImage, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-body" />
+    <Font cssVariable="--font-hand" />
+    {fontPreloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

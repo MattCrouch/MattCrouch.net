@@ -9,7 +9,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { tag } = Astro.props;
-const posts = await getPostsByTag(tag);
+const posts = await getPostsByTag(Astro.params.tag);
 ---
 
 <BlogListing

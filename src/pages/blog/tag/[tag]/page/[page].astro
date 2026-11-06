@@ -6,7 +6,7 @@ import { getPostsByTag, getTagSlugMap, pageCount, pageSlice } from "#lib/posts.t
 export const getStaticPaths = (async () => {
   const paths = [];
   for (const [slug, tag] of await getTagSlugMap()) {
-    const total = pageCount(await getPostsByTag(tag));
+    const total = pageCount(await getPostsByTag(slug));
     for (let page = 2; page <= total; page++) {
       paths.push({ params: { tag: slug, page: String(page) }, props: { tag } });
     }
@@ -16,7 +16,7 @@ export const getStaticPaths = (async () => {
 
 const { tag } = Astro.props;
 const page = Number(Astro.params.page);
-const posts = await getPostsByTag(tag);
+const posts = await getPostsByTag(Astro.params.tag);
 ---
 
 <BlogListing

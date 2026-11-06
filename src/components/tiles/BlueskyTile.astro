@@ -1,11 +1,12 @@
 ---
 import TileFallback from "./TileFallback.astro";
-import { getLatestSkeet, BLUESKY_PROFILE } from "#lib/live/bluesky.ts";
+import { getLatestSkeet } from "#lib/live/bluesky.ts";
+import { PROFILES } from "#data/site.ts";
 import { ago } from "#lib/time.ts";
-
-Astro.response.headers.set("Cache-Control", "public, s-maxage=600, stale-while-revalidate=3600");
+import { cacheTile } from "#lib/live/cache.ts";
 
 const skeet = await getLatestSkeet();
+cacheTile(Astro, !!skeet, { fresh: 600, stale: 3600 });
 const stats = skeet
   ? [
       [skeet.replies, "repl", "y", "ies"],
@@ -45,7 +46,7 @@ const stats = skeet
           </span>
         ))}
         <a href={skeet.url}>View post →</a>
-        <a href={BLUESKY_PROFILE}>Follow</a>
+        <a href={PROFILES.bluesky}>Follow</a>
       </p>
     </section>
   ) : (

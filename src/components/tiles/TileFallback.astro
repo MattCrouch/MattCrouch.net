@@ -1,5 +1,7 @@
 ---
 /** Shown while a live tile loads, and if its data source is unavailable. */
+import { PROFILES } from "#data/site.ts";
+
 interface Props {
   kind: "music" | "run" | "git" | "bsky";
   loading?: boolean;
@@ -7,10 +9,10 @@ interface Props {
 const { kind, loading = false } = Astro.props;
 
 const tiles = {
-  music: { label: "Listening", cls: "t-music", href: "https://www.last.fm/user/stupler", text: "See what I've been listening to on Last.fm" },
-  run: { label: "Last run", cls: "t-run", href: "https://www.strava.com/athletes/28765108", text: "Runs, races and parkruns on Strava" },
-  git: { label: "GitHub", cls: "t-git", href: "https://github.com/MattCrouch", text: "Browse the latest projects on GitHub" },
-  bsky: { label: "Bluesky", cls: "t-bsky", href: "https://bsky.app/profile/mattcrouch.net", text: "Links, thoughts and the odd hot take on Bluesky" },
+  music: { label: "Listening", cls: "t-music", href: PROFILES.lastfm, text: "See what I've been listening to on Last.fm" },
+  run: { label: "Last run", cls: "t-run", href: PROFILES.strava, text: "Runs, races and parkruns on Strava" },
+  git: { label: "GitHub", cls: "t-git", href: PROFILES.github, text: "Browse the latest projects on GitHub" },
+  bsky: { label: "Bluesky", cls: "t-bsky", href: PROFILES.bluesky, text: "Links, thoughts and the odd hot take on Bluesky" },
 } as const;
 const tile = tiles[kind];
 ---

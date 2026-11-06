@@ -1,5 +1,6 @@
-const HANDLE = "mattcrouch.net";
-export const BLUESKY_PROFILE = `https://bsky.app/profile/${HANDLE}`;
+import { TIMEOUT_MS } from "./cache.ts";
+
+import { BLUESKY_HANDLE, PROFILES } from "#data/site.ts";
 
 export interface Skeet {
   text: string;
@@ -61,8 +62,8 @@ const withoutLink = (text: string, facets: Facet[] = [], uri: string) => {
 export const getLatestSkeet = async (): Promise<Skeet | null> => {
   try {
     const response = await fetch(
-      `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${HANDLE}&filter=posts_no_replies&limit=10`,
-      { signal: AbortSignal.timeout(4000) },
+      `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${BLUESKY_HANDLE}&filter=posts_no_replies&limit=10`,
+      { signal: AbortSignal.timeout(TIMEOUT_MS) },
     );
     if (!response.ok) return null;
     const { feed } = (await response.json()) as { feed: FeedItem[] };
@@ -79,7 +80,7 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
 
     return {
       text,
-      url: `${BLUESKY_PROFILE}/post/${post.uri.split("/").pop()}`,
+      url: `${PROFILES.bluesky}/post/${post.uri.split("/").pop()}`,
       createdAt: new Date(post.record.createdAt),
       likes: post.likeCount ?? 0,
       reposts: post.repostCount ?? 0,

@@ -1,11 +1,12 @@
 // @ts-check
-import { defineConfig, envField } from "astro/config";
+import { defineConfig, envField, fontProviders } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import vercel from "@astrojs/vercel";
 import sitemap from "@astrojs/sitemap";
 import remarkDirective from "remark-directive";
 import { remarkAsides } from "./src/lib/markdown/remark-asides.ts";
 import { rehypeFigures } from "./src/lib/markdown/rehype-figures.ts";
+import { fontsourceFaces } from "./src/lib/fonts.mjs";
 
 export default defineConfig({
   site: "https://mattcrouch.net",
@@ -20,6 +21,55 @@ export default defineConfig({
       // The share-card endpoints are images, not pages.
       filter: (page) => !page.includes("/og/"),
     }),
+  ],
+  // Self-hosted fonts. Astro writes the @font-face rules, preloads the Latin files
+  // (see Base.astro) and adds metric-matched fallbacks so text doesn't jump when they arrive.
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-display",
+      fallbacks: ["Arial Narrow", "system-ui", "sans-serif"],
+      options: {
+        variants: fontsourceFaces(
+          "@fontsource-variable/bricolage-grotesque",
+          (subset) => `bricolage-grotesque-${subset}-opsz-normal.woff2`,
+          { weight: "200 800", style: "normal" },
+        ),
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Newsreader",
+      cssVariable: "--font-body",
+      fallbacks: ["Georgia", "Times New Roman", "serif"],
+      options: {
+        variants: [
+          ...fontsourceFaces(
+            "@fontsource-variable/newsreader",
+            (subset) => `newsreader-${subset}-opsz-normal.woff2`,
+            { weight: "200 800", style: "normal" },
+          ),
+          ...fontsourceFaces(
+            "@fontsource-variable/newsreader",
+            (subset) => `newsreader-${subset}-opsz-italic.woff2`,
+            { weight: "200 800", style: "italic" },
+          ),
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Caveat",
+      cssVariable: "--font-hand",
+      fallbacks: ["Marker Felt", "cursive"],
+      options: {
+        variants: fontsourceFaces("@fontsource/caveat", (subset) => `caveat-${subset}-500-normal.woff2`, {
+          weight: "500",
+          style: "normal",
+        }),
+      },
+    },
   ],
   markdown: {
     processor: unified({

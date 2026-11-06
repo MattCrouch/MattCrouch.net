@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import path from "node:path";
+import type { ImageMetadata } from "astro";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import sharp from "sharp";
@@ -22,16 +22,21 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Node | st
   props: { style: { display: "flex", ...style }, children: children.filter(Boolean) },
 });
 
+// Satori can't read CSS custom properties, so these mirror the light theme in src/styles/tokens.css.
 const COLOURS = { pink: "#ff9fd0", ink: "#17182c", lemon: "#fff07a", sky: "#a6d6f6", mint: "#b6eabf", face: "#fffdf8" };
 
-/** Read a post's featured image straight from its folder, as a small JPEG data URI. */
-export const featuredImageFor = async (postFile: string | undefined) => {
-  if (!postFile) return null;
-  const markdown = await readFile(postFile, "utf8");
-  const ref = markdown.match(/^featuredImage:\s*(.+)$/m)?.[1]?.trim().replace(/^["']|["']$/g, "");
-  if (!ref || !ref.startsWith(".")) return null;
+/**
+ * A post's featured image (as resolved by the content schema) as a small JPEG data URI.
+ *
+ * Satori needs the pixels, so this reads the source file. Astro keeps its path on the
+ * image as `fsPath`: undocumented, but present at build time, which is when cards are made.
+ * If a future Astro drops it, cards still render, just without the photo.
+ */
+export const featuredImageData = async (image: ImageMetadata | undefined) => {
+  const file = (image as (ImageMetadata & { fsPath?: string }) | undefined)?.fsPath;
+  if (!file) return null;
   try {
-    const jpeg = await sharp(path.resolve(path.dirname(postFile), ref))
+    const jpeg = await sharp(file)
       .resize(520, 360, { fit: "cover" })
       .jpeg({ quality: 80 })
       .toBuffer();

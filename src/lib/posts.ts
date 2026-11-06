@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import removeMd from "remove-markdown";
-import { normalizeTag, slugifyTag } from "./tags.ts";
+import { slugifyTag } from "./tags.ts";
 
 export type Post = CollectionEntry<"posts">;
 
@@ -59,12 +59,9 @@ export const getTagSlugMap = async () => {
   return map;
 };
 
-export const getPostsByTag = async (tag: string) => {
-  const wanted = normalizeTag(tag);
-  return (await getPosts()).filter((post) =>
-    post.data.tags.some((postTag) => normalizeTag(postTag) === wanted),
-  );
-};
+/** Posts with a tag, by its slug, so every spelling that shares a tag page is included. */
+export const getPostsByTag = async (slug: string) =>
+  (await getPosts()).filter((post) => post.data.tags.some((tag) => slugifyTag(tag) === slug));
 
 /** Tags with how many posts use them, most-used first. */
 export const getTagCounts = async () => {

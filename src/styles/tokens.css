@@ -4,12 +4,6 @@
  * handwriting and die-cut stickers. Depth rule: everything is flat except
  * stickers, which lie almost flat at rest (--rest) and lift when touched (--raised).
  */
-@property --num {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-
 :root {
   --paper: #f5f6fa;
   --surface: #ffffff;
@@ -39,9 +33,10 @@
   --rest: 0 1px 0 rgb(23 24 44 / 0.14), 0 2px 3px var(--lift);
   --raised: 0 1px 0 rgb(23 24 44 / 0.12), 0 16px 24px var(--lift);
 
-  --f-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
-  --f-body: "Newsreader Variable", Georgia, "Times New Roman", serif;
-  --f-hand: "Caveat", "Marker Felt", cursive;
+  /* --font-display, --font-body and --font-hand come from the fonts API (astro.config.mjs). */
+  --f-display: var(--font-display);
+  --f-body: var(--font-body);
+  --f-hand: var(--font-hand);
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   /* Caveat has a small x-height, so it's scaled up to sit with the other faces. */
   --hand-scale: 1.25;

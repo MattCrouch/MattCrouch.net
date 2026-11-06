@@ -1,0 +1,20 @@
+/** Accounts elsewhere, used by the footer, hero, live tiles and their fallbacks. */
+export const GITHUB_USER = "MattCrouch";
+export const BLUESKY_HANDLE = "mattcrouch.net";
+export const LASTFM_USER = "stupler";
+export const STRAVA_ATHLETE_ID = "28765108";
+
+export const PROFILES = {
+  linkedin: "https://uk.linkedin.com/in/mattcrouchuk",
+  github: `https://github.com/${GITHUB_USER}`,
+  bluesky: `https://bsky.app/profile/${BLUESKY_HANDLE}`,
+  lastfm: `https://www.last.fm/user/${LASTFM_USER}`,
+  strava: `https://www.strava.com/athletes/${STRAVA_ATHLETE_ID}`,
+} as const;
+
+/**
+ * The highlighter colours, as named in src/styles/tokens.css (--lemon, --sky, ...).
+ * Lists and tags cycle through them in this order; changing it recolours every tag.
+ */
+export const HIGHLIGHTS = ["lemon", "sky", "mint", "peach", "lilac", "pink"] as const;
+export type Highlight = (typeof HIGHLIGHTS)[number];

@@ -1,14 +1,13 @@
 import { Octokit } from "@octokit/core";
 import { GITHUB_PAT } from "astro:env/server";
+import { TIMEOUT_MS } from "./cache.ts";
 
-const USERNAME = "MattCrouch";
-export const GITHUB_PROFILE = `https://github.com/${USERNAME}`;
+import { GITHUB_USER } from "#data/site.ts";
 
 export interface Project {
   name: string;
   description: string | null;
   url: string;
-  homepage: string | null;
   stars: number;
   pushedAt: Date;
   /** Latest commit headline on the default branch. */
@@ -24,7 +23,6 @@ interface Response {
         name: string;
         description: string | null;
         url: string;
-        homepageUrl: string | null;
         stargazerCount: number;
         pushedAt: string;
         languages: { totalSize: number; edges: { size: number; node: { name: string } }[] };
@@ -45,14 +43,14 @@ export const getLatestProject = async (): Promise<Project | null> => {
         user(login: $login) {
           repositories(first: 1, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER, orderBy: { field: PUSHED_AT, direction: DESC }) {
             nodes {
-              name description url homepageUrl stargazerCount pushedAt
+              name description url stargazerCount pushedAt
               languages(first: 4, orderBy: { field: SIZE, direction: DESC }) { totalSize edges { size node { name } } }
               defaultBranchRef { target { ... on Commit { messageHeadline } } }
             }
           }
         }
       }`,
-      { login: USERNAME },
+      { login: GITHUB_USER, request: { signal: AbortSignal.timeout(TIMEOUT_MS) } },
     );
 
     const repo = user.repositories.nodes[0];
@@ -68,7 +66,6 @@ export const getLatestProject = async (): Promise<Project | null> => {
       name: repo.name,
       description: repo.description,
       url: repo.url,
-      homepage: repo.homepageUrl || null,
       stars: repo.stargazerCount,
       pushedAt: new Date(repo.pushedAt),
       commit: repo.defaultBranchRef?.target?.messageHeadline ?? null,
