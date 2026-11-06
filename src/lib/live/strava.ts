@@ -1,11 +1,10 @@
-import { Redis } from "@upstash/redis";
 import {
   STRAVA_API_CLIENT_ID,
   STRAVA_API_CLIENT_SECRET,
-  UPSTASH_REDIS_REST_TOKEN,
-  UPSTASH_REDIS_REST_URL,
 } from "astro:env/server";
+import type { Redis } from "@upstash/redis";
 import { polylineToPath } from "../polyline.ts";
+import { redis } from "./redis.ts";
 
 export const STRAVA_PROFILE = "https://www.strava.com/athletes/28765108";
 
@@ -31,10 +30,7 @@ export interface Activity {
   route: string | null;
 }
 
-const redis = () =>
-  UPSTASH_REDIS_REST_URL && UPSTASH_REDIS_REST_TOKEN
-    ? new Redis({ url: UPSTASH_REDIS_REST_URL, token: UPSTASH_REDIS_REST_TOKEN })
-    : null;
+
 
 /** Strava access tokens last six hours; refresh tokens rotate on every refresh, so both are stored. */
 const getAccessToken = async (store: Redis) => {

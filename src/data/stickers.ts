@@ -13,7 +13,11 @@ export type Sticker =
   /** A race number, pinned on. */
   | { kind: "bib"; number: string; event: string }
   /** Gotta catch 'em all. */
-  | { kind: "pokeball"; label: string };
+  | { kind: "pokeball"; label: string }
+  /** A working 1999-style hit counter (counts visits via /api/hits). */
+  | { kind: "counter"; label: string }
+  /** An under construction sign. */
+  | { kind: "construction" };
 
 export const stickers: Sticker[] = [
   { kind: "round", ring: "Blogging since · blogging since ·", centre: "2009", colour: "lemon" },
@@ -24,4 +28,6 @@ export const stickers: Sticker[] = [
   { kind: "pokeball", label: "Poké Ball" },
   { kind: "logo", icon: "astro", label: "Astro" },
   { kind: "button", small: "Best viewed with", big: "Flash Player 8" },
+  { kind: "counter", label: "You are visitor no." },
+  { kind: "construction" },
 ];

@@ -12,7 +12,7 @@ const icons = {
 };
 
 const LINKEDIN = "https://uk.linkedin.com/in/mattcrouchuk";
-const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
+const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
 ---
 
 <header class="hero" id="hero">
@@ -106,6 +106,28 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
                     </svg>
                   </span>
                 )}
+                {sticker.kind === "counter" && (
+                  <span class="face counter" data-hits aria-label={`${sticker.label} unknown`}>
+                    <small aria-hidden="true">{sticker.label}</small>
+                    <span class="digits" aria-hidden="true">
+                      {[0, 1, 2, 3, 4, 5].map(() => <i>-</i>)}
+                    </span>
+                  </span>
+                )}
+                {sticker.kind === "construction" && (
+                  <span class="face construction">
+                    <svg class="cone" viewBox="0 0 24 28" aria-hidden="true">
+                      <path d="M9 2 h6 l7 22 H2 Z" fill="#f26b1d" />
+                      <path d="M7.4 9 h9.2 l1.3 4 H6.1 Z M5.5 15.5 h13 l1.3 4 H4.2 Z" fill="#fff" />
+                      <rect x="0" y="24" width="24" height="4" rx="1" fill="#17182c" />
+                    </svg>
+                    <b>
+                      Under
+                      <br />
+                      construction
+                    </b>
+                  </span>
+                )}
                 {sticker.kind === "pokeball" && (
                   <span class="face round pokeball" role="img" aria-label={sticker.label}>
                     <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -129,6 +151,7 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
 
 <script>
   import "../../scripts/sticker-board.ts";
+  import "../../scripts/hit-counter.ts";
 </script>
 
 <style>
@@ -249,7 +272,7 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
   /* Stickers */
   sticker-board {
     display: block;
-    min-height: 250px;
+    min-height: 320px;
   }
   sticker-board ul {
     list-style: none;
@@ -460,8 +483,12 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
   .bib .holes i:nth-child(4) { bottom: 6px; right: 6px; }
 
   /* Flag and Poké Ball: the artwork fills the whole roundel. */
+  /* Artwork to the edge reads bigger than a lettered roundel, so these are a
+     touch smaller to look the same size as the 2009 one. */
   .round.flag,
   .round.pokeball {
+    width: 94px;
+    height: 94px;
     overflow: hidden;
   }
   .round.flag svg,
@@ -476,6 +503,81 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
   }
   .round.pokeball {
     background: #fff;
+  }
+
+  /* Hit counter: black odometer, green LED digits. */
+  .counter {
+    background: #111;
+    color: #9be36b;
+    border-radius: 6px;
+    padding: 6px 9px 8px;
+    font-family: Verdana, Tahoma, sans-serif;
+  }
+  .counter small {
+    color: #d8d8d8;
+    font-family: inherit;
+    font-size: 0.5625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 4px;
+  }
+  .counter .digits {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+  }
+  .counter i {
+    display: block;
+    width: 15px;
+    padding: 2px 0;
+    background: linear-gradient(#262626 50%, #1b1b1b 50%);
+    border-radius: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-style: normal;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 0 6px rgb(155 227 107 / 0.7);
+  }
+
+  /* Under construction: hazard stripes top and bottom, a traffic cone. */
+  .construction {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffcc00;
+    border-radius: 6px;
+    padding: 16px 12px;
+    overflow: hidden;
+    text-align: left;
+  }
+  .construction::before,
+  .construction::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 8px;
+    background: repeating-linear-gradient(-45deg, #17182c 0 7px, #ffcc00 7px 14px);
+  }
+  .construction::before {
+    top: 0;
+  }
+  .construction::after {
+    bottom: 0;
+  }
+  .construction .cone {
+    width: 22px;
+    height: 26px;
+    flex: none;
+  }
+  .construction b {
+    font-weight: 800;
+    font-size: 0.8125rem;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .c-lemon { background: var(--lemon); }
@@ -494,7 +596,7 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
       grid-template-columns: minmax(0, 1fr);
     }
     sticker-board {
-      min-height: 320px;
+      min-height: 380px;
     }
     .note svg {
       rotate: 60deg;
@@ -508,6 +610,11 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
     .round {
       width: 92px;
       height: 92px;
+    }
+    .round.flag,
+    .round.pokeball {
+      width: 80px;
+      height: 80px;
     }
     .cut {
       width: 72px;
