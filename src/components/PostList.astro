@@ -128,7 +128,6 @@ const { posts, thumbnails = true } = Astro.props;
     border-radius: 4px;
     padding: 6px;
     transform: rotate(var(--tilt));
-    transition: transform 0.4s var(--ease-spring);
   }
   .thumb img {
     width: 100%;
@@ -146,9 +145,6 @@ const { posts, thumbnails = true } = Astro.props;
     rotate: -4deg;
     background-color: var(--c);
     z-index: 1;
-  }
-  .posts > li:hover .thumb {
-    transform: rotate(0) scale(1.03);
   }
 
   .meta {

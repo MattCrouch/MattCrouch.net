@@ -210,11 +210,6 @@
   border-radius: 6px;
   padding: 10px;
   rotate: var(--tilt, -0.6deg);
-  transition: rotate 0.5s var(--ease-spring), scale 0.5s var(--ease-spring);
-}
-.prose .shot:hover .frame {
-  rotate: 0deg;
-  scale: 1.01;
 }
 .prose .shot .frame a {
   background: none;
