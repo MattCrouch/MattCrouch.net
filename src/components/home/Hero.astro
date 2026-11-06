@@ -66,9 +66,17 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
                     )}
                     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
                       <defs>
-                        <path id={`ring-${i}`} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+                        <path
+                          id={`ring-${i}`}
+                          d={sticker.flag ? "M50 50 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0" : "M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"}
+                        />
                       </defs>
-                      <text><textPath href={`#ring-${i}`}>{sticker.ring}</textPath></text>
+                      <text>
+                        {/* The flag roundel's ring is wider, so its text is spread to fill it. */}
+                        <textPath href={`#ring-${i}`} textLength={sticker.flag ? 266 : undefined} lengthAdjust="spacing">
+                          {sticker.ring}
+                        </textPath>
+                      </text>
                     </svg>
                     <b aria-hidden="true">{sticker.centre}</b>
                     <span class="visually-hidden">{sticker.ring.split(" · ")[0]} {sticker.centre}</span>
@@ -517,9 +525,9 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3];
   .c-surface { background: var(--face); }
   /* The flag sits in the middle; the lettering runs round a white band. */
   .round .flag {
-    inset: 21%;
-    width: 58%;
-    height: 58%;
+    inset: 16%;
+    width: 68%;
+    height: 68%;
     border-radius: 50%;
     rotate: 0deg !important;
   }
