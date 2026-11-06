@@ -188,6 +188,15 @@ const initial = picks[0];
     rotate: -40deg;
     background-color: var(--sky);
   }
+  /* On a phone the photos fill the width, so pull the corner tape in off the edge. */
+  @media (max-width: 600px) {
+    .tl {
+      left: -4px;
+    }
+    .kept .tr {
+      right: -4px;
+    }
+  }
   .kept .tl {
     background-color: var(--peach);
   }
