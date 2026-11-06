@@ -25,7 +25,7 @@ It's not just subtitles, you can use it as audio description for screen readers,
 
 I knocked up a bit of an [example][music sync experiment] as to what `track` does. In a supported browser\*, it will play an MP3 and the lyrics to the start of that infamous Gotye song alongside it.
 
-![Music track example][music track example]]
+![A browser showing the HTML5 audio sync experiment: a lyric line in huge text above an audio player][music track example]
 
 At this time of writing, the newest stable Chrome, Safari or Opera. Firefox will do `track`, but because the audio is only in MP3 format, it won't play it.
 

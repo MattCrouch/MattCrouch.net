@@ -14,7 +14,7 @@ So of course Moto needs a metronome, but I thought I would show you the principl
 
 ## The finished product
 
-![Metronome Application][metronome application]
+![The finished metronome app: a small window with a big button and the number 401 above it][metronome application]
 
 That is literally it. It’s a big button which you click to the beat. The number represents the time between the metronome ticks. It averages out all the times you click and pumps out that number to a `dispatcherTimer`, but all that’s coming up…
 

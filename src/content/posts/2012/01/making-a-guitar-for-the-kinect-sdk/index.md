@@ -16,7 +16,7 @@ tags:
 
 ## How it functions
 
-![Guitar Hero Controllers][guitar hero controllers]
+![Three Guitar Hero controllers, each with five coloured fret buttons on the neck][guitar hero controllers]
 
 Now, the way a guitar works in Moto is much like how they work in other music games like _Guitar Hero_ – You’ve got five zones which, when hit, produce a different sound. It’s like a dumbed down version of a real guitar. Trying to emulate a guitar would be ridiculous of course as, well, you might as well just play a guitar.
 
@@ -30,7 +30,7 @@ You remember that from school, right? The length of the hypotenuse squared is eq
 
 Here’s me demonstrating what I mean. Hello.
 
-![Guitar Mechanism Overview 1][guitar mechanism overview 1]
+![Matt holding an air guitar pose, with a glowing line z between his hands forming a right-angled triangle with x and y][guitar mechanism overview 1]
 
 Just to confuse you, I’m using x, y and z. It still means the same thing. x<sup>2</sup> + y<sup>2</sup> = z<sup>2</sup>
 
@@ -38,8 +38,8 @@ So, for arguments sake, say x is 40cm long and y is 30cm long.  30<sup>2</sup> 
 
 Taking that with more of a view of the Kinect SDK, say I’m strumming at a point where x = 0 and y = 0 – the co-ordinate (0,0) – and my other hand is at the point (-30, -40). The same thing still applies. –30<sup>2</sup> x –40<sup>2</sup> = 50<sup>2</sup>. When you square a negative number, it becomes positive. The length is still 50cm, regardless of direction.
 
-![Guitar Mechanism Overview 2][guitar mechanism overview 2]
-![Guitar Mechanism Overview 3][guitar mechanism overview 3]
+![The same pose with his hands closer together, showing a shorter z line between them][guitar mechanism overview 2]
+![Matt leaning back and reaching high, with a long z line from his strumming hand to his raised hand][guitar mechanism overview 3]
 
 This rule still works whether I’m close or far away from the point where I strum. Z – the line – gets shorter and longer. It’s from that I can work out exactly where my other hand is in relation to the strumming hand.
 
@@ -47,7 +47,7 @@ However, what happens if the player rocks out too hard? They’re not always goi
 
 Yeah. I know. It gets confusing. This diagram doesn’t really help much either, but hear me out.
 
-![Guitar Mechanism Overview 4][guitar mechanism overview 4]
+![The leaning pose with a cuboid drawn around both hands, showing two triangles used to work out the distance][guitar mechanism overview 4]
 
 True, more working out is needed, but instead we’re going to get a better handle on how far the two are apart. All we need to do, though, is do Pythagoras twice. Once to get the length of x in a bigger triangle, which then gives us the z we are looking for.
 

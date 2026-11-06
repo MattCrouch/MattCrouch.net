@@ -31,7 +31,7 @@ So, with your downloads downloaded and installs installed, plug in your Kinect t
 
 If you’re new to Visual Studio, no worries. You just need to create a new project by clicking "New Project…" and going to Visual C# and a WPF Application.
 
-![Visual Studio New Project][visual studio new project]
+![Visual Studio's New Project dialog with a Visual C# WPF Application selected][visual studio new project]
 
 Click OK and go to File -> Save All straight away. So you don’t forget to save the entire project.
 
@@ -39,7 +39,7 @@ Next you need to add the references to the Kinect SDK and the Coding4Fun Toolkit
 
 In here there’s a lot of stuff you don’t need, but there’s a couple of things you do. First off under the .NET tab there will be a reference component called "Microsoft.Kinect". Select that and click OK. (If you see "Microsoft.Research.Kinect", that’s left over from when the SDK was in Beta and make sure you don’t click that one otherwise bad stuff’s going to happen…
 
-![Visual Studio Add Reference][visual studio add reference]
+![Visual Studio's Add Reference dialog with Microsoft.Kinect 1.0.0.0 selected on the .NET tab][visual studio add reference]
 
 Do the same for Coding4Fun if you got it, but use the Browse tab and find where you saved it. Simple.
 
@@ -51,7 +51,7 @@ In the Properties window (Ctrl + W, P), make sure it says Window (and then possi
 
 From the Toolbox on the left (Ctrl + W, X), under "Common WPF Controls", click and drag a couple of Images from there onto your Window.
 
-![Visual Studio Toolbox Image][visual studio toolbox image]
+![The Visual Studio Toolbox with the Image control highlighted under Common WPF Controls][visual studio toolbox image]
 
 Resize both Image controls to be 320x240 and move one to the far left and the other to the far right of the Window.
 
@@ -61,7 +61,7 @@ Name the one on the left ‘imgColor’ and the other ‘imgDepth’ by clicking
 
 Click anywhere in the grey area on the MainWindow.xaml view and, inside the Properties panel (Ctrl + W, P) click the Events tab. It should default to showing "Loaded" but if not find it in the list. Double-click it and it will take you into MainWindow.cs, where the magic happens.
 
-![Visual Studio Loaded Event][visual studio loaded event]
+![The Visual Studio Properties panel on the Events tab, with the window's Loaded event selected][visual studio loaded event]
 
 Your cursor should jump inside the method it just created, but if not click inside `Window_Loaded` and type inside it`setupKinect()`. It’s a function we’re about to make to… well… set the Kinect up.
 
