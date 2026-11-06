@@ -39,6 +39,9 @@ export default defineConfig({
       STRAVA_API_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
       UPSTASH_REDIS_REST_URL: envField.string({ context: "server", access: "secret", optional: true }),
       UPSTASH_REDIS_REST_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
+      // The Vercel Marketplace can name them the old Vercel KV way instead.
+      KV_REST_API_URL: envField.string({ context: "server", access: "secret", optional: true }),
+      KV_REST_API_TOKEN: envField.string({ context: "server", access: "secret", optional: true }),
     },
   },
 });
