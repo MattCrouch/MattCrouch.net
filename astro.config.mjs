@@ -47,12 +47,12 @@ export default defineConfig({
         variants: [
           ...fontsourceFaces(
             "@fontsource-variable/newsreader",
-            (subset) => `newsreader-${subset}-opsz-normal.woff2`,
+            (subset) => `newsreader-${subset}-wght-normal.woff2`,
             { weight: "200 800", style: "normal" },
           ),
           ...fontsourceFaces(
             "@fontsource-variable/newsreader",
-            (subset) => `newsreader-${subset}-opsz-italic.woff2`,
+            (subset) => `newsreader-${subset}-wght-italic.woff2`,
             { weight: "200 800", style: "italic" },
           ),
         ],

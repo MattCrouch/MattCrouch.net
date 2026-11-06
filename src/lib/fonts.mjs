@@ -4,7 +4,9 @@
 // The files come straight from the Fontsource packages already installed, rather
 // than the Fontsource provider, because that provider serves "standard" variable
 // files with every axis (Bricolage would gain a width axis we never use and grow
-// from 75 KB to 131 KB). These keep the optical-size ("opsz") cut we use.
+// from 75 KB to 131 KB). Bricolage keeps its optical-size ("opsz") cut, which matters
+// from 13px tags up to the huge hero heading. Newsreader uses the weight-only cut, less
+// than half the size: it only appears at body sizes, close to that cut's built-in 16px.
 //
 // Only Latin and Latin Extended are included: the site is in English, so the
 // Vietnamese and Cyrillic files would never be requested.
