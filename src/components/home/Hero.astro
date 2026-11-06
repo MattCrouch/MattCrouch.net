@@ -2,6 +2,7 @@
 import Nav from "#components/Nav.astro";
 import { stickers } from "#data/stickers.ts";
 import { siAstro, siReact, siTypescript } from "simple-icons";
+import { SIGN_SIZE, signRects } from "#lib/pixel-sign.ts";
 
 // Die-cut logo stickers: the logo in its brand colour on a backing that follows
 // its outline. React gets its usual dark backing inside the white cut line.
@@ -115,17 +116,12 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
                   </span>
                 )}
                 {sticker.kind === "construction" && (
-                  <span class="face construction">
-                    <svg class="cone" viewBox="0 0 24 28" aria-hidden="true">
-                      <path d="M9 2 h6 l7 22 H2 Z" fill="#f26b1d" />
-                      <path d="M7.4 9 h9.2 l1.3 4 H6.1 Z M5.5 15.5 h13 l1.3 4 H4.2 Z" fill="#fff" />
-                      <rect x="0" y="24" width="24" height="4" rx="1" fill="#17182c" />
+                  <span class="cut sign" role="img" aria-label="Under construction">
+                    <svg viewBox={`0 0 ${SIGN_SIZE} ${SIGN_SIZE}`} shape-rendering="crispEdges" aria-hidden="true">
+                      {signRects().map(({ x, y, w, fill }) => (
+                        <rect x={x} y={y} width={w} height="1" fill={fill} />
+                      ))}
                     </svg>
-                    <b>
-                      Under
-                      <br />
-                      construction
-                    </b>
                   </span>
                 )}
                 {sticker.kind === "pokeball" && (
@@ -541,43 +537,9 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
     text-shadow: 0 0 6px rgb(155 227 107 / 0.7);
   }
 
-  /* Under construction: hazard stripes top and bottom, a traffic cone. */
-  .construction {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #ffcc00;
-    border-radius: 6px;
-    padding: 16px 12px;
-    overflow: hidden;
-    text-align: left;
-  }
-  .construction::before,
-  .construction::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    height: 8px;
-    background: repeating-linear-gradient(-45deg, #17182c 0 7px, #ffcc00 7px 14px);
-  }
-  .construction::before {
-    top: 0;
-  }
-  .construction::after {
-    bottom: 0;
-  }
-  .construction .cone {
-    width: 22px;
-    height: 26px;
-    flex: none;
-  }
-  .construction b {
-    font-weight: 800;
-    font-size: 0.8125rem;
-    line-height: 1.05;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .cut.sign {
+    width: 100px;
+    height: 100px;
   }
 
   .c-lemon { background: var(--lemon); }
@@ -619,6 +581,10 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
     .cut {
       width: 72px;
       height: 72px;
+    }
+    .cut.sign {
+      width: 86px;
+      height: 86px;
     }
     .bib {
       width: 110px;
