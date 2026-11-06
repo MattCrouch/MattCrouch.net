@@ -20,7 +20,9 @@ export const GET: APIRoute = async () => {
   }
 };
 
-export const POST: APIRoute = async () => {
+export const POST: APIRoute = async (context) => {
+  // Local development shares the real counter, so it only reads it.
+  if (import.meta.env.DEV) return GET(context);
   const store = redis();
   if (!store) return respond(null);
   try {

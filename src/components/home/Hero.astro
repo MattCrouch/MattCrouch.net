@@ -432,20 +432,24 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
   }
 
   /* Race bib: white card, coloured band, pin holes punched through to the hero. */
-  .bib {
+  /* .face.bib so the general sticker padding (which changes on phones) can't
+     squeeze the label band. The bib grows to fit its label. */
+  .face.bib {
     position: relative;
     background: var(--face);
     border-radius: 8px;
     padding: 0 0 8px;
-    width: 128px;
+    width: max-content;
+    min-width: 128px;
     overflow: hidden;
   }
   .bib small {
     display: block;
     background: var(--mint);
-    padding: 5px 0 4px;
+    padding: 5px 12px 4px;
     margin: 0 0 4px;
     font-size: 0.625rem;
+    white-space: nowrap;
   }
   .bib b {
     display: block;
@@ -567,8 +571,8 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
       width: 72px;
       height: 72px;
     }
-    .bib {
-      width: 110px;
+    .face.bib {
+      min-width: 110px;
     }
     .bib b {
       font-size: 1.875rem;
