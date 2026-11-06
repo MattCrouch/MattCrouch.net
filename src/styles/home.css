@@ -80,6 +80,15 @@
   font-weight: 500;
   font-size: 1rem;
 }
+/* Small text links: pad them to a comfortable tap height, and pull the
+   padding back out with margins so the layout doesn't move. */
+.tile .more a,
+.bsky-meta a,
+.t-git .when a {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
 .tile .more a:hover {
   text-decoration: underline wavy;
 }

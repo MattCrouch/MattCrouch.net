@@ -12,7 +12,8 @@ const show = (count: number, animate: boolean) => {
     const text = String(n).padStart(width, "0").slice(-digits.length);
     digits.forEach((digit, i) => (digit.textContent = text[i]));
   };
-  counter!.setAttribute("aria-label", `You are visitor number ${count.toLocaleString("en-GB")}`);
+  // The sticker it sits on is what takes focus, so that's where the label goes.
+  counter!.closest("li")?.setAttribute("aria-label", `You are visitor number ${count.toLocaleString("en-GB")}`);
   if (!animate) return render(count);
   const start = performance.now();
   const step = (now: number) => {

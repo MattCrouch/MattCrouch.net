@@ -61,6 +61,7 @@ const image = new URL(ogImage, Astro.site);
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <slot />
     <Analytics />
     <SpeedInsights />

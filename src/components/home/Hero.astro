@@ -1,6 +1,6 @@
 ---
 import Nav from "#components/Nav.astro";
-import { stickers } from "#data/stickers.ts";
+import { stickers, type Sticker } from "#data/stickers.ts";
 import { PROFILES } from "#data/site.ts";
 import { siAstro, siReact, siTypescript } from "simple-icons";
 
@@ -13,6 +13,25 @@ const icons = {
 };
 
 const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
+
+// What a screen reader announces when a sticker gets focus. The artwork inside
+// is hidden, so this is the whole story for each one.
+const labelFor = (sticker: Sticker) => {
+  switch (sticker.kind) {
+    case "round":
+      return `${sticker.ring.split(" · ")[0]} ${sticker.centre}`;
+    case "label":
+      return [sticker.small, sticker.text].filter(Boolean).join(" ");
+    case "button":
+      return `${sticker.small} ${sticker.big}`;
+    case "bib":
+      return `${sticker.event} ${sticker.number}`;
+    case "counter":
+      return "Visitor counter";
+    default:
+      return sticker.label;
+  }
+};
 ---
 
 <header class="hero" id="hero">
@@ -43,32 +62,37 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
         </p>
       </div>
 
-      <sticker-board bounds=".hero" aria-label="Some things about me. Use arrow keys to move a sticker.">
+      <sticker-board bounds=".hero" role="group" aria-label="Some things about me">
+        <p id="sticker-hint" class="visually-hidden">Use the arrow keys to move this sticker.</p>
         <ul role="list">
           {
             stickers.map((sticker, i) => (
-              <li class="sticker" tabindex="0" data-tilt={tilts[i % tilts.length]} style={`--tilt:${tilts[i % tilts.length]}deg`}>
+              <li
+                class="sticker"
+                tabindex="0"
+                aria-label={labelFor(sticker)}
+                aria-describedby="sticker-hint"
+                data-tilt={tilts[i % tilts.length]} style={`--tilt:${tilts[i % tilts.length]}deg`}>
                 {sticker.kind === "round" && (
-                  <span class:list={["face", "round", `c-${sticker.colour}`]}>
-                    <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+                  <span class:list={["face", "round", `c-${sticker.colour}`]} aria-hidden="true">
+                    <svg class="ring" viewBox="0 0 100 100">
                       <defs>
                         <path id={`ring-${i}`} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
                       </defs>
                       <text><textPath href={`#ring-${i}`}>{sticker.ring}</textPath></text>
                     </svg>
-                    <b aria-hidden="true">{sticker.centre}</b>
-                    <span class="visually-hidden">{sticker.ring.split(" · ")[0]} {sticker.centre}</span>
+                    <b>{sticker.centre}</b>
                   </span>
                 )}
                 {sticker.kind === "label" && (
-                  <span class:list={["face", `c-${sticker.colour}`, { pill: sticker.pill }]}>
+                  <span class:list={["face", `c-${sticker.colour}`, { pill: sticker.pill }]} aria-hidden="true">
                     {sticker.small && <small>{sticker.small}</small>}
                     {sticker.text}
                   </span>
                 )}
                 {sticker.kind === "logo" && (
-                  <span class="cut" role="img" aria-label={sticker.label}>
-                    <svg viewBox="-4 -4 32 32" aria-hidden="true">
+                  <span class="cut" aria-hidden="true">
+                    <svg viewBox="-4 -4 32 32">
                       <path class="cut-line" d={icons[sticker.icon].icon.path} />
                       {icons[sticker.icon].backing && (
                         <path class="cut-back" d={icons[sticker.icon].icon.path} style={`stroke:${icons[sticker.icon].backing}`} />
@@ -78,21 +102,21 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
                   </span>
                 )}
                 {sticker.kind === "button" && (
-                  <span class="face web-button">
+                  <span class="face web-button" aria-hidden="true">
                     <small>{sticker.small}</small>
                     <b>{sticker.big}</b>
                   </span>
                 )}
                 {sticker.kind === "bib" && (
-                  <span class="face bib">
-                    <span class="holes" aria-hidden="true"><i /><i /><i /><i /></span>
+                  <span class="face bib" aria-hidden="true">
+                    <span class="holes"><i /><i /><i /><i /></span>
                     <small>{sticker.event}</small>
                     <b>{sticker.number}</b>
                   </span>
                 )}
                 {sticker.kind === "flag" && (
-                  <span class="face round flag" role="img" aria-label={sticker.label}>
-                    <svg viewBox="15 0 30 30" aria-hidden="true">
+                  <span class="face round flag" aria-hidden="true">
+                    <svg viewBox="15 0 30 30">
                       <defs>
                         <clipPath id={`saltire-${i}`}>
                           <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
@@ -107,16 +131,16 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
                   </span>
                 )}
                 {sticker.kind === "counter" && (
-                  <span class="face counter" data-hits aria-label={`${sticker.label} unknown`}>
-                    <small aria-hidden="true">{sticker.label}</small>
-                    <span class="digits" aria-hidden="true">
+                  <span class="face counter" data-hits aria-hidden="true">
+                    <small>{sticker.label}</small>
+                    <span class="digits">
                       {[0, 1, 2, 3, 4, 5].map(() => <i>-</i>)}
                     </span>
                   </span>
                 )}
                 {sticker.kind === "pokeball" && (
-                  <span class="face round pokeball" role="img" aria-label={sticker.label}>
-                    <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <span class="face round pokeball" aria-hidden="true">
+                    <svg viewBox="0 0 100 100">
                       <path d="M4 50 a46 46 0 0 1 92 0 Z" fill="#e3350d" />
                       <path d="M4 50 a46 46 0 0 0 92 0 Z" fill="#fff" />
                       <circle cx="50" cy="50" r="46" fill="none" stroke="#17182c" stroke-width="6" />
@@ -440,7 +464,7 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
     font-size: 0.8125rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: #c4161c;
+    color: #a50e13;
   }
 
   /* Race bib: white card, coloured band, pin holes punched through to the hero. */

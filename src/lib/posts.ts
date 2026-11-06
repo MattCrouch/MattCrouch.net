@@ -30,7 +30,13 @@ export const postTransitionName = (post: Post) => `post-${post.id.replaceAll("/"
 export const getSummary = (post: Post) => {
   if (post.data.summary) return post.data.summary;
   const firstLine = (post.body ?? "").split("\n").filter((line) => !!line)[0] ?? "";
-  return removeMd(firstLine).trim();
+  // remove-markdown strips anything tag-shaped, which empties code like `<geolocation>`.
+  // Unwrap inline code first and hide its angle brackets until the tags are gone.
+  const LT = "\u0000", GT = "\u0001";
+  const protectedCode = firstLine.replace(/`([^`]+)`/g, (_, code: string) =>
+    code.replaceAll("<", LT).replaceAll(">", GT),
+  );
+  return removeMd(protectedCode).replaceAll(LT, "<").replaceAll(GT, ">").trim();
 };
 
 export const readingTime = (post: Post) => {

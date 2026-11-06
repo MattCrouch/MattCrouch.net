@@ -25,7 +25,7 @@ Having said that, I'm keeping my job. My boss has been ever so kind to let me wo
 
 I'm super excited to see what comes out of it all, but I'm going to miss Bournemouth and Poole a lot. Especially in the summer.
 
-<iframe src="//www.youtube.com/embed/fOsdy1ZsXUs?rel=0" width="420" height="315" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+<iframe title="Pokémon Viridian City theme on YouTube" src="//www.youtube.com/embed/fOsdy1ZsXUs?rel=0" width="420" height="315" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
 
 I see Bournemouth as my Viridian City. For those who aren't 90s children, or weren't brainwashed as a child, Viridian City is the second city you visit in the original Pokemon games, just after your home of Pallet Town. But there's not much there. You chat to a few people, there's a drunk guy, but that's about it until you go through the entire Pokemon region. The last badge before you hit the Elite Four resides here, in Viridian City.
 

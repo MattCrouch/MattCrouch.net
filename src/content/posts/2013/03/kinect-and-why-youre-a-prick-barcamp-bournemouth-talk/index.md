@@ -15,6 +15,6 @@ In reality it's pretty difficult to design an interface for everyone that relies
 
 Here's the talk on [SlideShare][slideshare presentation] which doesn't have the pretty swooshy animations which is a shame.
 
-<iframe style="border: 1px solid #CCC; border-width: 1px 1px 0; margin-bottom: 5px;" src="https://www.slideshare.net/slideshow/embed_code/17058954" height="356" width="427" allowfullscreen="" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<iframe title="Kinect and Why You&#x27;re A Prick, slides on SlideShare" style="border: 1px solid #CCC; border-width: 1px 1px 0; margin-bottom: 5px;" src="https://www.slideshare.net/slideshow/embed_code/17058954" height="356" width="427" allowfullscreen="" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 
 [slideshare presentation]: https://www.slideshare.net/Matt_Crouch/bcbomo

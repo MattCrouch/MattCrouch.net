@@ -23,8 +23,8 @@
   margin: 0;
 }
 html {
-  -webkit-text-size-adjust: none;
-  text-size-adjust: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 body {
   min-height: 100dvh;
@@ -94,6 +94,26 @@ a {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Off screen until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-display);
+  font-weight: 600;
+  text-decoration: none;
+  translate: 0 calc(-100% - 24px);
+}
+.skip-link:focus-visible {
+  translate: none;
+  outline-color: var(--lemon);
 }
 
 /* Highlighter colour helpers, used by stickers and chips */

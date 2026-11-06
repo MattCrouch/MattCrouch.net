@@ -31,7 +31,7 @@ const { title, date, tags } = post.data;
 ---
 
 <Base
-  title={`${title} | Matt Crouch's Blog`}
+  title={`${title} | Matt Crouch`}
   description={getSummary(post)}
   ogImage={`/og/${post.id}.png`}
   ogType="article"
@@ -39,52 +39,54 @@ const { title, date, tags } = post.data;
 >
   <div class="wrap">
     <Nav current="writing" />
-    <header class="post-head">
-      <a class="back" href="/blog">← All writing</a>
-      <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
-      <div class="meta">
-        <time datetime={date.toISOString()}>{formatDate(date)}</time>
-        <span aria-hidden="true">·</span>
-        <span>{readingTime(post)} min read</span>
-        {
-          tags.length > 0 && (
-            <ul class="tags" aria-label="Tags">
-              {tags.map((tag) => (
-                <li>
-                  <TagSticker tag={tag} />
-                </li>
-              ))}
-            </ul>
-          )
-        }
-      </div>
-    </header>
+    <main id="content">
+      <header class="post-head">
+        <a class="back" href="/blog">← All writing</a>
+        <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
+        <div class="meta">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{readingTime(post)} min read</span>
+          {
+            tags.length > 0 && (
+              <ul class="tags" aria-label="Tags">
+                {tags.map((tag) => (
+                  <li>
+                    <TagSticker tag={tag} />
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </header>
 
-    <article class="prose">
-      <Content />
-      <p class="sign hand">— Matt</p>
-    </article>
+      <article class="prose">
+        <Content />
+        <p class="sign hand">— Matt</p>
+      </article>
 
-    {
-      (older || newer) && (
-        <nav class="next" aria-label="More posts">
-          {older ? (
-            <a href={postPath(older)} class="older">
-              <small>← Older</small>
-              {older.data.title}
-            </a>
-          ) : (
-            <span />
-          )}
-          {newer && (
-            <a href={postPath(newer)} class="newer">
-              <small>Newer →</small>
-              {newer.data.title}
-            </a>
-          )}
-        </nav>
-      )
-    }
+      {
+        (older || newer) && (
+          <nav class="next" aria-label="More posts">
+            {older ? (
+              <a href={postPath(older)} class="older">
+                <small>← Older</small>
+                {older.data.title}
+              </a>
+            ) : (
+              <span />
+            )}
+            {newer && (
+              <a href={postPath(newer)} class="newer">
+                <small>Newer →</small>
+                {newer.data.title}
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </main>
   </div>
   <Footer />
 </Base>

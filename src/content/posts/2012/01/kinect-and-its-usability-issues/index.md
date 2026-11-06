@@ -13,7 +13,7 @@ tags:
 
 Kinect’s just over a year old, now. Despite earlier this week Microsoft telling us they sold [18 million units in it's first year][kinect - 18 million units], scenes like this are all too familiar...
 
-<iframe width="640" height="360" src="https://www.youtube.com/embed/_qvMHAvu-yc?rel=0" frameborder="0" allowfullscreen></iframe>
+<iframe title="Microsoft Kinect navigates the universe, on YouTube" width="640" height="360" src="https://www.youtube.com/embed/_qvMHAvu-yc?rel=0" frameborder="0" allowfullscreen></iframe>
 
 This guy is using what looks like Microsoft's [Worldwide Telescope][worldwide telescope] project that was hacked together to demo the Kinect SDK back when that was released. Okay, it’s not _designed_ to be used with Kinect, but it’s not the most intuitive thing in the world. When people use Kinect they’re expecting Minority Report, not Karate Kid.
 

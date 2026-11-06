@@ -37,7 +37,7 @@ Browser vendors also picked up their game. Flash plugins provided a standardised
 
 To be honest, I had a long and lovely affair with Flash. I don't think I would go so far as to say it ignited my love for the web, it certainly got me closer to the industry that would eventually become my profession.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLCE4950813E0EB8F6" frameborder="0" allowfullscreen></iframe>
+<iframe title="Kalium Echo, from start to finish, YouTube playlist" width="560" height="315" src="https://www.youtube.com/embed/videoseries?list=PLCE4950813E0EB8F6" frameborder="0" allowfullscreen></iframe>
 
 One of my favourite Flash projects was definitely Kalium Echo - a little-known but ambitious project I took on for TheDailyNeopets, which, yes, is a Neopets fansite. Call it another sign of the times.
 

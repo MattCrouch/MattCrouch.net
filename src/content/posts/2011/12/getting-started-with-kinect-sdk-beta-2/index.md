@@ -16,4 +16,4 @@ I’ve created a 13-minute video to get you running your first Kinect for Window
 
 If you’ve got any questions, do let me know, but there’s not a lot here that’s massively confusing in the grand scheme of things, so keep at it :)
 
-<iframe width="640" height="360" src="https://www.youtube.com/embed/NTNLhyLbqFo?rel=0" frameborder="0" allowfullscreen></iframe>
+<iframe title="Introduction to the Kinect SDK (Beta 2), on YouTube" width="640" height="360" src="https://www.youtube.com/embed/NTNLhyLbqFo?rel=0" frameborder="0" allowfullscreen></iframe>

@@ -26,24 +26,24 @@ const title = [tag ? `Posts tagged ${tag}` : "Writing", page > 1 ? `page ${page}
 <Base title={`${title} | Matt Crouch`}>
   <div class="wrap">
     <Nav current="writing" />
-    <header>
-      {tag && <a class="up" href="/blog">← All writing</a>}
-      <h1>
-        {tag && <span class="eyebrow">Tagged</span>}
-        <span class="hl">{heading}</span>
-      </h1>
-      <p class="hand">
-        {
-          tag
-            ? `${postCount} post${postCount === 1 ? "" : "s"} about this`
-            : `${postCount} posts since 2009, give or take a quiet year or two`
-        }
-        {page > 1 && ` · page ${page} of ${total}`}
-      </p>
-    </header>
-    <main>
-      <PostList posts={posts} />
-      <Pagination page={page} total={total} base={base} />
+    <main id="content">
+      <header>
+        {tag && <a class="up" href="/blog">← All writing</a>}
+        <h1>
+          {tag && <span class="eyebrow">Tagged</span>}
+          <span class="hl">{heading}</span>
+        </h1>
+        <p class="hand">
+          {
+            tag
+              ? `${postCount} post${postCount === 1 ? "" : "s"} about this`
+              : `${postCount} posts since 2009, give or take a quiet year or two`
+          }
+          {page > 1 && ` · page ${page} of ${total}`}
+        </p>
+      </header>
+        <PostList posts={posts} />
+        <Pagination page={page} total={total} base={base} />
     </main>
   </div>
   <Footer />

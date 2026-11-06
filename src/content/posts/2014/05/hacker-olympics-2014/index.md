@@ -25,13 +25,13 @@ Quite a few of them were way out of my league (what the hell is the bitcoin bloc
 
 By far the strangest quest however was to find a coffee shop in Shoreditch (that's not the hard part...) and get them to make you a cup of Nescafe. And we did after a bit of a mad dash through the rain. Even if we possible did break their fancy coffee machine in the process...
 
-<iframe class="vine-embed" src="https://vine.co/v/Mwv2MuutBBq/embed/postcard" width="320" height="320" frameborder="0"></iframe>
+<iframe title="Vine of the Nescafé coffee shop challenge" class="vine-embed" src="https://vine.co/v/Mwv2MuutBBq/embed/postcard" width="320" height="320" frameborder="0"></iframe>
 
 But after all that craziness and a mad dash to try and learn Twilio in 20 minutes, we came 8th. 8th out of 20ish, I might add. Would've come nowhere without my 1337 QWOP skillz. But hey, credit to the team sat opposite us who came a neat [0th Place][0th place]. They fought well.
 
 I'm not really sure what I actually expected from the Hacker Olympics. But what I saw was some great teamwork, some greater code, and the greatest cup tower I'm ever going to get to destroy.
 
-<iframe class="vine-embed" src="https://vine.co/v/MwvAVDnJJhV/embed/postcard" width="320" height="320" frameborder="0"></iframe>
+<iframe title="Vine of the cup tower coming down" class="vine-embed" src="https://vine.co/v/MwvAVDnJJhV/embed/postcard" width="320" height="320" frameborder="0"></iframe>
 
 <script src="//platform.vine.co/static/scripts/embed.js" async="" charset="utf-8"></script>
 
