@@ -10,7 +10,7 @@ tags:
 
 Another quick update on the folio situation. Keeping things short and sweet – well – it's almost finished. Happy days.
 
-![Folio][folio]
+![The finished folio page, showing the bracketed logo, a bio, navigation and an entry for the Raconteur blog with screenshots][folio]
 
 The design made its way into Photoshop and has also found a nice partnership with its best mates, CSS and HTML. Those guys never go anywhere without each other.
 

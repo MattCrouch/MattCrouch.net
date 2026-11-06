@@ -60,22 +60,22 @@ With inspiration in hand, it's time to get cracking!
 
 I started out sketching whatever design simply came to mind, but my graphical concept came out to be more my name for graphical impact. In a similar style to that of Danny Blackman's portfolio site, it was to have bold lettering and stand out in the top left, to draw the reader's attention straight to it.
 
-![New Site Logo Design][new site logo design]
+![Hand-drawn logo concepts on lined paper: "MATT CROUCH" in green square brackets above a blue and orange version in round brackets][new site logo design]
 
 I created an original design, then the refined one underneath after I'd taken in some ideas brought up in a recent lecture about the elements of design.
 
-![New Site Logo Design 1][new site logo design 1]
+![Close-up of the refined logo sketch: "MATT" in blue and "CROUCH" in orange between round brackets, with handwritten notes][new site logo design 1]
 
 The first design turned out to be perhaps a little too striking and threatening. Being only freehand and with a little bit of colour, it was difficult to see how it would turn out on screen, but I could tell immediately that the square brackets and flat edges were not something my design should really incorporate.
 
 I did quite like the idea of the fixed width of the lettering, so it could stand out more. The white space in between the letters – especially on the first line – would bring out the colours in the design and make it more visually appealing.
 
-![New Site Logo Design 2][new site logo design 2]
+![Close-up of the first logo sketch: blocky green "MATT CROUCH" lettering inside square brackets, with handwritten notes][new site logo design 2]
 
 So I refined the idea to bring in the elements I liked from the previous designs. The colours, the smoothness and the vivid nature of the colours turned my somewhat monochromatic affair into a triad of colour.
 Rounded brackets were used to give the design a more round, less militant look to it, similar to that of the [Red campaign][red campaign]. The fixed width remained to make it look clean, but the lettering was made slightly thinner and allowed to be sort of rounded. This design was made to make it look a little less threatening as the first thing you see.
 
-![New Logo][new logo]
+![Digital logo: "MATT" in bold blue above "CROUCH" in orange, wrapped in black round brackets][new logo]
 
 I brought the design into Photoshop to mix and match different colours. This is the best combination I tried. The original mix of three opposing colours didn't work well, so I chose a dark grey and then two bright, opposing colours. Obviously, this had an impact on the site, which you'll see below.
 
@@ -83,7 +83,7 @@ I brought the design into Photoshop to mix and match different colours. This is 
 
 With the graphical concept in mind, it's time to draw out what the portfolio website could look like. Taking in what I'd learnt from the influential designs, as well as my own knowledge when designing my personal blog [Raconteur][raconteurblog.net], I drew a quick sketch on paper to get a reference point to start off with.
 
-![New Site Annotation][new site annotation]
+![Annotated pencil sketch of the portfolio page: logo and bio header, wavy nav bar, and project entries with circular screenshots][new site annotation]
 
 It's designed with the 'average user' in mind, with a screen size of about 1000. The overall width of the site will probably be around the 800-900 mark, with expandable sidebars so the content stays central.
 
@@ -93,7 +93,7 @@ Finally down the left hand side will be the titles of all the projects I've been
 
 All entries into the portfolio will be broken up by a single dotted line – probably of a colour relating to one in the concept design – to signify clearly where one entry ends and another begins.
 
-![New Site Mockup][new site mockup]
+![Photoshop mock-up of the portfolio page, with the bracketed logo, a short bio, and placeholder project entries with circular thumbnails][new site mockup]
 
 After playing around with the design in Photoshop, this is the design which came out. As you can see, the colour scheme changed slightly from an earthy green to a light grey, to bring out more of the colour and make the design not feel as closed in as it may have been.
 

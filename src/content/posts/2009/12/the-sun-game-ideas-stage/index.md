@@ -16,8 +16,8 @@ These skills were partly Flash-orientated, what with physics, hitTest workaround
 
 One of my main flaws with The Ball Game was that it originally started out as a test to see what I could make Flash do as a way of widening my knowledge of ActionScript, but it turned into a fully-fledged game. Now I can make a fresh start with this game – codenamed "The Sun Game" – with a leg up from this project.
 
-![Sun Game Ideas 1][sun game ideas 1]
-![Sun Game Ideas 2][sun game ideas 2]
+![Notebook page of game ideas: a sketch of a sun with orbiting rings and characters, plus notes on the sun and "orbitals"][sun game ideas 1]
+![Notebook page listing collectible beads, power-ups such as double points and anti-gravity, and the game's rules][sun game ideas 2]
 
 This was an idea for a game that had been kicking around in my brain and cooking for a while when developing The Ball Game. The premise is a simple one: Rays pulse out from the central Sun and on them are movable characters known as 'orbitals'. They are all controlled at the same time, so you need to make sure you're keeping your eye on all of them. You move them around their orbit collecting points and power-ups and (hopefully) not collecting the power-ups that make life difficult.
 

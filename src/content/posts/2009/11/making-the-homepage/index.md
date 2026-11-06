@@ -17,7 +17,7 @@ Did it work? No.
 
 So I enlisted the help of a few tutorials relating to the work of arrays and functions in JavaScript, along with another tutorial which dealt with a similar dilemma with image galleries.
 
-![Homepage][homepage]
+![The homepage: the bracketed "MATT CROUCH" logo with grey link tabs down each side for portfolio, blogs, contact, Facebook and Twitter][homepage]
 
 This was the final outcome of a day's novice attempt at getting my idea down onto the web. It has no bells or whistles at the moment, but it simply helps you navigate to things I'm involved in, and on hovering over the link, the background image changes to a screenshot of where you'll go if you follow that link.
 
