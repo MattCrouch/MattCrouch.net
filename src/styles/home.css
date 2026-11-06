@@ -356,7 +356,8 @@
 .t-git .commit {
   font-size: 0.9375rem;
   line-height: 1.35;
-  overflow: clip;
+  /* hidden, not clip: Safari only draws the ellipsis with overflow: hidden. */
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -654,10 +655,14 @@
       0% { opacity: 0; scale: 0.6; }
       70% { scale: 1.08; }
     }
-    .t-git .commit .msg {
+    /* On the whole line, not the message inside it: the line is its own clipping
+       box, so a view() timeline inside it would never move. */
+    .t-git .commit {
       animation: type steps(var(--chars, 40)) both;
       animation-timeline: view();
-      animation-range: entry 100% entry calc(100% + 160px);
+      /* Across a good stretch of the line's time on screen (a "cover" range),
+         so the typing is slow enough to notice. */
+      animation-range: cover 12% cover 38%;
     }
     @keyframes type {
       from { clip-path: inset(0 100% 0 0); }
