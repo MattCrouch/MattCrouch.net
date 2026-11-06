@@ -42,7 +42,7 @@ If you're anything like me you assumed MIDI was left alongside Geocities and spi
 
 [Ilario Gressi][ilario gressi - linkedin] gave us a whistle stop tour of the [Physical Web][physical web].
 
-![Ilario Gressi - Physical Web][ilario gressi - physical web]
+![Ilario Gressi presenting the Physical Web, with a slide showing a phone next to a speaker from a Google Developers video][ilario gressi - physical web]
 
 It essentially boils down to a low energy Bluetooth beacon broadcasting a URL (as it stands, at least) at a set interval. Any devices in range can pick it up if it's on and actively looking for them. People can then select an item to look more into from a list on their phone.
 

@@ -27,13 +27,13 @@ Similar to last year, the opening talks were an amalgamation of great thinkers a
 
 There was one feature I hadn't seen before that I was very surprised by. We're talking eye-opening, jaw-dropping, in-the-future kind of thinking. Microsoft's Cognitive Services, specifically their [Video API][microsoft cognitive services - video api], is top notch. It can detect faces, find out who they are (assuming they're someone notable, of course), guess their age and their emotion across the video all by providing either a video file or even a link from YouTube. It's crazy.
 
-![Abe Davis Audio Vibration][abe davis audio vibration]
+![Abe Davis on stage at Future Decoded with a slide showing local motions in a video combining into recovered sound][abe davis audio vibration]
 
 On a completely different tact, my favourite talk was given by [Abe Davis][abe davis] from Stanford, who detailed how to capture information from vibrations. By filming the small movement in the leaves of plants you can recover the sounds in the room. A thoroughly interesting talk - if a little creepy. It ran along the lines of his [TED Talk][abe davis ted talk] should you want to take a look.
 
 ## Machine Learning on the Web
 
-![Chris Heilmann Machine Learning][chris heilmann machine learning]
+![Chris Heilmann's title slide: "Machine Learning on the web – moving from Terminator to Star Trek"][chris heilmann machine learning]
 
 There wasn't as much web this year as last year, which is a shame. The only one that caught my eye (mainly because some web service wasn't crowbarred into the title) was [Chris Heilmann] and his talk on making machine learning more approachable and useful for the masses on the web.
 

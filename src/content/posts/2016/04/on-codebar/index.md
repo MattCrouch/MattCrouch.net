@@ -13,7 +13,7 @@ Tech has a diversity problem - like it or not.
 
 Aside from the ethics and cultural issues from the workplace itself, a lack of diversity lends itself to a very narrow-minded output. How can you reach everyone you want to reach when the product you're making has a limited point of view?
 
-![Codebar Logo][codebar logo]
+![The Codebar logo: three cartoon people working on laptops around a table under the words "codebar.io"][codebar logo]
 
 Enter [Codebar][codebar]. Codebar aims to grow a diverse tech industry by providing a safe, beginner-friendly (and ultimately free) workshop to get off and running with technologies ranging from HTML and CSS to Python.
 

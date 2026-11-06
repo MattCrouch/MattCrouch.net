@@ -26,7 +26,7 @@ The process of creating a chatbot is quite involved and Faith outlined her proce
 
 ## The problem with education
 
-![Martin Reid - Education][martin reid - education]
+![Martin Reid's slide asking "Digital Design Education is Broken?", seen over an audience member's shoulder][martin reid - education]
 
 Then there was a quick talk from Martin Reid from Solent Uni about fixing technology education in academia. He went through the problems, outlined what approaches they've tried and then opened the floor to discussion.
 
