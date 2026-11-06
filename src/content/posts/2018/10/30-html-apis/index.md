@@ -17,7 +17,7 @@ Over the years, HTML has steadily improved to include elements for all sorts of 
 
 In the latest [Web Designer][web designer], we do exactly that. 25 HTML elements I'm sure you weren't aware of.
 
-![30 HTML APIs][30 html apis]
+![Web Designer magazine feature spread "30 best HTML, CSS & JS APIs", with a pull quote from Matt][30 html apis]
 
 HTML5 had a tonne of great things going for it. New, semantic markup allowing developers to _finally_ mark navigation, sections, headers and footers appropriately without having to use the ultimate last-resort - `<div>`.
 

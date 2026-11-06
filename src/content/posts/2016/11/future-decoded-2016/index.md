@@ -41,7 +41,7 @@ It seems machine learning has come across to the public as chatbots in many guis
 
 ## Developing for Hololens
 
-![Pete Daukintis Mixed Reality][pete daukintis mixed reality]
+![Pete Daukintis presenting "HoloLens: The Path to Mixed Reality" on stage at Future Decoded][pete daukintis mixed reality]
 
 Unfortunately I missed out on the chance to play around with the Hololens - Microsoft's spiritual successor to the Kinect in my eyes. While it's very cool, I imagined it would be a nightmare to develop anything for. So I popped along to what was apparently the first ever developer session for Hololens, presented by [Pete Daukintis][pete daukintis].
 

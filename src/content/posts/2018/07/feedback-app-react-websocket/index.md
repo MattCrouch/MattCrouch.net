@@ -27,7 +27,7 @@ Not only are we building the React front end, we also dip into building WebSocke
 
 Pick up a copy if you're interested. It's a nice little app that can be used for a bunch of different things. You can stick it on any device, even an Xbox on a nice big TV!
 
-![WebSocket app on Xbox][websocket app on xbox]
+![The feedback app running in the browser on an Xbox connected to a TV, with happy and sad columns of feedback][websocket app on xbox]
 
 [create a feedback app with react and websockets]: ./feedback-app-react-websockets.jpg
 [websocket app on xbox]: ./websocket-app-xbox.jpg

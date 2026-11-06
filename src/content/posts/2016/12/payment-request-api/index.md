@@ -12,7 +12,7 @@ tags:
 
 At this time of year everyone's going nuts buying things online. In the latest [Web Designer][web designer] you can see how you can make their lives easier with the upcoming Payment Request API.
 
-![Payment Request API Image][payment request api image]
+![Web Designer magazine tutorial spread "Create quick checkouts with the Payment Request API", showing a payment sheet on a tablet][payment request api image]
 
 It's not news that everything's going mobile. Last Christmas over half of online transactions involved a mobile device at some point, [according to the IMRG][imrg stats]. The problem is that entering all those payment details sucks _in general_, but more so on mobile. The risk is people can either delay their purchase until in a desktop environment or just bail entirely.
 

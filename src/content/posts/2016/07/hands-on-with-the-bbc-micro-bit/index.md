@@ -16,7 +16,7 @@ I got mine through the lovely people at [Pimoroni][pimoroni], which sell everyth
 
 ## The Device
 
-![Pimoroni][microbit image]
+![The BBC micro:bit, a small black circuit board with a button, USB port and gold connector pins along one edge][microbit image]
 
 You would be forgiven for assuming there wasn't much to the Micro:bit. But on this 5cmx4cm device there's an LED matrix you can program, a bunch of sensors like an accellerometer to plug into and various connections to allow you to interact with other devices like a Raspberry Pi.
 

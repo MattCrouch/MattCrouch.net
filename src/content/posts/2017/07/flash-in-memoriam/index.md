@@ -19,7 +19,7 @@ It's hard to deny Flash that was a momumental step up on the web. Born from a ti
 
 If you think about it, asking the user to pre-download a set of standard bits of code in the form of the Flash plugin makes a lot of sense, especially in the wonder-years AOL dial-up. By making things quicker to both develop and download is a great experience for everyone. It's something people hadn't seen before and it's awesome!
 
-![Line Rider Image][line rider image]
+![Line Rider: a small rider sledging down a hand-drawn black line, with the drawing toolbar at the top][line rider image]
 
 It left a legacy. Sites like [Newgrounds][newgrounds] had fostered a community around people making games in Flash. Sites like [BBC iPlayer][bbc iplayer] came from the increasing need for interactive content and naturally gravitated to Flash as the only real option. Heck, I remember [Line Rider] blowing my mind at school, back when it ran on Flash.
 

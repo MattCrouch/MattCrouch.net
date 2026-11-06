@@ -20,7 +20,7 @@ Fairly recently, the specifications for Custom Elements and Shadow DOM - two vit
 
 In this issue, I'm taking you through how to create a tabbed interface, which walks through quite a lot of the groundwork for web components as a whole. While support for v1 isn't the greatest right now, there's a focus on graceful degradation too so nobody loses out.
 
-![Hot 100 Image][hot 100 image]
+![Web Designer magazine's Hot 100 feature opener: "Tools, trends & techniques 2017" over a giant red "100"][hot 100 image]
 
 This issue's a bit different, though. At the start of every year the contributors to Web Designer Magazine put together the HOT100 - a list of 100 things that you might find useful for the year ahead.
 

@@ -14,7 +14,7 @@ The objective is to make three short clips of scenes both featured in the Gavin 
 
 This project is centred around teamwork. Different members of our 6-person team were assigned different roles. My roles centred around the design of the website and creation of some of the content, such as character profiles, downloadable backgrounds and alike.
 
-![Marvin and Tracey Site Design][marvin and tracey site design]
+![Photoshop mock-up of the Marvin and Tracy website, with a large party scene at the top and news posts underneath][marvin and tracey site design]
 
 This was our initial Photoshop mock-up of the site after [drawing up a plan][drawing up a plan]. While the design has changed and will change further, this was what I went on when creating the Flash video player, which is going to be set up as the main feature where the big image is, Marvin and Tracy-style.
 

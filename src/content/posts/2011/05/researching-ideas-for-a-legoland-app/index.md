@@ -34,7 +34,7 @@ Obviously, a company as big as Disneyland isn't going to compare to the likes of
 
 A little closer to home, [Thorpe Park's iPhone-exclusive app][thorpe park app] is a lot more down to Earth compared to the extravagant Disneyland app. While it shares a few similar features, there's a couple in there that grabbed my attention.
 
-![Thorpe Park][thorpe park]
+![Thorpe Park's iPhone app home screen, with red buttons for rides, map, queue times and "Insane Fun"][thorpe park]
 
 While the app interface itself is somewhat unassuming, the app packs a few useful features like the usual queue times and park info, but also an interesting section called "Insane Fun" which I'm sure is strictly true, but would relieve at least five minutes of fun when waiting in the queue for a popular ride.
 

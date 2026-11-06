@@ -15,9 +15,9 @@ The brief was to develop a concept for our portfolio site, which will eventually
 
 Following some work in the workshop talking about portfolios, I did my own research on the type of thing that needs to be going on within a media design portfolio. During this research I found a portfolio created by a guy called Danny Blackman at his site [DannyBlackman.com][danny blackman].
 
-![Danny Blackman Site 1][danny blackman site 1]
-![Danny Blackman Site 2][danny blackman site 2]
-![Danny Blackman Site 3][danny blackman site 3]
+![Danny Blackman's portfolio homepage: his name in big blue, green and orange capitals, a short bio and an "Employ me!" sticker][danny blackman site 1]
+![A project on Danny Blackman's site for the D&AD awards, with a large Flash preview, thumbnails and a short brief][danny blackman site 2]
+![An illustration from Danny Blackman's site: a man in a shirt and tie hanging from an umbrella among bold orange clouds][danny blackman site 3]
 
 What I found inspirational about it was the fluidness of the whole design. If you go onto the site, all of his work is on one page, separated by more of his work in graphic design. The layout was clear, bright and smooth. There was no need to click, either. The JavaScript at play moved it all through for you, like a slideshow of his work.
 

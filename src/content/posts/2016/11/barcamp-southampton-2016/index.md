@@ -34,7 +34,7 @@ Now I'm certainly not an expert in these things, but that's what Barcamp is all 
 
 ## Papers through the ages
 
-![Sean Tracey - FT OCR][sean tracey - ft ocr]
+![Sean Tracey presenting at BarCamp Southampton in front of a slide of an old Financial Times front page][sean tracey - ft ocr]
 
 Sean took us through their process at the Financial Times for digitising archived content. Through the help on some scanning, some machine learning and a little bit of ad-block mischief, they are able to increase the accuracy of the digitised content.
 

@@ -40,7 +40,7 @@ import caurina.transitions.Tweener;
 
 That just finds the .as file within the folders just like the original Tween Class would. Just pop it in your Actions layer, or indeed wherever you want it (just make sure it’s before using any of the stuff mentioned below). Now it’s just like how you’d tween anything with ActionScript before.
 
-![Convert to Symbol][convert to symbol]
+![Flash's Convert to Symbol dialog, turning a blue square into a movie clip called mcBox][convert to symbol]
 
 Create another layer (call it “stuff” or something a little more descriptive) and draw a box on it. In fact, draw anything you like on it. Just make sure you right click and Convert to Symbol. Call that whatever you like too. For ease I’m just going to draw a box and call it ‘mcBox’. It’s a blue box. Boxes are cool.
 

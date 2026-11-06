@@ -12,7 +12,7 @@ As you may have noticed, my site's gone through a bit of a redesign as of late. 
 
 One of those ideas was this pretty little starburst effect on the header with a few abstract shapes coming out of it.
 
-![Normal SVG Starburst effect][normal svg starburst]
+![Animated portfolio header: "Matt Crouch, Web Developer" in a box with small coloured shapes bursting out around it][normal svg starburst]
 
 There's a fair bit to it, but it boils down to an SVG sprite sheet and referencing those as `svg` elements with `use` elements. A bit more versatile than icon fonts, and without the overheads of multiple requests for images. But I digress.
 

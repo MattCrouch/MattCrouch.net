@@ -54,7 +54,7 @@ Well, let’s take a look at how he stays still to start with. He’s constantly
 
 The shadow underneath him gets more pronounced as bobs down. This shadowing could become a problem when he’s near or floating over things on the ground, but this will be addressed when it comes to storyboarding.
 
-![Move Left and Right][move left and right]
+![Sketch of Steve moving left or right, still hovering, with his arms and face pointing the way he's going][move left and right]
 
 When moving to the left and right (and moving back and forward, too, but this is just shown by him getting bigger and smaller) his arms change position so they essentially point his body in the direction he’s facing.
 

@@ -60,7 +60,7 @@ It's worth noting that it's unlikely this will be an issue for many sites. For e
 
 One of my pet peeves is when I'm reading a page and an advert has loaded slowly or some carousel content has changed, which causes all the text to move down the page. It takes a few seconds to find my place again. That's time I'm not doing what I came to the site to do.
 
-[![Missile Warning System meme][missile warning system]][know your meme - hawaii missile false alarm]
+[![Animated meme of a "Missile Warning System" page with "Send Actual Warning" and "Send Test Warning" buttons, poking fun at layout shift][missile warning system]][know your meme - hawaii missile false alarm]
 
 CLS measures how much a page shifts around within the viewport in its lifetime. Being cumulative, its recorded over the life of the page and changes as the page does. A score of 0.1 or less is ideal.
 
@@ -70,11 +70,11 @@ While the number may seem arbitrary, it's impacted both by the size of the conte
 
 These are the three metrics you should be tracking, but how can you see that information?
 
-[![WebPageTest run][webpagetest run]][webpagetest run]
+[![WebPageTest results for the blog, with grades along the top and a table of timings including Largest Contentful Paint][webpagetest run]][webpagetest run]
 
 Sites like [WebPageTest][webpagetest] can give you a break down of lots of things to see what might be causing performance problems. Within that, the filmstrip view can highlight when key performance events like LCP happen and what requests may be causing it. It's options can be overwhelming, so I would recommend the [easy mode][webpagetest easy mode] to give you some sensible defaults to kick on with.
 
-[![Lighthouse run][lighthouse run]][lighthouse run]
+[![Chrome DevTools' Lighthouse panel giving the blog a performance score of 98, next to the blog's home page][lighthouse run]][lighthouse run]
 
 WebPageTest operates on real-world devices and will give you realistic numbers to work with, but tests can take a while to come through. To get a rough idea of how a site's doing, [Lighthouse][lighthouse] can run in Chrome to give you feedback straight away. This is only on the local machine and while Chrome can simulate lower-powered devices or slower connections, it's never going to be the same as what happens in the real world.
 

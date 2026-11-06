@@ -24,7 +24,7 @@ In this tutorial we're making an image resizer application courtesy of a few Nod
 
 ## Web Animations API
 
-![Web Animations API Image][web animations api image]
+![Web Designer magazine tutorial page "Get creative with the Web Animations API", with an animated demo on screen][web animations api image]
 
 Back to the browser now. For a while we've been using the wonders of CSS animations to get simple animations performing well on whatever device. The problem is that if you wanted to control those animations, you were limited to JavaScript solutions that either killed performance or were impractical for large-scale use.
 
