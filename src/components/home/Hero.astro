@@ -278,7 +278,10 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
   .sticker {
     user-select: none;
     -webkit-user-select: none;
-    touch-action: none;
+    /* Let swipes that start on a sticker scroll the page; a press-and-hold picks
+       it up instead (see sticker-board.ts). */
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
     cursor: grab;
     z-index: 2;
     rotate: var(--tilt);

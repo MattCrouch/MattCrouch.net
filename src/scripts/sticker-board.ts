@@ -3,6 +3,7 @@
  * bounced around inside the element's bounds.
  *
  * - Without JavaScript the stickers just sit in a wrapped row.
+ * - On touch screens, press and hold to pick one up; a swipe scrolls the page.
  * - Arrow keys nudge the focused sticker (Shift for bigger steps).
  * - With reduced motion, stickers can still be dragged but don't fly.
  *
@@ -31,6 +32,10 @@ const SAMPLE_MS = 80;
 const MAX_SPEED = 28;
 /** …and below this it just drops in place. */
 const MIN_SPEED = 1.5;
+/** On touch screens a sticker is picked up by pressing and holding, so swipes still scroll. */
+const HOLD_MS = 250;
+/** Moving further than this before the hold completes means it's a scroll, not a pick-up. */
+const HOLD_SLOP = 10;
 
 class StickerBoard extends HTMLElement {
   #bodies: StickerBody[] = [];
@@ -99,20 +104,61 @@ class StickerBoard extends HTMLElement {
     // Recent pointer positions, for measuring the throw when the sticker is let go.
     let samples: { x: number; y: number; t: number }[] = [];
 
-    el.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      el.setPointerCapture(event.pointerId);
+    const pickUp = (pointerId: number, clientX: number, clientY: number) => {
+      try {
+        el.setPointerCapture(pointerId);
+      } catch {
+        // The pointer may have gone (e.g. the touch already ended).
+      }
       body.dragging = true;
       body.vx = body.vy = 0;
       el.style.zIndex = String(++this.#z);
       el.classList.add("is-dragging");
       const bounds = this.#bounds.getBoundingClientRect();
-      offsetX = event.clientX - bounds.left - body.x;
-      offsetY = event.clientY - bounds.top - body.y;
-      samples = [{ x: event.clientX, y: event.clientY, t: performance.now() }];
+      offsetX = clientX - bounds.left - body.x;
+      offsetY = clientY - bounds.top - body.y;
+      samples = [{ x: clientX, y: clientY, t: performance.now() }];
+    };
+
+    // Touch: wait for a short, still press before picking up. Until then the
+    // browser is free to scroll the page (touch-action: pan-y in the CSS).
+    let hold: { id: number; x: number; y: number; timer: number } | null = null;
+    const cancelHold = () => {
+      if (hold) clearTimeout(hold.timer);
+      hold = null;
+    };
+
+    el.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      if (event.pointerType !== "touch") return pickUp(event.pointerId, event.clientX, event.clientY);
+      cancelHold();
+      const { pointerId, clientX, clientY } = event;
+      hold = {
+        id: pointerId,
+        x: clientX,
+        y: clientY,
+        timer: window.setTimeout(() => {
+          const start = hold;
+          hold = null;
+          if (!start) return;
+          pickUp(start.id, start.x, start.y);
+          navigator.vibrate?.(8);
+        }, HOLD_MS),
+      };
     });
 
+    // Once a sticker is held, stop the page scrolling under the finger. This has
+    // to be a non-passive touch listener: touch-action is fixed when the touch starts.
+    el.addEventListener(
+      "touchmove",
+      (event) => {
+        if (body.dragging) event.preventDefault();
+      },
+      { passive: false },
+    );
+
     el.addEventListener("pointermove", (event) => {
+      if (hold && Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > HOLD_SLOP) cancelHold();
       if (!body.dragging) return;
       const bounds = this.#bounds.getBoundingClientRect();
       const now = performance.now();
@@ -128,6 +174,7 @@ class StickerBoard extends HTMLElement {
     });
 
     const release = () => {
+      cancelHold();
       if (!body.dragging) return;
       body.dragging = false;
       el.classList.remove("is-dragging");
