@@ -15,7 +15,7 @@ If you haven't already noticed, there's now a working version of Gravitum out in
 
 But I've had a couple of people ask me how the orbits work. Seeing as they're a core part of the game and aren't likely to change any time soon, I'm sure I could show you.
 
-![mcOrbital mcRing][mcorbital mcring]
+![Diagram of the mcOrbit movie clip: a red mcOrbital ball sitting on the orange mcRing circle][mcorbital mcring]
 
 In the Library there's a movieclip called `mcOrbit`. In it, sit two other movieclips – `mcOrbital` and `mcRing`. Their instance names within the movieclip are `mcOrbitalOrbit` and `mcRingOrbit`. That's not really important, just so you'll understand the mass of code later on…
 

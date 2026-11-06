@@ -13,7 +13,7 @@ My original idea for a redesign was to steer more in the direction of typography
 
 Now I can take time over the design, I’d like to have a more open feel to my portfolio to emulate spacious, modern design, unlike my current one which is all box and no freedom.
 
-![Grid Lines][grid lines]
+![The current portfolio design with red grid lines drawn over the header, navigation and content boxes][grid lines]
 
 After reading about [upcoming redesign of the BBC website][bbc website redesign], I learned the importance of simple web design - involving grids and workflow – but also the growing trend of clear, typographical layouts in the arena.
 

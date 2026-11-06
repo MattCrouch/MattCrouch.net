@@ -13,7 +13,7 @@ Next on the "Oh, blimey, how does that work?" is the point scoring system curren
 
 Before I get to the scoring points bit, I best mention a bit about how each level is made. Whenever the previous level is completed and the user clicks the button to the next game, a function is ran which takes the level number they're about to play and puts it through a load of mathematical functions to generate the number of 'coins' (the green electrons and 'enemies' (the red electrons), amongst other things, before it starts to draw out the new level.
 
-![coinMap and enemyMap][coinmap and enemymap]
+![Gravitum level with each green coin and red enemy labelled by instance name around the central orbit][coinmap and enemymap]
 
 With this information, it will then run two other functions – `placeCoins` and `placeEnemies`. These both practically do the same thing, so I'll only go into `placeCoins`. You can use your imagination to do the other. Ooh, creativity!
 

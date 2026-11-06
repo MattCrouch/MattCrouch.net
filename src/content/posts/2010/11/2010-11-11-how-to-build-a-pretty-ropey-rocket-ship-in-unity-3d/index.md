@@ -12,11 +12,11 @@ tags:
 
 During the making of _Spaced_ one thing was constantly worrying me – how on Earth (pun intended) am I supposed to make a spaceship in this program without learning some complex 3D modelling program? I was looking all over for free premade ones I could use but I settled on just joining a few things together as one to make something that looks vaguely like a spaceship.
 
-![Rocket][rocket]
+![The finished rocket in Unity: an orange capsule-shaped ship with a white window and glowing jets][rocket]
 
 The ship is essentially a bunch of primitive shapes all parent-and-child-ed up. It looks like this in my hierarchy:
 
-![Rocket Diagram][rocket diagram]
+![The rocket's Unity hierarchy alongside a diagram labelling each part, from the wings and engines to the camera and window][rocket diagram]
 
 It's a bit of a messy diagram, but the message gets across. The parent object is an empty gameObject I've called 'shipHolder'. It's on this the 'moveShip' script lives which – you guessed it – makes the ship move. Because it's the parent, everything else will move with it, including the camera.
 

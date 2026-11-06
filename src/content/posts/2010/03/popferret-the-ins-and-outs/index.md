@@ -15,7 +15,7 @@ I chose the park scene because it seemed the most fitting. But it meant my bit o
 
 ## Helen and Steve
 
-![Helen and Steve][helen and steve]
+![Helen and Steve, two round ferret characters, floating in front of a blurred park background][helen and steve]
 
 You saw the drawing of Steve, well here it is in Flash in one of the transitions in the second scene of the park narrative.
 
@@ -23,7 +23,7 @@ I knew I couldn’t animate any sort of walk cycle convincingly just because it�
 
 I knew hovering would need to look deliberate, but didn’t fancy tweening every second them bobbing up and down. When working in AS2 I’d come across a rather helpful class called the Tween class. While it’s changed slightly in AS3, it’s still there, so I used that. Simple little bit of code that saved countless hours of refining the details.
 
-![Helen Actionscript][helen actionscript]
+![Flash editor showing Helen's movie clip, with separate layers for each hand, her head, a shadow and actions][helen actionscript]
 
 Both Helen and Steve were made as basic sprites in their own movie clip. This made it easier for me to move them as a whole on stage.
 
@@ -35,13 +35,13 @@ To cut down on work, too, I designed Steve, copied and changed little bits like 
 
 ## Voices and sounds
 
-![Timeline of Mouth Movement and Voices][timeline of mouth movement and voices]
+![Flash timeline for a character's head, with a voice layer and many mouth keyframes lined up for lip-syncing][timeline of mouth movement and voices]
 
 Voicing my characters was going to be my next major concern. Verbal communication was key as it literally told the story. It wouldn’t work with just subtitles or something.
 
 Although obviously, I couldn’t voice a male and female character myself, I needed help. But nobody wanted to play Helen, so I got some help through a voice modulator thing which turned my voice high-pitched. Lovely stuff.
 
-![Mouth Graphic][mouth graphic]
+![One of the black mouth-shape graphics in its own Flash movie clip, with a keyframe for each mouth shape][mouth graphic]
 
 The next step was lip-syncing it all. The voices went on the timeline inside the head movie clips, so it wasn’t a problem syncing them up, it’s just a painstaking process. I set up the mouth graphic to have a mouth shape in a new keyframe. Then it was just setting up separate keyframes on the mouth layer on the head movie clip to sort out what mouth would show.
 
@@ -49,19 +49,19 @@ I was going to take the approach where it just looped all the mouth shapes just 
 
 ## Set design
 
-![Set Design][set design]
+![The Popferret TV studio set: Helen and Steve on white chairs on a stage, with a camera in the foreground][set design]
 
 There’s only really four backgrounds that needed designing – two for each of the Studio and Park scenes. In the studio, it needed the filming side and the backstage section and the park just needed a path and a plain open area of grass. I kept it simple because I know I’m not an artist. Anything fancy I’d try to do would just not work.
 
 Things like this set design were traced from [an image of a studio][studio image] an image of a studio found on Google Images of an actual studio. From this I split components such as the camera, backdrop and chairs onto their own layer so I could simulate some sort of Z depth.
 
-![Backstage][backstage]
+![Backstage scene with Steve in front of a "Don't fake phone-ins!" sign and a Popferret appeal totaliser][backstage]
 
 Elements like the backstage sections were done using simple lines and gradient fills. I knew I could get hung up on the detail in this bit, but I needed to keep it simple. Doing so meant I could reuse the walls for other bits, like Helen angles and when they’re heading to the park. I used posters and things to break it up and so it didn’t look the same every time.
 
 ## Interactivity
 
-![Helen Attacking Flies][helen attacking flies]
+![Helen and Steve having a picnic on a red blanket in the park, one of the scenes with a hidden Easter egg][helen attacking flies]
 
 Thanks to the only bit of interactivity being lost to the time wolves, I needed another bit of interactivity apart from the Play/Replay buttons. I came up with the idea of little Easter eggs being hidden around different scenes.
 

@@ -18,11 +18,11 @@ Pop over to the [Tweener][tweener] page on Google Pages and download the version
 
 ## Installing Tweener
 
-![Flash Save As][flash save as]
+![Flash "Save As" dialog saving a new Flash CS4 document to the Desktop][flash save as]
 
 Fire up Flash and make a new ActionScript 3 file. Save it immediately wherever you want it to live. Generally, I just save stuff to my Desktop, but if you’re picky save it in a folder. It won’t make a difference.
 
-![Flash Desktop Screenshot][flash desktop screenshot]
+![Desktop showing the saved .fla file next to the unzipped "caurina" Tweener folder][flash desktop screenshot]
 
 Flip back to your .zip file of Tweener and open it up. You should see a folder called ‘caurina’. Unzip that file to wherever you saved your .fla file (for me you can see that’s on the Desktop, so that ever so informative screenshot shows you).
 
@@ -48,7 +48,7 @@ Now you’ve got that on your stage, give it an instance name of whatever you li
 
 That’s it for the set up. Time for some ActionScript! (hooraaaaaayyyy…)
 
-![Actions Panel][actions panel]
+![Flash Actions panel with code importing Tweener and adding two elastic tweens to "mcBox"][actions panel]
 
 Pop back to where you put that ‘import’ code and a couple of lines down put this in:
 

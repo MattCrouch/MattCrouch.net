@@ -14,13 +14,13 @@ So we came up with a mystery adventure kind of deal in Flash. The idea would be 
 
 Of course we couldn’t film every scenario, so we thought of a way to steer people towards coming up with the final outcome as filmed, but have it seem like it was a totally unpredictable series of events.
 
-![Panorama Image][panorama image]
+![Panorama photo of a hospital ward wall decorated with a children's border, posters and stickers][panorama image]
 
 So entered the idea of a panorama. My camera has the ability to just merge three shots into one to create a long, narrow image. Our aim is to get people actively scrolling from side to side looking for clues in the panorama and get them involved.
 
 But how exactly would you create this in Flash? Well, it took a few attempts, but I finally got a solution to work.
 
-![Stage and Scrolling][stage and scrolling]
+![Flash stage showing a panorama of a brick building, with a central area marked out for mouse-driven scrolling][stage and scrolling]
 
 We’ve got a long image starting from the left on the stage. It’s within it’s own movie clip which we’ll just call “image”. In this “image” movie clip, the panorama is on one layer and transparent clickable buttons are layered on top of it, which trigger events on the main timeline (like a drop down box, for example).
 

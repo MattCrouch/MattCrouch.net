@@ -48,7 +48,7 @@ Another idea niggling in the back of my head is to allow people to sign up and s
 
 At the moment, the user would have to physically write "@Matt" or "RE: Hippos are amazing" or something which works fine in theory, but it's not very user friendly. Surprise, surprise, I have a solution that's based off of how Twitter manages it.
 
-![Basic Database Layout][basic database layout]
+![Spreadsheet of the 1000words content table, with columns for id, title, content, user, isText, wordCount and reply][basic database layout]
 
 This is the basic content table layout (what some of the headings mean I'll go into in a subsequent post). Each post is given an id in the first column. The user would be given an option to reply to a particular post, which would fill in the id of that post in the 'reply' column (a reply id of 0 indicates it's not a reply).
 

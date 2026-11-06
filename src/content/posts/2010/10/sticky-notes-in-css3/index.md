@@ -16,7 +16,7 @@ I took a quick glance over some of the [specification][html5 spec] for HTML5 and
 
 One in particular caught my eye. [Create a sticky note effect in 5 easy steps][sticky note tutorial]. I like sticky notes and I like the word 'easy'. Perfect. So I followed it.
 
-![Sticky Notes][sticky notes]
+![Six coloured CSS3 sticky notes, each slightly rotated, with a title and handwritten-style text][sticky notes]
 
 The results came out as expected. When I first saw what the outcome would be (before giving building it a go) I was firmly in the mindset of "Yeah, okay, I'll believe it when I see it" and a few lines of code later there it was. It was mainly CSS3 rather than HTML5, but it was a start.
 

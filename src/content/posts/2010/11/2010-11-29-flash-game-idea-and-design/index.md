@@ -34,8 +34,8 @@ But what are my own requirements?
 It's always good to plan Flash games from the get-go, I've learned. So diagrams are awesome. If you didn't understand how the game would work, then take a look at this diagram. Should help clear things up:
 
 ![The Sun Game Idea][the sun game idea]
-![Screen Construction][screen construction]
-![Power Ups][power ups]
+![Annotated sketch of the game screen: the sun in the centre, orbit paths, orbitals, score, level and orbits left][screen construction]
+![Handwritten list of power-ups: good ones like double points and an extra life, bad ones like faster orbitals][power ups]
 
 Still no idea? Well, it'll be clear when I make it. Think a circular Pacman and you'll get there eventually.
 

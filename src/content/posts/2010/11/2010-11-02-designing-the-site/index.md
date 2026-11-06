@@ -18,10 +18,10 @@ The underlying idea is, of course, to see if we can get 1000 words per photo upl
 
 With that idea in mind, and the want to go mobile with this platform, I thought I'd best draw some basic sketches of what I had running through my mind at the time.
 
-![Homepage][homepage]
-![Sign-up][sign-up]
-![Logged In Dashboard][logged in dashboard]
-![Mobile][mobile]
+![Pencil sketch of the 1000words homepage: logo, a big "Get started" button, and a stream of recent updates][homepage]
+![Pencil sketch of the 1000words sign-up form with just username, password and email fields][sign-up]
+![Pencil sketch of the 1000words dashboard, with a posting box above the "global stream" of text and picture posts][logged in dashboard]
+![Pencil sketches of three mobile screens for 1000words: welcome, posting controls and the global stream][mobile]
 
 In short, what these scribbles are trying to portray is a nice, sleek looking site where it's obvious what's going on. Users will be greeted with the 'global stream' which essentially the most recent text/image posts there have been, as well as a running count of the score.
 
@@ -33,8 +33,8 @@ Lastly it's the mobile version of the site which hopefully, assuming the main si
 
 So what does that look like in actual graphical terms? Well, it's funny you should ask that…
 
-![1000words - PHP Site][1000words - php site]
-![1000words - Sign Up][1000words - sign up]
+![Photoshop mock-up of the 1000words homepage, with the logo, a "Get started!" button and recent picture and text posts][1000words - php site]
+![The same mock-up with a "Sign up!" pop-up asking for name, password and email][1000words - sign up]
 
 Obviously, it's just a quick Photoshop mock-up and it will inevitably look completely different when I actually get around to implementing it. It's just to get a quick feel of how the site will look. It's got the nice big 'get started' button to encourage a bit of participation. (People already logged in will go straight to the dashboard, which would look something like the second half of the homepage anyway).
 

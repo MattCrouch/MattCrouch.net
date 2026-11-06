@@ -19,36 +19,36 @@ I’ve done some research into styles of animations I liked, and what I had fina
 
 In particular, I liked the style of the [Cat Face][cat face] series, in which a floating cat goes and does relatively normal things.
 
-![Popferret Test][popferret test]
+![Early Flash test of the Popferret character: a plain floating oval head with dot eyes under the orange "popferret" logo][popferret test]
 
 With a couple of days of thinking about it, I had drawn up a little test movie in Flash to see if I could emulate the technique used in Catface using a floating head. It was by no means the finished character, I just wanted to see what he looked like.
 
 Soon enough, another one day project crept up and required a character style sheet for a main character. Most of the main characters look the same, but this required focus on one particular one.
 
-![Ferret 1][ferret 1]
-![Ferret 2][ferret 2]
+![Reference photo of a ferret looking up at the camera, showing its two-tone brown face and pink nose][ferret 1]
+![Close-up reference photo of a ferret's face, with a dark mask around its eyes and a pink nose][ferret 2]
 
 I thought I’d best do some research on some ferrets, in particular their facial shape. Their faces are generally made up of two tones – a light brown and a darker brown. Their eyes are deep black dots, with a slight glimmer. Their noses are bright pink and they’ve got small, pointy ears. Perfect little children’s TV characters.
 
 Meet Steve.
 
-![Character States][character states]
+![Character sheet for Steve Adams, a ferret TV presenter, with a short bio and sketched faces for sad, happy, angry, scared, loved and drunk][character states]
 
 I drew up a quick bio of Steve just to get a sense of his character, and what I’d need him to do throughout the animation. In summary, he’s a childrens TV presenter with a bubbly front face, but a darker, more laddish face behind the camera.
 
 I did a few expression shots for scenarios that are likely to come up during the animation, including happy, sad and even drunk. Essentially, however, emotion is shown through the eyebrows, mouth and hand movements. Along with things like tone of voice, but you can’t really draw that kind of thing.
 
-![Character Shapes][character shapes]
+![Pencil sketches trying out head shapes for Steve, from a plain circle to a rounded triangle with ears and whiskers][character shapes]
 
 But while doing that, I wasn’t sure about the shape of his head. Previously, I’d just drawn a circle similar to the Catface cartoon, but I thought I would give Steve more definition and a more… ferret-y appearance.
 
 After trying a few examples, I decided to round his head off more, but keep it the sort of triangle shape, and place the ears on top. The style I was going for, after all, was a kids TV style, to give it that twist of really being a cartoon for young adults.
 
-![Popferret Movement][popferret movement]
+![Movement sheet for Steve showing him standing still, moving left or right, and a top-down view for the alley scene][popferret movement]
 
 Next on the list to profile is how Steve moves. What’s unique about him is that he floats – ie, has no legs – so there’s no problems with animations of walking. But then we encounter the problem of how you can tell he’s walking a certain direction. How can you pre-empt movement in something that floats?
 
-![Standing Still][standing still]
+![Sketch of Steve standing still, hovering and bobbing about a third of his body height while his hands stay still][standing still]
 
 Well, let’s take a look at how he stays still to start with. He’s constantly bobbing up and down to indicate he’s hovering. His hands stay still as his body dips down.
 
@@ -62,7 +62,7 @@ He still bobs up and down the same as if he was stationary, but his arms now bob
 
 The facial features all move to the side of the face he’s moving, and the eyebrows tilt to that direction.
 
-![Top Down Alley Scene][top down alley scene]
+![Top-down sketch of Steve swaying drunkenly down the alley, arms swinging in a semicircle around his body][top down alley scene]
 
 There’s a scene where he’s come out of a pub swaying and stumbling down the street. From here, it needs a top-down view of him. Here’s where a bit of perspective comes into play.
 
@@ -76,7 +76,7 @@ Next in line were the colours. Like I mentioned before, they generally have a da
 
 I generated a colour scheme for a different project called [The Ball Game][the ball game] which used similar colours to this one.
 
-![Colour Swatch][colour swatch]
+![Colour swatch of five browns and creams, with their HSV, RGB, CMYK and hex values][colour swatch]
 
 I think this will be used for the animation, but with the inclusion of a black/dark grey instead of the first sandy tone, but colours are the same.
 

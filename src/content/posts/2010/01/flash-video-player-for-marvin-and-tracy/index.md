@@ -30,7 +30,7 @@ Originally the plan was to create this in ActionScript 3 but after soon realisin
 
 The player works by initiating a NetStream inside a NetConnection, which will play the video supplied by the FlashVars in the embedding code when the user hits one of the two play buttons – one each for regular and high definition.
 
-![Timeline][timeline]
+![Flash timeline for the video player, with layers for text, controls, buffer, video, picture and actions on a single frame][timeline]
 
 The video is pulled in through FlashVars, so it is only necessary for other members of the team to change a bit of the HTML rather than coming through me and publishing a new Flash file for each new video. This also means that the player need only be downloaded once from our server, and only once by the visitor.
 
@@ -40,7 +40,7 @@ The scrubber is kept minimal to keep in with the rest of the look. The user can 
 
 Videos are streamed from the server in FLV format encoded straight from the HD source using Media Encoder. Two copies are made and uploaded for standard and high-definition. The file will only load the version selected by the user.
 
-![Video Player In Use][video player in use]
+![The video player in use: a film clip playing with pause and rewind buttons, a red scrubber bar, timer and volume control][video player in use]
 
 This is a screenshot from a working version of the video player, feeding from a few lines of embedding code from an otherwise blank HTML file. It still needs testing on the site when we get round to filming the video content, but so far so good. It’s now being tested by people ‘trying their hardest to break it’, but so far it’s holding up.
 

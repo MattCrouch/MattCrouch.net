@@ -68,7 +68,7 @@ The problem with space is that there's hardly any reference points. If I assume 
 
 So I'll encompass that in to a new on-screen HUD that should be coming into it, depending whether or not I can actually make it.
 
-![Spaced HUD][spaced hud]
+![Annotated sketch of the Spaced HUD: score, time remaining, coins collected, ship tilt and a top-down map][spaced hud]
 
 It's essentially how it is with a few added features like a total amount of coins for this level (note to self: make something awesome happen if they get them all within the time limit), an incline meter (which probably isn't the best implementation, but we'll see) and a top-down view of where everything is in the current map.
 
