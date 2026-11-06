@@ -23,7 +23,7 @@ I also give a shout out on who to follow on Twitter to get the latest in the wor
 
 So pick up a copy, let me know your thoughts. Although please don't point out any editing mishaps. Unlike the web, we can't just issue a patch for these things...
 
-![Misprint][misprint]
+![A printed magazine box on debugging performance with DevTools, where the steps are misnumbered 1, 3, 2][misprint]
 
 [misprint]: ./misprint.jpg
 [web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-265/

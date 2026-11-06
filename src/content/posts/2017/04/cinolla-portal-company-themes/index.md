@@ -51,7 +51,7 @@ The problem is, this class name is pretty much unpredictable by design. If we wa
 
 Each component is bundled in a directory containing the JSX, the tests to be ran on it, and the styling. It makes sense to keep those files together, so we should keep the overrides together too.
 
-![Theme Files][theme files]
+![Finder showing a component folder with index.jsx, spec.jsx, styles.scss and an overrides folder of per-company .scss files][theme files]
 
 With so many companies now wanting to use the portal feature within Cinolla, there's lots of these overrides and we can't manually include each override into every file as that would get very messy very quickly.
 
@@ -69,7 +69,7 @@ It's essentially passing values down through components as far as necessary. You
 
 In most cases, you would provide a colour or a set of CSS properties to apply to every component for a theme instead of apply specific CSS rules, but they are flexible enough for all uses.
 
-![Context Values][context values]
+![React DevTools showing a ThemeComponent inside CentreThemeProvider, with centreId and companyId as context values][context values]
 
 I came across a great post about [Providers and Higher Order Components][providers and higher order components] that outlines how to create a generic wrapper component to apply the context and another to pull them in (with their specific syntax) and apply them as props.
 

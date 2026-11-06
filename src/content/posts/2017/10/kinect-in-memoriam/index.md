@@ -67,11 +67,11 @@ Born out of the Kinect SDK, Moto was an interactive music experience which allow
 
 One feature I loved was the Wall of Sound, which was essentially another instrument that consisted of 9 audio samples that you could remix and reuse while you played. It was a creative experience that a lot of people just _got_ as soon as they started playing it.
 
-![Barcamp Talk][barcamp talk]
+![Matt giving his first BarCamp talk, on Kinect usability, in front of a projected title slide][barcamp talk]
 
 It took up a good chunk of my life at the time. It even encouraged my first Barcamp talk. There's so much you can look into within the Kinect, from data capture to usability issues. It was great to dive into and even greater to talk about in a room full of nerds.
 
-![Korean Class][korean class]
+![Group photo of students at the Korean college that used Moto to teach the Kinect SDK][korean class]
 
 That connected me to a wider developer community too. Including the Korean college that took my project to help teach the SDK in classes. I got a lot of wonderful photos of people having a play with Moto that I'll treasure forever. Thank you.
 

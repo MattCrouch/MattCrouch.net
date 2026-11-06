@@ -18,7 +18,7 @@ Yep. Certainly did that.
 
 This month's event was held at the Barclays headquarters in Canary Wharf. It was very massive.
 
-![View from Barclays HQ][view from barclays hq]
+![Night-time view from Barclays HQ over Canary Wharf, looking down on a lit curved walkway and the water][view from barclays hq]
 
 I was under the impression this was a small, local community event. That's what it was before this event, by the sounds of it. Barclays had put out all the stops to make sure everybody was well catered for. Top marks to them.
 
@@ -26,7 +26,7 @@ While this was my first visit to London A11y, this was the seventh event they ha
 
 ## Future Accessibility
 
-![Future Accessibility Talk][future accessibility talk]
+![Alastair Campbell presenting "Future Accessibility: Updates in the next year" to the London A11y audience][future accessibility talk]
 
 First up was a talk by [Alastair Campbell][alastair twitter] about how WCAG - the Web Content Accessibility Guidelines - were changing to keep up with the digital world as we know it.
 
@@ -38,7 +38,7 @@ A big sticking point comes from what is _testable_. An example of what they want
 
 ## Designing, Building and Testing the GDS Autocomplete
 
-![GDS Autocomplete Talk][gds autocomplete talk]
+![The GDS team on stage under a Cabinet Office slide introducing Ed, Theo and Rob from the Government Digital Service][gds autocomplete talk]
 
 The second talk of the evening was actually a triple header. [Ed][ed twitter], [Theodor][theodor twitter] and [Rob][rob twitter] had all worked on making an autocomplete component they could use across GDS that was accessible first and foremost.
 
@@ -46,7 +46,7 @@ Autocompletes typically have quite a familiar look and feel, but aren't quite ac
 
 After a bit of research they were able to make a country picker that not only completed the names of long countries, but also catered for common typos and alternative spellings for those countries. Clever `aria-live` usage means they can provide useful content feedback to assistive technologies. Even with all that, it still falls back to a regular `<select>` when JavaScript fails.
 
-![GDS Autocomplete Testing][gds autocomplete testing]
+![A slide of user testing footage, with the accessible autocomplete suggesting Canada, Cambodia and Cape Verde][gds autocomplete testing]
 
 It was a long journey to that end goal, however. After all the usual in-house and automated testing they performed, getting it in front of real life impaired users threw up more issues they weren't able to predict. Thankfully a lot of their work had made the product useable, but by observing how these people interact with the component showed they had more work to do.
 
@@ -54,7 +54,7 @@ It was very interesting to see how a team like GDS can take what, on the surface
 
 All in all, it was a very enjoyable event. It opened my eyes to what's out there and just what's needed to make sure everyone gets the same joy from the Web as we do. It's certainly one I hope to get to again in the future.
 
-![Visitor Badge][visitor badge]
+![Matt's Barclays name badge and blue visitor pass hanging from a lanyard][visitor badge]
 
 [view from barclays hq]: ./view-from-barclays-hq.jpg
 [future accessibility talk]: ./future-accessibility-talk.jpg

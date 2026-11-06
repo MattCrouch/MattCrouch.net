@@ -27,7 +27,7 @@ It left a legacy. Sites like [Newgrounds][newgrounds] had fostered a community a
 
 There's something in common with all three of those examples, though. They all have since switched over to HTML5. Yeah. It happens to us all.
 
-![Click to Enable Flash][click to enable flash]
+![A blank page where Flash content should be, showing only a puzzle-piece icon and "Click to enable Adobe Flash Player"][click to enable flash]
 
 I guess the first nail in it's coffin was the iPhone. The now-famous [Thoughts on Flash][thoughts on flash] by Jobs himself essentially outlines all the reasons why Flash doesn't have a place in the world today. It's lack of openness, poor performance and security issues ultimately became its downfall.
 
@@ -55,7 +55,7 @@ Kids were given secret spy logins and were tasked with logging their food for th
 
 I think it went alright. It was certainly fun to make at least.
 
-![Helen Actionscript][helen actionscript]
+![Flash editor from Popferret showing Helen's movie clip, with separate layers for each hand, her head, a shadow and actions][helen actionscript]
 
 But one of my most documented Flash projects has to be Popferret - an interactive storyboard animation based around the lives of two floating ferret heads. Yep.
 
