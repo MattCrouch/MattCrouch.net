@@ -310,7 +310,6 @@
 }
 .t-git .repo:hover {
   text-decoration: underline wavy;
-  text-decoration-thickness: 2px;
 }
 .t-git .desc {
   font-size: 1rem;
