@@ -11,7 +11,7 @@ tags:
 
 If you're a nerd (which I'm guessing you are, being here) you wouldn't have escaped the Xbox One announcement a couple of days ago. Brand new console, brand new controller and, of course, a [brand new Kinect sensor][xbox one kinect sensor].
 
-![Kinect 2][kinect 2]
+![The new Kinect sensor for Xbox One: a wide, glossy black bar with the Xbox logo][kinect 2]
 
 Right. A few numbers to kick us off. 1080p 60fps camera to capture you in the light, and a high-density IR sensor to capture you when there's not. You've got up to 6 skeletons to track now, each with more joints to track than ever before. It's got so much detail, it can detect your pulse based on your skin. That's madness, and wholly ridiculous, but I'm willing to believe it.
 

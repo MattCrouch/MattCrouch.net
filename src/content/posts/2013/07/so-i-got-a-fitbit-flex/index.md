@@ -19,7 +19,7 @@ Of course nerds are going to love numbers, but numbers about themselves? All the
 
 ## All about the numbers
 
-![Fitbit Flex][fitbit flex]
+![A black Fitbit Flex band on a wrist, resting next to a keyboard][fitbit flex]
 
 So that's all well and good. So what's this got to do with the Flex? Well, I held off getting an Up for a change just to see what happened with the people who got them when they launched in the UK. Well, stories of missing bits, random power losses and just plain old not working led me to reconsider. That was, however, until my birthday rolled around. Debit card in hand, I perused the Amazon store and "accidentally" purchased a Flex wristband, only really knowing it was basically the same, but was £20 cheaper.
 
@@ -33,7 +33,7 @@ So I did that, got into work, sat down and did work. Naturally, when productivit
 
 It syncs with your phone or your computer. I think the phone is supposed to be the ideal, but I have a Windows Phone, which is only supported by companies that find themselves with an excess of time, money and staff. It syncs on the computer with a special app, but that just does the business of sending your data to the web. That's where things get exciting.
 
-![Fitbit Dashboard][fitbit dashboard]
+![Fitbit dashboard tiles for a day: about 9 hours' sleep, 3,381 calories, 7.32 miles, 15,738 steps and 1h 22m very active][fitbit dashboard]
 
 Your data syncs with Fitbit.com. I hate the term, but I guess it's "stored in the cloud", so you can access it anywhere. It tracks all the stuff you expect it too, and stuff you (or at least I) didn't, like whatever "very active minutes" are. Whatever they are, I totally aced them yesterday.
 

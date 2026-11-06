@@ -17,7 +17,7 @@ But this weekend I found myself at [Barcamp Bournemouth][barcamp bournemouth] 5 
 
 The format of BarCamps are pretty simple - a bunch of nerds get together in a predefined space for a day or two and organise their own talks to put on during that time. Usually you would get a bunch of different talks spanning a wide range of tech stuff, and by the sounds of it this one wasn't much different. Talks I went to ranged from defining a query structure to link the web up together, to learning the economics of start-ups.
 
-![Barcamp Talk Photo][barcamp talk photo]
+![Matt giving his Kinect usability talk at BarCamp Bournemouth, in front of a projected title slide][barcamp talk photo]
 
 I even did my own talk, on the stuff I learned during the development of my third year project in regards to Kinect usability, which you can see [here][kinect and why you're a prick].
 

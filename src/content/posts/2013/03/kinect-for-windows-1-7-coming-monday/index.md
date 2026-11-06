@@ -16,7 +16,7 @@ Kinect Interactions are exactly what they sound like. There's finally going to b
 
 This update brings not only recognition of standard gestures, but also screen mechanics as well. Coupling those together, we can simulate button presses on screen for example with little development time from our side and we can benefit from all those calculations being done at a lower level for quicker processing.
 
-![Kinect Fusion][kinect fusion]
+![Kinect Fusion 3D scans of a seated person, shown from five angles in false colour][kinect fusion]
 
 The second important inclusion is Kinect Fusion - tech that was demoed a while back which would turn the Kinect into a 3D scanner more than a control mechanism. It would scan a scene and allow you to export that data to other systems for use in games modelling, 3D printing, or whatever you felt it necessary to use it in. It's clever enough to know when a scenes changed and modify the data accordingly rather than just duplicating it. It can also compare two scenes, find what's been added and export a model of just useful for you.
 
