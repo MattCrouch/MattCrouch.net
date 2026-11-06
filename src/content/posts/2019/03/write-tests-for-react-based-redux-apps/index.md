@@ -18,7 +18,7 @@ Redux is a powerful tool to have at your disposal. The data for the entire appli
 
 In the latest [Web Designer][web designer] we take a look at how writing tests can help keep everything on track.
 
-![Write tests for React-based Redux apps][write tests for react-based redux apps]
+![Web Designer magazine tutorial spread "Write tests for React-based Redux apps", showing Jest test output on screen][write tests for react-based redux apps]
 
 Writing tests is so important for any application. In an ideal world, every part of the codebase would be covered by some kind of test. Unit tests are the quickest to run and implement as long as the application is written in such a way that makes it possible.
 

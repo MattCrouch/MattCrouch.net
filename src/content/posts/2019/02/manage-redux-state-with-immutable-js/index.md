@@ -17,7 +17,7 @@ Redux is great for handling lots of moving parts within an application. Immutabi
 
 In the latest [Web Designer][web designer] we cover [Immutable.js][immutable.js] - a popular choice for dealing with state in a non-destructive manner.
 
-![Manage Redux state with Immutable.js][manage redux state with immutable.js]
+![Web Designer magazine tutorial spread "Manage Redux state with Immutable.js", showing a photo-sharing app on screen][manage redux state with immutable.js]
 
 When using regular JavaScript objects to contain state, there's a couple of options we have to work with immutability - `Object.assign()` or the newer spread operator. While both are fairly straightforward to use, they get quite messy when dealing with nested data. It becomes really easy to miss an object and that's when bugs start creeping in.
 

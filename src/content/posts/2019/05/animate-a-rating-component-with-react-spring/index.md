@@ -14,7 +14,7 @@ Animations can make or break a website. Without them it can lack personality, bu
 
 Thankfully there are animation libraries that take a lot of the stress out of this for us. In the latest [Web Designer][web designer] we take the latest React-based library to gain traction - [React Spring][react spring].
 
-![Animate a rating component with React Spring][animate a rating component with react spring]
+![Web Designer magazine tutorial spread "Animate a rating component with React Spring", showing photo cards on screen][animate a rating component with react spring]
 
 Where possible, always use CSS animations. They're predictable, more optimised and don't rely on anything other than just CSS. The dream scenario.
 
@@ -28,7 +28,7 @@ The latest version (`v8`) works with React hooks by default. There's different h
 
 Typically those numbers describe animations, such as increasing a `transform` value. React Spring is only really interpolating some numbers, so they can also be used however the project requires them, such as counting up the number of sign-ups in a pleasing manner.
 
-![Example][example]
+![The tutorial demo: three cards in a row, with a star rating card between photos of a tree-lined path and a bug hotel][example]
 
 In this tutorial we make a ratings card component. It flips and shimmies. It's great. You can have a play around on the [demo][demo] and play around with the end result. All of those interactions are configurable through a couple of numbers.
 

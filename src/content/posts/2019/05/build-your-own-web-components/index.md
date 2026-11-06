@@ -17,7 +17,7 @@ The native approach - web components - have been around for some time. While the
 
 In the latest [Web Designer][web designer] we dive deep into where web components are at today, along with where to get started.
 
-![Build your own web components][build your own web components]
+![Web Designer magazine feature spread on web components, with a browser support table and eight frameworks and tools][build your own web components]
 
 There are four main building blocks to web components - custom elements, shadow DOM, HTML templates and ES modules. All of these become what we know as "web components", but each one is a powerful piece of the puzzle.
 

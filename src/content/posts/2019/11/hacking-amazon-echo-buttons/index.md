@@ -24,7 +24,7 @@ We were short on round ideas, but I figured at least one of them would require b
 
 ## What are Echo Buttons?
 
-![Echo buttons][echo buttons]
+![Two Echo Buttons in their opened box next to a laptop running the buzzer demo][echo buttons]
 
 Amazon's [Echo Buttons][echo buttons product page] are a couple of plastic buzzers that you connect to an Echo device. They pair with Alexa and control "over 75 compatible Alexa skills".
 
@@ -38,7 +38,7 @@ I figured these things are just Bluetooth devices and that I could just connect 
 
 After looking into the buttons, I came across [Sam Decrock's teardown][echo buttons teardown: no bluetooth low energy?] that did confirm they're regular old Bluetooth devices. Pairing them with my laptop was as simple as holding the button down until it changed colour.
 
-![Button paired][button paired]
+![macOS Bluetooth settings showing EchoBtn4AX connected and EchoBtn8UA not connected][button paired]
 
 What now? I'm no hardware whizz kid - I'm a web guy. Thankfully I can do a bit of Node, which came in handy.
 

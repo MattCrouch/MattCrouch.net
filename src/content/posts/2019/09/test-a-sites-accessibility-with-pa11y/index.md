@@ -19,7 +19,7 @@ According to [a recent study by WebAIM][webaim million], 98% of homepages of the
 
 In the latest [Net Magazine][net magazine] we take a look at [Pa11y][pa11y] - an automated tool that can help stop this kind of thing from happening.
 
-![Test a site's accessibility with Pa11y][test a site's accessibility with pa11y]
+![Net magazine tutorial spread "Test a site's accessibility with Pa11y", with a login form demo][test a site's accessibility with pa11y]
 
 Website accessibility is something that should concern all designers and developers - not just those where it's a legal requirement. By making a website that's accessible for people will all different physical and mental abilities, it improves everybody's experience.
 

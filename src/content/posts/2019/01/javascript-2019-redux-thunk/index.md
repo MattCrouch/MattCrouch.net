@@ -25,7 +25,7 @@ Now is a great time to pick up the latest issue of [Web Designer][web designer].
 
 ## JavaScript in 2019
 
-![JavaScript in 2019][javascript in 2019]
+![Web Designer magazine feature spread "JavaScript in 2019", with the year in giant letters and confetti][javascript in 2019]
 
 It seems like there's always some new coming to browsers. Getting events from different sensors, grabbing payment details, customising animations... there's even access to USB devices now. But how much of that is actually useful?
 
@@ -43,7 +43,7 @@ It's a shame to see [Polymer][polymer] sent to pasture, but it's for the best re
 
 ## Manage Actions with Redux Thunk
 
-![Manage Actions with Redux Thunk][manage actions with redux thunk]
+![Web Designer magazine tutorial spread "Manage actions with Redux Thunk", showing a photo-sharing app on a laptop][manage actions with redux thunk]
 
 Alongside all of that, there's part two of my Redux series. This time, we're dealing with asynchronous actions with Redux Thunk.
 

@@ -21,7 +21,7 @@ React and other web application frameworks enable many different ways of thinkin
 
 In the latest [Net Magazine][net magazine] we go over another library with a similar aim called [emotion][emotion] 👩‍🎤.
 
-![Style React components with Emotion][style react components with emotion]
+![Net magazine tutorial spread "Style React components with Emotion", with a gradient picker demo at the top][style react components with emotion]
 
 Emotion is a library that takes a multi-directional approach to styling - if an app leans a certain way, chances are Emotion has a convenient way to style it. We could pass through a `css` prop to a component and style it that way, or create new components using the `styled` template literal syntax. Common stylistic choices can be stuck together like any other string data. There's even provisions for global styles. Glorious.
 

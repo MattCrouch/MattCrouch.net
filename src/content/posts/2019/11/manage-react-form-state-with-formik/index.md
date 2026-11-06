@@ -15,7 +15,7 @@ Ever tried making a form in a React app? At the start it might not seem so bad, 
 
 Thankfully, there's a new solution out there. In the latest [Net Magazine][net magazine] we take a look at [Formik][formik] and how it can help make complex forms without all the heavy lifting.
 
-![Manage React form state with Formik][manage react form state with formik]
+![Net magazine tutorial spread "Manage React form state with Formik", with a framework poll form demo][manage react form state with formik]
 
 Handling a form in React typically involves hooking up a bunch of [controlled components][controlled components] to get state in a big object. That data can then be used however it's needed, but it would typically need to be validated and submitted to a server somewhere.
 
