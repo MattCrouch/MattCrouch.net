@@ -1,5 +1,6 @@
 ---
 import TileFallback from "./TileFallback.astro";
+import PlatformLink from "./PlatformLink.astro";
 import { getLatestTrack } from "#lib/live/lastfm.ts";
 import { ago } from "#lib/time.ts";
 import { cacheTile } from "#lib/live/cache.ts";
@@ -27,6 +28,7 @@ cacheTile(Astro, !!track, { fresh: 60, stale: 300 });
       <div class="eq" aria-hidden="true"><i /><i /><i /><i /></div>
       {!track.nowPlaying && track.playedAt && <div class="when">{ago(track.playedAt)}</div>}
       <div class="rec" aria-hidden="true" />
+      <PlatformLink platform="lastfm" />
     </section>
   ) : (
     <TileFallback kind="music" />

@@ -1,7 +1,7 @@
 ---
 import TileFallback from "./TileFallback.astro";
+import PlatformLink from "./PlatformLink.astro";
 import { getLatestProject } from "#lib/live/github.ts";
-import { PROFILES } from "#data/site.ts";
 import { ago } from "#lib/time.ts";
 import { cacheTile } from "#lib/live/cache.ts";
 
@@ -44,10 +44,9 @@ cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
         <p class="when">
           Updated {ago(project.pushedAt)}
           {project.stars > 0 && ` · ★ ${project.stars}`}
-          {" · "}
-          <a href={PROFILES.github}>All projects →</a>
         </p>
       </div>
+      <PlatformLink platform="github" />
     </section>
   ) : (
     <TileFallback kind="git" />

@@ -1,5 +1,6 @@
 ---
 import TileFallback from "./TileFallback.astro";
+import PlatformLink from "./PlatformLink.astro";
 import { getLatestActivity } from "#lib/live/strava.ts";
 import { cacheTile } from "#lib/live/cache.ts";
 
@@ -24,6 +25,7 @@ cacheTile(Astro, !!run, { fresh: 600, stale: 3600 });
         {run.movingTime}
         {run.pace && ` · ${run.pace}/km`} · {run.day}
       </div>
+      <PlatformLink platform="strava" />
     </section>
   ) : (
     <TileFallback kind="run" />

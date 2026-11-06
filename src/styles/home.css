@@ -162,6 +162,39 @@
   color: var(--muted);
   line-height: 1.45;
 }
+/* Platform logo in a live tile's corner, linking to my profile there. The link is
+   padded out to a comfortable tap size and pulled back in with the offsets. */
+.tile .platform {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 8px;
+  color: inherit;
+  opacity: 0.45;
+  transition: opacity 0.2s, scale 0.3s var(--ease-spring);
+}
+.tile .platform svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.tile .platform:hover,
+.tile .platform:focus-visible {
+  opacity: 1;
+  scale: 1.15;
+}
+/* Leave room for it beside the bottom line of text. */
+.t-bsky .bsky-meta,
+.t-git .gitmeta {
+  padding-right: 30px;
+}
+/* The record fills the music tile's bottom corner, so its logo goes up top. */
+.t-music .platform {
+  bottom: auto;
+  top: 12px;
+}
+
 /* Music */
 .t-music .rec {
   position: absolute;

@@ -1,7 +1,7 @@
 ---
 import TileFallback from "./TileFallback.astro";
+import PlatformLink from "./PlatformLink.astro";
 import { getLatestSkeet } from "#lib/live/bluesky.ts";
-import { PROFILES } from "#data/site.ts";
 import { ago } from "#lib/time.ts";
 import { cacheTile } from "#lib/live/cache.ts";
 
@@ -46,8 +46,8 @@ const stats = skeet
           </span>
         ))}
         <a href={skeet.url}>View post →</a>
-        <a href={PROFILES.bluesky}>Follow</a>
       </p>
+      <PlatformLink platform="bluesky" />
     </section>
   ) : (
     <TileFallback kind="bsky" />

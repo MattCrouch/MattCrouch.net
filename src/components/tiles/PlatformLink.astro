@@ -1,0 +1,22 @@
+---
+/** A small platform logo in a live tile's bottom-right corner, linking to my profile there. */
+import { siBluesky, siGithub, siLastdotfm, siStrava } from "simple-icons";
+import { PROFILES } from "#data/site.ts";
+
+interface Props {
+  platform: "github" | "bluesky" | "lastfm" | "strava";
+}
+const { platform } = Astro.props;
+
+const platforms = {
+  github: { icon: siGithub, name: "GitHub" },
+  bluesky: { icon: siBluesky, name: "Bluesky" },
+  lastfm: { icon: siLastdotfm, name: "Last.fm" },
+  strava: { icon: siStrava, name: "Strava" },
+} as const;
+const { icon, name } = platforms[platform];
+---
+
+<a class="platform" href={PROFILES[platform]} aria-label={`Matt on ${name}`}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} /></svg>
+</a>
