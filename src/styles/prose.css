@@ -229,21 +229,19 @@
   position: absolute;
   width: 90px;
   height: 26px;
-  background: var(--tape-1, var(--lemon));
-  opacity: 0.85;
+  background-color: var(--tape-1, var(--lemon));
   top: -11px;
   left: 22px;
   rotate: -8deg;
   z-index: 1;
-  /* Torn ends */
-  clip-path: polygon(2% 0, 98% 4%, 100% 22%, 97% 50%, 100% 78%, 97% 100%, 3% 96%, 0 74%, 3% 46%, 0 20%);
 }
 .prose .tape-2 {
   left: auto;
   right: 26px;
   rotate: 6deg;
-  background: var(--tape-2, var(--sky));
-  clip-path: polygon(0 4%, 97% 0, 100% 26%, 96% 54%, 100% 80%, 98% 100%, 2% 97%, 4% 70%, 0 44%, 3% 18%);
+  background-color: var(--tape-2, var(--sky));
+  /* Mirrored, so the two ends don't tear alike */
+  scale: -1 1;
 }
 /* b: one long strip across the top middle */
 .prose .tape-b .tape {
@@ -278,7 +276,7 @@
   right: -12px;
   top: 4px;
   rotate: 40deg;
-  background: var(--tape-2, var(--sky));
+  background-color: var(--tape-2, var(--sky));
 }
 .prose .tape-d .tape-2 {
   display: none;

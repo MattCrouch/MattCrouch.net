@@ -544,8 +544,7 @@
   translate: -50% 0;
   width: 60px;
   height: 18px;
-  background: var(--lemon);
-  opacity: 0.85;
+  background-color: var(--lemon);
   rotate: -3deg;
 }
 .t-bsky .bsky-meta {
