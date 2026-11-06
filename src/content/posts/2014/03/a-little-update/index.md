@@ -20,7 +20,7 @@ Now I look at it from a distance, I realise it does a whole lot of stuff for wha
 
 And the great thing about SaaS (and perhaps the way we're going about it) is that if there's someone who needs X in their new system, we can build X to be available for everyone. Take the membership section I've built for example. What could be seen as quite niche for one company has been made to work for all.
 
-![Cinolla Development Screenshot][cinolla development screenshot]
+![Cinolla's member record for a test member, with a doodled profile picture and membership details][cinolla development screenshot]
 
 There's something for everyone, but it's by no means done. So that means it's heads down into web dev in general.
 

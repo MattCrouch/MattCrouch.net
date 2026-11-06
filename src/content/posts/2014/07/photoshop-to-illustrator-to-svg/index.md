@@ -40,7 +40,7 @@ But thankfully someone at Adobe made life pretty easy for me, as you can just si
 
 Adobe remain in my good books because they make it simple to get an SVG out of Illustrator, too. It's just a case of File -> Save As... -> .svg. There's a few more options to take care of, but the default won't serve you too badly.
 
-![Illustrator SVG Settings][illustrator svg settings]
+![Illustrator's SVG Options dialog, set to SVG 1.1 with 2 decimal places and presentation attributes for CSS][illustrator svg settings]
 
 These are the settings I used. Fonts shouldn't be a problem, but you can convert those to paths too should you need to. The big ones to look out for though are the Decimal Places field and the Responsive checkbox (if you've got the newest version of Illustrator, which I don't, sadly) - both under the 'More Options' button.
 

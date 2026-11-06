@@ -64,7 +64,7 @@ This way you're keeping everything SVG separate, which I guess is a good thing, 
 
 You guessed it, you can animate SVGs pretty much the same as DOM elements generally. For a intrinsic guide to CSS3 Animation, check out the [document over at MDN][using css animations] for a crash course in that. But animating an SVG is the same process.
 
-![cave 404][cave 404]
+![The 404 page illustration: a cartoon caver in a red Cinolla jumpsuit and head torch peeking out from a dark cave][cave 404]
 
 I gave the `svg` element an ID of cave-404 so I can keep all the SVG animations together in one file, but target specific SVGs individually where necessary. I gave the cave dude a fancy head jive, shifty eyes and a slightly blink every so often. It's only a little movement, but it's a good start.
 
