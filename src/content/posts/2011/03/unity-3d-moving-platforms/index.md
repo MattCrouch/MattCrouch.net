@@ -13,7 +13,7 @@ That title may make me sound like the most square, nerdy individual you've proba
 
 For the past what seems like forever, we've been working on a game called _Spangles Speed Sprint_ which I'm sure you've heard something about, even if you haven't heard a lot in the past month. It's because we've been hard at work, and I thought now is a good time to shine a light on something basic – what to do on a moving platform.
 
-![Moving Platform][moving platform]
+![A moving platform selected in the Unity scene view, with the movement arrows showing above the level's blue ramps][moving platform]
 
 Here's a little side-fact for you – a lot of the functionality in _Spangles Speed Sprint_ is just done through triggers. You pass through a certain trigger with the appropriate tag and something will happen. For example, when you jump on a trampoline, it's the trigger sitting just above it that forces the player up again, not the actual trampoline itself.
 
@@ -45,7 +45,7 @@ Basically, if the player is on the ground, it's not a child of anything, regardl
 
 And that's it, really for the actual mechanism of the thing, there's just one more thing about the movement.
 
-![Animation][animation]
+![Unity's Animation window showing the floating platform's position keyframes across the timeline][animation]
 
 Of course, there's many ways you can make something move, but the most simple way for our game was animation. It's a highly under-rated tool in terms of game development, and the editor within Unity doesn't get the respect it deserves. So if you're looking for anything that has basic movement, then certainly give it a looksie.
 

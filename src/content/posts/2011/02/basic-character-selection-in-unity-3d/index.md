@@ -15,7 +15,7 @@ But of course, every game needs to start somewhere, so we're in the process of m
 
 We've taken a few of our steps alongside some elements talked about in [Unity's 2D Gameplay Tutorial][unity 2d gameplay tutorial], with such things like the death area and prefab panels, but we'll come to those in a later post.
 
-![Character Selection][character selection]
+![Unity character selection prototype: five numbered cubes in a ring, with cube 5 in front and "CurrentCharacter: 4" in the console][character selection]
 
 The game starts with the character selection screen. Our game allows you to play as five fruits competing to be the new flavour in a packet of Spangles. We've got a GameObject which contains five numbered cubes (placeholders for when we get the characters made). The cubes are numbered 1-5, but internally referenced as 0-4. Bit of an oversight on my part, I apologise.
 
@@ -75,7 +75,7 @@ Lots of friendly code, there. But I'll explain it somewhat.
 
 We've got a variable called `currentCharacter` which stores the number of the Spangle chosen. It defaults to 4 because of where the animation starts.
 
-![Animation Window][animation window]
+![Unity's Animation window for the rotating character wheel, with a stopTurning animation event on the timeline][animation window]
 
 As said before, the spinning is done through the Animation window. It cycles through 360 degrees in about three seconds, although those measurements aren't to be relied upon. Every 72 degrees (as in, every point the a Spangle is in the foreground) a function is triggered. This function – `stopTurning` – does exactly that and stops the animation if need be.
 

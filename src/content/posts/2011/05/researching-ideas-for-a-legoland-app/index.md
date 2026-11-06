@@ -22,7 +22,7 @@ So what goes into a Legoland app? Who should you target it at? and ultimately, g
 
 When you think of theme parks aimed at kids, there's only one that really springs to mind – The big D. Disneyland.
 
-![Disneyland Magic Kingdom][disneyland magic kingdom]
+![Disney's Mobile Magic app showing the Magic Kingdom menu, with a castle icon for Attractions][disneyland magic kingdom]
 
 Disneyland's "[Mobile Magic][mobile magic]" app is a Verizon exclusive app downloadable from their website prior to attending the park for \$1.99. It provides extensive information about all the parks in it's portfolio like Epcot, Hollywood Studios and Magic Kingdom.
 

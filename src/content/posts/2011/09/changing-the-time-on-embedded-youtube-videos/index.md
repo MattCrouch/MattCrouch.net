@@ -17,7 +17,7 @@ Example
 
 To see what we’re aiming towards, I’ve knocked up a little page in the past hour with a bunch of controls just to demonstrate some of the features of YouTube’s API. [Check it out, yo][youtube javascript example].
 
-![Youtube Time Screenshot][youtube time screenshot]
+![Demo page with an embedded YouTube video of a boy giving a thumbs up, links to skip back and forward, and the current time][youtube time screenshot]
 
 That’s all there is too it. I told you it wasn’t fancy, didn’t I.
 

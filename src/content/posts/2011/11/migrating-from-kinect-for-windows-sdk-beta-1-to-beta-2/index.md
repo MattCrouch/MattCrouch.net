@@ -21,7 +21,7 @@ So, after a bit of tinkering and such, I’ve upgraded my projects to the basics
 
 ### Download the updated SDK
 
-![Download the SDK][download the sdk]
+![The Kinect for Windows website banner, with "Teach. Play. Change the world." and a Download Now button][download the sdk]
 
 Bit of an obvious one, this one. Go and download the official SDK from the fancy new Kinect for Windows website at [KinectForWindows.org][kinect for windows]. They’ve made it pretty obvious where to download it from, just make sure you download the right version for your system.
 
@@ -39,7 +39,7 @@ Make sure you’ve:
 
 Once you’ve done all those steps, you can install the SDK as usual. The SDK comes with updated sample apps that include all the new functionality that comes with Beta 2. The Audio demo now has it’s own sample app, which is great and was one of the quickstarts that I found most interesting.
 
-![Sound App][sound app]
+![The SDK's Audio sample, with a sound source direction beam, a confidence bar and "Hypothesized: blue"][sound app]
 
 If you want to see what makes these sample apps tick, they have included a ‘Samples.zip’ folder within the SDK folder in the Start Menu for you to unzip somewhere and dive into. Just be aware it’s not going to let you unzip the contents in it’s current location, so just make a new folder on your desktop.
 
@@ -51,7 +51,7 @@ This bit isn’t particularly difficult. Your current code _should_ work with Be
 
 ### Update your Resources
 
-![Solution Explorer Error Resources][solution explorer error resources]
+![Visual Studio's Solution Explorer with a warning icon on the Microsoft.Research.Kinect reference][solution explorer error resources]
 
 Inside Visual Studio, you’ll be used to your Solution Explorer. Inside your References folder, though, you might not be. It’s here where you imported the important bits for the Kinect SDK to work in the first place. You’ll note that now ‘Microsoft.Research.Kinect’ has a little error notification on it, simply because V1.0.0.0 isn’t there any more.
 
@@ -59,11 +59,11 @@ _If you’re using Coding4Fun, then feel free to delete that entry, too. It won�
 
 To update it, right click the icon or name and click ‘Delete’. It’s not going to do anything drastic – your code might go a bit crazy with the red squiggly lines, though – but we’re just making room for the new reference file.
 
-![Add New Reference][add new reference]
+![Visual Studio's Add Reference dialog with Microsoft.Research.Kinect version 1.0.0.45 selected][add new reference]
 
 As I’m sure you did before, you need to add your reference file in again. It’s exactly the same as how you added it before, just make sure the version number is 1.0.0.45 (or, indeed, _not_ the version number of Beta 1 or the original Beta).
 
-![Coding4Fun Resource][coding4fun resource]
+![The Recent tab of the Add Reference dialog, listing the Coding4Fun Kinect WinForms and WPF libraries][coding4fun resource]
 
 _Coding4Fun should be added at this point, too. Although it might not have a difference version number. Browse for it’s location, or if you saved the new one over the old one, select it from your Recent tab._
 

@@ -34,7 +34,7 @@ See, now, I don't know all about this music scene. Of course, dubstep is a very 
 
 Of course I'm just brainstorming here, but dance games have always been a bit of a hit. One of the more popular Kinect launch titles [Dance Central][dance central video] even comes as a demo when you buy the device. You just follow the person on screen and it tells you if you're awesome or not.
 
-![Dance Central][dance central]
+![Dance Central gameplay: dancers on a neon dance floor with move cards on the right and "Flawless!" on screen][dance central]
 
 In this game (or of the little bit of the demo I played) you follow the instructions as they pop up on your right in simple – sometimes cryptic - drawings. If you're getting it wrong, you quickly know where by highlighting on the actual dancer the parts of your body that are flailing. It gives you plenty of time to get it right before punishing you, and also encourages other people to jump in and play rather than simply laugh at you in the background while uploading the same footage to YouTube.
 

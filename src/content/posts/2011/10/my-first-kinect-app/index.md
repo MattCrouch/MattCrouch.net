@@ -14,7 +14,7 @@ Let me get this out from the off – I am not a software developer. I’m an Int
 
 But I think I’m up for a challenge, so I got myself stuck in with the SDK first hand the other day. Here’s how I found it…
 
-![My First App][my first app]
+![First Kinect app: the colour camera feed of Matt on the left, a depth image on the right and a tilt slider between them][my first app]
 
 It’s nothing particularly exciting, but it’s Kinect specific code right there. The thing on the left is the normal RGB camera on the device, the right image is a visualisation of the depth data received by the device. The slider in the middle is simply the elevation of the Kinect motor. Put in for good measure so you could see my pretty face. lucky you.
 

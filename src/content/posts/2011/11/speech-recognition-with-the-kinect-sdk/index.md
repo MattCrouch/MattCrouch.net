@@ -16,11 +16,11 @@ Natural User Interfaces are great. They aren’t just an input method, but they 
 
 ## The Kinect’s set-up
 
-![Kinect Diagram][kinect diagram]
+![Diagram of the Kinect sensor labelling the 3D depth sensors, RGB camera, motorised tilt and microphone array][kinect diagram]
 
 Kinect is built with a four-piece microphone array. It’s not like the microphone on your laptop though. This microphone array allows you to cancel out background sound and also pinpoint the source of a sound within the Kinect’s environment. All that is processed on-board so you don’t have to really worry about it. For an example of that in action, run the ‘KinectAudioDemo’ application in the SDKs Samples folder.
 
-![Voice Code][voice code]
+![C# sample code that adds "red", "green" and "blue" as choices to a speech recognition grammar][voice code]
 
 The wonderful part of the SDK is that it gives you speech recognition for absolutely nothing. Speech grammars (essentially the commands your project can accept) have, for the most part, been built for you already within the SDK.
 
@@ -28,7 +28,7 @@ This post isn’t going to detail _how_ to do speech recognition in your apps - 
 
 ## Moto implementation
 
-![Moto Is Listening][moto is listening]
+![Moto's camera view with a microphone icon and the Moto logo showing it's listening][moto is listening]
 
 Moto listens out for specific keywords structured in my speech definition. There are keywords to start and stop listening, as well as a bunch of other functions.
 
@@ -61,7 +61,7 @@ private void recognizer_SaidSomething(object sender, SpeechRecognizer.SaidSometh
 
 What this does is, when it detects some sort of word has been spoken, checks the records it has for whether it matches any words I’ve assigned to actions. If it does and it doesn’t match any keywords to start or stop listening as well as any of the confirmation keywords, then submit a confirmation window for that.
 
-![Confirmation Window][confirmation window]
+![Moto's confirmation window over the camera feed reading "Going to Drums, 'Yes' or 'No'"][confirmation window]
 
 This is what a confirmation window looks like at the moment. It’s obviously still in development phase, but it does the job.
 

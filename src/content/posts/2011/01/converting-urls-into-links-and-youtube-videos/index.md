@@ -10,13 +10,13 @@ tags:
 
 If you've played around with _1000words_ at all recently, you'll notice a neat little trick happens when you post a text message containing a YouTube URL:
 
-![1000words YouTube Embed][1000words youtube embed]
+![A 1000words text post with a YouTube video of a Kinect parody embedded right in the post][1000words youtube embed]
 
 It creates an embedded player that plays in the post, links back to the video and can even connect through to their YouTube account if they're logged in. It uses an embed code currently in beta from YouTube itself (well, strictly speaking, it's an `iframe` but who's keeping score…). The code will substitute in a HTML5 player when it's needed and there's a HTML5 standard video format available to them, so it's great for using on a site that may be visited on mobile such as _1000words_.
 
 ## Grabbing the code
 
-![iframe embed code][iframe embed code]
+![YouTube's embed options with the iframe code selected and "Use iframe embed code (beta)" ticked and highlighted][iframe embed code]
 
 Obviously, it's currently in beta, so you'll want to grab the most up to date code you can from YouTube themselves. Go on to any video, click 'Embed' and make sure the "Use iframe embed code" box is checked. It'll generate something not too different to this:
 

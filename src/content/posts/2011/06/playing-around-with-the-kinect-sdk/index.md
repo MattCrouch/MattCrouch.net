@@ -12,7 +12,7 @@ tags:
 
 The Kinect SDK was due to be released "sometime in Spring" and in was announced yesterday almost out of the blue that this day would be today. Awesome. So From about half five this afternoon I've been playing around with a few basics of the SDK.
 
-![Kinect][kinect]
+![The Kinect sensor with labels for its 3D depth sensors, RGB camera, multi-array microphone and motorised tilt][kinect]
 
 I can't really tell you any more than what [Channel 9][channel 9 kinect quickstarts] shows you how to do in it's Quick Start guides as that's all I've done pretty much, assuming you don't count the mashing of two things together that I just did and hoped it works.
 
@@ -22,7 +22,7 @@ The Kinect SDK runs in a variety of different languages, but all of similar natu
 
 I haven't touched Visual Basic in donkey's yonks, so I made a choice and went for C# to develop in, mainly because it was the first one I saw. It might turn out to be a good choice, or indeed bite me in the arse.
 
-![Body Point Example][body point example]
+![Matt in front of the Kinect camera, with coloured circles tracking his head and hands][body point example]
 
 Having avoided doing anything like C# before, it's a bit daunting, but like I mentioned before following Channel 9's guides I was quite quickly able to get my head around not only Microsoft Visual C# 2010, but also the ins and outs of the SDK, drawing an image from the bytes and full skeletal tracking. Awesomesauce.
 

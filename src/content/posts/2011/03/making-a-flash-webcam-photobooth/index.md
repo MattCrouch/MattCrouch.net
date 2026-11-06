@@ -20,7 +20,7 @@ Basics require you know a bit of Flash and ActionScript 3, but even if you don't
 
 ## Getting started
 
-![Flash Booth Base][flash booth base]
+![Empty Flash stage for the photobooth, with guides, a countdown number and green "capture" and "upload" buttons][flash booth base]
 
 Make a new Flash file. It's always a good start.
 
@@ -58,7 +58,7 @@ addChild(video);
 
 This creates an instance of a camera object called `cam`, sets it's size to the appropriate size, then adds the webcam to it using the `Video` instance. It then moves it so it's a bit away from the edge, then plonks it on the stage with `addChild`.
 
-![Permission Requests][permission requests]
+![Flash Player settings pop-up asking whether mattcrouch.net may access the camera and microphone, with Allow and Deny buttons][permission requests]
 
 That will make it so you can see the person sitting at their computer assuming they've given you permission to do that. There's ways to detect whether they have given you permission or not, but this doesn't really look into it. Probably something you should look into if you're thinking of putting this anywhere people will likely abuse it.
 

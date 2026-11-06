@@ -16,7 +16,7 @@ Obviously, if you’re more of a C# expert than I am, please feel free to tell m
 
 So this is what I churned out. It might look stupid, but explanations will follow:
 
-![Perspective][perspective]
+![Kinect app with coloured circles over Matt's head, hands and body, a depth view in the corner and a Capture button][perspective]
 
 Apart from making what I can only assume is a Mr Blobby anominiser, there’s a couple of features in here that I winged it on – The capture button in the bottom left and the hit counter in the top right.
 
@@ -76,7 +76,7 @@ The comments speak for most of what it does, but the end part simply gives it a 
 
 That block of code generates something not unlike this happy little chappy:
 
-![Example capture][example capture]
+![Example photo taken by the capture button: Matt giving a thumbs up to the Kinect camera][example capture]
 
 `captureImageNow` is a boolean defined elsewhere in the project. It’s set to true when the user clicks the button, so on the next cycle, it triggers the if statement within the`nui_videoFrameReady()` method, which saves the picture within `captureImage()`, which in itself then sets it back to false and everything’s fine again. I think.
 
