@@ -612,6 +612,10 @@
   :root.reveal .tile {
     animation: tile-in 0.8s var(--ease-out) both;
   }
+  /* A live tile that replaced an already-revealed placeholder (see tiles.ts). */
+  :root.reveal .tile.is-settled {
+    animation: none;
+  }
   :root.reveal .bento > section:nth-of-type(even) {
     animation-delay: 0.08s;
   }

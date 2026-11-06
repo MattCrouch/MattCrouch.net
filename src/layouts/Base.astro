@@ -27,7 +27,7 @@ const fontPreloads = (["--font-display", "--font-body", "--font-hand"] as const)
   (cssVariable) => fontData[cssVariable][0].src[0].url,
 );
 
-const canonical =new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
 ---
 

@@ -71,40 +71,63 @@ const counting = new IntersectionObserver(
   },
   { threshold: [0, 0.6] },
 );
-const watchCounts = (root: ParentNode) =>
-  root.querySelectorAll<HTMLElement>(".count[data-to]:not([data-watched])").forEach((el) => {
+const watchCounts = () =>
+  document.querySelectorAll<HTMLElement>(".count[data-to]:not([data-watched])").forEach((el) => {
     el.dataset.watched = "";
     counting.observe(el);
   });
-if (!reduce.matches) {
-  watchCounts(document);
-  // Live tiles arrive later as server islands.
-  new MutationObserver(() => watchCounts(document)).observe(document.body, { childList: true, subtree: true });
-}
 
 // Reveals (see home.css): turn the reveal animations on, and where the browser
 // can't trigger them natively from CSS, play each tile's once it scrolls into view.
-if (!reduce.matches) {
-  document.documentElement.classList.add("reveal");
-  if (!CSS.supports("timeline-trigger", "--t view()")) {
-    const revealing = new IntersectionObserver(
+const nativeReveals = CSS.supports("timeline-trigger", "--t view()");
+const revealing = nativeReveals
+  ? null
+  : new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           entry.target.classList.add("is-in");
-          revealing.unobserve(entry.target);
+          revealing!.unobserve(entry.target);
         }
       },
       // Roughly a quarter of the way in, matching the native trigger.
       { threshold: 0, rootMargin: "0px 0px -20% 0px" },
     );
-    const watchReveals = () =>
-      document.querySelectorAll(".bento > .tile:not([data-reveal]), .shead:not([data-reveal])").forEach((el) => {
-        el.setAttribute("data-reveal", "");
-        revealing.observe(el);
-      });
+const watchReveals = () =>
+  revealing &&
+  document.querySelectorAll(".bento > .tile:not([data-reveal]), .shead:not([data-reveal])").forEach((el) => {
+    el.setAttribute("data-reveal", "");
+    revealing.observe(el);
+  });
+
+/** Whether a tile is far enough on screen that its reveal has already played. */
+const revealed = (tile: Element) => {
+  const { top, bottom, height } = tile.getBoundingClientRect();
+  if (bottom <= 0) return false;
+  return nativeReveals ? innerHeight - top >= height * 0.25 : top < innerHeight * 0.8;
+};
+
+// A live tile replaces its loading placeholder. If the placeholder was already on
+// screen, it has slapped in once, so the real tile settles in place instead of
+// doing it again (its contents still play in). Measured with the animation off,
+// so the tile is where it will end up.
+const settle = (tile: Element) => {
+  tile.classList.add("is-settled");
+  if (!revealed(tile)) tile.classList.remove("is-settled");
+};
+
+if (!reduce.matches) {
+  document.documentElement.classList.add("reveal");
+  watchCounts();
+  watchReveals();
+  // Live tiles arrive later as server islands.
+  new MutationObserver((records) => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
+        if (node instanceof Element && node.matches(".bento > .tile")) settle(node);
+      }
+    }
+    watchCounts();
     watchReveals();
-    // Live tiles arrive later as server islands.
-    new MutationObserver(watchReveals).observe(document.body, { childList: true, subtree: true });
-  }
+  }).observe(document.body, { childList: true, subtree: true });
 }

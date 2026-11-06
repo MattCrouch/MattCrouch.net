@@ -42,8 +42,8 @@ const title = [tag ? `Posts tagged ${tag}` : "Writing", page > 1 ? `page ${page}
           {page > 1 && ` · page ${page} of ${total}`}
         </p>
       </header>
-        <PostList posts={posts} />
-        <Pagination page={page} total={total} base={base} />
+      <PostList posts={posts} />
+      <Pagination page={page} total={total} base={base} />
     </main>
   </div>
   <Footer />
