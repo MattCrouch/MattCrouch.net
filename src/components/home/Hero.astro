@@ -2,7 +2,6 @@
 import Nav from "#components/Nav.astro";
 import { stickers } from "#data/stickers.ts";
 import { siAstro, siReact, siTypescript } from "simple-icons";
-import { SIGN_SIZE, signRects } from "#lib/pixel-sign.ts";
 
 // Die-cut logo stickers: the logo in its brand colour on a backing that follows
 // its outline. React gets its usual dark backing inside the white cut line.
@@ -13,7 +12,7 @@ const icons = {
 };
 
 const LINKEDIN = "https://uk.linkedin.com/in/mattcrouchuk";
-const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
+const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
 ---
 
 <header class="hero" id="hero">
@@ -113,16 +112,6 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
                     <span class="digits" aria-hidden="true">
                       {[0, 1, 2, 3, 4, 5].map(() => <i>-</i>)}
                     </span>
-                  </span>
-                )}
-                {sticker.kind === "construction" && (
-                  <span class="cut sign" role="img" aria-label="Under construction">
-                    <svg viewBox={`0 0 ${SIGN_SIZE} ${SIGN_SIZE}`} shape-rendering="crispEdges" aria-hidden="true">
-                      {signRects().map(({ x, y, w, fill }) => (
-                        // Rows overlap a hair, so scaling never leaves seams between them.
-                        <rect x={x} y={y} width={w} height="1.08" fill={fill} />
-                      ))}
-                    </svg>
                   </span>
                 )}
                 {sticker.kind === "pokeball" && (
@@ -538,11 +527,6 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
     text-shadow: 0 0 6px rgb(155 227 107 / 0.7);
   }
 
-  .cut.sign {
-    width: 100px;
-    height: 100px;
-  }
-
   .c-lemon { background: var(--lemon); }
   .c-sky { background: var(--sky); }
   .c-mint { background: var(--mint); }
@@ -559,7 +543,7 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
       grid-template-columns: minmax(0, 1fr);
     }
     sticker-board {
-      min-height: 380px;
+      min-height: 340px;
     }
     .note svg {
       rotate: 60deg;
@@ -582,10 +566,6 @@ const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4, -5];
     .cut {
       width: 72px;
       height: 72px;
-    }
-    .cut.sign {
-      width: 86px;
-      height: 86px;
     }
     .bib {
       width: 110px;

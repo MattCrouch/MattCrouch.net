@@ -15,9 +15,7 @@ export type Sticker =
   /** Gotta catch 'em all. */
   | { kind: "pokeball"; label: string }
   /** A working 1999-style hit counter (counts visits via /api/hits). */
-  | { kind: "counter"; label: string }
-  /** An under construction sign. */
-  | { kind: "construction" };
+  | { kind: "counter"; label: string };
 
 export const stickers: Sticker[] = [
   { kind: "round", ring: "Blogging since · blogging since ·", centre: "2009", colour: "lemon" },
@@ -29,5 +27,4 @@ export const stickers: Sticker[] = [
   { kind: "logo", icon: "astro", label: "Astro" },
   { kind: "button", small: "Best viewed with", big: "Flash Player 8" },
   { kind: "counter", label: "You are visitor no." },
-  { kind: "construction" },
 ];
