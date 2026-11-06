@@ -20,8 +20,17 @@ interface StickerBody {
   dragging: boolean;
 }
 
-const FRICTION = 0.94;
-const BOUNCE = 0.6;
+// Tuned to feel like a heavy sticker, not an air-hockey puck.
+/** Share of speed kept per 60fps frame; applied per elapsed time, so 120Hz screens match. */
+const FRICTION = 0.86;
+/** Share of speed kept when hitting an edge. */
+const BOUNCE = 0.35;
+/** The throw is measured over this much recent pointer movement… */
+const SAMPLE_MS = 80;
+/** …capped at this speed (px per 60fps frame)… */
+const MAX_SPEED = 28;
+/** …and below this it just drops in place. */
+const MIN_SPEED = 1.5;
 
 class StickerBoard extends HTMLElement {
   #bodies: StickerBody[] = [];
@@ -87,9 +96,8 @@ class StickerBoard extends HTMLElement {
     const { el } = body;
     let offsetX = 0;
     let offsetY = 0;
-    let lastX = 0;
-    let lastY = 0;
-    let lastT = 0;
+    // Recent pointer positions, for measuring the throw when the sticker is let go.
+    let samples: { x: number; y: number; t: number }[] = [];
 
     el.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
@@ -101,25 +109,21 @@ class StickerBoard extends HTMLElement {
       const bounds = this.#bounds.getBoundingClientRect();
       offsetX = event.clientX - bounds.left - body.x;
       offsetY = event.clientY - bounds.top - body.y;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      lastT = performance.now();
+      samples = [{ x: event.clientX, y: event.clientY, t: performance.now() }];
     });
 
     el.addEventListener("pointermove", (event) => {
       if (!body.dragging) return;
       const bounds = this.#bounds.getBoundingClientRect();
       const now = performance.now();
-      const dt = Math.max(16, now - lastT);
-      body.vx = ((event.clientX - lastX) / dt) * 16;
-      body.vy = ((event.clientY - lastY) / dt) * 16;
-      lastX = event.clientX;
-      lastY = event.clientY;
-      lastT = now;
+      const last = samples.at(-1)!;
+      samples.push({ x: event.clientX, y: event.clientY, t: now });
+      samples = samples.filter((sample) => now - sample.t <= SAMPLE_MS);
       body.x = event.clientX - bounds.left - offsetX;
       body.y = event.clientY - bounds.top - offsetY;
       // Tilt into the direction of travel, like a sticker held by one corner.
-      body.r += (body.vx * 0.6 - body.r * 0.1) * 0.5;
+      const vx = ((event.clientX - last.x) / Math.max(8, now - last.t)) * 16;
+      body.r += (Math.max(-12, Math.min(12, vx)) * 0.6 - body.r * 0.1) * 0.5;
       this.#draw(body);
     });
 
@@ -127,7 +131,22 @@ class StickerBoard extends HTMLElement {
       if (!body.dragging) return;
       body.dragging = false;
       el.classList.remove("is-dragging");
-      if (this.#reduce.matches) body.vx = body.vy = 0;
+      // Throw speed is the average over the last SAMPLE_MS. If the pointer had
+      // stopped before letting go, there's nothing recent and it just drops.
+      const now = performance.now();
+      const recent = samples.filter((sample) => now - sample.t <= SAMPLE_MS);
+      body.vx = body.vy = 0;
+      if (!this.#reduce.matches && recent.length >= 2) {
+        const first = recent[0];
+        const last = recent.at(-1)!;
+        const dt = Math.max(16, last.t - first.t);
+        let vx = ((last.x - first.x) / dt) * 16;
+        let vy = ((last.y - first.y) / dt) * 16;
+        const speed = Math.hypot(vx, vy);
+        if (speed > MAX_SPEED) [vx, vy] = [(vx / speed) * MAX_SPEED, (vy / speed) * MAX_SPEED];
+        if (speed >= MIN_SPEED) [body.vx, body.vy] = [vx, vy];
+      }
+      this.#last = 0;
       this.#run();
     };
     el.addEventListener("pointerup", release);
@@ -164,24 +183,35 @@ class StickerBoard extends HTMLElement {
     return hit;
   }
 
-  #run() {
+  #last = 0;
+
+  #run(now = performance.now()) {
     cancelAnimationFrame(this.#frame);
+    // Step by elapsed time (in 60fps frames), so throws travel the same on any refresh rate.
+    const steps = this.#last ? Math.min(3, (now - this.#last) / (1000 / 60)) : 1;
+    this.#last = now;
+    const keep = FRICTION ** steps;
     let moving = false;
     for (const body of this.#bodies) {
       if (body.dragging) {
         moving = true;
         continue;
       }
-      body.x += body.vx;
-      body.y += body.vy;
-      body.vx *= FRICTION;
-      body.vy *= FRICTION;
+      body.x += body.vx * steps;
+      body.y += body.vy * steps;
+      body.vx *= keep;
+      body.vy *= keep;
       this.#constrain(body);
-      body.r = (body.r + body.vx * 0.3) * 0.97;
-      if (Math.abs(body.vx) + Math.abs(body.vy) > 0.1) moving = true;
+      body.r = (body.r + body.vx * 0.25 * steps) * 0.97 ** steps;
+      if (Math.abs(body.vx) + Math.abs(body.vy) > 0.15) {
+        moving = true;
+      } else {
+        body.vx = body.vy = 0;
+      }
       this.#draw(body);
     }
-    if (moving) this.#frame = requestAnimationFrame(() => this.#run());
+    if (moving) this.#frame = requestAnimationFrame((time) => this.#run(time));
+    else this.#last = 0;
   }
 }
 
