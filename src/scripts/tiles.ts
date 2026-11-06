@@ -17,27 +17,6 @@ document.addEventListener(
   true,
 );
 
-// From the archive: a random old post on each visit.
-interface ArchivePick {
-  date: string;
-  shown: string;
-  title: string;
-  href: string;
-}
-document.querySelectorAll("[data-from-archive]").forEach((tile) => {
-  const picks: ArchivePick[] = JSON.parse(tile.querySelector("[data-picks]")?.textContent ?? "[]");
-  const pick = picks[Math.floor(Math.random() * picks.length)];
-  if (!pick) return;
-  const link = tile.querySelector<HTMLAnchorElement>("[data-pick]")!;
-  link.href = pick.href;
-  link.textContent = pick.title;
-  const when = tile.querySelector("[data-when]")!;
-  when.setAttribute("datetime", pick.date);
-  when.textContent = pick.shown;
-  const years = new Date().getFullYear() - new Date(pick.date).getFullYear();
-  tile.querySelector("[data-ago]")!.textContent = years < 2 ? "Not that long ago…" : `${years} years ago…`;
-});
-
 // Count-ups: numbers in `.count` (with data-to) tick up from 0 when they scroll
 // into view. The real number is in the HTML, so without JavaScript, with reduced
 // motion, or if the tile is already on screen when the page loads, it just shows.

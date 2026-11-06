@@ -1,29 +1,18 @@
 ---
-import { formatDate, getPosts, postPath } from "#lib/posts.ts";
+import { agoLabel, archivePicks, olderPosts, picksJson } from "#lib/archive-picks.ts";
 
-// Anything older than the posts in the Writing tile. Each build ships a random sample
-// (not the whole archive, to keep the homepage light); the page shows the first, and
-// the script swaps in a random one from the sample on each visit.
-const SAMPLE = 30;
-const older = (await getPosts()).slice(4);
-for (let i = older.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [older[i], older[j]] = [older[j], older[i]];
-}
-const picks = older.slice(0, SAMPLE).map((post) => ({
-  date: post.data.date.toISOString(),
-  shown: formatDate(post.data.date),
-  title: post.data.title,
-  href: postPath(post),
-}));
+const picks = await archivePicks(await olderPosts());
 const initial = picks[0];
-const yearsAgo = (iso: string) => new Date().getFullYear() - new Date(iso).getFullYear();
 ---
 
 <section class="tile t-pick" aria-labelledby="pick-heading" data-from-archive>
   <h3 id="pick-heading">From the archive</h3>
-  <p class="ago hand" data-ago>{yearsAgo(initial.date)} years ago…</p>
-  <a class="pt" href={initial.href} data-pick>{initial.title}</a>
+  <p class="ago hand" data-ago>{agoLabel(initial.date)}</p>
+  <a class="pt" href={initial.href} data-pick data-pick-link>{initial.title}</a>
   <time class="when" datetime={initial.date} data-when>{initial.shown}</time>
-  <script type="application/json" data-picks set:html={JSON.stringify(picks).replaceAll("<", "\\u003c")} />
+  <script type="application/json" data-picks set:html={picksJson(picks)} />
 </section>
+
+<script>
+  import "../../scripts/archive-pick.ts";
+</script>

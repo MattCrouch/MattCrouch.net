@@ -2,6 +2,13 @@
 import Base from "#layouts/Base.astro";
 import Nav from "#components/Nav.astro";
 import Footer from "#components/Footer.astro";
+import { archivePicks, picksJson } from "#lib/archive-picks.ts";
+import { getPosts } from "#lib/posts.ts";
+
+// Old posts with a picture, so the one still stuck down has something to show.
+const withImages = (await getPosts()).filter((post) => post.data.featuredImage).slice(4);
+const picks = await archivePicks(withImages, { sample: 24, image: { width: 520, height: 340 } });
+const initial = picks[0];
 ---
 
 <Base title="Page not found | Matt Crouch">
@@ -10,12 +17,41 @@ import Footer from "#components/Footer.astro";
     <main id="content">
       <p class="code">404</p>
       <h1>This page has <span>gone walkabout</span>.</h1>
-      <p class="hand">it might've moved, or I might've tidied it away years ago</p>
+
+      <div class="board">
+        <figure class="gone">
+          <div class="frame">
+            <span class="tape tl" aria-hidden="true"></span>
+            <span class="tape tr" aria-hidden="true"></span>
+            <span class="tape br" aria-hidden="true"></span>
+          </div>
+          <figcaption class="hand">something used to be stuck here…</figcaption>
+        </figure>
+
+        <figure class="kept" data-from-archive>
+          <a class="frame" href={initial.href} data-pick-link>
+            <span class="tape tl" aria-hidden="true"></span>
+            <span class="tape tr" aria-hidden="true"></span>
+            {initial.image && <img src={initial.image} alt="" width="520" height="340" data-pick-img />}
+            <span class="title" data-pick>{initial.title}</span>
+          </a>
+          <figcaption>
+            <span class="hand">…but this one's still hanging on</span>
+            <time datetime={initial.date} data-when>{initial.shown}</time>
+          </figcaption>
+          <script type="application/json" data-picks set:html={picksJson(picks)} />
+        </figure>
+      </div>
+
       <p class="links"><a href="/">Go home</a> <a href="/blog">Browse the writing</a></p>
     </main>
   </div>
   <Footer />
 </Base>
+
+<script>
+  import "../scripts/archive-pick.ts";
+</script>
 
 <style>
   main {
@@ -49,17 +85,120 @@ import Footer from "#components/Footer.astro";
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-  .hand {
-    --hs: 1.5rem;
-    color: var(--muted);
-    margin-top: 20px;
-    rotate: -1deg;
-    transform-origin: left;
+
+  /* Two photos on the wall: one gone (just its tape left), one still stuck down. */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 56px 48px;
+    max-width: 760px;
+    margin-top: 56px;
   }
+  figure {
+    position: relative;
+    margin: 0;
+  }
+  .frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 26 / 20;
+    background: var(--surface);
+    border: 1.5px solid var(--rule);
+    border-radius: 6px;
+    padding: 10px;
+  }
+  /* No photo, just a faint patch where it kept the sun off the wall. */
+  .gone .frame {
+    rotate: -2deg;
+    border-color: transparent;
+    background: color-mix(in srgb, var(--muted) 7%, transparent);
+  }
+  .kept .frame {
+    rotate: 1.5deg;
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    aspect-ratio: auto;
+  }
+  .kept img {
+    width: 100%;
+    aspect-ratio: 26 / 17;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  .kept .title {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    padding: 2px 4px 4px;
+  }
+  .kept .frame:hover .title {
+    text-decoration: underline wavy;
+    text-decoration-thickness: 1px;
+  }
+  figcaption {
+    margin-top: 14px;
+    padding-left: 8px;
+    color: var(--muted);
+  }
+  figcaption .hand {
+    --hs: 1.35rem;
+    display: block;
+  }
+  figcaption time {
+    font-family: var(--f-display);
+    font-size: 0.8125rem;
+  }
+
+  /* Tape: the look comes from .tape in global.css. */
+  .tape {
+    position: absolute;
+    z-index: 1;
+    width: 84px;
+    height: 24px;
+  }
+  .tl {
+    top: -10px;
+    left: -18px;
+    rotate: -34deg;
+    background-color: var(--mint);
+  }
+  .tr {
+    top: -10px;
+    right: -18px;
+    rotate: 36deg;
+    background-color: var(--lemon);
+  }
+  /* The gone photo tore away and left half a strip behind. */
+  .gone .tr {
+    width: 46px;
+    right: -8px;
+    top: -2px;
+    background-color: var(--pink);
+  }
+  .gone .br {
+    width: 40px;
+    top: auto;
+    bottom: 6px;
+    right: -6px;
+    rotate: -40deg;
+    background-color: var(--sky);
+  }
+  .kept .tl {
+    background-color: var(--peach);
+  }
+  .kept .tr {
+    background-color: var(--sky);
+  }
+
   .links {
     display: flex;
     gap: 22px;
-    margin-top: 32px;
+    margin-top: 56px;
     font-family: var(--f-display);
     font-weight: 500;
   }
