@@ -34,7 +34,7 @@ Then `compass watch` that directory as usual, so any changes in your .scss file 
 
 ## Linking CSS to Tumblr
 
-![Dropbox Public URL][dropbox public url]
+![Finder's right-click menu on tumblr.css in a Dropbox folder, with "Copy Public Link" highlighted][dropbox public url]
 
 Once the parsed CSS file is sitting in your local Dropbox folder and has finished its initial sync, find it and right click and copy the public link for the file (this can also be found on dropbox.com by clicking the Share button to the right of the file).
 
@@ -50,7 +50,7 @@ From here you can just use this URL to include the CSS like you would any other 
 />
 ```
 
-![Tumblr Asset Upload][tumblr asset upload]
+![Tumblr's theme editor with the Theme assets panel open, ready to upload the finished CSS file][tumblr asset upload]
 
 When you've finished developing your theme, make sure the CSS file from Dropbox gets uploaded using Tumblr's asset uploader and link to that version. That way should anything happen to the file or your Dropbox account in the future your theme won't suffer.
 
