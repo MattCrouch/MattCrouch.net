@@ -17,7 +17,7 @@ While all the talks were fantastic, I wanted to highlight a few of my favourites
 
 ## Build Better Webs
 
-![Build Better Webs][build better webs]
+![Olu Niyi-Awosusi on stage at FFConf beneath a "Build Better Webs" slide with smiling retro computers][build better webs]
 
 [Olu][Olu Niyi-Awosusi] opened the conference with a talk about the web. Not specifically _the_ web, but a web. We are all better when we are connected and sharing our ideas freely. We should be adding to the network for the greater good and not to benefit the likes of Meta or Google.
 
@@ -33,7 +33,7 @@ It was great to watch a talk about AI that wasn't just wholly on one side or ano
 
 ## It all means nothing in the end
 
-![It all means nothing in the end][it all means nothing in the end]
+![Amy Hupe on stage at FFConf beneath her title slide, "It all means nothing in the end"][it all means nothing in the end]
 
 [Amy][Amy Hupe] spoke about burnout and how the uphill struggles in work and the world in general left her demotivated and struggling for purpose. For someone driven by a career, it can be hard to keep going when there's no let up and no end in sight. We can set so many goals, but it's giving those goals a sense of purpose unique to the person and a way to track progress on that goal that is going to drive people forwards.
 
