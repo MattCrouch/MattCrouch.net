@@ -94,6 +94,9 @@ const initial = picks[0];
     gap: 56px 48px;
     max-width: 760px;
     margin-top: 56px;
+    /* Room for the corner tape that hangs off each photo, so it never pokes past
+       the page edge when a photo fills the width. */
+    padding-inline: 10px;
   }
   figure {
     position: relative;
@@ -187,15 +190,6 @@ const initial = picks[0];
     right: -6px;
     rotate: -40deg;
     background-color: var(--sky);
-  }
-  /* On a phone the photos fill the width, so pull the corner tape in off the edge. */
-  @media (max-width: 600px) {
-    .tl {
-      left: -4px;
-    }
-    .kept .tr {
-      right: -4px;
-    }
   }
   .kept .tl {
     background-color: var(--peach);
