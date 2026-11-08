@@ -646,16 +646,24 @@
   }
   /* A live tile that replaced an already-revealed placeholder (see tiles.ts). The
      tile itself stays put, since the placeholder was the same colour and shape;
-     its content fades and sharpens in over it. The tile animates --arrive and its
+     its content springs up into place over it. The tile animates --arrive and its
      children read it, so their own animations (the spinning record, the GitHub
      reveals) aren't overridden. The platform logo was already on the placeholder. */
   :root.reveal .tile.is-settled {
-    animation: arrive 0.55s var(--ease-out) both;
+    animation: arrive 0.7s var(--ease-spring) both;
   }
+  /* Each piece rises from a little further down than the one before, so with the
+     spring they land in a ripple, top to bottom. transform is free to use here:
+     the record spins and nudges with rotate and translate. */
   :root.reveal .tile.is-settled > :not(.platform) {
+    --drop: 18px;
     opacity: var(--arrive);
-    filter: blur(calc((1 - var(--arrive)) * 6px));
+    transform: translateY(calc((1 - var(--arrive)) * var(--drop)));
   }
+  :root.reveal .tile.is-settled > :nth-child(2) { --drop: 30px; }
+  :root.reveal .tile.is-settled > :nth-child(3) { --drop: 42px; }
+  :root.reveal .tile.is-settled > :nth-child(4) { --drop: 54px; }
+  :root.reveal .tile.is-settled > :nth-child(n + 5) { --drop: 66px; }
   @keyframes arrive {
     from { --arrive: 0; }
     to { --arrive: 1; }
