@@ -603,6 +603,13 @@
   padding-inline: 0;
 }
 
+/* How far a live tile's content has faded in (see .is-settled below). */
+@property --arrive {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
 /* Loading state for server islands */
 .tile.is-loading .shimmer {
   margin-top: auto;
@@ -637,9 +644,21 @@
   :root.reveal .tile {
     animation: tile-in 0.8s var(--ease-out) both;
   }
-  /* A live tile that replaced an already-revealed placeholder (see tiles.ts). */
+  /* A live tile that replaced an already-revealed placeholder (see tiles.ts). The
+     tile itself stays put, since the placeholder was the same colour and shape;
+     its content fades and sharpens in over it. The tile animates --arrive and its
+     children read it, so their own animations (the spinning record, the GitHub
+     reveals) aren't overridden. The platform logo was already on the placeholder. */
   :root.reveal .tile.is-settled {
-    animation: none;
+    animation: arrive 0.55s var(--ease-out) both;
+  }
+  :root.reveal .tile.is-settled > :not(.platform) {
+    opacity: var(--arrive);
+    filter: blur(calc((1 - var(--arrive)) * 6px));
+  }
+  @keyframes arrive {
+    from { --arrive: 0; }
+    to { --arrive: 1; }
   }
   :root.reveal .bento > section:nth-of-type(even) {
     animation-delay: 0.08s;
