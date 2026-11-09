@@ -77,12 +77,16 @@ class StickerBoard extends HTMLElement {
     const stage = this.getBoundingClientRect();
     const left = stage.left - bounds.left;
     const top = stage.top - bounds.top;
-    const wide = stage.width > 380;
-    const spots = wide
-      ? [[0.04, 0.06], [0.38, 0], [0.72, 0.1], [0.14, 0.5], [0.46, 0.4], [0.74, 0.56], [0.3, 0.86], [0.62, 0.9], [0.92, 0.32]]
-      : [[0, 0.02], [0.4, 0], [0.72, 0.04], [0.02, 0.34], [0.38, 0.32], [0.72, 0.38], [0.04, 0.64], [0.3, 0.64], [0.5, 0.82]];
+    // Stickers hidden by the CSS (some sit out on phones) take no spot.
+    const shown = this.#bodies.filter((body) => body.el.offsetParent);
+    const spots =
+      shown.length < this.#bodies.length
+        ? [[0, 0.02], [0.4, 0], [0.66, 0.06], [0.02, 0.52], [0.28, 0.86], [0.6, 0.46]]
+        : stage.width > 380
+          ? [[0.04, 0.06], [0.38, 0], [0.72, 0.1], [0.14, 0.5], [0.46, 0.4], [0.74, 0.56], [0.3, 0.86], [0.62, 0.9], [0.92, 0.32]]
+          : [[0, 0.02], [0.4, 0], [0.72, 0.04], [0.02, 0.34], [0.38, 0.32], [0.72, 0.38], [0.04, 0.64], [0.3, 0.64], [0.5, 0.82]];
 
-    this.#bodies.forEach((body, i) => {
+    shown.forEach((body, i) => {
       const [sx, sy] = spots[i % spots.length];
       const { offsetWidth: w, offsetHeight: h } = body.el;
       body.x = Math.min(left + sx * stage.width, bounds.width - w - 12);

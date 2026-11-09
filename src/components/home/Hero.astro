@@ -68,7 +68,7 @@ const labelFor = (sticker: Sticker) => {
           {
             stickers.map((sticker, i) => (
               <li
-                class="sticker"
+                class:list={["sticker", { "wide-only": sticker.wideOnly }]}
                 tabindex="0"
                 aria-label={labelFor(sticker)}
                 aria-describedby="sticker-hint"
@@ -611,6 +611,22 @@ const labelFor = (sticker: Sticker) => {
     .face {
       font-size: 0.9375rem;
       padding: 9px 13px;
+    /* Phones get a smaller, shorter board so "Lately" isn't a whole screen away. */
+    sticker-board {
+      min-height: 220px;
+    }
+    .sticker.wide-only {
+      display: none;
+    }
+    .intro {
+      margin-top: 20px;
+    }
+    .hello {
+      margin-top: 22px;
+    }
+    .note {
+      margin-top: 18px;
+    }
     }
     .round {
       width: 92px;

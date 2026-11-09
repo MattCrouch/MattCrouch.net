@@ -1,5 +1,5 @@
 /** The throwable stickers in the homepage hero. Edit freely. */
-export type Sticker =
+export type Sticker = (
   /** A roundel with text running round the ring. */
   | { kind: "round"; ring: string; centre: string; colour: string }
   /** A flag, filling a roundel. */
@@ -15,16 +15,20 @@ export type Sticker =
   /** Gotta catch 'em all. */
   | { kind: "pokeball"; label: string }
   /** A working 1999-style hit counter (counts visits via /api/hits). */
-  | { kind: "counter"; label: string };
+  | { kind: "counter"; label: string }
+) & {
+  /** Leave it off phones, where there's only room for a handful. */
+  wideOnly?: boolean;
+};
 
 export const stickers: Sticker[] = [
   { kind: "round", ring: "Blogging since · blogging since ·", centre: "2009", colour: "lemon" },
   { kind: "logo", icon: "react", label: "React" },
   { kind: "bib", number: "13.1", event: "Half marathon" },
   { kind: "logo", icon: "typescript", label: "TypeScript" },
-  { kind: "flag", country: "uk", label: "Made in the UK" },
-  { kind: "pokeball", label: "Poké Ball" },
-  { kind: "logo", icon: "astro", label: "Astro" },
+  { kind: "flag", country: "uk", label: "Made in the UK", wideOnly: true },
+  { kind: "pokeball", label: "Poké Ball", wideOnly: true },
+  { kind: "logo", icon: "astro", label: "Astro", wideOnly: true },
   { kind: "button", small: "Best viewed with", big: "Flash Player 8" },
   { kind: "counter", label: "You are visitor no." },
 ];
