@@ -24,11 +24,11 @@ export type Sticker = (
 export const stickers: Sticker[] = [
   { kind: "round", ring: "Blogging since · blogging since ·", centre: "2009", colour: "lemon" },
   { kind: "logo", icon: "react", label: "React" },
-  { kind: "bib", number: "13.1", event: "Half marathon" },
   { kind: "logo", icon: "typescript", label: "TypeScript" },
+  { kind: "logo", icon: "astro", label: "Astro" },
   { kind: "flag", country: "uk", label: "Made in the UK", wideOnly: true },
   { kind: "pokeball", label: "Poké Ball", wideOnly: true },
-  { kind: "logo", icon: "astro", label: "Astro", wideOnly: true },
+  { kind: "bib", number: "13.1", event: "Half marathon", wideOnly: true },
   { kind: "button", small: "Best viewed with", big: "Flash Player 8" },
   { kind: "counter", label: "You are visitor no." },
 ];

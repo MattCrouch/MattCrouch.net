@@ -5,7 +5,7 @@ import { getPosts, getSummary, postPath } from "#lib/posts.ts";
 export const GET: APIRoute = async ({ site }) =>
   rss({
     title: "Matt Crouch",
-    description: "A front end developer in the UK writing about CSS, browsers, the web and the occasional half marathon.",
+    description: "A front end developer in the UK writing about CSS, JavaScript, browsers and the web platform.",
     site: site!,
     items: (await getPosts()).map((post) => ({
       title: post.data.title,
