@@ -117,12 +117,22 @@ a {
 }
 
 /* Highlighter colour helpers, used by stickers and chips */
-.bg-pink { background: var(--pink); }
-.bg-peach { background: var(--peach); }
-.bg-lemon { background: var(--lemon); }
-.bg-mint { background: var(--mint); }
-.bg-sky { background: var(--sky); }
-.bg-lilac { background: var(--lilac); }
+.bg-pink { --bg: var(--pink); }
+.bg-peach { --bg: var(--peach); }
+.bg-lemon { --bg: var(--lemon); }
+.bg-mint { --bg: var(--mint); }
+.bg-sky { --bg: var(--sky); }
+.bg-lilac { --bg: var(--lilac); }
+:is(.bg-pink, .bg-peach, .bg-lemon, .bg-mint, .bg-sky, .bg-lilac) {
+  background: var(--bg);
+}
+/* Full-strength pastels glare on the dark page, so in the dark they're knocked
+   back towards it: still clearly coloured, still dark text, just not glowing. */
+@media (prefers-color-scheme: dark) {
+  :is(.bg-pink, .bg-peach, .bg-lemon, .bg-mint, .bg-sky, .bg-lilac) {
+    background: color-mix(in oklab, var(--bg) 88%, var(--paper));
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

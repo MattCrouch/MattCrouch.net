@@ -104,13 +104,49 @@
 }
 
 .t-write { grid-column: span 2; grid-row: span 2; background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); overflow: visible; }
-.t-music { background: var(--pink); }
-.t-run { background: var(--mint); }
-.t-bsky { grid-column: span 2; background: var(--peach); }
-.t-git { grid-column: span 2; background: var(--sky); }
-.t-arch { background: var(--lemon); }
+.t-music { --tc: var(--pink); }
+.t-run { --tc: var(--mint); }
+.t-bsky { --tc: var(--peach); grid-column: span 2; }
+.t-git { --tc: var(--sky); grid-column: span 2; }
+.t-arch { --tc: var(--lemon); }
 .t-pick { background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); }
-.t-tags { grid-column: 1 / -1; background: var(--lilac); min-height: 0; }
+.t-tags { --tc: var(--lilac); grid-column: 1 / -1; min-height: 0; }
+.tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags) {
+  background: var(--tc);
+}
+
+/*
+ * Dark mode: like the hero, each colour moves from paper to ink. The tile becomes
+ * a dark surface tinted with its colour, and the colour itself goes to the heading
+ * and the drawn bits (record, route, chart, language bar). The tag stickers are
+ * objects, not surfaces, so they keep their colour and become what pops.
+ */
+@media (prefers-color-scheme: dark) {
+  .tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags) {
+    background: color-mix(in oklab, var(--tc) 13%, var(--surface));
+    border: 1.5px solid color-mix(in oklab, var(--tc) 26%, var(--surface));
+    color: var(--ink);
+  }
+  .tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags)
+    :is(h3, .platform, .big, .track, .repo, .fallback-link, .eq, .route, .growth, .bar) {
+    color: var(--tc);
+  }
+  .t-git .langs li::before {
+    background: var(--tc);
+  }
+  /* The record is ink-dark already; a faint ring stops it sinking into the tile. */
+  .t-music .rec {
+    box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--tc) 40%, transparent);
+  }
+  /* The Bluesky link card is big enough that a pale face glares, so it goes dark
+     too: a shade lifted off the tile, edged in the tile's colour. It keeps its tilt
+     and shadow, so it still looks stuck on. */
+  .tile.t-bsky .card {
+    background: color-mix(in oklab, var(--tc) 22%, var(--surface));
+    border-color: color-mix(in oklab, var(--tc) 45%, var(--surface));
+    color: var(--ink);
+  }
+}
 
 /* Writing */
 .t-write ol {

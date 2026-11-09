@@ -26,6 +26,8 @@
   --hl-to: 92%;
   --hero: var(--pink);
   --hero-ink: #17182c;
+  /* The hero's body copy: the same as its ink in light mode, softer in dark. */
+  --hero-copy: var(--hero-ink);
 
   --die: #ffffff;
   --face: #fffdf8;
@@ -66,6 +68,16 @@
     --mint: #9fdcab;
     --sky: #8ec7ec;
     --lilac: #b9a7f0;
+
+    /* In the dark the pink swaps from paper to ink: a deep plum from the same hue
+       (nudged towards violet to sit with the navy page), with pink lettering. */
+    --hero: #36172e;
+    --hero-ink: var(--pink);
+    --hero-copy: #fbe3ef;
+
+    /* Sticker paper and cut edges: off-white, so they don't glare on the dark page. */
+    --die: #d3d1e2;
+    --face: #e6e2d9;
 
     --lift: rgb(0 0 0 / 0.45);
     --hl-from: 6%;

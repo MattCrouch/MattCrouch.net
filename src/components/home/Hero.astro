@@ -211,10 +211,12 @@ const labelFor = (sticker: Sticker) => {
     line-height: 1.35;
     max-width: 30ch;
     margin-top: 28px;
+    color: var(--hero-copy);
   }
   .hl {
     background: linear-gradient(transparent 12%, var(--hlc, var(--lemon)) 12%, var(--hlc, var(--lemon)) 88%, transparent 88%) no-repeat 0 0 / 0% 100%;
-    color: var(--on-hl);
+    /* Readable on the bare hero until the highlight arrives (matters on the dark plum). */
+    color: var(--hero-copy);
     padding: 0 0.12em;
     margin: 0 -0.06em;
     border-radius: 0.2em 0.5em 0.3em 0.6em;
@@ -226,6 +228,7 @@ const labelFor = (sticker: Sticker) => {
   @keyframes intro-swipe {
     to {
       background-size: 100% 100%;
+      color: var(--on-hl);
     }
   }
   .hello {
@@ -237,7 +240,7 @@ const labelFor = (sticker: Sticker) => {
   .hello a {
     display: inline-block;
     text-decoration: none;
-    /* The hero stays pink in both themes, so the button stays dark on it. */
+    /* The hero's colours flipped: dark on pink in light mode, pink on plum in dark. */
     background: var(--hero-ink);
     color: var(--hero);
     padding: 10px 18px;
@@ -608,9 +611,6 @@ const labelFor = (sticker: Sticker) => {
     }
   }
   @media (max-width: 600px) {
-    .face {
-      font-size: 0.9375rem;
-      padding: 9px 13px;
     /* Phones get a smaller, shorter board so "Lately" isn't a whole screen away. */
     sticker-board {
       min-height: 220px;
@@ -627,6 +627,9 @@ const labelFor = (sticker: Sticker) => {
     .note {
       margin-top: 18px;
     }
+    .face {
+      font-size: 0.9375rem;
+      padding: 9px 13px;
     }
     .round {
       width: 92px;

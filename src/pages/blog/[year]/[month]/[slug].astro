@@ -158,11 +158,25 @@ const { title, date, tags } = post.data;
     transition: transform 0.4s var(--ease-spring);
   }
   .older {
-    background: var(--mint);
+    --tc: var(--mint);
   }
   .newer {
-    background: var(--peach);
+    --tc: var(--peach);
     text-align: right;
+  }
+  .next a {
+    background: var(--tc);
+  }
+  /* Dark mode: tinted cards with the colour in the label, like the homepage tiles. */
+  @media (prefers-color-scheme: dark) {
+    .next a {
+      background: color-mix(in oklab, var(--tc) 13%, var(--surface));
+      border: 1.5px solid color-mix(in oklab, var(--tc) 26%, var(--surface));
+      color: var(--ink);
+    }
+    .next small {
+      color: var(--tc);
+    }
   }
   .next a:hover {
     transform: translateY(-4px) rotate(-0.6deg);
