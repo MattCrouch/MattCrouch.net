@@ -71,6 +71,15 @@ export default defineConfig({
       },
     },
   ],
+  // Images in posts get a srcset, so phones download a size that fits instead of the
+  // full desktop width. Astro's responsive styles stay off: prose.css sizes them.
+  // The text column is at most ~716px, so 1440 covers it at 2x; the smaller sizes
+  // cover phones at 2x and 3x. Astro's default list goes to 2560 for every image.
+  // (`sizes` is set in rehype-figures.)
+  image: {
+    layout: "constrained",
+    breakpoints: [480, 720, 1080, 1440],
+  },
   markdown: {
     processor: unified({
       remarkPlugins: [remarkDirective, remarkAsides],

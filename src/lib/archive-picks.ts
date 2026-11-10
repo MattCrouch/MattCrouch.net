@@ -32,7 +32,8 @@ export const archivePicks = async (
       href: postPath(post),
       image:
         image && post.data.featuredImage
-          ? (await getImage({ src: post.data.featuredImage, ...image, fit: "cover" })).src
+          ? // Only the src is used, so skip the srcset the site-wide layout would generate.
+            (await getImage({ src: post.data.featuredImage, ...image, fit: "cover", layout: "none" })).src
           : undefined,
     })),
   );

@@ -16,6 +16,22 @@ const COLOURS = [
 ];
 const TILTS = [-0.6, 0.7, -0.35];
 
+/**
+ * A first figure this close to the top of a post (counting top-level blocks) is
+ * probably on screen at load, and usually the largest thing there. It loads
+ * straight away at high priority instead of lazily. Further down, it would only
+ * compete with the fonts and CSS for something nobody can see yet.
+ */
+const EAGER_WITHIN = 3;
+
+/**
+ * How wide a post image is drawn: the text column, less the figure frame. On narrower
+ * screens the column fills the page between the gutters; it tops out around 716px.
+ * Without this, Astro's default `sizes` says 100vw, and wide desktop screens would
+ * pick files far bigger than the column. (The widths it generates are in astro.config.)
+ */
+const SIZES = "(max-width: 768px) calc(100vw - 52px), 716px";
+
 /** Start each post somewhere different in the cycles, so first images vary too. */
 const seedFrom = (text: string) => [...text].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 
@@ -27,6 +43,7 @@ export const rehypeFigures = () => (tree: Root) => {
   let count = -1;
   let seed = 0;
   visit(tree, "element", (node, index, parent) => {
+    if (node.tagName === "img") node.properties.sizes ??= SIZES;
     if (node.tagName !== "p" || !parent || typeof index !== "number") return;
 
     const children = node.children.filter((child) => !isWhitespace(child));
@@ -44,7 +61,14 @@ export const rehypeFigures = () => (tree: Root) => {
     if (!img) return;
 
     const caption = typeof img.properties.title === "string" ? img.properties.title : null;
-    if (++count === 0) seed = seedFrom(String(img.properties.src ?? ""));
+    if (++count === 0) {
+      seed = seedFrom(String(img.properties.src ?? ""));
+      const block = tree.children.filter((child) => child.type === "element").indexOf(node);
+      if (parent === tree && block !== -1 && block < EAGER_WITHIN) {
+        img.properties.loading = "eager";
+        img.properties.fetchpriority = "high";
+      }
+    }
     const n = seed + count;
     const [one, two] = COLOURS[n % COLOURS.length];
 

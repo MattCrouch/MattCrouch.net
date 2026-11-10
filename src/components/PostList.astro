@@ -40,7 +40,7 @@ const { posts, thumbnails = true } = Astro.props;
         {thumbnails && post.data.featuredImage && (
           <div class="thumb" style={`--tilt:${i % 2 ? 2 : -2}deg`}>
             <span class="tape" aria-hidden="true" />
-            <Image src={post.data.featuredImage} alt="" width={180} height={123} densities={[1, 2]} fit="cover" loading="lazy" />
+            <Image src={post.data.featuredImage} alt="" width={180} height={123} widths={[96, 192, 288, 360]} sizes="(max-width: 640px) 88px, 168px" fit="cover" loading="lazy" />
           </div>
         )}
       </li>
