@@ -92,6 +92,8 @@ class StickerBoard extends HTMLElement {
       body.x = Math.min(left + sx * stage.width, bounds.width - w - 12);
       body.y = Math.min(top + sy * Math.max(stage.height - 40, 180), bounds.height - h - 12);
       body.vx = body.vy = 0;
+      // Order for the CSS to stagger their arrival.
+      body.el.style.setProperty("--i", String(i));
       this.#draw(body);
     });
   }

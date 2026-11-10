@@ -316,6 +316,35 @@ const labelFor = (sticker: Sticker) => {
     position: absolute;
     left: 0;
     top: 0;
+    animation: sticker-on 0.45s var(--ease-spring) calc(var(--i, 0) * 60ms) both;
+  }
+  /* With JavaScript, the stickers stay hidden until sticker-board.ts has placed
+     them, then get stuck on one by one. Showing them in the wrapped row first and
+     then moving them counted as a layout shift; appearing in place doesn't. Without
+     JavaScript they just sit in the row. If the script never runs, they show after
+     a few seconds anyway. */
+  @media (scripting: enabled) {
+    :global(sticker-board:not(.is-live)) .sticker {
+      visibility: hidden;
+      animation: sticker-failsafe 0s 3s forwards;
+    }
+  }
+  @keyframes sticker-on {
+    from {
+      opacity: 0;
+      scale: 1.4;
+    }
+    60% {
+      opacity: 1;
+    }
+    80% {
+      scale: 0.95;
+    }
+  }
+  @keyframes sticker-failsafe {
+    to {
+      visibility: visible;
+    }
   }
   .sticker {
     user-select: none;
