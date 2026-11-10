@@ -110,6 +110,11 @@ const favourites = FAVOURITES.flatMap(({ id, why }) => {
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
+  /* Back on the page with the back button: finish the intro straight away. */
+  :global(:root.returning) .hl {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
   @keyframes about-swipe {
     to {
       background-size: 100% 100%;

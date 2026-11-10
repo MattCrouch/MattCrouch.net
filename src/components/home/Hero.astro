@@ -193,6 +193,14 @@ const labelFor = (sticker: Sticker) => {
     display: inline-block;
     animation: rise 0.8s var(--ease-out) var(--d) both;
   }
+  /* Back on the page with the back button: finish the intro straight away. */
+  :global(:root.returning) .char,
+  :global(:root.returning) .hl,
+  :global(:root.returning) .note path,
+  :global(:root.returning sticker-board.is-live) .sticker {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
   @keyframes rise {
     from {
       transform: translateY(0.5em) rotate(4deg);

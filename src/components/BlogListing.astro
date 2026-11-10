@@ -86,6 +86,11 @@ const title = [tag ? `Posts tagged ${tag}` : "Writing", page > 1 ? `page ${page}
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
+  /* Back on the page with the back button: finish the intro straight away. */
+  :global(:root.returning) .hl {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
   @keyframes heading-swipe {
     to {
       background-size: 100% 100%;

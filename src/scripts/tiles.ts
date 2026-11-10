@@ -95,7 +95,9 @@ const settle = (tile: Element) => {
   if (!revealed(tile)) tile.classList.remove("is-settled");
 };
 
-if (!reduce.matches) {
+// Coming back to the page with the back button, the tiles have been seen already,
+// so they stay put (see the "returning" script in Base.astro).
+if (!reduce.matches && !document.documentElement.classList.contains("returning")) {
   document.documentElement.classList.add("reveal");
   watchCounts();
   watchReveals();
