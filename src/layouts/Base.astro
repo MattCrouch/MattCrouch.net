@@ -27,6 +27,23 @@ const fontPreloads = (["--font-display", "--font-body", "--font-hand"] as const)
   (cssVariable) => fontData[cssVariable][0].src[0].url,
 );
 
+// Fetch a page ahead when a link is hovered or pressed, so it (and its view transition) is ready
+// on click. Prefetch only, not prerender: a prerendered homepage would run the hit counter and
+// count a visit nobody made. Browsers without speculation rules ignore this.
+const speculationRules = {
+  prefetch: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/api/*", "/og/*", "/*.pdf", "/*.xml"] } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+};
+
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(ogImage, Astro.site);
 ---
@@ -36,6 +53,8 @@ const image = new URL(ogImage, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Tells the browser both themes are supported before the CSS arrives, so it can paint the right canvas. -->
+    <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <Font cssVariable="--font-display" />
     <Font cssVariable="--font-body" />
@@ -59,6 +78,7 @@ const image = new URL(ogImage, Astro.site);
     <meta property="og:image:height" content="630" />
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
     <slot name="head" />
   </head>
   <body>

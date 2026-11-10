@@ -46,10 +46,14 @@ const { title, date, tags } = post.data;
   ogType="article"
   publishedTime={date}
 >
+  <!-- Hold the first paint until the header is parsed, so the title's view transition from the
+       blog list finds the h1 and morphs instead of falling back to a cross-fade. Only the header,
+       not all of <main>: that would wait for the whole article. -->
+  <link slot="head" rel="expect" href="#post-head" blocking="render" />
   <div class="wrap">
     <Nav current="writing" />
     <main id="content">
-      <header class="post-head">
+      <header class="post-head" id="post-head">
         <a class="back" href="/blog"><Arrow back /> All writing</a>
         <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
         <div class="meta">
