@@ -642,8 +642,10 @@ const labelFor = (sticker: Sticker) => {
     sticker-board {
       min-height: 340px;
     }
+    /* The stickers drop below the copy here, so turn the arrow (which points
+       up and right) to point down at them. */
     .note svg {
-      rotate: 60deg;
+      rotate: 135deg;
     }
   }
   @media (max-width: 600px) {
