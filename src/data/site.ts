@@ -1,3 +1,7 @@
+/** One-line bio, for machine-readable summaries (schema.org data, /llms.txt). */
+export const BIO =
+  "A product-minded senior front end engineer in Poole, UK, building for the web and writing about it since 2009.";
+
 /** Accounts elsewhere, used by the footer, hero, live tiles and their fallbacks. */
 export const GITHUB_USER = "MattCrouch";
 export const BLUESKY_HANDLE = "mattcrouch.net";

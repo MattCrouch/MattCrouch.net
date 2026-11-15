@@ -3,7 +3,7 @@
  * from the page. Pass the result to Base's `jsonLd` prop. Every page links to the same Person,
  * which ties the blog to the accounts elsewhere.
  */
-import { PROFILES } from "#data/site.ts";
+import { BIO, PROFILES } from "#data/site.ts";
 import { postPath, toDescription, getSummary, type Post } from "./posts.ts";
 import photo from "../assets/about/matt-crouch.jpg";
 
@@ -20,8 +20,7 @@ const person = {
   url: abs("/about"),
   image: abs(photo.src),
   jobTitle: "Senior front end engineer",
-  description:
-    "A product-minded front end engineer in Poole, UK, building for the web and writing about it since 2009.",
+  description: BIO,
   homeLocation: { "@type": "Place", name: "Poole, United Kingdom" },
   knowsAbout: ["Front end development", "CSS", "JavaScript", "Web browsers", "Web performance", "Accessibility"],
   sameAs: Object.values(PROFILES),
