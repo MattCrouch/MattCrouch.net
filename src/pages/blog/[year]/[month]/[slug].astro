@@ -129,6 +129,12 @@ const { title, date, tags } = post.data;
   .back:hover {
     text-decoration: underline wavy;
   }
+  @media print {
+    .back,
+    .related {
+      display: none;
+    }
+  }
   h1 {
     font-family: var(--f-display);
     font-weight: 800;

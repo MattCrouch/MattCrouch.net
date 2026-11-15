@@ -156,8 +156,9 @@
   overflow-x: auto;
   max-width: 100%;
 }
-/* Shiki inlines the light theme; the dark theme arrives as --shiki-dark vars. */
-@media (prefers-color-scheme: dark) {
+/* Shiki inlines the light theme; the dark theme arrives as --shiki-dark vars.
+   Screen only: printed code keeps the light theme's colours. */
+@media screen and (prefers-color-scheme: dark) {
   .prose pre.astro-code,
   .prose pre.astro-code span {
     color: var(--shiki-dark) !important;
@@ -341,5 +342,49 @@
 @media (max-width: 600px) {
   .prose {
     font-size: 1.1875rem;
+  }
+}
+
+/* Print: one column, links underlined with their address written out, code wrapped
+   rather than cut off at the page edge. */
+@media print {
+  .prose {
+    display: block;
+    font-size: 11pt;
+  }
+  .prose > * + * {
+    margin-top: 0.9em;
+  }
+  .prose .margin {
+    height: auto;
+    margin-top: 0.9em;
+  }
+  .prose a {
+    background: none;
+    text-decoration: underline;
+    font-weight: inherit;
+  }
+  .prose a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--muted);
+  }
+  /* Except image links: the address of a full-size photo isn't worth printing. */
+  .prose a[href^="http"]:has(img)::after {
+    content: none;
+  }
+  .prose pre {
+    white-space: pre-wrap;
+    overflow: visible;
+    font-size: 8.5pt;
+  }
+  .prose pre.astro-code {
+    background-color: transparent !important;
+  }
+  .prose table {
+    display: table;
+  }
+  .prose .tape {
+    display: none;
   }
 }

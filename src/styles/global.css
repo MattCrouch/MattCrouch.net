@@ -198,3 +198,40 @@ a:hover > .arrow.back,
 a:hover > * > .arrow.back {
   translate: -3px 0;
 }
+
+/* Print: just the words. Navigation, the footer and the decoration stay on screen. */
+@media print {
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .skip-link,
+  nav,
+  footer,
+  iframe,
+  video {
+    display: none !important;
+  }
+  /* Stickers and tilted cards are drawn with shadows and transforms, which waste ink. */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  figure,
+  img,
+  pre,
+  blockquote,
+  table {
+    break-inside: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}

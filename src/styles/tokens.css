@@ -85,3 +85,19 @@
     color-scheme: dark;
   }
 }
+
+/* Paper is white whatever the screen's theme: printers don't print the dark page,
+   so dark mode would print pale text on blank paper. */
+@media print {
+  :root {
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --ink: #000000;
+    --muted: #4a4c60;
+    --rule: #c9cbd6;
+    --hero: #ffffff;
+    --hero-ink: #000000;
+    --hero-copy: #000000;
+    color-scheme: light;
+  }
+}

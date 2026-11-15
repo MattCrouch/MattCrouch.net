@@ -4,14 +4,15 @@ import { PROFILES } from "#data/site.ts";
 const elsewhere = [
   { label: "LinkedIn", href: PROFILES.linkedin },
   { label: "GitHub", href: PROFILES.github },
-  { label: "Bluesky", href: PROFILES.bluesky },
+  { label: "Bluesky", href: PROFILES.bluesky, rel: "me" },
+  { label: "Mastodon", href: PROFILES.mastodon, rel: "me" },
   { label: "RSS", href: "/rss.xml" },
 ];
 ---
 
 <footer class="wrap">
   <ul class="row" aria-label="Elsewhere">
-    {elsewhere.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+    {elsewhere.map((link) => <li><a href={link.href} rel={link.rel}>{link.label}</a></li>)}
   </ul>
 </footer>
 

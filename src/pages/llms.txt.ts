@@ -15,6 +15,7 @@ const PROFILE_NAMES: Record<keyof typeof PROFILES, string> = {
   linkedin: "LinkedIn",
   github: "GitHub",
   bluesky: "Bluesky",
+  mastodon: "Mastodon",
   lastfm: "Last.fm",
   strava: "Strava",
 };

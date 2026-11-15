@@ -4,6 +4,7 @@ import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import { Font, fontData } from "astro:assets";
 import { toDescription } from "#lib/posts.ts";
+import { MASTODON_HANDLE, PROFILES } from "#data/site.ts";
 
 interface Props {
   title: string;
@@ -73,6 +74,12 @@ const image = new URL(ogImage, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!-- "These profiles are me": Mastodon checks for this before giving the site a verified tick. -->
+    {Object.values(PROFILES).map((href) => <link rel="me" href={href} />)}
+    <!-- Mastodon credits shared links to this account, once the site is allowed in its settings. -->
+    <meta name="fediverse:creator" content={MASTODON_HANDLE} />
     <link rel="alternate" type="application/rss+xml" title="Matt Crouch's blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#ff9fd0" media="(prefers-color-scheme: light)" />
