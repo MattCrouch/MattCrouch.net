@@ -30,7 +30,7 @@
     "@upstash/redis": "^1.41.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "astro": "^7.4.5",
+    "astro": "^7.4.12",
     "mdast-util-definitions": "^6.0.0",
     "mdast-util-from-markdown": "^2.1.0",
     "remark-directive": "^4.0.0",
