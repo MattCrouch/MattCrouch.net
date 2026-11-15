@@ -39,7 +39,19 @@ export const getSummary = (post: Post) => {
   return removeMd(protectedCode).replaceAll(LT, "<").replaceAll(GT, ">").trim();
 };
 
-export const readingTime = (post: Post) => {
+/**
+ * Text cut down to fit a meta description (search results show about 155 characters).
+ * Shorter text is returned as is; longer text ends at the last whole word, with an ellipsis.
+ */
+export const toDescription = (text: string, max = 155) => {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s.,;:!?'"‘“(–—-]+$/, "")}…`;
+};
+
+export const readingTime =(post: Post) => {
   const words = removeMd(post.body ?? "").split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230));
 };

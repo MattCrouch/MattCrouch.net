@@ -3,6 +3,7 @@ import "#styles/global.css";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import { Font, fontData } from "astro:assets";
+import { toDescription } from "#lib/posts.ts";
 
 interface Props {
   title: string;
@@ -15,11 +16,14 @@ interface Props {
 
 const {
   title,
-  description = "Matt Crouch is a front end developer in the UK who writes about CSS, JavaScript, browsers and the web platform.",
+  description: fullDescription = "Matt Crouch is a front end developer in the UK who writes about CSS, JavaScript, browsers and the web platform.",
   ogImage = "/og/default.png",
   ogType = "website",
   publishedTime,
 } = Astro.props;
+
+// Post summaries are whole opening paragraphs; search results and link previews only show the start.
+const description = toDescription(fullDescription);
 
 // Preload only each family's upright Latin file: every page uses those. <Font preload> can't pick
 // by subset for local fonts, but each family lists Latin first (src/lib/fonts.mjs), so take the first.

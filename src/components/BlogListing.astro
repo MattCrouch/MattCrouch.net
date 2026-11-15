@@ -22,9 +22,17 @@ const heading = tag ? tag : "Writing";
 const title = [tag ? `Posts tagged ${tag}` : "Writing", page > 1 ? `page ${page}` : null]
   .filter(Boolean)
   .join(", ");
+const description = [
+  tag
+    ? `${postCount} post${postCount === 1 ? "" : "s"} by Matt Crouch tagged ${tag}.`
+    : `All ${postCount} posts Matt Crouch has written since 2009, on front end development, the web platform and whatever else caught his eye.`,
+  page > 1 ? `Page ${page} of ${total}.` : null,
+]
+  .filter(Boolean)
+  .join(" ");
 ---
 
-<Base title={`${title} | Matt Crouch`}>
+<Base title={`${title} | Matt Crouch`} description={description}>
   <div class="wrap">
     <Nav current="writing" />
     <main id="content">
