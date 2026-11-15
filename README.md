@@ -1,0 +1,56 @@
+# mattcrouch.net
+
+My personal site and blog, built with [Astro](https://astro.build) and hosted on [Vercel](https://vercel.com).
+
+## Running it
+
+Needs Node 24 (see `.nvmrc`).
+
+```bash
+npm install
+npm run dev
+```
+
+The site runs at http://localhost:4321.
+
+The homepage's live tiles (Last.fm, Strava, Bluesky, GitHub) and the hit counter need API keys. Without them, the tiles show plain links and the counter shows dashes, so everything else works without any setup. To fill them in, copy `.env.example` to `.env.local`, or pull the real values with `vercel env pull .env.local`.
+
+## Writing a post
+
+Each post is a folder under `src/content/posts/<year>/<month>/<slug>/`, with an `index.md` and its images next to it. The folder path is also the post's address: `src/content/posts/2026/09/wisdom-of-the-crowd` is served at `/blog/2026/09/wisdom-of-the-crowd`.
+
+```md
+---
+title: Wisdom of the Crowd
+date: 2026-09-18 12:00:00
+featuredImage: ./wisdom-of-the-crowd.jpg # optional: the list thumbnail and share card
+summary: A line for search results and link previews. # optional: otherwise the first paragraph is used
+tags:
+  - TV
+---
+```
+
+Besides ordinary Markdown, posts can have margin notes and pull quotes:
+
+```md
+:::note[Optional label]
+Sits in the margin on wide screens.
+:::
+
+:::pull
+A short line to shout about.
+:::
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local dev server |
+| `npm run build` | Production build into `.vercel/output` |
+| `npm run check` | Type-check everything, including post frontmatter |
+| `npm run check:urls` | After a build: checks every address the old Next.js site served still exists |
+
+## Deploying
+
+Pushing to GitHub deploys through Vercel: `main` goes live, and other branches get preview deployments.
