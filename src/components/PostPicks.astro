@@ -1,0 +1,90 @@
+---
+/**
+ * A light row of picked posts: a coloured rule, the title, a short line and the
+ * date. Used for the favourites on /about and related posts under each post.
+ */
+import { HIGHLIGHTS } from "#data/site.ts";
+import { formatDate, getSummary, postPath, type Post } from "#lib/posts.ts";
+
+interface Props {
+  /** `note` replaces the post's summary, e.g. to say why it's a favourite. */
+  items: { post: Post; note?: string }[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="picks" role="list">
+  {
+    items.map(({ post, note }, i) => (
+      <li style={`--c: var(--${HIGHLIGHTS[(i * 2) % HIGHLIGHTS.length]})`}>
+        <a href={postPath(post)}>
+          <span>{post.data.title}</span>
+        </a>
+        <p class:list={{ summary: !note }}>{note ?? getSummary(post)}</p>
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .picks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+  }
+  .picks li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 3px solid var(--c);
+  }
+  .picks a {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .picks a span {
+    background: linear-gradient(transparent var(--hl-from), var(--c) var(--hl-from), var(--c) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+    transition: background-size 0.45s var(--ease-out);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .picks a:hover span,
+  .picks a:focus-visible span {
+    background-size: 100% 100%;
+    color: var(--on-hl);
+  }
+  .picks p {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  /* Summaries are the post's opening line, which can run long: three lines at most. */
+  .picks .summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .picks time {
+    margin-top: auto;
+    font-family: var(--f-display);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .picks {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+</style>

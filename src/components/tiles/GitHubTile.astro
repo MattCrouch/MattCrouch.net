@@ -1,0 +1,54 @@
+---
+import TileFallback from "./TileFallback.astro";
+import PlatformLink from "./PlatformLink.astro";
+import { getLatestProject } from "#lib/live/github.ts";
+import { ago } from "#lib/time.ts";
+import { cacheTile } from "#lib/live/cache.ts";
+
+const project = await getLatestProject();
+cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
+---
+
+{
+  project ? (
+    <section class="tile t-git" aria-labelledby="git-heading" style={`--chars:${Math.min(project.commit?.length ?? 0, 60)}`}>
+      <h3 id="git-heading">
+        GitHub <small>latest project</small>
+      </h3>
+      <a class="big repo" href={project.url}>
+        {project.name}
+      </a>
+      {project.description && <p class="desc">{project.description}</p>}
+      {project.languages.length > 0 && (
+        <div class="langs">
+          <div class="bar" aria-hidden="true">
+            {project.languages.map((language, i) => (
+              <i style={`--w:${language.percent}%; --i:${i}`} />
+            ))}
+          </div>
+          <ul aria-label="Languages">
+            {project.languages.map((language, i) => (
+              <li style={`--i:${i}`}>
+                {language.name} <span>{language.percent}%</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div class="gitmeta">
+        {project.commit && (
+          <p class="commit">
+            <span class="hand">last commit</span> <span class="msg">{project.commit}</span>
+          </p>
+        )}
+        <p class="when">
+          Updated {ago(project.pushedAt)}
+          {project.stars > 0 && ` · ★ ${project.stars}`}
+        </p>
+      </div>
+      <PlatformLink platform="github" />
+    </section>
+  ) : (
+    <TileFallback kind="git" />
+  )
+}

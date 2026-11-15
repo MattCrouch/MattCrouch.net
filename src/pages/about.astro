@@ -1,0 +1,216 @@
+---
+import "#styles/prose.css";
+import { Image } from "astro:assets";
+import Arrow from "#components/Arrow.astro";
+import Base from "#layouts/Base.astro";
+import Nav from "#components/Nav.astro";
+import Footer from "#components/Footer.astro";
+import PostPicks from "#components/PostPicks.astro";
+import { PROFILES } from "#data/site.ts";
+import { getPosts } from "#lib/posts.ts";
+import photo from "../assets/about/matt-crouch.jpg";
+import { aboutJsonLd } from "#lib/structured-data.ts";
+import { FAVOURITES } from "#data/favourites.ts";
+
+const posts = await getPosts();
+const favourites = FAVOURITES.flatMap(({ id, why }) => {
+  const post = posts.find((entry) => entry.id === id);
+  return post ? [{ post, note: why }] : [];
+});
+---
+
+<Base
+  title="About | Matt Crouch"
+  description="Matt Crouch is a product-minded senior front end engineer in Poole, UK, who has been building for the web and writing about it since 2009."
+  jsonLd={aboutJsonLd()}
+>
+  <div class="wrap">
+    <Nav current="about" />
+    <main id="content">
+      <header class="about-head">
+        <h1><span class="hl">About</span></h1>
+        <p class="hand">the short version</p>
+      </header>
+
+      <article class="prose about">
+        <figure class="shot tape-b portrait" style="--tape-1: var(--pink); --tilt: 1.2deg">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="frame">
+            <Image src={photo} alt="Matt Crouch" widths={[230, 460]} sizes="230px" loading="eager" />
+          </div>
+        </figure>
+
+        <p class="lead">
+          Hi, I'm Matt. I'm a product-minded front end engineer in Poole, on the south coast of the UK, and I've been building for the web - and
+          writing about it here - since 2009. Along the way I've given talks, written for <em>net magazine</em> and <em>Web Designer</em>, and had my projects shared around the world. So that's nice.
+        </p>
+        <p>
+          Right now I'm at <a href="https://vidsy.co">Vidsy</a>, helping brands like L'Oréal, Amazon and PepsiCo work with tens of
+          thousands of video creators. Most of my time goes on our platform features, and the
+          foundations underneath that make them quick to build: a shared component library, sensible architecture, and the odd performance fix that turns a 36-second wait into three.
+        </p>
+        <p>
+          The part I enjoy most is the gap between product and engineering - taking a brief that's still a bit fuzzy and
+          working out what it should really be.
+        </p>
+        <p>Away from the keyboard, I'm getting into my running. These days I'm one of those parkrun types, with the odd half marathon thrown in. I'm also a big gamer, but I'm most often playing Pokémon Go. You can take the child out of the 90s...
+        </p>
+      </article>
+
+      <section class="favourites" aria-labelledby="favourites-heading">
+        <h2 id="favourites-heading">A few favourite posts</h2>
+        <p class="hand">good places to start</p>
+        <PostPicks items={favourites} />
+      </section>
+
+      <section class="say-hello" aria-labelledby="hello-heading">
+        <h2 id="hello-heading">Say hello</h2>
+        <p>Always happy to talk front end, something I've written, or anything else.</p>
+        <ul class="hello" role="list">
+          <li><a class="bg-sky" href={PROFILES.linkedin}>LinkedIn <Arrow /></a></li>
+          <li><a class="bg-peach" href={PROFILES.bluesky}>Bluesky <Arrow /></a></li>
+          <li><a class="bg-lemon" href="/MattCrouchCV.pdf">CV <span class="pdf">(PDF)</span> <Arrow /></a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <Footer />
+</Base>
+
+<style>
+  .about-head {
+    padding-block: 32px 4px;
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin-top: 18px;
+  }
+  .hl {
+    background: linear-gradient(transparent var(--hl-from), var(--pink) var(--hl-from), var(--pink) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+    color: var(--ink);
+    padding-inline: 0.06em;
+    animation: about-swipe 0.7s var(--ease-out) 0.2s forwards;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* Back on the page with the back button: finish the intro straight away. */
+  :global(:root.returning) .hl {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  @keyframes about-swipe {
+    to {
+      background-size: 100% 100%;
+      color: var(--on-hl);
+    }
+  }
+  .about-head .hand {
+    --hs: 1.5rem;
+    color: var(--muted);
+    margin-top: 16px;
+    rotate: -1deg;
+    transform-origin: left;
+  }
+
+  /* The photo hangs in the prose's margin column, next to the opening. */
+  .about .portrait {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-block: 0;
+  }
+  .about .lead {
+    font-size: 1.5rem;
+    line-height: 1.45;
+  }
+  /* No drop cap here: the lead paragraph is already doing the shouting. */
+  .about .lead::first-letter {
+    float: none;
+    font: inherit;
+    padding: 0;
+  }
+
+  .favourites,
+  .say-hello {
+    margin-top: 64px;
+  }
+  .favourites h2,
+  .say-hello h2 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .favourites .hand {
+    --hs: 1.375rem;
+    color: var(--muted);
+    margin-top: 8px;
+    rotate: -1.5deg;
+    transform-origin: left;
+  }
+  .say-hello > p {
+    font-size: 1.25rem;
+    margin-top: 14px;
+  }
+  .hello {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin-top: 1.4em;
+  }
+  .hello a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: var(--on-hl);
+    text-decoration: none;
+    padding: 8px 14px;
+    /* Sticker colours, not the prose link highlight (which would otherwise win). */
+    background: var(--bg);
+    border: 3px solid var(--die);
+    border-radius: 10px;
+    box-shadow: var(--rest);
+    rotate: -1deg;
+    transition:
+      rotate 0.35s var(--ease-spring),
+      translate 0.35s var(--ease-spring),
+      box-shadow 0.35s var(--ease-out);
+  }
+  .hello li:nth-child(2) a {
+    rotate: 1.5deg;
+  }
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 0deg;
+    translate: 0 -2px;
+    box-shadow: var(--raised);
+  }
+  @media (prefers-color-scheme: dark) {
+    .hello a {
+      background: color-mix(in oklab, var(--bg) 88%, var(--paper));
+    }
+  }
+  .hello .pdf {
+    font-weight: 500;
+    font-size: 0.8125rem;
+  }
+
+  @media (max-width: 900px) {
+    .about .portrait {
+      grid-column: 1;
+      grid-row: auto;
+      width: min(260px, 70%);
+      margin-block: 0.4em 1.6em;
+    }
+  }
+</style>

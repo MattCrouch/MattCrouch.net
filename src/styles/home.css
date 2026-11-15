@@ -1,0 +1,814 @@
+/* Homepage bento tiles. Global (not scoped) so server-island tiles pick it up too. */
+
+.shead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-block: 56px 18px;
+}
+.shead h2 {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.shead h2 span {
+  background: linear-gradient(transparent var(--hl-from), var(--lemon) var(--hl-from), var(--lemon) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 100% 100%;
+  color: var(--on-hl);
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.shead p {
+  --hs: 1.375rem;
+  color: var(--muted);
+  rotate: -1.5deg;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.tile {
+  position: relative;
+  isolation: isolate;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 22px;
+  padding: 20px 22px;
+  /* clip, not hidden: hidden would make each tile a scroll container, and
+     scroll-driven animations inside it would track the (unscrolling) tile. */
+  overflow: clip;
+  color: var(--on-hl);
+}
+.tile h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.tile h3 small {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-size: 0.6875rem;
+  opacity: 0.8;
+}
+.tile a {
+  text-decoration: none;
+}
+.tile .big {
+  font-family: var(--f-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.tile .more {
+  margin-top: auto;
+  padding-top: 10px;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1rem;
+}
+/* Small text links: pad them to a comfortable tap height, and pull the
+   padding back out with margins so the layout doesn't move. */
+.tile .more a,
+.bsky-meta a,
+.t-git .when a {
+  display: inline-block;
+  padding-block: 4px;
+  margin-block: -4px;
+}
+.tile .more a:hover {
+  text-decoration: underline wavy;
+}
+.tile .fallback-link {
+  margin-top: auto;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.tile .fallback-link a:hover {
+  text-decoration: underline wavy;
+}
+
+.t-write { grid-column: span 2; grid-row: span 2; background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); overflow: visible; }
+.t-music { --tc: var(--pink); }
+.t-run { --tc: var(--mint); }
+.t-bsky { --tc: var(--peach); grid-column: span 2; }
+.t-git { --tc: var(--sky); grid-column: span 2; }
+.t-arch { --tc: var(--lemon); }
+.t-pick { background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); }
+.t-tags { --tc: var(--lilac); grid-column: 1 / -1; min-height: 0; }
+.tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags) {
+  background: var(--tc);
+}
+
+/*
+ * Dark mode: like the hero, each colour moves from paper to ink. The tile becomes
+ * a dark surface tinted with its colour, and the colour itself goes to the heading
+ * and the drawn bits (record, route, chart, language bar). The tag stickers are
+ * objects, not surfaces, so they keep their colour and become what pops.
+ */
+@media (prefers-color-scheme: dark) {
+  .tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags) {
+    background: color-mix(in oklab, var(--tc) 13%, var(--surface));
+    border: 1.5px solid color-mix(in oklab, var(--tc) 26%, var(--surface));
+    color: var(--ink);
+  }
+  .tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags)
+    :is(h3, .platform, .big, .track, .repo, .fallback-link, .eq, .route, .growth, .bar) {
+    color: var(--tc);
+  }
+  .t-git .langs li::before {
+    background: var(--tc);
+  }
+  /* The record is ink-dark already; a faint ring stops it sinking into the tile. */
+  .t-music .rec {
+    box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--tc) 40%, transparent);
+  }
+  /* The Bluesky link card is big enough that a pale face glares, so it goes dark
+     too: a shade lifted off the tile, edged in the tile's colour. It keeps its tilt
+     and shadow, so it still looks stuck on. */
+  .tile.t-bsky .card {
+    background: color-mix(in oklab, var(--tc) 22%, var(--surface));
+    border-color: color-mix(in oklab, var(--tc) 45%, var(--surface));
+    color: var(--ink);
+  }
+}
+
+/* Writing */
+.t-write ol {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+}
+.t-write li {
+  position: relative;
+  border-top: 1.5px solid var(--rule);
+}
+.t-write li:first-child {
+  border-top: 0;
+}
+.t-write li > a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding-block: 16px;
+}
+.t-write .pt {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.t-write .pt span {
+  background: linear-gradient(transparent var(--hl-from), var(--c, var(--lemon)) var(--hl-from), var(--c, var(--lemon)) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.45s var(--ease-out);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.t-write a:hover .pt span,
+.t-write a:focus-visible .pt span {
+  background-size: 100% 100%;
+  color: var(--on-hl);
+}
+.t-write time {
+  font-family: var(--f-display);
+  font-size: 0.875rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.t-write .ex {
+  grid-column: 1 / -1;
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+/* Platform logo in a live tile's top-right corner, linking to my profile there. The
+   link is padded out to a comfortable tap size and pulled back in with the offsets. */
+.tile .platform {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 8px;
+  color: inherit;
+  opacity: 0.45;
+  transition: opacity 0.2s, scale 0.3s var(--ease-spring);
+}
+.tile .platform svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+.tile .platform:hover,
+.tile .platform:focus-visible {
+  opacity: 1;
+  scale: 1.15;
+}
+/* Keep the heading's right-hand note ("3 days ago", "latest project") clear of it. */
+.tile:has(> .platform) h3 {
+  padding-right: 30px;
+}
+
+/* Music */
+.t-music .rec {
+  position: absolute;
+  right: -38px;
+  bottom: -38px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #17182c 0 2px, #26283f 2px 4px);
+  z-index: -1;
+  animation: spin 4s linear infinite paused;
+  transition: translate 0.5s var(--ease-spring);
+}
+.t-music.is-playing .rec {
+  animation-play-state: running;
+}
+.t-music .rec::after {
+  content: "";
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: var(--peach) var(--art, none) center / cover;
+  box-shadow: 0 0 0 3px #17182c inset;
+}
+.t-music:hover .rec {
+  translate: -18px -14px;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.t-music .track {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.625rem;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  max-width: 10ch;
+  overflow-wrap: anywhere;
+}
+.t-music .artist {
+  font-size: 1rem;
+  margin-top: 4px;
+  max-width: 14ch;
+}
+.t-music .eq {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 16px;
+  margin-top: auto;
+}
+.t-music .eq i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.t-music.is-playing .eq i {
+  animation: eq 0.9s ease-in-out infinite;
+}
+.t-music .eq i:nth-child(2) { animation-delay: 0.15s; }
+.t-music .eq i:nth-child(3) { animation-delay: 0.3s; }
+.t-music .eq i:nth-child(4) { animation-delay: 0.45s; }
+@keyframes eq {
+  0%, 100% { height: 4px; }
+  50% { height: 16px; }
+}
+.t-music .when {
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  margin-top: 6px;
+}
+
+/* Run */
+.t-run .route {
+  position: absolute;
+  right: 10px;
+  top: 34px;
+  width: 58%;
+  height: 66%;
+  z-index: -1;
+  overflow: visible;
+}
+.t-run .route path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.t-run.replay .route path {
+  animation: redraw 1.6s var(--ease-out);
+}
+@keyframes redraw {
+  from { stroke-dashoffset: 1; }
+}
+.t-run .km {
+  font-size: 3.375rem;
+  margin-top: auto;
+}
+.t-run .km small {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.t-run .runmeta {
+  font-size: 0.9375rem;
+}
+
+/* GitHub: latest project */
+.t-git .repo {
+  font-size: clamp(1.75rem, 3.2vw, 2.375rem);
+  overflow-wrap: anywhere;
+  width: fit-content;
+}
+.t-git .repo:hover {
+  text-decoration: underline wavy;
+}
+.t-git .desc {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-top: 6px;
+  max-width: 46ch;
+}
+.t-git .langs {
+  margin-top: 16px;
+}
+/* Each language is ink at a different strength, so it stays in the tile's palette. */
+.t-git .bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+}
+.t-git .bar i {
+  width: var(--w);
+  min-width: 6px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: calc(0.9 - var(--i) * 0.22);
+}
+.t-git .langs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  padding: 0;
+  margin-top: 8px;
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.t-git .langs li::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: calc(0.9 - var(--i) * 0.22);
+  margin-right: 6px;
+}
+.t-git .bar i,
+.t-git .langs li {
+  transition: opacity 0.25s, scale 0.25s var(--ease-spring);
+}
+.t-git .langs li {
+  cursor: default;
+}
+.t-git:has(.langs li:hover) .bar i,
+.t-git .langs:has(li:hover) li {
+  opacity: 0.2;
+}
+.t-git:has(.langs li:nth-child(1):hover) .bar i:nth-child(1),
+.t-git:has(.langs li:nth-child(2):hover) .bar i:nth-child(2),
+.t-git:has(.langs li:nth-child(3):hover) .bar i:nth-child(3),
+.t-git:has(.langs li:nth-child(4):hover) .bar i:nth-child(4),
+.t-git .langs:has(li:hover) li:hover {
+  opacity: 0.95;
+}
+.t-git:has(.langs li:nth-child(1):hover) .bar i:nth-child(1),
+.t-git:has(.langs li:nth-child(2):hover) .bar i:nth-child(2),
+.t-git:has(.langs li:nth-child(3):hover) .bar i:nth-child(3),
+.t-git:has(.langs li:nth-child(4):hover) .bar i:nth-child(4) {
+  scale: 1 1.4;
+}
+.t-git .langs li span {
+  font-weight: 400;
+  opacity: 0.7;
+}
+.t-git .gitmeta {
+  margin-top: auto;
+  padding-top: 14px;
+  display: grid;
+  gap: 4px;
+}
+.t-git .commit {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  /* hidden, not clip: Safari only draws the ellipsis with overflow: hidden. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-git .commit .hand {
+  --hs: 1rem;
+  margin-right: 4px;
+}
+.t-git .when {
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+}
+.t-git .when a:hover {
+  text-decoration: underline wavy;
+}
+
+/* Archive: running total and a random old post */
+.t-arch .top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 14px;
+}
+.t-arch .top .big {
+  font-size: 3.375rem;
+  font-variant-numeric: tabular-nums;
+}
+.t-arch .top p {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  padding-bottom: 4px;
+}
+.t-arch .growth {
+  margin-top: auto;
+  padding-top: 12px;
+}
+.t-arch .growth svg {
+  display: block;
+  width: 100%;
+  height: 72px;
+  overflow: visible;
+}
+.t-arch .growth .area {
+  fill: currentColor;
+  opacity: 0.12;
+}
+.t-arch .growth .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.t-arch .yrs {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-display);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+/* From the archive */
+.t-pick .ago {
+  --hs: 1.375rem;
+  color: var(--muted);
+  rotate: -2deg;
+  transform-origin: left;
+}
+.t-pick .pt {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  width: fit-content;
+}
+.t-pick .pt {
+  background: linear-gradient(transparent var(--hl-from), var(--lemon) var(--hl-from), var(--lemon) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+  transition: background-size 0.45s var(--ease-out);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.t-pick .pt:hover,
+.t-pick .pt:focus-visible {
+  background-size: 100% 100%;
+  color: var(--on-hl);
+}
+.t-pick .when {
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* Bluesky */
+.t-bsky .skeet {
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.t-bsky .card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  background: var(--face);
+  color: var(--on-hl);
+  border: 3px solid var(--die);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: var(--rest);
+  rotate: 0.6deg;
+  transition: rotate 0.35s var(--ease-spring), translate 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-out);
+}
+.t-bsky .card:hover,
+.t-bsky .card:focus-visible {
+  rotate: 0deg;
+  translate: 0 -2px;
+  box-shadow: var(--raised);
+}
+.t-bsky .card img {
+  width: 72px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.t-bsky .card:not(:has(img)) {
+  grid-template-columns: minmax(0, 1fr);
+  padding-inline: 12px;
+}
+.t-bsky .card b {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--f-display);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.t-bsky .card small {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 0.75rem;
+  opacity: 0.65;
+  margin-top: 2px;
+}
+.t-bsky .bsky-img {
+  position: relative;
+  width: fit-content;
+  max-width: 70%;
+  margin-top: 14px;
+  background: var(--surface);
+  padding: 6px;
+  border-radius: 4px;
+  rotate: -1.5deg;
+}
+.t-bsky .bsky-img img {
+  max-height: 140px;
+  width: auto;
+  border-radius: 2px;
+}
+.t-bsky .bsky-img .tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  translate: -50% 0;
+  width: 60px;
+  height: 18px;
+  background-color: var(--lemon);
+  rotate: -3deg;
+}
+.t-bsky .bsky-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+}
+.t-bsky .bsky-meta a {
+  font-weight: 600;
+}
+.t-bsky .bsky-meta a:first-of-type {
+  margin-left: auto;
+}
+.t-bsky .bsky-meta a:hover {
+  text-decoration: underline wavy;
+}
+
+/* Tags */
+.t-tags .tagcloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+  margin-top: auto;
+  padding-top: 6px;
+  list-style: none;
+  padding-inline: 0;
+}
+
+/* How far a live tile's content has faded in (see .is-settled below). */
+@property --arrive {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Loading state for server islands */
+.tile.is-loading .shimmer {
+  margin-top: auto;
+  height: 1.4em;
+  width: 70%;
+  border-radius: 6px;
+  background: currentColor;
+  opacity: 0.12;
+}
+
+/*
+ * Reveals: tiles get slapped down like stickers, then their contents play in,
+ * once, when each tile scrolls into view, and then on their own time (they don't
+ * pause if you stop scrolling).
+ *
+ * - The animations only exist under :root.reveal, which tiles.ts adds. No
+ *   JavaScript, or reduced motion, means everything simply shows.
+ * - Browsers with CSS scroll-triggered animations (timeline-trigger) start them
+ *   natively.
+ * - Elsewhere they wait, paused, until tiles.ts marks the tile .is-in.
+ */
+.bento > section:nth-of-type(1) { --tr: -3deg; }
+.bento > section:nth-of-type(2) { --tr: 6deg; }
+.bento > section:nth-of-type(3) { --tr: -7deg; }
+.bento > section:nth-of-type(4) { --tr: 3deg; }
+.bento > section:nth-of-type(5) { --tr: -5deg; }
+.bento > section:nth-of-type(6) { --tr: 5deg; }
+.bento > section:nth-of-type(7) { --tr: 4deg; }
+.bento > section:nth-of-type(8) { --tr: -2deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.reveal .tile {
+    animation: tile-in 0.8s var(--ease-out) both;
+  }
+  /* A live tile that replaced an already-revealed placeholder (see tiles.ts). The
+     tile itself stays put, since the placeholder was the same colour and shape;
+     its content springs up into place over it. The tile animates --arrive and its
+     children read it, so their own animations (the spinning record, the GitHub
+     reveals) aren't overridden. The platform logo was already on the placeholder. */
+  :root.reveal .tile.is-settled {
+    animation: arrive 0.7s var(--ease-spring) both;
+  }
+  /* Each piece rises from a little further down than the one before, so with the
+     spring they land in a ripple, top to bottom. transform is free to use here:
+     the record spins and nudges with rotate and translate. */
+  :root.reveal .tile.is-settled > :not(.platform) {
+    --drop: 18px;
+    opacity: var(--arrive);
+    transform: translateY(calc((1 - var(--arrive)) * var(--drop)));
+  }
+  :root.reveal .tile.is-settled > :nth-child(2) { --drop: 30px; }
+  :root.reveal .tile.is-settled > :nth-child(3) { --drop: 42px; }
+  :root.reveal .tile.is-settled > :nth-child(4) { --drop: 54px; }
+  :root.reveal .tile.is-settled > :nth-child(n + 5) { --drop: 66px; }
+  @keyframes arrive {
+    from { --arrive: 0; }
+    to { --arrive: 1; }
+  }
+  :root.reveal .bento > section:nth-of-type(even) {
+    animation-delay: 0.08s;
+  }
+  @keyframes tile-in {
+    0% { transform: translateY(120px) rotate(var(--tr, -3deg)) scale(0.82); }
+    70% { transform: translateY(-8px) rotate(calc(var(--tr, -3deg) * -0.2)) scale(1.015); }
+    100% { transform: none; }
+  }
+
+  :root.reveal .shead h2 span {
+    animation: hl-in 0.7s var(--ease-out) 0.15s both;
+  }
+  @keyframes hl-in {
+    from { background-size: 0% 100%; color: var(--ink); }
+  }
+
+  /* Archive: the running total wipes in from left to right. */
+  :root.reveal .t-arch .growth svg {
+    animation: wipe 1s var(--ease-out) 0.45s both;
+  }
+  @keyframes wipe {
+    from { clip-path: inset(-4px 100% -4px -4px); }
+    to { clip-path: inset(-4px -4px -4px -4px); }
+  }
+
+  /* GitHub: the bar fills segment by segment, the legend pops in, then the
+     last commit types itself out. */
+  :root.reveal .t-git .bar i {
+    transform-origin: left;
+    animation: grow-x 0.6s var(--ease-out) calc(0.4s + var(--i) * 0.2s) both;
+  }
+  @keyframes grow-x {
+    from { transform: scaleX(0); }
+  }
+  :root.reveal .t-git .langs li {
+    animation: pop 0.4s var(--ease-spring) calc(0.75s + var(--i) * 0.08s) both;
+  }
+  /* No end keyframe, so the hover fade still applies afterwards. */
+  @keyframes pop {
+    0% { opacity: 0; scale: 0.6; }
+    70% { scale: 1.08; }
+  }
+  :root.reveal .t-git .commit {
+    animation: type 0.9s steps(var(--chars, 40)) 1s both;
+  }
+  @keyframes type {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+
+  /* Topics: stickers land one after another. */
+  :root.reveal .t-tags .tagcloud li {
+    animation: slap 0.45s var(--ease-out) calc(0.35s + var(--i) * 0.06s) both;
+  }
+  @keyframes slap {
+    0% { scale: 1.8; opacity: 0; }
+    60% { opacity: 1; }
+    85% { scale: 0.94; }
+    100% { scale: 1; }
+  }
+
+  /* Native: each tile (and the section heading) is a trigger for its own
+     reveals. Listed explicitly so other tile animations (the spinning record,
+     the run route replay) aren't affected. This comes after the animation
+     shorthands above, which would otherwise reset animation-trigger. */
+  @supports (timeline-trigger: --t view()) {
+    :root.reveal :is(.tile, .shead) {
+      timeline-trigger: --in view() entry 25% exit 100%;
+      trigger-scope: --in;
+    }
+    :root.reveal :is(
+        .tile,
+        .shead h2 span,
+        .t-arch .growth svg,
+        .t-git .bar i,
+        .t-git .langs li,
+        .t-git .commit,
+        .t-tags .tagcloud li
+      ) {
+      animation-trigger: --in play-once;
+    }
+  }
+
+  /* Fallback: hold the reveals at their first frame until tiles.ts sees the
+     tile (or heading) come into view. */
+  @supports not (timeline-trigger: --t view()) {
+    :root.reveal :is(.tile, .shead):not(.is-in),
+    :root.reveal :is(.tile, .shead):not(.is-in)
+      :is(h2 span, .growth svg, .bar i, .langs li, .commit, .tagcloud li) {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+}

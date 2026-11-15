@@ -1,0 +1,29 @@
+---
+import Arrow from "../Arrow.astro";
+import { formatDate, getPosts, getSummary, postPath, postTransitionName } from "#lib/posts.ts";
+import { HIGHLIGHTS } from "#data/site.ts";
+
+const all = await getPosts();
+const posts = all.slice(0, 4);
+const total = all.length;
+---
+
+<section class="tile t-write" aria-labelledby="writing-heading">
+  <h3 id="writing-heading">Writing <small>{total} posts</small></h3>
+  <ol>
+    {
+      posts.map((post, i) => (
+        <li style={`--c: var(--${HIGHLIGHTS[i]})`}>
+          <a href={postPath(post)}>
+            <span class="pt" style={`view-transition-name: ${postTransitionName(post)}`}>
+              <span>{post.data.title}</span>
+            </span>
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
+            {i === 0 && <span class="ex">{getSummary(post)}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="more"><a href="/blog">All writing <Arrow /></a></p>
+</section>

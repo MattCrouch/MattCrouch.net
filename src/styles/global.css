@@ -1,0 +1,224 @@
+@import "./tokens.css";
+
+/* Native cross-document view transitions: no client router needed. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-out);
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--lemon);
+  color: var(--on-hl);
+}
+
+/* Shared utilities */
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-left: var(--gutter-l);
+  padding-right: var(--gutter-r);
+}
+.hand {
+  font-family: var(--f-hand);
+  font-size: calc(var(--hs, 1em) * var(--hand-scale));
+  font-weight: 500;
+  line-height: 1.1;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Off screen until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--f-display);
+  font-weight: 600;
+  text-decoration: none;
+  translate: 0 calc(-100% - 24px);
+}
+.skip-link:focus-visible {
+  translate: none;
+  outline-color: var(--lemon);
+}
+
+/* Highlighter colour helpers, used by stickers and chips */
+.bg-pink { --bg: var(--pink); }
+.bg-peach { --bg: var(--peach); }
+.bg-lemon { --bg: var(--lemon); }
+.bg-mint { --bg: var(--mint); }
+.bg-sky { --bg: var(--sky); }
+.bg-lilac { --bg: var(--lilac); }
+:is(.bg-pink, .bg-peach, .bg-lemon, .bg-mint, .bg-sky, .bg-lilac) {
+  background: var(--bg);
+}
+/* Full-strength pastels glare on the dark page, so in the dark they're knocked
+   back towards it: still clearly coloured, still dark text, just not glowing. */
+@media (prefers-color-scheme: dark) {
+  :is(.bg-pink, .bg-peach, .bg-lemon, .bg-mint, .bg-sky, .bg-lilac) {
+    background: color-mix(in oklab, var(--bg) 88%, var(--paper));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Washi tape, shared by figures, post thumbnails and the Bluesky tile. Each use sets
+   its own size, position and background-color. Flat colour to match the stickers,
+   translucent so the picture shows through, with a few uneven notches at each end so
+   it reads as torn tape rather than a rectangle. (Not mix-blend-mode: multiply, which
+   made it vanish over dark photos.) */
+.tape {
+  opacity: 0.85;
+  clip-path: polygon(
+    100% 0, 97% 10%, 100% 20%, 98.4% 30%, 100% 40%, 96.4% 50%, 100% 60%, 97.8% 70%, 100% 80%, 97% 90%, 100% 100%,
+    0 100%, 1.6% 90%, 0 80%, 3% 70%, 0 60%, 2.2% 50%, 0 40%, 3.6% 30%, 0 20%, 1.6% 10%, 0 0
+  );
+}
+
+/* Arrow icons in links (Arrow.astro). They nudge the way they point on hover. */
+.arrow {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.25s var(--ease-spring);
+}
+.arrow.back {
+  scale: -1 1;
+}
+a:hover > .arrow,
+a:hover > * > .arrow {
+  translate: 3px 0;
+}
+a:hover > .arrow.back,
+a:hover > * > .arrow.back {
+  translate: -3px 0;
+}
+
+/* Print: just the words. Navigation, the footer and the decoration stay on screen. */
+@media print {
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+  .skip-link,
+  nav,
+  footer,
+  iframe,
+  video {
+    display: none !important;
+  }
+  /* Stickers and tilted cards are drawn with shadows and transforms, which waste ink. */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  figure,
+  img,
+  pre,
+  blockquote,
+  table {
+    break-inside: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}

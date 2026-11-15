@@ -1,38 +1,56 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# mattcrouch.net
 
-## Getting Started
+My personal site and blog, built with [Astro](https://astro.build) and hosted on [Vercel](https://vercel.com).
 
-First, run the development server:
+## Running it
+
+Needs Node 24 (see `.nvmrc`).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site runs at http://localhost:4321.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+The homepage's live tiles (Last.fm, Strava, Bluesky, GitHub) and the hit counter need API keys. Without them, the tiles show plain links and the counter shows dashes, so everything else works without any setup. To fill them in, copy `.env.example` to `.env.local`, or pull the real values with `vercel env pull .env.local`.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Writing a post
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Each post is a folder under `src/content/posts/<year>/<month>/<slug>/`, with an `index.md` and its images next to it. The folder path is also the post's address: `src/content/posts/2026/09/wisdom-of-the-crowd` is served at `/blog/2026/09/wisdom-of-the-crowd`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```md
+---
+title: Wisdom of the Crowd
+date: 2026-09-18 12:00:00
+featuredImage: ./wisdom-of-the-crowd.jpg # optional: the list thumbnail and share card
+summary: A line for search results and link previews. # optional: otherwise the first paragraph is used
+tags:
+  - TV
+---
+```
 
-## Learn More
+Besides ordinary Markdown, posts can have margin notes and pull quotes:
 
-To learn more about Next.js, take a look at the following resources:
+```md
+:::note[Optional label]
+Sits in the margin on wide screens.
+:::
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+:::pull
+A short line to shout about.
+:::
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Commands
 
-## Deploy on Vercel
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local dev server |
+| `npm run build` | Production build into `.vercel/output` |
+| `npm run check` | Type-check everything, including post frontmatter |
+| `npm run check:urls` | After a build: checks every address the old Next.js site served still exists |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploying
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Pushing to GitHub deploys through Vercel: `main` goes live, and other branches get preview deployments.

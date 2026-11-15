@@ -1,0 +1,18 @@
+---
+import { agoLabel, archivePicks, olderPosts, picksJson } from "#lib/archive-picks.ts";
+
+const picks = await archivePicks(await olderPosts());
+const initial = picks[0];
+---
+
+<section class="tile t-pick" aria-labelledby="pick-heading" data-from-archive>
+  <h3 id="pick-heading">From the archive</h3>
+  <p class="ago hand" data-ago>{agoLabel(initial.date)}</p>
+  <a class="pt" href={initial.href} data-pick data-pick-link>{initial.title}</a>
+  <time class="when" datetime={initial.date} data-when>{initial.shown}</time>
+  <script type="application/json" data-picks set:html={picksJson(picks)} />
+</section>
+
+<script>
+  import "../../scripts/archive-pick.ts";
+</script>

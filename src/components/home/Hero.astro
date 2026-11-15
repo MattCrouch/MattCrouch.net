@@ -1,0 +1,694 @@
+---
+import Nav from "#components/Nav.astro";
+import { stickers, type Sticker } from "#data/stickers.ts";
+import { PROFILES } from "#data/site.ts";
+import { siAstro, siReact, siTypescript } from "simple-icons";
+
+// Die-cut logo stickers: the logo in its brand colour on a backing that follows
+// its outline. React gets its usual dark backing inside the white cut line.
+const icons = {
+  react: { icon: siReact, backing: "#20232a" },
+  typescript: { icon: siTypescript, backing: null },
+  astro: { icon: siAstro, backing: null },
+};
+
+const tilts = [-8, 6, -4, 10, 3, -6, 8, -3, 4];
+
+// What a screen reader announces when a sticker gets focus. The artwork inside
+// is hidden, so this is the whole story for each one.
+const labelFor = (sticker: Sticker) => {
+  switch (sticker.kind) {
+    case "round":
+      return `${sticker.ring.split(" · ")[0]} ${sticker.centre}`;
+    case "label":
+      return [sticker.small, sticker.text].filter(Boolean).join(" ");
+    case "button":
+      return `${sticker.small} ${sticker.big}`;
+    case "bib":
+      return `${sticker.event} ${sticker.number}`;
+    case "counter":
+      return "Visitor counter";
+    default:
+      return sticker.label;
+  }
+};
+---
+
+<header class="hero" id="hero">
+  <div class="wrap">
+    <Nav />
+    <h1 aria-label="Hi, I'm Matt.">
+      {
+        "Hi, I'm Matt.".split(" ").map((word, w, words) => (
+          <span class="word" aria-hidden="true">
+            {[...word].map((char, c) => (
+              <span class="char" style={`--d:${(words.slice(0, w).join("").length + w + c) * 0.04}s`}>{char}</span>
+            ))}
+          </span>
+        ))
+      }
+    </h1>
+    <div class="body">
+      <div>
+        <p class="intro">
+          A <span class="hl" style="--delay:.9s">front end developer</span> in the UK. I write about
+          <span class="hl" style="--hlc:var(--mint);--delay:1.15s">CSS, JavaScript and the web</span>, with the odd detour into whatever else I'm into.
+        </p>
+        <p class="hello"><a href={PROFILES.linkedin}>Say hello on LinkedIn <span class="wave" aria-hidden="true">👋</span></a></p>
+        <p class="note hand" aria-hidden="true">
+          go on, throw those about
+          <svg viewBox="0 0 64 34"><path pathLength="1" d="M2 24 C 18 34, 40 30, 58 10 M58 10 L 46 12 M58 10 L 56 22"></path></svg>
+        </p>
+      </div>
+
+      <sticker-board bounds=".hero" role="group" aria-label="Some things about me">
+        <p id="sticker-hint" class="visually-hidden">Use the arrow keys to move this sticker.</p>
+        <ul role="list">
+          {
+            stickers.map((sticker, i) => (
+              <li
+                class:list={["sticker", { "wide-only": sticker.wideOnly }]}
+                tabindex="0"
+                aria-label={labelFor(sticker)}
+                aria-describedby="sticker-hint"
+                data-tilt={tilts[i % tilts.length]} style={`--tilt:${tilts[i % tilts.length]}deg`}>
+                {sticker.kind === "round" && (
+                  <span class:list={["face", "round", `c-${sticker.colour}`]} aria-hidden="true">
+                    <svg class="ring" viewBox="0 0 100 100">
+                      <defs>
+                        <path id={`ring-${i}`} d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+                      </defs>
+                      <text><textPath href={`#ring-${i}`}>{sticker.ring}</textPath></text>
+                    </svg>
+                    <b>{sticker.centre}</b>
+                  </span>
+                )}
+                {sticker.kind === "label" && (
+                  <span class:list={["face", `c-${sticker.colour}`, { pill: sticker.pill }]} aria-hidden="true">
+                    {sticker.small && <small>{sticker.small}</small>}
+                    {sticker.text}
+                  </span>
+                )}
+                {sticker.kind === "logo" && (
+                  <span class="cut" aria-hidden="true">
+                    <svg viewBox="-4 -4 32 32">
+                      <path class="cut-line" d={icons[sticker.icon].icon.path} />
+                      {icons[sticker.icon].backing && (
+                        <path class="cut-back" d={icons[sticker.icon].icon.path} style={`stroke:${icons[sticker.icon].backing}`} />
+                      )}
+                      <path class="cut-logo" d={icons[sticker.icon].icon.path} style={`fill:#${icons[sticker.icon].icon.hex}`} />
+                    </svg>
+                  </span>
+                )}
+                {sticker.kind === "button" && (
+                  <span class="face web-button" aria-hidden="true">
+                    <small>{sticker.small}</small>
+                    <b>{sticker.big}</b>
+                  </span>
+                )}
+                {sticker.kind === "bib" && (
+                  <span class="face bib" aria-hidden="true">
+                    <span class="holes"><i /><i /><i /><i /></span>
+                    <small>{sticker.event}</small>
+                    <b>{sticker.number}</b>
+                  </span>
+                )}
+                {sticker.kind === "flag" && (
+                  <span class="face round flag" aria-hidden="true">
+                    <svg viewBox="15 0 30 30">
+                      <defs>
+                        <clipPath id={`saltire-${i}`}>
+                          <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+                        </clipPath>
+                      </defs>
+                      <rect width="60" height="30" fill="#012169" />
+                      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+                      <path d="M0,0 L60,30 M60,0 L0,30" clip-path={`url(#saltire-${i})`} stroke="#C8102E" stroke-width="4" />
+                      <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+                      <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+                    </svg>
+                  </span>
+                )}
+                {sticker.kind === "counter" && (
+                  <span class="face counter" data-hits aria-hidden="true">
+                    <small>{sticker.label}</small>
+                    <span class="digits">
+                      {[0, 1, 2, 3, 4, 5].map(() => <i>-</i>)}
+                    </span>
+                  </span>
+                )}
+                {sticker.kind === "pokeball" && (
+                  <span class="face round pokeball" aria-hidden="true">
+                    <svg viewBox="0 0 100 100">
+                      <path d="M4 50 a46 46 0 0 1 92 0 Z" fill="#e3350d" />
+                      <path d="M4 50 a46 46 0 0 0 92 0 Z" fill="#fff" />
+                      <circle cx="50" cy="50" r="46" fill="none" stroke="#17182c" stroke-width="6" />
+                      <rect x="4" y="46" width="92" height="8" fill="#17182c" />
+                      <circle cx="50" cy="50" r="15" fill="#fff" stroke="#17182c" stroke-width="6" />
+                      <circle cx="50" cy="50" r="6.5" fill="#fff" stroke="#d7d7de" stroke-width="2" />
+                    </svg>
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </sticker-board>
+    </div>
+  </div>
+</header>
+
+<script>
+  import "../../scripts/sticker-board.ts";
+  import "../../scripts/hit-counter.ts";
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--hero);
+    color: var(--hero-ink);
+    --ink: var(--hero-ink);
+  }
+  .wrap {
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(4rem, 14vw, 12.25rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    margin-top: clamp(28px, 5vw, 64px);
+  }
+  .word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .word + .word {
+    margin-left: 0.22em;
+  }
+  .char {
+    display: inline-block;
+    animation: rise 0.8s var(--ease-out) var(--d) both;
+  }
+  /* Back on the page with the back button: finish the intro straight away. */
+  :global(:root.returning) .char,
+  :global(:root.returning) .hl,
+  :global(:root.returning) .note path,
+  :global(:root.returning sticker-board.is-live) .sticker {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(0.5em) rotate(4deg);
+      opacity: 0;
+    }
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .intro {
+    font-size: clamp(1.3rem, 2.4vw, 1.875rem);
+    line-height: 1.35;
+    max-width: 30ch;
+    margin-top: 28px;
+    color: var(--hero-copy);
+  }
+  .hl {
+    background: linear-gradient(transparent 12%, var(--hlc, var(--lemon)) 12%, var(--hlc, var(--lemon)) 88%, transparent 88%) no-repeat 0 0 / 0% 100%;
+    /* Readable on the bare hero until the highlight arrives (matters on the dark plum). */
+    color: var(--hero-copy);
+    padding: 0 0.12em;
+    margin: 0 -0.06em;
+    border-radius: 0.2em 0.5em 0.3em 0.6em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    animation: intro-swipe 0.7s var(--ease-out) var(--delay) forwards;
+  }
+  /* Keyframe names aren't scoped, so each one gets a name unique to the site. */
+  @keyframes intro-swipe {
+    to {
+      background-size: 100% 100%;
+      color: var(--on-hl);
+    }
+  }
+  .hello {
+    margin-top: 30px;
+    font-family: var(--f-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .hello a {
+    display: inline-block;
+    text-decoration: none;
+    /* The hero's colours flipped: dark on pink in light mode, pink on plum in dark. */
+    background: var(--hero-ink);
+    color: var(--hero);
+    padding: 10px 18px;
+    border-radius: 999px;
+    rotate: -1deg;
+    transition: rotate 0.35s var(--ease-spring);
+  }
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 1.5deg;
+  }
+  .wave {
+    display: inline-block;
+    transform-origin: 70% 80%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hello a:hover .wave,
+    .hello a:focus-visible .wave {
+      animation: wave 0.9s ease-in-out;
+    }
+  }
+  @keyframes wave {
+    20% { rotate: 16deg; }
+    40% { rotate: -8deg; }
+    60% { rotate: 14deg; }
+    80% { rotate: -4deg; }
+  }
+  .note {
+    --hs: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+    rotate: -2deg;
+    transform-origin: left;
+  }
+  .note svg {
+    width: 64px;
+    height: 34px;
+    flex: none;
+    overflow: visible;
+  }
+  .note path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 0.9s var(--ease-out) 1.6s forwards;
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Stickers */
+  sticker-board {
+    display: block;
+    min-height: 320px;
+  }
+  sticker-board ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    padding-top: 24px;
+  }
+  :global(sticker-board.is-live) .sticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    animation: sticker-on 0.45s var(--ease-spring) calc(var(--i, 0) * 60ms) both;
+  }
+  /* With JavaScript, the stickers stay hidden until sticker-board.ts has placed
+     them, then get stuck on one by one. Showing them in the wrapped row first and
+     then moving them counted as a layout shift; appearing in place doesn't. Without
+     JavaScript they just sit in the row. If the script never runs, they show after
+     a few seconds anyway. */
+  @media (scripting: enabled) {
+    :global(sticker-board:not(.is-live)) .sticker {
+      visibility: hidden;
+      animation: sticker-failsafe 0s 3s forwards;
+    }
+  }
+  @keyframes sticker-on {
+    from {
+      opacity: 0;
+      scale: 1.4;
+    }
+    60% {
+      opacity: 1;
+    }
+    80% {
+      scale: 0.95;
+    }
+  }
+  @keyframes sticker-failsafe {
+    to {
+      visibility: visible;
+    }
+  }
+  .sticker {
+    user-select: none;
+    -webkit-user-select: none;
+    /* Let swipes that start on a sticker scroll the page; a press-and-hold picks
+       it up instead (see sticker-board.ts). */
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
+    cursor: grab;
+    z-index: 2;
+    rotate: var(--tilt);
+  }
+  .sticker:active {
+    cursor: grabbing;
+  }
+  .sticker:focus-visible {
+    outline: none;
+  }
+  .sticker:focus-visible .face {
+    outline: 3px solid var(--hero-ink);
+    outline-offset: 3px;
+  }
+  .face {
+    display: block;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.05;
+    padding: 11px 16px;
+    border-radius: 14px;
+    color: var(--on-hl);
+    border: 4px solid var(--die);
+    box-shadow: var(--rest);
+    white-space: nowrap;
+    text-align: center;
+    transition:
+      transform 0.35s var(--ease-spring),
+      box-shadow 0.35s var(--ease-out);
+  }
+  /* Hover lift only where hover is real: on touch, a tap counts as hover, and
+     stickers should only lift once a press-and-hold picks them up. */
+  @media (hover: hover) {
+    .sticker:hover .face {
+      transform: translateY(-4px) rotate(-3deg) scale(1.04);
+      box-shadow: var(--raised);
+    }
+  }
+  :global(.is-dragging) .face {
+    transform: scale(1.08);
+    box-shadow: var(--raised);
+  }
+  .face small {
+    display: block;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .pill {
+    border-radius: 999px;
+  }
+  .round {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 108px;
+    height: 108px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .round svg {
+    position: absolute;
+    inset: 4px;
+    width: calc(100% - 8px);
+    height: calc(100% - 8px);
+    transition: rotate 1.2s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .sticker:hover .round svg {
+      rotate: 90deg;
+    }
+  }
+  .round text {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: currentColor;
+  }
+  .round b {
+    font-size: 1.4rem;
+    letter-spacing: -0.03em;
+  }
+  /* Die-cut logos: a thick white stroke behind the logo is the cut line (it also
+     fills small gaps, like a real sticker's backing); big gaps show through. */
+  .cut {
+    display: block;
+    width: 88px;
+    height: 88px;
+    filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.14)) drop-shadow(0 2px 3px var(--lift));
+    transition:
+      transform 0.35s var(--ease-spring),
+      filter 0.35s var(--ease-out);
+  }
+  .cut svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .cut path {
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .cut-line {
+    fill: var(--die);
+    stroke: var(--die);
+    stroke-width: 5;
+  }
+  .cut-back {
+    fill: none;
+    stroke-width: 2.6;
+  }
+  @media (hover: hover) {
+    .sticker:hover .cut {
+      transform: translateY(-4px) rotate(-3deg) scale(1.04);
+      filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
+    }
+  }
+  :global(.is-dragging) .cut {
+    transform: scale(1.08);
+    filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
+  }
+  .sticker:focus-visible .cut {
+    outline: 3px solid var(--hero-ink);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+
+  /* An 88×31 web button, circa 2004: grey bevel, chunky type. */
+  .web-button {
+    background: linear-gradient(#f4f4f4, #c9c9c9);
+    color: #111;
+    border-radius: 3px;
+    padding: 5px 10px 6px;
+    box-shadow:
+      inset 1px 1px 0 #fff,
+      inset -1px -1px 0 #7a7a7a,
+      var(--rest);
+    font-family: Verdana, Tahoma, sans-serif;
+    text-align: left;
+  }
+  .web-button small {
+    font-family: inherit;
+    font-size: 0.5625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 1px;
+  }
+  .web-button b {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #a50e13;
+  }
+
+  /* Race bib: white card, coloured band, pin holes punched through to the hero. */
+  /* .face.bib so the general sticker padding (which changes on phones) can't
+     squeeze the label band. The bib grows to fit its label. */
+  .face.bib {
+    position: relative;
+    background: var(--face);
+    border-radius: 8px;
+    padding: 0 0 8px;
+    width: max-content;
+    min-width: 128px;
+    overflow: hidden;
+  }
+  .bib small {
+    display: block;
+    background: var(--mint);
+    padding: 5px 12px 4px;
+    margin: 0 0 4px;
+    font-size: 0.625rem;
+    white-space: nowrap;
+  }
+  .bib b {
+    display: block;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    padding-inline: 14px;
+  }
+  .bib .holes i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--hero);
+    box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.25);
+  }
+  .bib .holes i:nth-child(1) { top: 28px; left: 6px; }
+  .bib .holes i:nth-child(2) { top: 28px; right: 6px; }
+  .bib .holes i:nth-child(3) { bottom: 6px; left: 6px; }
+  .bib .holes i:nth-child(4) { bottom: 6px; right: 6px; }
+
+  /* Flag and Poké Ball: the artwork fills the whole roundel. */
+  /* Artwork to the edge reads bigger than a lettered roundel, so these are a
+     touch smaller to look the same size as the 2009 one. */
+  .round.flag,
+  .round.pokeball {
+    width: 94px;
+    height: 94px;
+    overflow: hidden;
+  }
+  .round.flag svg,
+  .round.pokeball svg {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  @media (hover: hover) {
+    .sticker:hover .round.flag svg {
+      rotate: none;
+    }
+  }
+  .round.pokeball {
+    background: #fff;
+  }
+
+  /* Hit counter: black odometer, green LED digits. */
+  .counter {
+    background: #111;
+    color: #9be36b;
+    border-radius: 6px;
+    padding: 6px 9px 8px;
+    font-family: Verdana, Tahoma, sans-serif;
+  }
+  .counter small {
+    color: #d8d8d8;
+    font-family: inherit;
+    font-size: 0.5625rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 4px;
+  }
+  .counter .digits {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+  }
+  .counter i {
+    display: block;
+    width: 15px;
+    padding: 2px 0;
+    background: linear-gradient(#262626 50%, #1b1b1b 50%);
+    border-radius: 2px;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-style: normal;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: 0 0 6px rgb(155 227 107 / 0.7);
+  }
+
+  .c-lemon { background: var(--lemon); }
+  .c-sky { background: var(--sky); }
+  .c-mint { background: var(--mint); }
+  .c-lilac { background: var(--lilac); }
+  .c-peach { background: var(--peach); }
+  .c-surface { background: var(--face); }
+  .c-ink {
+    background: var(--hero-ink);
+    color: var(--face);
+  }
+
+  @media (max-width: 900px) {
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    sticker-board {
+      min-height: 340px;
+    }
+    .note svg {
+      rotate: 60deg;
+    }
+  }
+  @media (max-width: 600px) {
+    /* Phones get a smaller, shorter board so "Lately" isn't a whole screen away. */
+    sticker-board {
+      min-height: 220px;
+    }
+    .sticker.wide-only {
+      display: none;
+    }
+    .intro {
+      margin-top: 20px;
+    }
+    .hello {
+      margin-top: 22px;
+    }
+    .note {
+      margin-top: 18px;
+    }
+    .face {
+      font-size: 0.9375rem;
+      padding: 9px 13px;
+    }
+    .round {
+      width: 92px;
+      height: 92px;
+    }
+    /* In step with the smaller roundel, so it clears the ring lettering. */
+    .round b {
+      font-size: 1.2rem;
+    }
+    .round.flag,
+    .round.pokeball {
+      width: 80px;
+      height: 80px;
+    }
+    .cut {
+      width: 72px;
+      height: 72px;
+    }
+    .face.bib {
+      min-width: 110px;
+    }
+    .bib b {
+      font-size: 1.875rem;
+    }
+  }
+</style>

@@ -1,0 +1,8 @@
+---
+import BlogListing from "#components/BlogListing.astro";
+import { getPosts, pageCount, pageSlice } from "#lib/posts.ts";
+
+const posts = await getPosts();
+---
+
+<BlogListing posts={pageSlice(posts, 1)} page={1} total={pageCount(posts)} base="/blog" postCount={posts.length} />

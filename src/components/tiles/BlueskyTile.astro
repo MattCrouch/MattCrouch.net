@@ -1,0 +1,56 @@
+---
+import Arrow from "../Arrow.astro";
+import TileFallback from "./TileFallback.astro";
+import PlatformLink from "./PlatformLink.astro";
+import { getLatestSkeet } from "#lib/live/bluesky.ts";
+import { ago } from "#lib/time.ts";
+import { cacheTile } from "#lib/live/cache.ts";
+
+const skeet = await getLatestSkeet();
+cacheTile(Astro, !!skeet, { fresh: 600, stale: 3600 });
+const stats = skeet
+  ? [
+      [skeet.replies, "repl", "y", "ies"],
+      [skeet.reposts, "repost", "", "s"],
+      [skeet.likes, "like", "", "s"],
+    ].filter(([count]) => (count as number) > 0)
+  : [];
+---
+
+{
+  skeet ? (
+    <section class="tile t-bsky" aria-labelledby="bsky-heading">
+      <h3 id="bsky-heading">
+        Bluesky <small>{ago(skeet.createdAt)}</small>
+      </h3>
+      {skeet.text && <p class="skeet">{skeet.text}</p>}
+      {skeet.image && (
+        <figure class="bsky-img">
+          <span class="tape" aria-hidden="true" />
+          <img src={skeet.image.src} alt={skeet.image.alt} loading="lazy" />
+        </figure>
+      )}
+      {skeet.link && (
+        <a class="card" href={skeet.link.url}>
+          {skeet.link.thumb && <img src={skeet.link.thumb} alt="" loading="lazy" />}
+          <span>
+            <b>{skeet.link.title}</b>
+            <small>{skeet.link.domain}</small>
+          </span>
+        </a>
+      )}
+      <p class="bsky-meta">
+        {stats.map(([count, word, one, many]) => (
+          <span>
+            {count} {word}
+            {count === 1 ? one : many}
+          </span>
+        ))}
+        <a href={skeet.url}>View post <Arrow /></a>
+      </p>
+      <PlatformLink platform="bluesky" />
+    </section>
+  ) : (
+    <TileFallback kind="bsky" />
+  )
+}

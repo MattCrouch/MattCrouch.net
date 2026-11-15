@@ -1,0 +1,242 @@
+---
+import Arrow from "#components/Arrow.astro";
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import "#styles/prose.css";
+import Base from "#layouts/Base.astro";
+import Nav from "#components/Nav.astro";
+import Footer from "#components/Footer.astro";
+import TagSticker from "#components/TagSticker.astro";
+import PostPicks from "#components/PostPicks.astro";
+import { relatedPosts } from "#lib/related.ts";
+import {
+  formatDate,
+  getPosts,
+  getSummary,
+  postParams,
+  postPath,
+  postTransitionName,
+  readingTime,
+  wordCount,
+} from "#lib/posts.ts";
+import { postJsonLd } from "#lib/structured-data.ts";
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const related = relatedPosts(posts);
+  // Posts are newest first, so "newer" is the one before and "older" the one after.
+  return posts.map((post, i) => ({
+    params: postParams(post),
+    props: {
+      post,
+      newer: posts[i - 1] ?? null,
+      older: posts[i + 1] ?? null,
+      related: related.get(post.id) ?? [],
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, newer, older, related } = Astro.props;
+const { Content } = await render(post);
+const { title, date, tags } = post.data;
+---
+
+<Base
+  title={`${title} | Matt Crouch`}
+  description={getSummary(post)}
+  ogImage={`/og/${post.id}.png`}
+  ogType="article"
+  publishedTime={date}
+  tags={tags}
+  jsonLd={postJsonLd(post, wordCount(post))}
+>
+  <!-- Hold the first paint until the header is parsed, so the title's view transition from the
+       blog list finds the h1 and morphs instead of falling back to a cross-fade. Only the header,
+       not all of <main>: that would wait for the whole article. -->
+  <link slot="head" rel="expect" href="#post-head" blocking="render" />
+  <div class="wrap">
+    <Nav current="writing" />
+    <main id="content">
+      <header class="post-head" id="post-head">
+        <a class="back" href="/blog"><Arrow back /> All writing</a>
+        <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
+        <div class="meta">
+          <time datetime={date.toISOString()}>{formatDate(date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{readingTime(post)} min read</span>
+          {
+            tags.length > 0 && (
+              <ul class="tags" aria-label="Tags">
+                {tags.map((tag) => (
+                  <li>
+                    <TagSticker tag={tag} />
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </div>
+      </header>
+
+      <article class="prose">
+        <Content />
+        <p class="sign hand">— Matt</p>
+      </article>
+
+      {
+        related.length > 0 && (
+          <section class="related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related posts</h2>
+            <PostPicks items={related.map((post) => ({ post }))} />
+          </section>
+        )
+      }
+
+      {
+        (older || newer) && (
+          <nav class="next" aria-label="More posts">
+            {older ? (
+              <a href={postPath(older)} class="older">
+                <small><Arrow back /> Older</small>
+                {older.data.title}
+              </a>
+            ) : (
+              <span />
+            )}
+            {newer && (
+              <a href={postPath(newer)} class="newer">
+                <small>Newer <Arrow /></small>
+                {newer.data.title}
+              </a>
+            )}
+          </nav>
+        )
+      }
+    </main>
+  </div>
+  <Footer />
+</Base>
+
+<style>
+  .post-head {
+    padding-block: 28px 10px;
+  }
+  .back {
+    font-family: var(--f-display);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .back:hover {
+    text-decoration: underline wavy;
+  }
+  @media print {
+    .back,
+    .related {
+      display: none;
+    }
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 8vw, 6.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    margin-top: 26px;
+    max-width: 14ch;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 24px;
+    font-family: var(--f-display);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin-left: 6px;
+  }
+
+  .sign {
+    --hs: 2rem;
+    rotate: -3deg;
+    width: fit-content;
+    margin-top: 0.4em;
+  }
+
+  .related {
+    margin-top: 64px;
+    max-width: calc(var(--measure) + 286px);
+  }
+  .related h2 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .next {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 56px;
+    max-width: calc(var(--measure) + 286px);
+  }
+  .next a {
+    border-radius: 18px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--on-hl);
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.3125rem;
+    line-height: 1.15;
+    transition: transform 0.4s var(--ease-spring);
+  }
+  .older {
+    --tc: var(--mint);
+  }
+  .newer {
+    --tc: var(--peach);
+    text-align: right;
+  }
+  .next a {
+    background: var(--tc);
+  }
+  /* Dark mode: tinted cards with the colour in the label, like the homepage tiles. */
+  @media (prefers-color-scheme: dark) {
+    .next a {
+      background: color-mix(in oklab, var(--tc) 13%, var(--surface));
+      border: 1.5px solid color-mix(in oklab, var(--tc) 26%, var(--surface));
+      color: var(--ink);
+    }
+    .next small {
+      color: var(--tc);
+    }
+  }
+  .next a:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+  }
+  .next small {
+    display: block;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 600px) {
+    .next {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .newer {
+      text-align: left;
+    }
+  }
+</style>

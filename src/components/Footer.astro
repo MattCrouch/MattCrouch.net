@@ -1,0 +1,44 @@
+---
+import { PROFILES } from "#data/site.ts";
+
+const elsewhere = [
+  { label: "LinkedIn", href: PROFILES.linkedin },
+  { label: "GitHub", href: PROFILES.github },
+  { label: "Bluesky", href: PROFILES.bluesky, rel: "me" },
+  { label: "Mastodon", href: PROFILES.mastodon, rel: "me" },
+  { label: "RSS", href: "/rss.xml" },
+];
+---
+
+<footer class="wrap">
+  <ul class="row" aria-label="Elsewhere">
+    {elsewhere.map((link) => <li><a href={link.href} rel={link.rel}>{link.label}</a></li>)}
+  </ul>
+</footer>
+
+<style>
+  footer {
+    margin-top: 72px;
+  }
+  .row {
+    border-top: 1.5px solid var(--rule);
+    padding-block: 28px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    list-style: none;
+    padding-inline: 0;
+    font-family: var(--f-display);
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  a {
+    display: inline-block;
+    padding-block: 4px;
+    margin-block: -4px;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline wavy;
+  }
+</style>

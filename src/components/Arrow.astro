@@ -1,0 +1,9 @@
+---
+/** A chunky arrow for "next"/"back" links, drawn to match the display type's weight. */
+interface Props {
+  back?: boolean;
+}
+const { back = false } = Astro.props;
+---
+
+<svg class:list={["arrow", { back }]} viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.5 13.5 8 9 12.5" /></svg>

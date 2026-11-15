@@ -1,0 +1,37 @@
+---
+import { getPosts, getPostsPerYear } from "#lib/posts.ts";
+
+const posts = await getPosts();
+const years = await getPostsPerYear();
+const total = posts.length;
+const first = years[0].year;
+const last = years.at(-1)!.year;
+
+// Running total: one point per year, so the line only ever goes up. Drawn at
+// roughly its size on screen, so stretching it to fit barely distorts the stroke.
+const W = 280;
+const H = 72;
+let sum = 0;
+const points = years.map(({ count }, i) => {
+  sum += count;
+  return [(i / (years.length - 1)) * W, H - (sum / total) * (H - 4)] as const;
+});
+const line = points.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+const area = `${line} L${W} ${H} L0 ${H} Z`;
+
+---
+
+<section class="tile t-arch" aria-labelledby="archive-heading">
+  <h3 id="archive-heading">The archive</h3>
+  <div class="top">
+    <div class="big count" data-to={total}>{total}</div>
+    <p>posts since {first},<br />and counting</p>
+  </div>
+  <div class="growth" aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+      <path class="area" d={area} />
+      <path class="line" d={line} />
+    </svg>
+    <div class="yrs"><span>{first}</span><span>{last}</span></div>
+  </div>
+</section>
