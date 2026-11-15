@@ -43,46 +43,31 @@ Some things are kept in step by hand, and nothing fails when they drift apart. I
 
 **Print.** Print styles sit in `@media print` blocks in `tokens.css` (white paper in either theme), `global.css` (hides nav, footer and embeds) and `prose.css` (single column, link URLs written out). Shiki's dark code theme is screen-only, so printed code keeps the light colours. A new site-wide component that shouldn't print needs hiding there.
 
-## Design conventions
+## Conventions from the rebuild
 
-These were settled by trial and error, so stick to them rather than reinventing:
+Settled by trial and error, so stick to them:
 
-- **Links** have one style: plain at rest, with a wavy underline on hover (`text-decoration: underline wavy`; `border-bottom-style: wavy` isn't valid CSS). Nav links get the hand-drawn scribble circle instead.
-- **Arrows** use the `<Arrow />` component (an SVG that nudges on hover; pass `back` for the other direction), never a text "→".
-- **Tape** on images is the shared `.tape` class in `global.css`. Set its colour with `background-color` only, because the background image carries the paper texture. Taped images don't move or grow on hover, because they're taped down.
-- **Platform logos** come from `simple-icons`, through `tiles/PlatformLink.astro`: one colour, small, top right of a tile. Live tiles link to the profile with the logo rather than a "Follow me" link, and so do their fallbacks.
-- **Only stickers have depth.** Everything else stays flat.
-- **Keep it light.** Matt would rather skip a feature than add processing or complexity for a small gain. For example, the 404 page picks a random old post on the client instead of guessing what you meant.
-
-## Animation
-
-- **Everything is visible at rest.** Animations only decorate. Reduced motion turns them off, and without JavaScript (or in a browser without scroll triggers) the page is still complete.
-- **Tile reveals** only run under `:root.reveal`, which `src/scripts/tiles.ts` adds. Browsers with `timeline-trigger` start them from CSS; elsewhere an IntersectionObserver adds `.is-in`. Keep both paths working (see the comment in `home.css`).
-- **Back and forward.** When the page wasn't kept in the back/forward cache, the inline script in `Base.astro` adds `:root.returning`, and intro animations finish instantly instead of replaying. A new intro animation needs the same treatment: under `:root.returning`, set `animation-duration: 0s; animation-delay: 0s`. That only works if the animation has `forwards` or `both` fill, so it ends in its final state.
-- **Keyframe names are global**, even in scoped Astro styles, so give each one a name unique to the site (`about-swipe`, not `swipe`).
-- **Don't let animations fight over `transform`.** Hover effects and spins use the individual `rotate`, `translate` and `scale` properties. The live tile arrival animates a registered `@property --arrive`, which the children read, so it doesn't override their own animations.
-- **Movement over blur.** Matt didn't like a blur and fade when live tiles arrived. Springy movement (`--ease-spring`) suits the site better.
-
-## Live tiles
-
-- Server islands have to be imported with relative paths. Astro can't resolve the `#` aliases for them.
-- Each tile has a fallback (`TileFallback.astro`) the same size as the real tile. It's used while the tile loads and when the API fails, so the page never jumps.
-- `cacheTile()` in `src/lib/live/cache.ts` sets the edge cache. Fresh data is cached for minutes and served stale while it refreshes, but a failed fetch is only cached for 30 seconds. Vercel strips `s-maxage` before the response reaches the browser, so check caching with `curl -sI` and the `x-vercel-cache` header, not in devtools.
-- As of November 2026, Strava's API is paywalled and the app is inactive, so the run tile shows its fallback. That's expected.
-- Never print the values in `.env.local`, and don't paste them into chat or logs.
+- One link style: plain at rest, wavy underline on hover. Use `<Arrow />`, never a text "→".
+- Taped images don't move on hover, because they're taped down.
+- Keep it light. Matt would rather skip a feature than add processing or complexity for a small gain.
+- Animations only decorate: everything must be visible at rest, without JavaScript and under reduced motion. Prefer springy movement to blurs and fades.
+- A new intro animation needs a `:root.returning` rule so it doesn't replay on back/forward (see `Hero.astro`).
+- Keyframe names are global even in scoped styles, so make each one unique.
+- Hover effects and spins use `rotate`, `translate` and `scale` rather than `transform`, so animations don't override each other.
 
 ## Copy
 
-- The site leads with front end and technical work. Running, Pokémon and the rest are a supporting cast, not the headline. Don't let them creep back into the hero or the descriptions.
-- Short beats thorough in the hero. Matt edits copy closely, so offer a variant rather than rewriting wholesale.
-- The CV links open the PDF in the browser. A forced download was tried and dropped, because a "CV" link that downloads a file surprises people, especially on phones.
+- Front end and technical work lead. Running and the rest are a supporting cast, so keep them out of the hero and the descriptions.
+- Keep the hero short. Matt edits copy closely, so offer variants rather than rewriting wholesale.
+- CV links open the PDF in the browser. A forced download was tried and dropped, because it surprised people, especially on phones.
 
-## Testing tips
+## Live tiles and testing
 
-- To watch a server island arrive, add a temporary delay to the tile's frontmatter, then remove it before committing.
-- Screenshots in the browser pane are sometimes stale or blank. Measuring with JavaScript (`getBoundingClientRect`, `getAnimations()`, `scrollWidth` against `clientWidth`) is more reliable.
-- Check horizontal overflow at several widths, not just 375px. The 404 page once overflowed only between 600 and 630px.
-- To test the back button, follow a link with `navigate`, then call `history.back()` from the page. `navigate` with `"back"` doesn't work in the pane.
+- Vercel strips `s-maxage` before responses reach the browser, so check edge caching with `curl -sI` and `x-vercel-cache`, not devtools.
+- As of November 2026, Strava's API is paywalled and the run tile shows its fallback. That's expected.
+- Never print the values in `.env.local`.
+- To watch a server island arrive, add a temporary delay to the tile, and remove it before committing.
+- Browser pane screenshots can be stale, so measure with JavaScript instead. Check overflow at several widths, not just 375px. To test the back button, call `history.back()` from the page.
 
 ## Commits
 
