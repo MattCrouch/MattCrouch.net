@@ -13,9 +13,10 @@ import ArchiveTile from "#components/tiles/ArchiveTile.astro";
 import FromArchiveTile from "#components/tiles/FromArchiveTile.astro";
 import TagsTile from "#components/tiles/TagsTile.astro";
 import TileFallback from "#components/tiles/TileFallback.astro";
+import { homeJsonLd } from "#lib/structured-data.ts";
 ---
 
-<Base title="Matt Crouch, front end developer">
+<Base title="Matt Crouch, front end developer" jsonLd={homeJsonLd()}>
   <Hero />
   <main class="wrap" id="content">
     <div class="shead">

@@ -51,10 +51,9 @@ export const toDescription = (text: string, max = 155) => {
   return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s.,;:!?'"‘“(–—-]+$/, "")}…`;
 };
 
-export const readingTime =(post: Post) => {
-  const words = removeMd(post.body ?? "").split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 230));
-};
+export const wordCount = (post: Post) => removeMd(post.body ?? "").split(/\s+/).filter(Boolean).length;
+
+export const readingTime = (post: Post) => Math.max(1, Math.round(wordCount(post) / 230));
 
 export const pageCount = (items: unknown[]) => Math.ceil(items.length / MAX_PER_PAGE);
 
