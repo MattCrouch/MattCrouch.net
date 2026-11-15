@@ -31,6 +31,8 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "astro": "^7.4.5",
+    "mdast-util-definitions": "^6.0.0",
+    "mdast-util-from-markdown": "^2.1.0",
     "remark-directive": "^4.0.0",
     "remove-markdown": "^0.8.0",
     "satori": "^0.63.2",
@@ -45,6 +47,7 @@
     "@types/mdast": "^4.0.4",
     "@types/remove-markdown": "^0.3.4",
     "mdast-util-directive": "^3.2.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vfile": "^6.0.3"
   }
 }

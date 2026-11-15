@@ -6,6 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import remarkDirective from "remark-directive";
 import { remarkAsides } from "./src/lib/markdown/remark-asides.ts";
 import { rehypeFigures } from "./src/lib/markdown/rehype-figures.ts";
+import { rehypeLinkedFiles } from "./src/lib/markdown/linked-files.ts";
 import { fontsourceFaces } from "./src/lib/fonts.mjs";
 
 export default defineConfig({
@@ -83,7 +84,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkDirective, remarkAsides],
-      rehypePlugins: [rehypeFigures],
+      rehypePlugins: [rehypeFigures, rehypeLinkedFiles],
     }),
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark-dimmed" },
