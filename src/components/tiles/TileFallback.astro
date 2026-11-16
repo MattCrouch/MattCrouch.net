@@ -11,10 +11,10 @@ interface Props {
 const { kind, loading = false } = Astro.props;
 
 const tiles = {
-  music: { platform: "lastfm", label: "Listening", cls: "t-music", href: PROFILES.lastfm, text: "See what I've been listening to on Last.fm" },
-  run: { platform: "strava", label: "Last run", cls: "t-run", href: PROFILES.strava, text: "Runs, races and parkruns on Strava" },
-  git: { platform: "github", label: "GitHub", cls: "t-git", href: PROFILES.github, text: "Browse the latest projects on GitHub" },
-  bsky: { platform: "bluesky", label: "Bluesky", cls: "t-bsky", href: PROFILES.bluesky, text: "Links, thoughts and the odd hot take on Bluesky" },
+  music: { platform: "lastfm", label: "Listening", cls: "t-music", href: PROFILES.lastfm, text: "Whatever's been on repeat lately" },
+  run: { platform: "strava", label: "Last run", cls: "t-run", href: PROFILES.strava, text: "Parkruns, races and the odd half marathon" },
+  git: { platform: "github", label: "GitHub", cls: "t-git", href: PROFILES.github, text: "Side projects and experiments" },
+  bsky: { platform: "bluesky", label: "Bluesky", cls: "t-bsky", href: PROFILES.bluesky, text: "Thoughts, links and things I've found interesting" },
 } as const;
 const tile = tiles[kind];
 ---
