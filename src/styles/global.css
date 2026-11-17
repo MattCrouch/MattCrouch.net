@@ -137,10 +137,13 @@ a {
 /* Hover squiggle: links marked .squiggle (or a .squiggle inside a link) get a
    wavy underline on hover that drifts sideways and eases to a stop.
    - A text-decoration wave can't be moved along, so this one is drawn in the
-     link's own colour from two rows of shallow arcs (humps above the line, dips
-     below), each cut from a bigger circle so the line keeps an even thickness.
-     The repeat is a whole number of pixels wide, or the browser snaps each
-     copy differently and the wave looks pixellated.
+     link's own colour from two rows of half rings: humps above the middle
+     line, dips below. Semicircles start and end vertical, right on the middle
+     line, so the rows meet there cleanly. (Flatter arcs meet at a slant and
+     the rows' straight edges show as notches.) Each arc sits in the middle of
+     its tile so the tiles' side edges don't cut the line either.
+   - The wavelength is a whole number of 2px steps. The browser snaps each
+     repeat to whole screen pixels, so a fractional width comes out uneven.
    - It sits where an underline would, so it gaps around descenders like
      text-decoration does: the text gets a thin text-shadow in the colour behind
      it, which paints over the wave. Each surface sets that colour in
@@ -161,41 +164,45 @@ a {
 }
 a.squiggle:hover,
 a:hover .squiggle {
-  --sq-p: round(0.4em, 1px); /* wavelength */
-  --sq-w: calc(var(--sq-p) / 2);
-  --sq-k: 0.3; /* hump height as a fraction of --sq-w */
+  --sq-p: max(4px, round(0.34em, 2px)); /* wavelength */
   --sq-b: max(1px, 0.065em); /* line thickness */
-  --sq-a: calc(var(--sq-w) * var(--sq-k));
-  /* Radius of a circle whose arc spans --sq-w and rises --sq-a */
-  --sq-r: calc(var(--sq-w) * (1 / (8 * var(--sq-k)) + var(--sq-k) / 2));
-  --sq-h: calc(var(--sq-a) + var(--sq-b));
-  /* Bottom of the wave: its middle sits 0.16em below the baseline */
-  --sq-y: calc(var(--sq-base) - 0.16em - var(--sq-a) - var(--sq-b) / 2);
+  --sq-r: calc(var(--sq-p) / 4); /* radius of each half ring */
+  --sq-th: calc(var(--sq-r) + var(--sq-b) / 2); /* height of each row */
+  /* The middle line, above the bottom of the box: 0.2em below the baseline,
+     so the tops of the humps clear the text-shadow under ordinary letters */
+  --sq-m: calc(var(--sq-base) - 0.2em);
   --sq-ring: transparent calc(var(--sq-r) - var(--sq-b) / 2 - 0.5px),
     currentColor calc(var(--sq-r) - var(--sq-b) / 2),
     currentColor calc(var(--sq-r) + var(--sq-b) / 2),
     transparent calc(var(--sq-r) + var(--sq-b) / 2 + 0.5px);
+  --sq-x1: calc(var(--sq-p) / -4);
+  --sq-x2: calc(var(--sq-p) / 4);
   --sq-k1: 0.07em;
   --sq-k2: 0.05em;
   background:
-    radial-gradient(circle at 25% calc(100% + var(--sq-r) - var(--sq-a) - var(--sq-b) / 2), var(--sq-ring))
-      left 0 bottom calc(var(--sq-y) + var(--sq-a)) / var(--sq-p) var(--sq-h) repeat-x content-box border-box,
-    radial-gradient(circle at 75% calc(var(--sq-a) + var(--sq-b) / 2 - var(--sq-r)), var(--sq-ring))
-      left 0 bottom var(--sq-y) / var(--sq-p) var(--sq-h) repeat-x content-box border-box;
+    radial-gradient(circle at 50% 100%, var(--sq-ring))
+      left var(--sq-x1) bottom var(--sq-m) / var(--sq-p) var(--sq-th)
+      repeat-x content-box border-box,
+    radial-gradient(circle at 50% 0, var(--sq-ring))
+      left var(--sq-x2) bottom calc(var(--sq-m) - var(--sq-th)) / var(--sq-p) var(--sq-th)
+      repeat-x content-box border-box;
   text-shadow:
     var(--sq-k1) 0 var(--sq-knock),
     calc(var(--sq-k1) * -1) 0 var(--sq-knock),
     var(--sq-k2) var(--sq-k2) var(--sq-knock),
     calc(var(--sq-k2) * -1) var(--sq-k2) var(--sq-knock),
-    0 var(--sq-k1) var(--sq-knock);
-  animation: squiggle-drift 1.4s var(--ease-out) both;
+    0 var(--sq-k2) var(--sq-knock);
+  animation: squiggle-drift 1.3s var(--ease-out) both;
 }
+/* Drifts in from the left by just over one and a half wavelengths */
 @keyframes squiggle-drift {
   from {
-    background-position-x: calc(var(--sq-p) * -2), calc(var(--sq-p) * -2);
+    background-position-x:
+      calc(var(--sq-x1) - var(--sq-p) * 1.6),
+      calc(var(--sq-x2) - var(--sq-p) * 1.6);
   }
   to {
-    background-position-x: 0, 0;
+    background-position-x: var(--sq-x1), var(--sq-x2);
   }
 }
 

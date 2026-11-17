@@ -41,13 +41,17 @@ Some things are kept in step by hand, and nothing fails when they drift apart. I
 
 **Crawlers.** `public/robots.txt` welcomes search engines and AI answer bots, and turns away AI training crawlers. New bot names appear regularly, so keep the lists current rather than switching to allow-all or block-all.
 
+**The hover squiggle.** The wavy hover underline is drawn by one rule in `src/styles/global.css` (with a comment explaining why), not by `text-decoration`, so it can drift. Links opt in with `class="squiggle"`, or a `.squiggle` span inside the link. Two things sit outside that rule:
+- `--sq-knock` is the colour behind the link. The text gets a thin shadow in it to cut gaps around descenders. It's paper by default, and the homepage tiles and the 404 frame set their own. A squiggle link on any other background needs it set there, or a halo shows around descenders.
+- Links that are flex or grid items, or inline-blocks, measure from their line box rather than the font, so they set `--sq-base: var(--sq-base-block)`. Those only underline one line, so a link that can wrap stays inline or wraps its text in a `.squiggle` span. The default position assumes Bricolage Grotesque's metrics, so changing the display font means re-measuring them.
+
 **Print.** Print styles sit in `@media print` blocks in `tokens.css` (white paper in either theme), `global.css` (hides nav, footer and embeds) and `prose.css` (single column, link URLs written out). Shiki's dark code theme is screen-only, so printed code keeps the light colours. A new site-wide component that shouldn't print needs hiding there.
 
 ## Conventions from the rebuild
 
 Settled by trial and error, so stick to them:
 
-- One link style: plain at rest, wavy underline on hover. Use `<Arrow />`, never a text "→".
+- One link style: plain at rest, wavy underline on hover (the `squiggle` class, see above). Use `<Arrow />`, never a text "→".
 - Taped images don't move on hover, because they're taped down.
 - Keep it light. Matt would rather skip a feature than add processing or complexity for a small gain.
 - Animations only decorate: everything must be visible at rest, without JavaScript and under reduced motion. Prefer springy movement to blurs and fades.
