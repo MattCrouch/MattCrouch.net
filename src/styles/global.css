@@ -134,47 +134,68 @@ a {
   }
 }
 
-/* Hover squiggle: a wavy underline that drifts slowly sideways while hovered.
-   A text-decoration wave can't be moved along, so this one is drawn in the
-   link's own colour from two rows of shallow arcs (humps above the line, dips
-   below), each cut from a big circle so the line keeps an even thickness and
-   the arcs meet smoothly. The animation slides it one wavelength per loop.
-   Use it as:
-     background: var(--squiggle);
-     animation: squiggle-drift 1.6s linear infinite;
-   Under reduced motion it sits still. */
+/* Hover squiggle: links marked .squiggle (or a .squiggle inside a link) get a
+   wavy underline on hover that drifts sideways and eases to a stop.
+   - A text-decoration wave can't be moved along, so this one is drawn in the
+     link's own colour from two rows of shallow arcs (humps above the line, dips
+     below), each cut from a bigger circle so the line keeps an even thickness.
+     The repeat is a whole number of pixels wide, or the browser snaps each
+     copy differently and the wave looks pixellated.
+   - It sits where an underline would, so it gaps around descenders like
+     text-decoration does: the text gets a thin text-shadow in the colour behind
+     it, which paints over the wave. Each surface sets that colour in
+     --sq-knock (paper by default; tiles and the 404 frame set their own).
+   - It's placed from the font's metrics (Bricolage Grotesque: ascent 0.93em,
+     descent 0.27em). On an inline element the box is the font's own height, so
+     the default works. Block-level links (flex or grid items, inline-blocks)
+     measure from their line box instead, so they set
+     --sq-base: var(--sq-base-block). Those only underline one line, so a link
+     that can wrap needs to be inline, or wrap its text in a .squiggle span.
+   - Under reduced motion it appears in place, still. */
 :root {
-  --sq-w: 0.2em; /* half a wavelength */
-  --sq-k: 0.3; /* how tall each hump is, as a fraction of --sq-w */
+  --sq-knock: var(--paper);
+  --sq-base-block: calc(0.5lh - 0.33em);
+}
+:where(.squiggle) {
+  --sq-base: 0.27em; /* baseline height above the bottom of the box */
+}
+a.squiggle:hover,
+a:hover .squiggle {
+  --sq-p: round(0.4em, 1px); /* wavelength */
+  --sq-w: calc(var(--sq-p) / 2);
+  --sq-k: 0.3; /* hump height as a fraction of --sq-w */
   --sq-b: max(1px, 0.065em); /* line thickness */
-  --sq-lift: 0em; /* raise it above the bottom of the text box */
   --sq-a: calc(var(--sq-w) * var(--sq-k));
   /* Radius of a circle whose arc spans --sq-w and rises --sq-a */
   --sq-r: calc(var(--sq-w) * (1 / (8 * var(--sq-k)) + var(--sq-k) / 2));
   --sq-h: calc(var(--sq-a) + var(--sq-b));
-  --sq-ring: transparent calc(var(--sq-r) - var(--sq-b) / 2 - 0.4px),
+  /* Bottom of the wave: its middle sits 0.16em below the baseline */
+  --sq-y: calc(var(--sq-base) - 0.16em - var(--sq-a) - var(--sq-b) / 2);
+  --sq-ring: transparent calc(var(--sq-r) - var(--sq-b) / 2 - 0.5px),
     currentColor calc(var(--sq-r) - var(--sq-b) / 2),
     currentColor calc(var(--sq-r) + var(--sq-b) / 2),
-    transparent calc(var(--sq-r) + var(--sq-b) / 2 + 0.4px);
-  --sq-hump: radial-gradient(
-    circle at 25% calc(100% + var(--sq-r) - var(--sq-a) - var(--sq-b) / 2),
-    var(--sq-ring)
-  );
-  --sq-dip: radial-gradient(
-    circle at 75% calc(var(--sq-a) + var(--sq-b) / 2 - var(--sq-r)),
-    var(--sq-ring)
-  );
-  --squiggle:
-    var(--sq-hump) left 0 bottom calc(var(--sq-a) + var(--sq-lift)) /
-      calc(var(--sq-w) * 2) var(--sq-h) repeat-x,
-    var(--sq-dip) left 0 bottom var(--sq-lift) /
-      calc(var(--sq-w) * 2) var(--sq-h) repeat-x;
+    transparent calc(var(--sq-r) + var(--sq-b) / 2 + 0.5px);
+  --sq-k1: 0.07em;
+  --sq-k2: 0.05em;
+  background:
+    radial-gradient(circle at 25% calc(100% + var(--sq-r) - var(--sq-a) - var(--sq-b) / 2), var(--sq-ring))
+      left 0 bottom calc(var(--sq-y) + var(--sq-a)) / var(--sq-p) var(--sq-h) repeat-x content-box border-box,
+    radial-gradient(circle at 75% calc(var(--sq-a) + var(--sq-b) / 2 - var(--sq-r)), var(--sq-ring))
+      left 0 bottom var(--sq-y) / var(--sq-p) var(--sq-h) repeat-x content-box border-box;
+  text-shadow:
+    var(--sq-k1) 0 var(--sq-knock),
+    calc(var(--sq-k1) * -1) 0 var(--sq-knock),
+    var(--sq-k2) var(--sq-k2) var(--sq-knock),
+    calc(var(--sq-k2) * -1) var(--sq-k2) var(--sq-knock),
+    0 var(--sq-k1) var(--sq-knock);
+  animation: squiggle-drift 1.4s var(--ease-out) both;
 }
 @keyframes squiggle-drift {
+  from {
+    background-position-x: calc(var(--sq-p) * -2), calc(var(--sq-p) * -2);
+  }
   to {
-    background-position:
-      left calc(var(--sq-w) * 2) bottom calc(var(--sq-a) + var(--sq-lift)),
-      left calc(var(--sq-w) * 2) bottom var(--sq-lift);
+    background-position-x: 0, 0;
   }
 }
 

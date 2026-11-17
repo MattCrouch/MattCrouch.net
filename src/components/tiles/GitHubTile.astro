@@ -16,7 +16,7 @@ cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
         GitHub <small>latest project</small>
       </h3>
       <a class="big repo" href={project.url}>
-        {project.name}
+        <span class="squiggle">{project.name}</span>
       </a>
       {project.description && <p class="desc">{project.description}</p>}
       {project.languages.length > 0 && (

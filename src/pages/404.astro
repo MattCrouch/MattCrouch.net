@@ -34,7 +34,7 @@ const initial = picks[0];
             <span class="tape tl" aria-hidden="true"></span>
             <span class="tape tr" aria-hidden="true"></span>
             {initial.image && <img src={initial.image} alt="" width="520" height="340" data-pick-img />}
-            <span class="title" data-pick>{initial.title}</span>
+            <span class="title"><span class="squiggle" data-pick>{initial.title}</span></span>
           </a>
           <figcaption>
             <span class="hand">…but this one's still hanging on</span>
@@ -44,7 +44,7 @@ const initial = picks[0];
         </figure>
       </div>
 
-      <p class="links"><a href="/">Go home <Arrow /></a> <a href="/blog">Read something else <Arrow /></a></p>
+      <p class="links"><a class="squiggle" href="/">Go home <Arrow /></a> <a class="squiggle" href="/blog">Read something else <Arrow /></a></p>
     </main>
   </div>
   <Footer />
@@ -103,6 +103,7 @@ const initial = picks[0];
     margin: 0;
   }
   .frame {
+    --sq-knock: var(--surface);
     position: relative;
     display: block;
     aspect-ratio: 26 / 20;
@@ -139,10 +140,6 @@ const initial = picks[0];
     line-height: 1.15;
     letter-spacing: -0.02em;
     padding: 2px 4px 4px;
-  }
-  .kept .frame:hover .title {
-    background: var(--squiggle);
-    animation: squiggle-drift 1.6s linear infinite;
   }
   figcaption {
     margin-top: 14px;
@@ -207,10 +204,7 @@ const initial = picks[0];
     font-weight: 500;
   }
   .links a {
+    --sq-base: var(--sq-base-block);
     text-decoration: none;
-  }
-  .links a:hover {
-    background: var(--squiggle);
-    animation: squiggle-drift 1.6s linear infinite;
   }
 </style>

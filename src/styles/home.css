@@ -34,6 +34,7 @@
   gap: 14px;
 }
 .tile {
+  --sq-knock: var(--surface);
   position: relative;
   isolation: isolate;
   min-height: 200px;
@@ -85,13 +86,10 @@
 .tile .more a,
 .bsky-meta a,
 .t-git .when a {
+  --sq-base: var(--sq-base-block);
   display: inline-block;
   padding-block: 4px;
   margin-block: -4px;
-}
-.tile .more a:hover {
-  background: var(--squiggle);
-  animation: squiggle-drift 1.6s linear infinite;
 }
 .tile .fallback-link {
   margin-top: auto;
@@ -99,10 +97,6 @@
   font-weight: 600;
   font-size: 1.25rem;
   line-height: 1.15;
-}
-.tile .fallback-link a:hover {
-  background: var(--squiggle);
-  animation: squiggle-drift 1.6s linear infinite;
 }
 
 .t-write { grid-column: span 2; grid-row: span 2; background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); overflow: visible; }
@@ -114,7 +108,9 @@
 .t-pick { background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); }
 .t-tags { --tc: var(--lilac); grid-column: 1 / -1; min-height: 0; }
 .tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags) {
-  background: var(--tc);
+  --tile-bg: var(--tc);
+  --sq-knock: var(--tile-bg);
+  background: var(--tile-bg);
 }
 
 /*
@@ -125,7 +121,8 @@
  */
 @media (prefers-color-scheme: dark) {
   .tile:is(.t-music, .t-run, .t-bsky, .t-git, .t-arch, .t-tags) {
-    background: color-mix(in oklab, var(--tc) 13%, var(--surface));
+    --tile-bg: color-mix(in oklab, var(--tc) 13%, var(--surface));
+    background: var(--tile-bg);
     border: 1.5px solid color-mix(in oklab, var(--tc) 26%, var(--surface));
     color: var(--ink);
   }
@@ -346,10 +343,6 @@
   overflow-wrap: anywhere;
   width: fit-content;
 }
-.t-git .repo:hover {
-  background: var(--squiggle);
-  animation: squiggle-drift 1.6s linear infinite;
-}
 .t-git .desc {
   font-size: 1rem;
   line-height: 1.4;
@@ -442,10 +435,6 @@
 .t-git .when {
   font-family: var(--f-display);
   font-size: 0.8125rem;
-}
-.t-git .when a:hover {
-  background: var(--squiggle);
-  animation: squiggle-drift 1.6s linear infinite;
 }
 
 /* Archive: running total and a random old post */
@@ -627,10 +616,6 @@
 }
 .t-bsky .bsky-meta a:first-of-type {
   margin-left: auto;
-}
-.t-bsky .bsky-meta a:hover {
-  background: var(--squiggle);
-  animation: squiggle-drift 1.6s linear infinite;
 }
 
 /* Tags */

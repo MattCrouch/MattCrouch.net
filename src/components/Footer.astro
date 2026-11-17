@@ -12,7 +12,7 @@ const elsewhere = [
 
 <footer class="wrap">
   <ul class="row" aria-label="Elsewhere">
-    {elsewhere.map((link) => <li><a href={link.href} rel={link.rel}>{link.label}</a></li>)}
+    {elsewhere.map((link) => <li><a class="squiggle" href={link.href} rel={link.rel}>{link.label}</a></li>)}
   </ul>
 </footer>
 
@@ -33,13 +33,10 @@ const elsewhere = [
     color: var(--muted);
   }
   a {
+    --sq-base: var(--sq-base-block);
     display: inline-block;
     padding-block: 4px;
     margin-block: -4px;
     text-decoration: none;
-  }
-  a:hover {
-    background: var(--squiggle);
-    animation: squiggle-drift 1.6s linear infinite;
   }
 </style>

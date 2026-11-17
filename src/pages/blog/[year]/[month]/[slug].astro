@@ -58,7 +58,7 @@ const { title, date, tags } = post.data;
     <Nav current="writing" />
     <main id="content">
       <header class="post-head" id="post-head">
-        <a class="back" href="/blog"><Arrow back /> All writing</a>
+        <a class="back squiggle" href="/blog"><Arrow back /> All writing</a>
         <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
         <div class="meta">
           <time datetime={date.toISOString()}>{formatDate(date)}</time>
@@ -125,10 +125,6 @@ const { title, date, tags } = post.data;
     font-family: var(--f-display);
     font-weight: 500;
     text-decoration: none;
-  }
-  .back:hover {
-    background: var(--squiggle);
-    animation: squiggle-drift 1.6s linear infinite;
   }
   @media print {
     .back,

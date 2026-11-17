@@ -18,7 +18,7 @@ const pages = [...new Set([1, page - 1, page, page + 1, total])]
 {
   total > 1 && (
     <nav class="pagination" aria-label="Pages">
-      {page > 1 ? <a class="step" href={href(page - 1)} rel="prev"><Arrow back /> Newer</a> : <span class="step" />}
+      {page > 1 ? <a class="step squiggle" href={href(page - 1)} rel="prev"><Arrow back /> Newer</a> : <span class="step" />}
       <ol>
         {pages.map((n, i) => (
           <>
@@ -29,7 +29,7 @@ const pages = [...new Set([1, page - 1, page, page + 1, total])]
           </>
         ))}
       </ol>
-      {page < total ? <a class="step" href={href(page + 1)} rel="next">Older <Arrow /></a> : <span class="step" />}
+      {page < total ? <a class="step squiggle" href={href(page + 1)} rel="next">Older <Arrow /></a> : <span class="step" />}
     </nav>
   )
 }
@@ -43,6 +43,9 @@ const pages = [...new Set([1, page - 1, page, page + 1, total])]
     margin-top: 40px;
     font-family: var(--f-display);
     font-weight: 500;
+  }
+  .step {
+    --sq-base: var(--sq-base-block);
   }
   .step:last-child {
     justify-self: end;
@@ -78,9 +81,5 @@ const pages = [...new Set([1, page - 1, page, page + 1, total])]
   .gap {
     align-self: center;
     color: var(--muted);
-  }
-  .step:hover {
-    background: var(--squiggle);
-    animation: squiggle-drift 1.6s linear infinite;
   }
 </style>

@@ -21,6 +21,6 @@ const tile = tiles[kind];
 
 <section class:list={["tile", tile.cls, { "is-loading": loading }]} aria-label={tile.label} aria-busy={loading ? "true" : undefined}>
   <h3>{tile.label}</h3>
-  <p class="fallback-link"><a href={tile.href}>{tile.text} <Arrow /></a></p>
+  <p class="fallback-link"><a class="squiggle" href={tile.href}>{tile.text} <Arrow /></a></p>
   <PlatformLink platform={tile.platform} />
 </section>

@@ -37,7 +37,7 @@ const description = [
     <Nav current="writing" />
     <main id="content">
       <header>
-        {tag && <a class="up" href="/blog"><Arrow back /> All writing</a>}
+        {tag && <a class="up squiggle" href="/blog"><Arrow back /> All writing</a>}
         <h1>
           {tag && <span class="eyebrow">Tagged</span>}
           <span class="hl">{heading}</span>
@@ -66,10 +66,6 @@ const description = [
     font-family: var(--f-display);
     font-weight: 500;
     text-decoration: none;
-  }
-  .up:hover {
-    background: var(--squiggle);
-    animation: squiggle-drift 1.6s linear infinite;
   }
   h1 {
     font-family: var(--f-display);
