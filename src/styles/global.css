@@ -134,6 +134,19 @@ a {
   }
 }
 
+/* Hover squiggle: links that get a wavy underline on hover play this with it.
+   The wave twangs like a plucked string, tall and loose at first, then settles.
+   Thickness sets the wave's height, so that's what wobbles. Held at the last
+   frame while hovered, and under reduced motion it lands there straight away. */
+@keyframes squiggle-twang {
+  0% { text-decoration-thickness: 0.16em; text-underline-offset: 0.3em; }
+  25% { text-decoration-thickness: 0.03em; text-underline-offset: 0.14em; }
+  45% { text-decoration-thickness: 0.11em; text-underline-offset: 0.24em; }
+  65% { text-decoration-thickness: 0.05em; text-underline-offset: 0.17em; }
+  82% { text-decoration-thickness: 0.08em; text-underline-offset: 0.21em; }
+  100% { text-decoration-thickness: 0.065em; text-underline-offset: 0.2em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
