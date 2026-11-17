@@ -134,17 +134,48 @@ a {
   }
 }
 
-/* Hover squiggle: links that get a wavy underline on hover play this with it.
-   The wave twangs like a plucked string, tall and loose at first, then settles.
-   Thickness sets the wave's height, so that's what wobbles. Held at the last
-   frame while hovered, and under reduced motion it lands there straight away. */
-@keyframes squiggle-twang {
-  0% { text-decoration-thickness: 0.16em; text-underline-offset: 0.3em; }
-  25% { text-decoration-thickness: 0.03em; text-underline-offset: 0.14em; }
-  45% { text-decoration-thickness: 0.11em; text-underline-offset: 0.24em; }
-  65% { text-decoration-thickness: 0.05em; text-underline-offset: 0.17em; }
-  82% { text-decoration-thickness: 0.08em; text-underline-offset: 0.21em; }
-  100% { text-decoration-thickness: 0.065em; text-underline-offset: 0.2em; }
+/* Hover squiggle: a wavy underline that drifts slowly sideways while hovered.
+   A text-decoration wave can't be moved along, so this one is drawn in the
+   link's own colour from two rows of shallow arcs (humps above the line, dips
+   below), each cut from a big circle so the line keeps an even thickness and
+   the arcs meet smoothly. The animation slides it one wavelength per loop.
+   Use it as:
+     background: var(--squiggle);
+     animation: squiggle-drift 1.6s linear infinite;
+   Under reduced motion it sits still. */
+:root {
+  --sq-w: 0.2em; /* half a wavelength */
+  --sq-k: 0.3; /* how tall each hump is, as a fraction of --sq-w */
+  --sq-b: max(1px, 0.065em); /* line thickness */
+  --sq-lift: 0em; /* raise it above the bottom of the text box */
+  --sq-a: calc(var(--sq-w) * var(--sq-k));
+  /* Radius of a circle whose arc spans --sq-w and rises --sq-a */
+  --sq-r: calc(var(--sq-w) * (1 / (8 * var(--sq-k)) + var(--sq-k) / 2));
+  --sq-h: calc(var(--sq-a) + var(--sq-b));
+  --sq-ring: transparent calc(var(--sq-r) - var(--sq-b) / 2 - 0.4px),
+    currentColor calc(var(--sq-r) - var(--sq-b) / 2),
+    currentColor calc(var(--sq-r) + var(--sq-b) / 2),
+    transparent calc(var(--sq-r) + var(--sq-b) / 2 + 0.4px);
+  --sq-hump: radial-gradient(
+    circle at 25% calc(100% + var(--sq-r) - var(--sq-a) - var(--sq-b) / 2),
+    var(--sq-ring)
+  );
+  --sq-dip: radial-gradient(
+    circle at 75% calc(var(--sq-a) + var(--sq-b) / 2 - var(--sq-r)),
+    var(--sq-ring)
+  );
+  --squiggle:
+    var(--sq-hump) left 0 bottom calc(var(--sq-a) + var(--sq-lift)) /
+      calc(var(--sq-w) * 2) var(--sq-h) repeat-x,
+    var(--sq-dip) left 0 bottom var(--sq-lift) /
+      calc(var(--sq-w) * 2) var(--sq-h) repeat-x;
+}
+@keyframes squiggle-drift {
+  to {
+    background-position:
+      left calc(var(--sq-w) * 2) bottom calc(var(--sq-a) + var(--sq-lift)),
+      left calc(var(--sq-w) * 2) bottom var(--sq-lift);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

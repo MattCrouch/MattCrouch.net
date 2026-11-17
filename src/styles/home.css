@@ -90,8 +90,8 @@
   margin-block: -4px;
 }
 .tile .more a:hover {
-  text-decoration: underline wavy;
-  animation: squiggle-twang 0.7s ease-out both;
+  background: var(--squiggle);
+  animation: squiggle-drift 1.6s linear infinite;
 }
 .tile .fallback-link {
   margin-top: auto;
@@ -101,8 +101,8 @@
   line-height: 1.15;
 }
 .tile .fallback-link a:hover {
-  text-decoration: underline wavy;
-  animation: squiggle-twang 0.7s ease-out both;
+  background: var(--squiggle);
+  animation: squiggle-drift 1.6s linear infinite;
 }
 
 .t-write { grid-column: span 2; grid-row: span 2; background: var(--surface); color: var(--ink); border: 1.5px solid var(--rule); overflow: visible; }
@@ -347,8 +347,8 @@
   width: fit-content;
 }
 .t-git .repo:hover {
-  text-decoration: underline wavy;
-  animation: squiggle-twang 0.7s ease-out both;
+  background: var(--squiggle);
+  animation: squiggle-drift 1.6s linear infinite;
 }
 .t-git .desc {
   font-size: 1rem;
@@ -444,8 +444,8 @@
   font-size: 0.8125rem;
 }
 .t-git .when a:hover {
-  text-decoration: underline wavy;
-  animation: squiggle-twang 0.7s ease-out both;
+  background: var(--squiggle);
+  animation: squiggle-drift 1.6s linear infinite;
 }
 
 /* Archive: running total and a random old post */
@@ -629,8 +629,8 @@
   margin-left: auto;
 }
 .t-bsky .bsky-meta a:hover {
-  text-decoration: underline wavy;
-  animation: squiggle-twang 0.7s ease-out both;
+  background: var(--squiggle);
+  animation: squiggle-drift 1.6s linear infinite;
 }
 
 /* Tags */
