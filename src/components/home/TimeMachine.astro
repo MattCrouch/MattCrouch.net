@@ -252,6 +252,15 @@ const validators = {
 
   /** Run a change as a view transition where there is one, or straight away. */
   const root = document.documentElement;
+  const hero = tm?.querySelector<HTMLElement>(".hero");
+  const dial = tm?.querySelector<HTMLElement>(".dial");
+  // The dial is sticky except in short windows (see the CSS).
+  const sticky = matchMedia("(min-height: 561px)");
+  // Stuck to the bottom of the screen: where it would sit, just under the hero, is
+  // further down than the screen goes. On phones that's most years.
+  const dialStuck = () =>
+    !!hero && !!dial && sticky.matches && hero.getBoundingClientRect().bottom > innerHeight - dial.offsetHeight + 0.5;
+
   let running = 0;
   const transition = (update: () => void) => {
     if (!document.startViewTransition || reduce.matches) return update();
@@ -259,11 +268,23 @@ const validators = {
     // Counted, so a transition that's cut short doesn't take them from the next one.
     running++;
     root.classList.add("tm-morphing");
-    const morph = document.startViewTransition(update);
+    // Safari snapshots a stuck sticky element where it would sit unstuck, which on a
+    // phone is below the screen, so the dial vanished for the length of the morph.
+    // While it's stuck, it's pinned in the same place with position: fixed instead.
+    const pin = dialStuck();
+    if (pin) tm!.classList.add("tm-pinned");
+    const morph = document.startViewTransition(() => {
+      update();
+      // If the new year's hero is short enough that the dial no longer sticks, let it
+      // go now, so the new snapshot has it where it will be.
+      if (pin && !dialStuck()) tm!.classList.remove("tm-pinned");
+    });
     // Skipped transitions (say, in a hidden tab) still make the change; they just reject.
     morph.ready.catch(() => {});
     morph.finished.finally(() => {
-      if (--running === 0) root.classList.remove("tm-morphing");
+      if (--running > 0) return;
+      root.classList.remove("tm-morphing");
+      tm!.classList.remove("tm-pinned");
     });
   };
 
@@ -443,6 +464,16 @@ const validators = {
       display: inline;
     }
   }
+  /* Pinned in place while a year changes, if it's stuck (see the script). Its space is
+     held, so nothing below it moves. */
+  .tm-pinned {
+    padding-bottom: var(--tm-dial-h);
+  }
+  .tm-pinned .dial {
+    position: fixed;
+    left: 0;
+    right: 0;
+  }
   /* Printed, it's just today's hero (global.css prints the page in today's styles). */
   @media print {
     .dial {
@@ -540,10 +571,10 @@ const validators = {
     .tm .dial { view-transition-name: tm-dial; }
     .tm .ruler input:checked + label .marker { view-transition-name: tm-marker; }
     /* The rest of the homepage slides with the hero as it changes height. */
-    .tm + main { view-transition-name: tm-page; }
+    .tm ~ main { view-transition-name: tm-page; }
 
     :is(.tm .hero, .tm .nav, .tm .hero h1, .tm .intro, .tm .hello a, .tm-badge, .tm-panel, .tm-panel-title,
-      .tm-counter, .tm-strip, [data-vt], .tm .dial, .tm .ruler .marker, .tm + main) {
+      .tm-counter, .tm-strip, [data-vt], .tm .dial, .tm .ruler .marker, .tm ~ main) {
       view-transition-class: tm;
     }
   }
