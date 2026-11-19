@@ -812,3 +812,45 @@
     grid-row: auto !important;
   }
 }
+
+/*
+ * Pull the pin (see pull-the-pin.ts). Pieces of the page are moved with inline
+ * translate, rotate and scale; these keep anything else from moving them too.
+ * :root.pin-pulled is while the page is down; :root.pin-loose lasts until every
+ * piece has flown back.
+ */
+/* The pile sits on the bottom of the screen, so the page stops scrolling. Where
+   that takes a scrollbar away, the body is padded by its width so nothing reflows. */
+:root.pin-pulled {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+:root.pin-pulled body {
+  padding-right: var(--pin-gutter, 0px);
+}
+:root.pin-pulled [data-piece] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+:root.pin-pulled [data-piece] :is(a, img) {
+  -webkit-user-drag: none;
+}
+:root.pin-pulled [data-piece].is-held {
+  cursor: grabbing;
+}
+:root.pin-loose [data-piece] {
+  transform: none !important;
+  transform-origin: 50% 50% !important;
+  transition: none !important;
+}
+/* Stickers are tilted by their holder; the tilt moves to the sticker itself. */
+:root.pin-loose .sticker {
+  rotate: 0deg !important;
+}
+/* The hero clips its stickers at rest; its pieces have to be able to fall out. */
+:root.pin-loose .hero {
+  overflow: visible;
+}

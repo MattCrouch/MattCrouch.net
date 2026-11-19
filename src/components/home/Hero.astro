@@ -1,5 +1,6 @@
 ---
 import Nav from "#components/Nav.astro";
+import Pin from "#components/home/Pin.astro";
 import { stickers, type Sticker } from "#data/stickers.ts";
 import { PROFILES } from "#data/site.ts";
 import { siAstro, siReact, siTypescript } from "simple-icons";
@@ -48,6 +49,7 @@ const labelFor = (sticker: Sticker) => {
         ))
       }
     </h1>
+    <Pin />
     <div class="body">
       <div>
         <p class="intro">
@@ -278,6 +280,8 @@ const labelFor = (sticker: Sticker) => {
   .note {
     --hs: 1.5rem;
     display: flex;
+    /* Only as wide as the words, so it falls as the words when the pin is pulled. */
+    width: fit-content;
     align-items: center;
     gap: 10px;
     margin-top: 26px;

@@ -1,0 +1,295 @@
+---
+/**
+ * The pin holding the homepage together. Pull it and the page falls down; put it
+ * back and everything flies home (see pull-the-pin.ts). It only works with
+ * JavaScript, so it stays hidden until the script shows it.
+ */
+---
+
+<div class="pin-spot" data-pin-spot hidden>
+  <span class="pin-hole" aria-hidden="true"></span>
+  <div class="pin" data-pin>
+    <button type="button" class="pin-button" data-pin-button aria-label="Pull the pin" aria-describedby="pin-tag">
+      <svg class="pin-art" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="pin-shine" cx="0.42" cy="0.4" r="0.62" fx="0.32" fy="0.28">
+            <stop offset="0" stop-color="#ff8a7e" />
+            <stop offset="0.45" stop-color="#e3262f" />
+            <stop offset="1" stop-color="#9c0f19" />
+          </radialGradient>
+        </defs>
+        <ellipse class="pin-shadow" cx="68" cy="80" rx="30" ry="14" />
+        <path class="pin-string" d="M80 96 C 86 108, 66 112, 70 128" />
+        <path class="pin-needle" d="M58 56 L80 96" />
+        <path class="pin-point" d="M80 96 L89 112" />
+        <circle cx="52" cy="44" r="34" fill="url(#pin-shine)" />
+        <ellipse cx="40" cy="30" rx="12" ry="7" fill="#fff" opacity="0.5" transform="rotate(-32 40 30)" />
+      </svg>
+      <span class="pin-tag hand" id="pin-tag" aria-hidden="true">Holding this page together. Please don't pull.</span>
+    </button>
+    <button type="button" class="pin-shake hand" data-pin-shake hidden>or shake your phone</button>
+  </div>
+</div>
+<button type="button" class="pin-back" data-pin-back hidden>Put it back</button>
+
+<script>
+  import "../../scripts/pull-the-pin.ts";
+</script>
+
+<style>
+  /*
+   * The pin's head is --pin square, drawn on a 120 grid: the needle goes into the
+   * page at (80, 96) and the tag's string ends at (70, 128), so the tag and the
+   * hole left behind are placed from those.
+   */
+  .pin-spot {
+    --pin: 100px;
+    position: absolute;
+    z-index: 5;
+    /* Beside the headline, lined up with the right edge of the page's content. */
+    right: max(var(--gutter-r), calc((100% - var(--wrap)) / 2 + var(--gutter-r)));
+    top: calc(83px + clamp(28px, 5vw, 64px));
+    width: 180px;
+  }
+  .pin-spot[hidden] {
+    display: none;
+  }
+  .pin {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    transition:
+      translate 0.5s var(--ease-spring),
+      rotate 0.5s var(--ease-spring);
+    animation: pin-in 0.5s var(--ease-spring) 0.4s both;
+  }
+  /* Being tugged: follow the pointer exactly. */
+  .pin:global(.is-tugged) {
+    transition: none;
+  }
+  @keyframes pin-in {
+    from {
+      scale: 1.6;
+      opacity: 0;
+    }
+    60% {
+      opacity: 1;
+    }
+  }
+  :global(:root.returning) .pin {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+
+  .pin-button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: grab;
+    border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pin-button:focus-visible {
+    outline: 3px solid var(--hero-ink);
+    outline-offset: 6px;
+  }
+  .pin-art {
+    position: relative;
+    z-index: 1;
+    width: var(--pin);
+    height: var(--pin);
+    overflow: visible;
+    /* Dragging the head pulls the pin; a swipe that starts on the tag still scrolls. */
+    touch-action: none;
+    transform-origin: 67% 80%;
+    transition: rotate 0.4s var(--ease-spring);
+  }
+  .pin-shadow {
+    fill: rgb(23 24 44 / 0.22);
+  }
+  .pin-needle,
+  .pin-point {
+    stroke: #c7cad6;
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  /* The point is in the page until the pin comes out. */
+  .pin-point {
+    opacity: 0;
+  }
+  :global(:root.pin-loose) .pin-point {
+    opacity: 1;
+  }
+  :global(:root.pin-loose) .pin-shadow {
+    opacity: 0;
+  }
+  .pin-string {
+    fill: none;
+    stroke: var(--hero-ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+  .pin-tag {
+    --hs: 1.125rem;
+    position: relative;
+    display: block;
+    width: 150px;
+    margin-top: calc(var(--pin) * 0.067 - 10px);
+    margin-right: calc(var(--pin) * 0.417 - 16px);
+    padding: 12px 12px 9px;
+    background: var(--face);
+    color: var(--on-hl);
+    border-radius: 4px 12px 4px 4px;
+    box-shadow: var(--rest);
+    text-align: left;
+    rotate: -6deg;
+    /* Swings from its string. */
+    transform-origin: calc(100% - 16px) 10px;
+    transition: rotate 0.6s var(--ease-spring);
+  }
+  /* The punched hole the string goes through. */
+  .pin-tag::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--hero);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--face) 80%, var(--on-hl));
+  }
+  @media (hover: hover) {
+    .pin-button:hover .pin-art {
+      rotate: -10deg;
+    }
+    .pin-button:hover .pin-tag {
+      rotate: 3deg;
+    }
+  }
+  .pin-button:focus-visible .pin-art {
+    rotate: -10deg;
+  }
+
+  /* Beside the pin's head, where the board is kept clear. */
+  .pin-shake {
+    --hs: 1.0625rem;
+    position: absolute;
+    top: 2px;
+    right: calc(var(--pin) + 2px);
+    width: 96px;
+    text-align: right;
+    padding: 4px 6px;
+    border: 0;
+    background: none;
+    color: var(--hero-ink);
+    text-decoration: underline wavy;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .pin-shake:disabled {
+    cursor: default;
+    text-decoration: none;
+  }
+  .pin-shake[hidden],
+  :global(:root.pin-pulled) .pin-shake {
+    display: none;
+  }
+
+  /* Where the pin was. */
+  .pin-hole {
+    position: absolute;
+    right: calc(var(--pin) * 0.333 - 4px);
+    top: calc(var(--pin) * 0.8 - 3px);
+    width: 8px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hero-ink);
+    opacity: 0;
+  }
+  :global(:root.pin-loose) .pin-hole {
+    opacity: 0.75;
+  }
+
+  .pin-back {
+    position: fixed;
+    z-index: 1000;
+    top: max(14px, env(safe-area-inset-top, 0px));
+    inset-inline: 0;
+    width: fit-content;
+    margin-inline: auto;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: var(--raised);
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    cursor: pointer;
+    rotate: -1deg;
+    animation: pin-back-in 0.5s var(--ease-spring) 0.6s both;
+    transition: rotate 0.35s var(--ease-spring);
+  }
+  .pin-back[hidden] {
+    display: none;
+  }
+  .pin-back:hover,
+  .pin-back:focus-visible {
+    rotate: 1.5deg;
+  }
+  .pin-back:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  @keyframes pin-back-in {
+    from {
+      scale: 0.4;
+      opacity: 0;
+    }
+    60% {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pin-spot {
+      --pin: 84px;
+      width: 160px;
+    }
+    .pin-tag {
+      width: 136px;
+    }
+  }
+  /* No room beside the headline on phones, so the pin goes in the top right of
+     the sticker board, which keeps that corner clear (see sticker-board.ts).
+     The board is the last thing in the hero: 220px tall, with 40px below it. */
+  @media (max-width: 600px) {
+    .pin-spot {
+      --pin: 56px;
+      top: auto;
+      bottom: 260px;
+      translate: 0 100%;
+      width: 152px;
+    }
+    .pin-tag {
+      --hs: 0.875rem;
+      width: 146px;
+      padding: 10px 10px 7px;
+    }
+  }
+
+  @media print {
+    .pin-spot,
+    .pin-back {
+      display: none;
+    }
+  }
+</style>
