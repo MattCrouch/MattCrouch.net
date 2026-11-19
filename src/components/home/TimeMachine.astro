@@ -263,33 +263,21 @@ const validators = {
 
   let running = 0;
   const transition = (update: () => void) => {
-    if (!document.startViewTransition || reduce.matches) return update();
+    // On iPhone, Safari loses anything held to the bottom of the screen (sticky or
+    // fixed) during a view transition, so the dial vanished for the length of the
+    // morph. Pinning it to the page didn't help, so while it's stuck the year changes
+    // straight away instead.
+    if (!document.startViewTransition || reduce.matches || dialStuck()) return update();
     // The blocks' view-transition names only exist for the length of the transition.
     // Counted, so a transition that's cut short doesn't take them from the next one.
     running++;
     root.classList.add("tm-morphing");
-    // On iPhone, Safari misplaces anything held to the bottom of the screen (sticky
-    // or fixed) during a view transition, probably behind its toolbar, so the dial
-    // vanished for the length of the morph. While it's stuck, it's pinned to the page
-    // instead, at exactly the spot it's showing, so it's captured like everything else.
-    const pin = dialStuck();
-    if (pin) {
-      const top = dial!.getBoundingClientRect().top - tm!.getBoundingClientRect().top;
-      tm!.style.setProperty("--tm-pin-top", `${top}px`);
-      tm!.classList.add("tm-pinned");
-    }
-    const morph = document.startViewTransition(() => {
-      update();
-      // If the new year's hero is short enough that the dial no longer sticks, let it
-      // go now, so the new snapshot has it where it will be.
-      if (pin && !dialStuck()) tm!.classList.remove("tm-pinned");
-    });
+    const morph = document.startViewTransition(update);
     // Skipped transitions (say, in a hidden tab) still make the change; they just reject.
     morph.ready.catch(() => {});
     morph.finished.finally(() => {
       if (--running > 0) return;
       root.classList.remove("tm-morphing");
-      tm!.classList.remove("tm-pinned");
     });
   };
 
@@ -468,19 +456,6 @@ const validators = {
     .year-short {
       display: inline;
     }
-  }
-  /* Pinned to the page while a year changes, if it's stuck (see the script), at the
-     spot it was showing. Its space is held, so nothing below it moves. */
-  .tm-pinned {
-    position: relative;
-    padding-bottom: var(--tm-dial-h);
-  }
-  .tm-pinned .dial {
-    position: absolute;
-    top: var(--tm-pin-top);
-    bottom: auto;
-    left: 0;
-    right: 0;
   }
   /* Printed, it's just today's hero (global.css prints the page in today's styles). */
   @media print {

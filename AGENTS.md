@@ -48,6 +48,7 @@ Some things are kept in step by hand, and nothing fails when they drift apart. I
 - Pieces only some years have carry `data-y="<year>"`. An era stylesheet that gives one a `display` must target only its own year's pieces (a bare `.tm-badge a` shows every year's link) and include a parent in the selector (`.tm-badge .tm-switch`), or it ties with the rule that hides them and loses.
 - The years' styles are bundled by `eras/index.css`, imported with `?url` and added by script after the first paint, with a `<noscript>` copy. Adding a year means an entry in `eras`, a stylesheet, an `@import` there, and a line in the `data-y` rules.
 - View-transition names for the dial only exist under `:root.tm-morphing`, which the script adds for the length of each transition. Left on, they'd take part in the transitions between pages, where post titles morph.
+- While the dial is stuck to the bottom of the screen (most years, on phones), the year changes instantly with no morph. iPhone Safari hides anything sticky or fixed for the length of a view transition, and pinning the dial to the page didn't help.
 - The 2009 tag cloud is built from tags on posts written 2009 to 2011.
 
 ## Conventions from the rebuild
