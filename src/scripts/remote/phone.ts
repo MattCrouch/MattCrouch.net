@@ -1,15 +1,22 @@
 /**
- * The phone's end of the phone remote (/remote#<code>). After a tap (which iOS needs
- * before it shares motion sensors), it connects to the computer that showed the code
- * and sends it tilt, swipes and taps.
+ * The phone's end of the phone inspector (/remote#<code>). After a tap (which iOS
+ * needs before it shares motion sensors), it connects to the computer that showed the
+ * code, sends it which way the phone is pointing, and shows what's under the crosshair.
  */
-import { ICE, forget, gathered, isCode, post, read, sleep, type RemoteMessage } from "./signal.ts";
+import {
+  ICE,
+  forget,
+  gathered,
+  isCode,
+  post,
+  read,
+  sleep,
+  type DesktopMessage,
+  type Inspected,
+  type PhoneMessage,
+} from "./signal.ts";
 
-/** Tilting this far from where the phone started counts as all the way. */
-const FULL_TILT_DEG = 30;
-/** Small wobbles of the hand don't roll anything. */
-const DEAD_ZONE_DEG = 3;
-/** Tilt updates per second. */
+/** Aim updates per second. */
 const RATE = 30;
 /** How long to wait for the computer to answer once the offer is posted. */
 const ANSWER_MS = 30_000;
@@ -37,7 +44,7 @@ const fail = (reason: string) => {
 /**
  * iOS asks for permission, and only from a tap. Some other browsers have the same call
  * but answer "prompt" and send readings anyway, so only a clear no counts as no.
- * Whether readings really arrive is checked once playing.
+ * Whether readings really arrive is checked once connected.
  */
 const askForMotion = async () => {
   if (!("DeviceOrientationEvent" in window)) return false;
@@ -50,7 +57,7 @@ const askForMotion = async () => {
   }
 };
 
-/** Keep the screen awake while playing, where the browser allows it. */
+/** Keep the screen awake while inspecting, where the browser allows it. */
 let wakeLock: WakeLockSentinel | null = null;
 const stayAwake = async () => {
   try {
@@ -62,79 +69,163 @@ const stayAwake = async () => {
 
 const buzz = (ms: number) => navigator.vibrate?.(ms);
 
-const play = (pc: RTCPeerConnection, tiltChannel: RTCDataChannel, events: RTCDataChannel, canTilt: boolean) => {
-  const send = (channel: RTCDataChannel, message: RemoteMessage) => {
+/** A text node, or a span with a class, for building code without innerHTML. */
+const bit = (text: string, className?: string) => {
+  if (!className) return document.createTextNode(text);
+  const span = document.createElement("span");
+  span.className = className;
+  span.textContent = text;
+  return span;
+};
+
+/** "span.cut" back into something that reads like HTML. */
+const childLine = (label: string) => {
+  if (label.startsWith('"')) return [bit(label.slice(1, -1))];
+  if (label.startsWith("…")) return [bit(label, "mt")];
+  const [tag, ...classes] = label.split(".");
+  const open = [bit(`<${tag}`, "tg")];
+  if (classes.length) open.push(bit(" class="), bit(`"${classes.join(" ")}"`, "vl"));
+  return [...open, bit(">", "tg"), bit("…", "mt"), bit(`</${tag}>`, "tg")];
+};
+
+const renderHtml = (pre: HTMLElement, el: Inspected, fresh = new Set<string>()) => {
+  const nodes: Node[] = [bit(`<${el.tag}`, "tg")];
+  el.attrs.forEach(([name, value], i) => {
+    nodes.push(bit(i === 0 ? " " : "\n  "), bit(`${name}=`), bit(`"${value}"`, fresh.has(name) ? "vl fresh" : "vl"));
+  });
+  nodes.push(bit(">", "tg"));
+  for (const child of el.children) nodes.push(bit("\n  "), ...childLine(child));
+  nodes.push(bit(el.children.length ? "\n" : ""), bit(`</${el.tag}>`, "tg"));
+  pre.replaceChildren(...nodes);
+};
+
+const renderStyles = (pre: HTMLElement, el: Inspected) => {
+  const nodes: Node[] = [];
+  el.styles.forEach(({ selector, decls, more }, i) => {
+    if (i) nodes.push(bit("\n"));
+    nodes.push(bit(selector, "sl"), bit(" {"));
+    for (const [prop, value] of decls) nodes.push(bit(`\n  ${prop}: `), bit(value, "vl"), bit(";"));
+    if (more) nodes.push(bit(`\n  …${more} more`, "mt"));
+    nodes.push(bit("\n}"));
+  });
+  pre.replaceChildren(...nodes);
+};
+
+const inspectFrom = (pc: RTCPeerConnection, aimChannel: RTCDataChannel, events: RTCDataChannel, canAim: boolean) => {
+  const send = (channel: RTCDataChannel, message: PhoneMessage) => {
     if (channel.readyState === "open") channel.send(JSON.stringify(message));
   };
-  const pad = root.querySelector<HTMLElement>("[data-pad]")!;
-  const bubble = root.querySelector<HTMLElement>("[data-bubble]")!;
-  const noTilt = root.querySelector<HTMLElement>("[data-no-tilt]")!;
-  noTilt.hidden = canTilt;
+  const $ = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
+  const empty = $("[data-empty]");
+  const found = $("[data-found]");
+  const noSensor = $("[data-no-sensor]");
+  const badge = $("[data-badge]");
+  const html = $("[data-html]");
+  const holdButton = $("[data-action='hold']");
+  const sliders = {
+    rotate: $<HTMLInputElement>("[data-set='rotate']"),
+    scale: $<HTMLInputElement>("[data-set='scale']"),
+  };
+  const outputs = { rotate: $("[data-out='rotate']"), scale: $("[data-out='scale']") };
+  const showValues = () => {
+    outputs.rotate.textContent = `${sliders.rotate.value}°`;
+    outputs.scale.textContent = Number(sliders.scale.value).toFixed(2).replace(/\.?0+$/, "");
+  };
+  noSensor.hidden = canAim;
 
-  // Tilt: measured from however the phone was held when the game started, so it works
-  // sitting up or lying down. "Level it" sets a new starting point.
-  let reading: { beta: number; gamma: number } | null = null;
-  let zero: { beta: number; gamma: number } | null = null;
+  // What the computer has told us about. Kept so live updates can redraw the HTML.
+  let current: Inspected | null = null;
+  let badgeTimer = 0;
+  const show = (el: Inspected | null) => {
+    current = el;
+    empty.hidden = Boolean(el);
+    found.hidden = !el;
+    if (!el) return;
+    $("[data-name]").textContent = el.name;
+    $("[data-crumbs]").textContent = [...el.crumbs, el.label].join(" › ");
+    renderHtml(html, el);
+    renderStyles($("[data-styles]"), el);
+    $("[data-styles-card]").hidden = !el.styles.length;
+    const note = $("[data-note]");
+    note.hidden = !el.note;
+    note.textContent = el.note ?? "";
+    sliders.rotate.value = String(Math.round(el.rotate));
+    sliders.scale.value = String(el.scale);
+    showValues();
+    announce(`Inspecting ${el.name}`);
+  };
+  const update = (attrs: [string, string][]) => {
+    if (!current) return;
+    const before = new Map(current.attrs);
+    const fresh = new Set(attrs.filter(([name, value]) => before.get(name) !== value).map(([name]) => name));
+    current = { ...current, attrs };
+    renderHtml(html, current, fresh);
+    badge.classList.add("is-live");
+    clearTimeout(badgeTimer);
+    badgeTimer = window.setTimeout(() => badge.classList.remove("is-live"), 400);
+  };
+
+  // Aim: how far the phone has turned since it was centred. Turning right lowers alpha
+  // (it counts anticlockwise); raising the top of the phone raises beta.
+  let reading: { alpha: number; beta: number } | null = null;
+  let zero: { alpha: number; beta: number } | null = null;
   const onOrientation = (event: DeviceOrientationEvent) => {
-    if (event.beta === null || event.gamma === null) return;
-    reading = { beta: event.beta, gamma: event.gamma };
+    if (event.alpha === null || event.beta === null) return;
+    reading = { alpha: event.alpha, beta: event.beta };
     zero ??= reading;
   };
-  if (canTilt) addEventListener("deviceorientation", onOrientation);
+  if (canAim) addEventListener("deviceorientation", onOrientation);
   // Laptops and some browsers have the event but no sensor behind it.
-  const sensorCheck = setTimeout(() => (noTilt.hidden = reading !== null), 2000);
+  const sensorCheck = setTimeout(() => (noSensor.hidden = reading !== null), 2000);
 
-  const axis = (degrees: number) => {
-    const size = Math.abs(degrees);
-    if (size < DEAD_ZONE_DEG) return 0;
-    return (Math.sign(degrees) * Math.min(1, (size - DEAD_ZONE_DEG) / (FULL_TILT_DEG - DEAD_ZONE_DEG))) || 0;
-  };
+  const wrap = (degrees: number) => ((degrees + 540) % 360) - 180;
   let last = "";
   const tick = setInterval(() => {
     if (!reading || !zero) return;
-    // Raising the top of the phone rolls things down; dipping the right side rolls them right.
-    let x = axis(reading.gamma - zero.gamma);
-    let y = axis(reading.beta - zero.beta);
-    // Turned sideways, the phone's axes are turned too.
-    const turn = ((screen.orientation?.angle ?? 0) * Math.PI) / 180;
-    [x, y] = [x * Math.cos(turn) + y * Math.sin(turn), -x * Math.sin(turn) + y * Math.cos(turn)];
-    const message = { t: "tilt", x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100 } as const;
-    bubble.style.translate = `${message.x * 30}px ${message.y * 30}px`;
+    const yaw = Math.round(wrap(zero.alpha - reading.alpha) * 10) / 10;
+    const pitch = Math.round((reading.beta - zero.beta) * 10) / 10;
+    const text = `${yaw},${pitch}`;
     // Only send changes, plus the odd repeat in case one went missing (this channel doesn't retry).
-    const text = JSON.stringify(message);
     if (text === last && Math.random() > 0.1) return;
     last = text;
-    send(tiltChannel, message);
+    send(aimChannel, { t: "aim", yaw, pitch });
   }, 1000 / RATE);
 
-  // Tap to hop, swipe to fling.
-  let press: { id: number; x: number; y: number; t: number } | null = null;
+  // The trackpad: drag to nudge the crosshair, for fine control or phones without a gyroscope.
+  const pad = $("[data-pad]");
+  let drag: { id: number; x: number; y: number } | null = null;
   pad.addEventListener("pointerdown", (event) => {
-    press = { id: event.pointerId, x: event.clientX, y: event.clientY, t: performance.now() };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    try {
+      pad.setPointerCapture(event.pointerId);
+    } catch {
+      // The pointer may already have gone.
+    }
     pad.classList.add("is-pressed");
   });
-  const release = (event: PointerEvent) => {
+  pad.addEventListener("pointermove", (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    send(events, { t: "nudge", dx: event.clientX - drag.x, dy: event.clientY - drag.y });
+    drag = { ...drag, x: event.clientX, y: event.clientY };
+  });
+  const lift = () => {
+    drag = null;
     pad.classList.remove("is-pressed");
-    if (!press || press.id !== event.pointerId) return;
-    const dx = event.clientX - press.x;
-    const dy = event.clientY - press.y;
-    const distance = Math.hypot(dx, dy);
-    const ms = Math.max(1, performance.now() - press.t);
-    press = null;
-    if (event.type === "pointercancel") return;
-    if (distance < 14) {
-      send(events, { t: "hop" });
-      buzz(12);
-      return;
-    }
-    // A quick flick goes further than a slow drag (px per ms; about 2 is a hard flick).
-    const strength = Math.min(1, distance / ms / 2);
-    if (strength < 0.1) return;
-    send(events, { t: "fling", x: (dx / distance) * strength, y: (dy / distance) * strength });
-    buzz(20);
   };
-  pad.addEventListener("pointerup", release);
-  pad.addEventListener("pointercancel", release);
+  pad.addEventListener("pointerup", lift);
+  pad.addEventListener("pointercancel", lift);
+
+  // Sliders: send at most once a frame while dragging.
+  let pending = 0;
+  for (const input of Object.values(sliders)) {
+    input.addEventListener("input", () => {
+      showValues();
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(() =>
+        send(events, { t: "set", rotate: Number(sliders.rotate.value), scale: Number(sliders.scale.value) }),
+      );
+    });
+  }
 
   const stop = (state: State, message: string) => {
     clearInterval(tick);
@@ -148,8 +239,15 @@ const play = (pc: RTCPeerConnection, tiltChannel: RTCDataChannel, events: RTCDat
 
   root.addEventListener("click", (event) => {
     const action = (event.target as Element).closest<HTMLElement>("[data-action]")?.dataset.action;
-    if (action === "level") {
+    if (action === "centre") {
       zero = reading;
+      send(events, { t: "centre" });
+      buzz(8);
+    } else if (action === "hold") {
+      const on = holdButton.getAttribute("aria-pressed") !== "true";
+      holdButton.setAttribute("aria-pressed", String(on));
+      holdButton.textContent = on ? "Holding" : "Hold it";
+      send(events, { t: "hold", on });
       buzz(8);
     } else if (action === "disconnect") {
       send(events, { t: "bye" });
@@ -158,9 +256,15 @@ const play = (pc: RTCPeerConnection, tiltChannel: RTCDataChannel, events: RTCDat
     }
   });
   events.addEventListener("message", (event) => {
+    let message: DesktopMessage;
     try {
-      if ((JSON.parse(event.data) as RemoteMessage).t === "bye") stop("ended", "Your computer disconnected");
-    } catch {}
+      message = JSON.parse(event.data);
+    } catch {
+      return;
+    }
+    if (message.t === "el") show(message.el);
+    else if (message.t === "live") update(message.attrs);
+    else if (message.t === "bye") stop("ended", "Your computer disconnected");
   });
   events.addEventListener("close", () => root.dataset.state === "connected" && stop("ended", "Disconnected"));
   pc.addEventListener("connectionstatechange", () => {
@@ -172,14 +276,14 @@ const play = (pc: RTCPeerConnection, tiltChannel: RTCDataChannel, events: RTCDat
   });
 
   stayAwake();
-  setState("connected", "Connected");
+  setState("connected", "Connected. Point your phone at your computer.");
 };
 
-const connect = async (canTilt: boolean) => {
+const connect = async (canAim: boolean) => {
   setState("connecting", "Connecting");
   const pc = new RTCPeerConnection(ICE);
-  // Tilt goes on a channel that never waits for a lost update: a newer one is on its way.
-  const tiltChannel = pc.createDataChannel("tilt", { ordered: false, maxRetransmits: 0 });
+  // Aim goes on a channel that never waits for a lost update: a newer one is on its way.
+  const aimChannel = pc.createDataChannel("aim", { ordered: false, maxRetransmits: 0 });
   const events = pc.createDataChannel("events");
   const opened = new Promise<boolean>((resolve) => {
     events.addEventListener("open", () => resolve(true), { once: true });
@@ -226,7 +330,7 @@ const connect = async (canTilt: boolean) => {
     pc.close();
     return fail("Couldn't connect directly to your computer. Putting both on the same Wi-Fi often helps.");
   }
-  play(pc, tiltChannel, events, canTilt);
+  inspectFrom(pc, aimChannel, events, canAim);
 };
 
 if (!isCode(code) || !("RTCPeerConnection" in window)) {
@@ -234,7 +338,7 @@ if (!isCode(code) || !("RTCPeerConnection" in window)) {
 } else {
   root.querySelector("[data-action='start']")!.addEventListener("click", async () => {
     // Ask straight away, while it still counts as part of the tap.
-    const canTilt = await askForMotion();
-    connect(canTilt);
+    const canAim = await askForMotion();
+    connect(canAim);
   });
 }

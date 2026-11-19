@@ -1,25 +1,25 @@
 ---
-// The phone end of the homepage's phone remote. Scanning the QR code on a computer
+// The phone end of the homepage's phone inspector. Scanning the QR code on a computer
 // opens /remote#<code>; the code sits after the # so it never reaches the server or
 // its logs. Not for search engines, and left out of the sitemap (astro.config.mjs).
 import Base from "#layouts/Base.astro";
 ---
 
-<Base title="Remote | Matt Crouch" description="Use your phone to throw the stickers about on mattcrouch.net.">
+<Base title="Inspector | Matt Crouch" description="Point your phone at mattcrouch.net to see how it's made.">
   <meta slot="head" name="robots" content="noindex" />
   <main id="content" class="remote" data-state="start">
     <a class="home" href="/">mc.</a>
 
     <section data-show="start">
-      <h1>You're the <span>controller</span>.</h1>
-      <p>Tilt your phone to roll the stickers around on your computer, swipe to fling them and tap to make them jump.</p>
-      <button type="button" class="big" data-action="start">Let's play</button>
+      <h1>Inspect <span>element</span>, in real life.</h1>
+      <p>Point your phone at your computer's screen to see how any bit of the page is made: its HTML, its CSS and the odd note from me.</p>
+      <button type="button" class="big" data-action="start">Let's go</button>
       <p class="hand small">your phone may ask to use its motion sensors</p>
       <noscript><p>This needs JavaScript, sorry.</p></noscript>
     </section>
 
     <section data-show="nocode">
-      <h1>Nothing to <span>control</span>… yet.</h1>
+      <h1>Nothing to <span>inspect</span>… yet.</h1>
       <p>Open <a href="/">mattcrouch.net</a> on a computer and scan the code beside the heading with your phone.</p>
     </section>
 
@@ -28,22 +28,58 @@ import Base from "#layouts/Base.astro";
       <p>Keep the homepage open on your computer.</p>
     </section>
 
-    <section data-show="connected" class="playing">
-      <p class="live"><span class="dot" aria-hidden="true"></span>Connected</p>
-      <div class="pad" data-pad>
-        <span class="level" aria-hidden="true"><span class="bubble" data-bubble></span></span>
-        <p class="hand">tap to make them jump<br />swipe to fling them</p>
-        <p class="hand small" data-no-tilt hidden>tilting isn't available here, but tapping and swiping are</p>
+    <section data-show="connected" class="inspecting">
+      <div class="bar">
+        <p class="live"><span class="dot" aria-hidden="true"></span>Connected</p>
+        <button type="button" class="hold" data-action="hold" aria-pressed="false">Hold it</button>
       </div>
-      <div class="actions">
-        <button type="button" data-action="level">Level it</button>
-        <button type="button" data-action="disconnect">Disconnect</button>
+
+      <div class="found" data-empty>
+        <h2 class="title">Point at <span>anything</span>.</h2>
+        <p>Hold your phone like a remote and point it at your computer. A crosshair follows it round the page.</p>
+        <p class="hand small" data-no-sensor hidden>no motion sensors here, so drag on the pad below instead</p>
+      </div>
+
+      <div class="found" data-found hidden>
+        <h2 class="title">Inspecting <span data-name></span></h2>
+        <p class="crumbs" data-crumbs></p>
+        <div class="card">
+          <h3>Element <span class="badge" data-badge>live</span></h3>
+          <pre class="code" data-html></pre>
+        </div>
+        <div class="card" data-styles-card>
+          <h3>Styles</h3>
+          <pre class="code" data-styles></pre>
+        </div>
+        <div class="card fiddle">
+          <h3>Have a fiddle</h3>
+          <label>
+            <span>rotate</span>
+            <input type="range" min="-180" max="180" step="1" value="0" data-set="rotate" />
+            <output data-out="rotate">0°</output>
+          </label>
+          <label>
+            <span>scale</span>
+            <input type="range" min="0.25" max="3" step="0.05" value="1" data-set="scale" />
+            <output data-out="scale">1</output>
+          </label>
+          <p class="hand small">only on your computer, and only until it reloads</p>
+        </div>
+        <p class="note hand" data-note hidden></p>
+      </div>
+
+      <div class="controls">
+        <div class="pad" data-pad><span class="hand small">drag here to fine-tune</span></div>
+        <div class="actions">
+          <button type="button" data-action="centre">Centre</button>
+          <button type="button" data-action="disconnect">Disconnect</button>
+        </div>
       </div>
     </section>
 
     <section data-show="ended">
-      <h1>Thanks for <span>playing</span>!</h1>
-      <p>You're disconnected. To play again, scan a new code on your computer.</p>
+      <h1>Thanks for <span>poking about</span>!</h1>
+      <p>You're disconnected. To have another go, scan a new code on your computer.</p>
     </section>
 
     <section data-show="failed">
@@ -96,7 +132,8 @@ import Base from "#layouts/Base.astro";
   .remote[data-state="failed"] [data-show="failed"] {
     display: flex;
   }
-  h1 {
+  h1,
+  .title {
     font-family: var(--f-display);
     font-weight: 800;
     font-size: clamp(2.75rem, 13vw, 4.5rem);
@@ -104,7 +141,8 @@ import Base from "#layouts/Base.astro";
     letter-spacing: -0.04em;
     text-wrap: balance;
   }
-  h1 span:not(.dots) {
+  h1 span:not(.dots),
+  .title span {
     background: linear-gradient(transparent 12%, var(--lemon) 12%, var(--lemon) 88%, transparent 88%);
     color: var(--on-hl);
     padding: 0 0.08em;
@@ -112,7 +150,8 @@ import Base from "#layouts/Base.astro";
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-  section > p {
+  section > p,
+  .found > p:not(.hand, .crumbs) {
     font-size: 1.25rem;
     line-height: 1.4;
     color: var(--hero-copy);
@@ -178,10 +217,17 @@ import Base from "#layouts/Base.astro";
     }
   }
 
-  /* Playing: the whole screen is the pad. */
-  .playing {
+  /* Inspecting */
+  .inspecting {
     justify-content: flex-start;
-    padding-top: 16px;
+    gap: 16px;
+    padding-top: 12px;
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
   .live {
     display: inline-flex;
@@ -189,76 +235,147 @@ import Base from "#layouts/Base.astro";
     gap: 10px;
     font-family: var(--f-display);
     font-weight: 700;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
   .dot {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
     background: var(--mint);
     box-shadow: 0 0 0 2px var(--hero-ink);
   }
-  .pad {
-    position: relative;
-    flex: 1;
-    min-height: 260px;
+  .hold {
+    font-size: 0.9375rem;
+    padding: 9px 14px;
+  }
+  /* Held down: the button looks pressed in, a highlighter colour on ink. */
+  .hold[aria-pressed="true"] {
+    background: var(--lemon);
+    color: var(--on-hl);
+    box-shadow: inset 0 0 0 2px var(--on-hl);
+  }
+  .found {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
     gap: 12px;
-    text-align: center;
+  }
+  .found[hidden] {
+    display: none;
+  }
+  .found .title {
+    font-size: clamp(2rem, 9.5vw, 2.75rem);
+    overflow-wrap: anywhere;
+  }
+  .crumbs {
+    font: 500 0.8125rem/1.4 var(--f-mono);
+    overflow-wrap: anywhere;
+  }
+  .card {
     background: var(--face);
     color: var(--on-hl);
-    border: 4px solid var(--die);
-    border-radius: 24px;
+    border: 3px solid var(--die);
+    border-radius: 16px;
     box-shadow: var(--rest);
-    /* Swipes are for the stickers, not for scrolling the page. */
+    padding: 12px 14px;
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 700 0.6875rem/1 var(--f-display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .badge {
+    background: var(--on-hl);
+    color: var(--lemon);
+    padding: 3px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    opacity: 0.25;
+    transition: opacity 0.6s var(--ease-out);
+  }
+  .badge.is-live {
+    opacity: 1;
+    transition: none;
+  }
+  /* Code in ink and highlighter, like the rest of the site, rather than syntax colours. */
+  .code {
+    font: 0.8125rem/1.6 var(--f-mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  .code :global(.tg) {
+    font-weight: 700;
+  }
+  .code :global(.vl) {
+    background: linear-gradient(transparent 55%, color-mix(in srgb, var(--lilac) 70%, transparent) 55%);
+  }
+  .code :global(.sl) {
+    font-weight: 700;
+    background: linear-gradient(transparent 50%, var(--mint) 50%);
+  }
+  .code :global(.mt) {
+    opacity: 0.55;
+  }
+  .code :global(.fresh) {
+    background: var(--lemon);
+  }
+  .fiddle label {
+    display: grid;
+    grid-template-columns: 52px 1fr 52px;
+    align-items: center;
+    gap: 10px;
+    font: 600 0.9375rem var(--f-display);
+    padding-block: 4px;
+  }
+  .fiddle input {
+    width: 100%;
+    accent-color: var(--on-hl);
+  }
+  .fiddle output {
+    text-align: right;
+    font: 0.8125rem var(--f-mono);
+  }
+  .fiddle .hand {
+    margin-top: 4px;
+    opacity: 0.75;
+  }
+  .note {
+    rotate: -1deg;
+    color: var(--hero-ink);
+  }
+  .note::before {
+    content: "Matt's note: ";
+  }
+  /* The trackpad and buttons stay in reach at the bottom while the panel scrolls. */
+  .controls {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    padding: 12px 0 max(4px, env(safe-area-inset-bottom));
+    background: var(--hero);
+    display: grid;
+    gap: 12px;
+  }
+  .pad {
+    display: grid;
+    place-items: center;
+    height: 72px;
+    border: 2px dashed var(--hero-ink);
+    border-radius: 16px;
     touch-action: none;
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
-    transition: scale 0.25s var(--ease-spring);
   }
   .pad.is-pressed {
-    scale: 0.97;
-  }
-  .pad .hand.small {
-    max-width: 24ch;
-  }
-  /* A ball in a dish: it rolls the way the stickers will on the computer. */
-  .level {
-    position: relative;
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    border: 3px solid var(--on-hl);
-    background: var(--sky);
-  }
-  .level::before,
-  .level::after {
-    content: "";
-    position: absolute;
-    background: var(--on-hl);
-    opacity: 0.25;
-  }
-  .level::before {
-    inset: 50% 8px auto;
-    height: 2px;
-  }
-  .level::after {
-    inset: 8px auto 8px 50%;
-    width: 2px;
-  }
-  .bubble {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    width: 28px;
-    height: 28px;
-    margin: -14px 0 0 -14px;
-    border-radius: 50%;
-    background: var(--lemon);
-    border: 3px solid var(--on-hl);
+    background: color-mix(in srgb, var(--hero-ink) 10%, transparent);
   }
   .actions {
     display: flex;

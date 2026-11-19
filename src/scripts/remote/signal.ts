@@ -1,5 +1,5 @@
 /**
- * The handshake shared by both ends of the phone remote. The phone makes a WebRTC
+ * The handshake shared by both ends of the phone inspector. The phone makes a WebRTC
  * offer, the computer answers, and /api/pair/<code> passes the two between them.
  * After that, everything goes over a data channel straight between the devices.
  */
@@ -14,11 +14,37 @@ export const ICE: RTCConfiguration = {
 /** How long a code lasts: matches the TTL in src/pages/api/pair/[code].ts. */
 export const CODE_LIFE_MS = 5 * 60 * 1000;
 
-/** What the phone sends. Tilt is which way is downhill, from -1 to 1 on each axis. */
-export type RemoteMessage =
-  | { t: "tilt"; x: number; y: number }
-  | { t: "fling"; x: number; y: number }
-  | { t: "hop" }
+/** What the phone sends. Aim is how far the phone has turned since it was centred, in degrees. */
+export type PhoneMessage =
+  | { t: "aim"; yaw: number; pitch: number }
+  | { t: "nudge"; dx: number; dy: number }
+  | { t: "centre" }
+  | { t: "hold"; on: boolean }
+  | { t: "set"; rotate?: number; scale?: number }
+  | { t: "bye" };
+
+/** What the computer sends back about the element under the crosshair. */
+export type Inspected = {
+  /** What a person would call it: its label, alt text or text. */
+  name: string;
+  /** Tag and classes, as devtools shows them: li.sticker */
+  label: string;
+  size: string;
+  crumbs: string[];
+  tag: string;
+  attrs: [string, string][];
+  /** One line per child: its label, or its text in quotes. */
+  children: string[];
+  styles: { selector: string; decls: [string, string][]; more: number }[];
+  note: string | null;
+  rotate: number;
+  scale: number;
+};
+
+export type DesktopMessage =
+  | { t: "el"; el: Inspected | null }
+  /** The same element, with attributes that have changed (a sticker being thrown, say). */
+  | { t: "live"; attrs: [string, string][] }
   | { t: "bye" };
 
 export type Pairing = { offer: string | null; answer: string | null };

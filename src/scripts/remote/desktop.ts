@@ -1,13 +1,13 @@
 /**
- * The computer's end of the phone remote. Loaded on idle by Hero.astro, and only on
- * desktop-type screens. Shows a QR code for a fresh pairing code, waits for a phone
- * to scan it, then hands what the phone sends to the sticker board.
+ * The computer's end of the phone inspector. Loaded on idle by Hero.astro, and only
+ * on desktop-type screens. Shows a QR code for a fresh pairing code, waits for a
+ * phone to scan it, then loads the inspector (inspector.ts) and hands it the phone.
  *
  * If pairing isn't available (no Redis, or the API is down), it does nothing and
  * the invite stays hidden.
  */
 import { generate } from "lean-qr/nano";
-import { CODE_LIFE_MS, ICE, gathered, newCode, post, read, sleep, type RemoteMessage } from "./signal.ts";
+import { CODE_LIFE_MS, ICE, gathered, newCode, post, read, sleep, type DesktopMessage, type PhoneMessage } from "./signal.ts";
 
 /** How often to check whether a phone has scanned the code. */
 const POLL_MS = 2000;
@@ -17,14 +17,13 @@ const CONNECT_MS = 20_000;
 type State = "waiting" | "connecting" | "connected" | "stale" | "ended" | "failed";
 
 const root = document.querySelector<HTMLElement>("[data-remote]");
-const board = document.querySelector("sticker-board");
 
 /** Each new code bumps this, so an older session's loops know to stop. */
 let generation = 0;
 let inView = true;
 let hangUp: (() => void) | null = null;
 /** Sends to the connected phone, once there is one. */
-let send: (message: RemoteMessage) => void = () => {};
+let send: (message: DesktopMessage) => void = () => {};
 
 const setState = (state: State) => {
   const hadFocus = root!.contains(document.activeElement);
@@ -67,13 +66,15 @@ const connect = async (code: string, offer: string, mine: number) => {
   const pc = new RTCPeerConnection(ICE);
   let live = false;
   let timer = 0;
+  let inspector: { handle: (message: PhoneMessage) => void; stop: () => void } | null = null;
 
   const end = (state: State) => {
     if (hangUp !== finish) return;
     hangUp = null;
     send = () => {};
     clearTimeout(timer);
-    if (board) board.remote = false;
+    inspector?.stop();
+    inspector = null;
     pc.close();
     if (mine === generation) setState(state);
   };
@@ -81,28 +82,27 @@ const connect = async (code: string, offer: string, mine: number) => {
   hangUp = finish;
 
   const handle = (event: MessageEvent) => {
-    let message: RemoteMessage;
+    let message: PhoneMessage;
     try {
       message = JSON.parse(event.data);
     } catch {
       return;
     }
-    if (!board) return;
-    if (message.t === "tilt") board.tilt(message.x, message.y);
-    else if (message.t === "fling") board.fling(message.x, message.y);
-    else if (message.t === "hop") board.hop();
-    else if (message.t === "bye") finish();
+    if (message.t === "bye") finish();
+    else inspector?.handle(message);
   };
 
   pc.addEventListener("datachannel", ({ channel }) => {
     channel.addEventListener("message", handle);
     if (channel.label !== "events") return;
     // The reliable channel decides whether we're connected: it carries the goodbye too.
-    channel.addEventListener("open", () => {
+    channel.addEventListener("open", async () => {
       live = true;
       clearTimeout(timer);
-      if (board) board.remote = true;
       setState("connected");
+      const { startInspector } = await import("./inspector.ts");
+      // They may have disconnected while it loaded.
+      if (hangUp === finish) inspector = startInspector((message) => send(message));
     });
     channel.addEventListener("close", finish);
     send = (message) => channel.readyState === "open" && channel.send(JSON.stringify(message));
@@ -141,10 +141,10 @@ const start = async () => {
   await connect(code, offer, mine);
 };
 
-if (root && board && "RTCPeerConnection" in window) {
+if (root && "RTCPeerConnection" in window) {
   new IntersectionObserver(([entry]) => (inView = entry.isIntersecting)).observe(root);
 
-  // "Disconnect" while connected, "New code" once one has run out or a game has finished.
+  // "Disconnect" while connected, "New code" once one has run out or a session has finished.
   root.addEventListener("click", (event) => {
     const button = (event.target as Element).closest<HTMLButtonElement>("button[data-action]");
     if (!button) return;

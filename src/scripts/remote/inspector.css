@@ -1,0 +1,82 @@
+/* The phone inspector's overlay on the computer (inspector.ts): a devtools-style
+   highlight, its tag and the crosshair. Only loaded once a phone has connected. */
+.inspector {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  pointer-events: none;
+}
+.inspector [hidden] {
+  display: none;
+}
+.inspector-box,
+.inspector-tag,
+.inspector-aim {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.inspector-box {
+  background: color-mix(in srgb, var(--sky) 50%, transparent);
+  outline: 2px dashed var(--ink);
+  outline-offset: -1px;
+  border-radius: 3px;
+}
+.inspector-tag {
+  display: flex;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 6px;
+  box-shadow: var(--raised);
+  font: 500 0.875rem/1.2 var(--f-mono);
+  white-space: nowrap;
+}
+.inspector-tag span {
+  color: var(--muted);
+}
+/* The crosshair: ink with a paper halo, so it shows on the pink hero and the page alike. */
+.inspector-aim {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    inset 0 0 0 2px var(--paper);
+}
+.inspector-aim::before,
+.inspector-aim::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--paper);
+}
+.inspector-aim::before {
+  left: 50%;
+  top: -12px;
+  bottom: -12px;
+  width: 3px;
+  margin-left: -1.5px;
+}
+.inspector-aim::after {
+  top: 50%;
+  left: -12px;
+  right: -12px;
+  height: 3px;
+  margin-top: -1.5px;
+}
+/* Held: the crosshair steps back, as it isn't choosing anything. */
+.inspector.is-held .inspector-aim {
+  opacity: 0.3;
+}
+.inspector.is-held .inspector-box {
+  outline-style: solid;
+}
+@media print {
+  .inspector {
+    display: none;
+  }
+}

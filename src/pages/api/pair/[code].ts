@@ -1,7 +1,7 @@
 import type { APIContext, APIRoute } from "astro";
 import { redis } from "#lib/live/redis.ts";
 
-// Pairing for the phone remote (src/scripts/remote). Vercel functions can't hold a
+// Pairing for the phone inspector (src/scripts/remote). Vercel functions can't hold a
 // WebSocket, so this only passes the WebRTC handshake between the two devices; once
 // they're connected, motion goes straight from the phone to the computer.
 //
