@@ -56,7 +56,7 @@ const labelFor = (sticker: Sticker) => {
         </p>
         <p class="hello"><a href={PROFILES.linkedin}>Say hello on LinkedIn <span class="wave" aria-hidden="true">👋</span></a></p>
         <p class="note hand" aria-hidden="true">
-          go on, throw those about
+          <span class="note-text">go on, throw those about</span>
           <svg viewBox="0 0 64 34"><path pathLength="1" d="M2 24 C 18 34, 40 30, 58 10 M58 10 L 46 12 M58 10 L 56 22"></path></svg>
         </p>
       </div>
@@ -161,6 +161,20 @@ const labelFor = (sticker: Sticker) => {
 <script>
   import "../../scripts/sticker-board.ts";
   import "../../scripts/hit-counter.ts";
+  import { canTake } from "../../scripts/sticker-tray.ts";
+
+  // Where stickers can leave the page, the note lets on once you've had a go.
+  const note = document.querySelector<HTMLElement>(".hero .note");
+  if (canTake && note) {
+    document.querySelector("sticker-board")?.addEventListener(
+      "pointerup",
+      () => {
+        note.querySelector(".note-text")!.textContent = "go on, take one with you";
+        note.classList.add("is-new");
+      },
+      { once: true },
+    );
+  }
 </script>
 
 <style>
@@ -305,6 +319,15 @@ const labelFor = (sticker: Sticker) => {
       stroke-dashoffset: 0;
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    .note.is-new {
+      animation: note-nudge 0.6s var(--ease-spring);
+    }
+  }
+  @keyframes note-nudge {
+    35% { rotate: 3deg; }
+    70% { rotate: -4deg; }
+  }
 
   /* Stickers */
   sticker-board {
@@ -390,6 +413,7 @@ const labelFor = (sticker: Sticker) => {
     text-align: center;
     transition:
       transform 0.35s var(--ease-spring),
+      scale 0.3s var(--ease-spring),
       box-shadow 0.35s var(--ease-out);
   }
   /* Hover lift only where hover is real: on touch, a tap counts as hover, and
@@ -457,6 +481,7 @@ const labelFor = (sticker: Sticker) => {
     filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.14)) drop-shadow(0 2px 3px var(--lift));
     transition:
       transform 0.35s var(--ease-spring),
+      scale 0.3s var(--ease-spring),
       filter 0.35s var(--ease-out);
   }
   .cut svg {
@@ -622,6 +647,96 @@ const labelFor = (sticker: Sticker) => {
     font-weight: 700;
     line-height: 1.2;
     text-shadow: 0 0 6px rgb(155 227 107 / 0.7);
+  }
+
+  /* Dragged to the edge of the window: let go and it comes with you. */
+  :global(.is-leaving) .face,
+  :global(.is-leaving) .cut {
+    scale: 0.8;
+  }
+
+  /* Shown if the floating window couldn't open by itself (sticker-board.ts). */
+  :global(.take-prompt),
+  :global(.tray-put-back) {
+    font-family: var(--f-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    background: var(--hero-ink);
+    color: var(--hero);
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 14px;
+    box-shadow: var(--rest);
+    cursor: pointer;
+    rotate: -2deg;
+    transition: rotate 0.35s var(--ease-spring);
+  }
+  :global(.take-prompt:hover),
+  :global(.take-prompt:focus-visible),
+  :global(.tray-put-back:hover),
+  :global(.tray-put-back:focus-visible) {
+    rotate: 1.5deg;
+  }
+  :global(.take-prompt:focus-visible),
+  :global(.tray-put-back:focus-visible) {
+    outline: 3px solid var(--hero-ink);
+    outline-offset: 3px;
+  }
+  :global(.take-prompt) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.take-prompt) {
+      animation: take-prompt-pop 0.4s var(--ease-spring);
+    }
+  }
+  @keyframes take-prompt-pop {
+    from {
+      scale: 0.6;
+    }
+  }
+
+  /* The floating window that taken stickers live in (sticker-tray.ts). The page's
+     styles are copied into it, these included. */
+  :global(.sticker-tray) {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--hero);
+    color: var(--hero-ink);
+  }
+  :global(.sticker-tray ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  :global(.sticker-tray) .sticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    touch-action: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.sticker-tray) .sticker {
+      animation: tray-arrive 0.45s var(--ease-spring) both;
+    }
+  }
+  @keyframes tray-arrive {
+    from {
+      scale: 0.4;
+    }
+    70% {
+      scale: 1.06;
+    }
+  }
+  :global(.tray-put-back) {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 999;
   }
 
   .c-lemon { background: var(--lemon); }
