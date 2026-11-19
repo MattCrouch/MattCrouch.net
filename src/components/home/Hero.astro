@@ -154,6 +154,8 @@ const labelFor = (sticker: Sticker) => {
           }
         </ul>
       </sticker-board>
+      {/* Extra props for the time machine (src/components/lab/TimeMachine.astro). Empty on the homepage. */}
+      <slot name="era" />
     </div>
   </div>
 </header>

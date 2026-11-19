@@ -1,0 +1,371 @@
+/* 2009: Web 2.0. Glossy gradients, stripes, reflections, a "beta" starburst, a tag
+   cloud sidebar and a marquee. System fonts of the time, so nothing extra downloads.
+   Everything hangs off the checked radio, and the ID in :has() makes these rules
+   outrank the hero's own scoped styles without !important. Dark mode didn't exist
+   yet, so the colours are the same in both themes. */
+
+.tm:has(#era-2009:checked) {
+  .hero {
+    background:
+      linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.08) 46%, transparent 46%) 0 0 / 100% 440px no-repeat,
+      repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.07) 0 12px, transparent 12px 24px),
+      linear-gradient(#63c7f2, #1d86cf 70%, #146fb3);
+    color: #fff;
+    font-family: "Lucida Grande", "Lucida Sans Unicode", Verdana, sans-serif;
+  }
+  .hero .wrap {
+    /* Room for the marquee along the bottom. */
+    padding-bottom: 84px;
+  }
+
+  .nav svg {
+    display: none;
+  }
+  .nav .mark {
+    margin-left: 0;
+    font-family: "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 0 rgb(8 64 120 / 0.45);
+  }
+  .nav .mark::after {
+    content: "beta";
+    margin-left: 3px;
+    vertical-align: super;
+    font: bold 0.6875rem/1 Verdana, sans-serif;
+    letter-spacing: 0;
+    color: #ffb400;
+  }
+  .nav ul {
+    gap: 6px;
+  }
+  .nav ul a {
+    padding: 8px 16px;
+    font: bold 0.875rem/1 "Trebuchet MS", sans-serif;
+    color: #145a8c;
+    border: 1px solid #0f5d97;
+    border-radius: 999px;
+    background: linear-gradient(#fff, #e4f2fc 50%, #c9e4f7 50%, #eaf5fd);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 2px rgb(0 0 0 / 0.3);
+  }
+  .nav ul a:hover,
+  .nav ul a:focus-visible {
+    background: linear-gradient(#fff8e0, #ffeaa8 50%, #ffd65c 50%, #ffeaa0);
+  }
+
+  .hero h1 {
+    font-family: "Trebuchet MS", "Lucida Grande", sans-serif;
+    font-weight: 700;
+    font-size: clamp(3rem, 10vw, 7.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    /* Space for the reflection, which doesn't take up any room of its own. */
+    margin-bottom: 0.42em;
+    filter: drop-shadow(0 3px 0 rgb(8 64 120 / 0.45));
+    -webkit-box-reflect: below 0.02em linear-gradient(transparent 52%, rgb(255 255 255 / 0.32));
+  }
+  .hero .char {
+    background: linear-gradient(#fff 54%, #d4ecfb 54%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .intro {
+    margin-top: 0;
+    max-width: 36ch;
+    font-family: inherit;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.6;
+    color: #fff;
+    text-shadow: 0 1px 0 rgb(0 50 100 / 0.5);
+  }
+  .hl {
+    animation: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    border-bottom: 1px dotted currentColor;
+    font-weight: bold;
+    color: #fff36b;
+  }
+
+  .hello {
+    font-family: "Trebuchet MS", sans-serif;
+  }
+  .hello a {
+    rotate: 0deg;
+    padding: 12px 26px;
+    color: #fff;
+    font-weight: 700;
+    border: 1px solid #c25a00;
+    border-radius: 999px;
+    background: linear-gradient(#ffc061, #ff9a1f 50%, #ff7f00 50%, #ffa033);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      0 2px 4px rgb(0 0 0 / 0.35);
+    text-shadow: 0 -1px 0 rgb(150 60 0 / 0.6);
+  }
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 0deg;
+    background: linear-gradient(#ffd38f, #ffac45 50%, #ff9116 50%, #ffb45c);
+  }
+
+  /* Badge: a starburst, pulsing gently. */
+  .tm-badge {
+    position: absolute;
+    top: clamp(72px, 9vw, 104px);
+    right: max(16px, calc(50% - 560px));
+    display: grid;
+    place-items: center;
+    width: clamp(78px, 9vw, 108px);
+    aspect-ratio: 1;
+    rotate: 14deg;
+    background: radial-gradient(circle at 40% 35%, #dcff86, #8dc63f 60%, #5f9c1c);
+    clip-path: polygon(
+      50% 0%, 57.8% 10.8%, 69.1% 3.8%, 72.2% 16.7%, 85.4% 14.6%, 83.3% 27.8%, 96.2% 30.9%, 89.2% 42.2%,
+      100% 50%, 89.2% 57.8%, 96.2% 69.1%, 83.3% 72.2%, 85.4% 85.4%, 72.2% 83.3%, 69.1% 96.2%, 57.8% 89.2%,
+      50% 100%, 42.2% 89.2%, 30.9% 96.2%, 27.8% 83.3%, 14.6% 85.4%, 16.7% 72.2%, 3.8% 69.1%, 10.8% 57.8%,
+      0% 50%, 10.8% 42.2%, 3.8% 30.9%, 16.7% 27.8%, 14.6% 14.6%, 27.8% 16.7%, 30.9% 3.8%, 42.2% 10.8%
+    );
+    font: bold clamp(1rem, 1.6vw, 1.375rem) / 1 "Trebuchet MS", sans-serif;
+    color: #fff;
+    text-shadow: 0 1px 1px rgb(0 0 0 / 0.4);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tm-badge span {
+      /* Twice out and back, then still: under five seconds, so it needs no pause button. */
+      animation: w09-pulse 1.4s ease-in-out 2 alternate;
+    }
+  }
+
+  /* Panel: a sidebar widget, white box, glossy green header. */
+  .tm-panel {
+    justify-self: end;
+    align-self: start;
+    width: min(100%, 340px);
+    margin-top: 8px;
+    overflow: hidden;
+    background: #fff;
+    color: #333;
+    border: 1px solid #0f5d97;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.3);
+    font: 0.8125rem/1.5 "Lucida Grande", "Lucida Sans Unicode", Verdana, sans-serif;
+    text-shadow: none;
+  }
+  .tm-panel-title {
+    padding: 6px 12px;
+    font: bold 0.9375rem/1.4 "Trebuchet MS", sans-serif;
+    color: #fff;
+    background: linear-gradient(#a6d95b, #7bbf2a 50%, #6aae1c 50%, #8dc63f);
+    border-bottom: 1px solid #4f8a12;
+    text-shadow: 0 -1px 0 rgb(0 0 0 / 0.25);
+  }
+  .tm-topics {
+    padding: 10px 14px;
+    line-height: 1.75;
+    text-align: center;
+  }
+  .tm-topics > li[data-y~="2009"] {
+    display: inline;
+    margin: 0 0.18em;
+  }
+  .tm-topics a {
+    color: #1d6fb5;
+  }
+  .tm-topics a:hover,
+  .tm-topics a:focus-visible {
+    text-decoration: underline;
+  }
+  .tm-icon {
+    display: none;
+  }
+  .tm-topics .t1 { font-size: 0.75rem; }
+  .tm-topics .t2 { font-size: 0.9rem; }
+  .tm-topics .t3 { font-size: 1.1rem; }
+  .tm-topics .t4 { font-size: 1.35rem; font-weight: bold; }
+  .tm-topics .t5 { font-size: 1.65rem; font-weight: bold; color: #ff7f00; }
+  .tm-panel-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f3f9fd;
+    border-top: 1px dashed #c9dbe8;
+  }
+  .tm-counter {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    padding: 4px 6px 6px;
+    background: #111;
+    border-radius: 4px;
+    font: 0.5625rem/1.3 Verdana, sans-serif;
+    color: #d8d8d8;
+    text-align: center;
+  }
+
+  .tm-counter .digits {
+    display: flex;
+    gap: 2px;
+  }
+  .tm-counter i {
+    width: 13px;
+    padding: 1px 0;
+    background: linear-gradient(#262626 50%, #1b1b1b 50%);
+    border-radius: 2px;
+    font: 700 0.875rem/1.2 ui-monospace, Menlo, Consolas, monospace;
+    color: #9be36b;
+    text-shadow: 0 0 6px rgb(155 227 107 / 0.7);
+  }
+  .tm-rss {
+    color: #1d6fb5;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+  .tm-rss::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 5px;
+    vertical-align: -2px;
+    border-radius: 3px;
+    background:
+      radial-gradient(circle at 22% 78%, #fff 0 13%, transparent 15%),
+      radial-gradient(circle at 18% 82%, transparent 0 40%, #fff 42% 54%, transparent 56%),
+      radial-gradient(circle at 18% 82%, transparent 0 70%, #fff 72% 84%, transparent 86%),
+      linear-gradient(#ffb347, #f26f00);
+  }
+  /* 80×15 buttons. */
+  .tm-panel .tm-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 0 14px 12px;
+    background: #f3f9fd;
+  }
+  .tm-buttons > a {
+    display: inline-flex;
+    text-decoration: none;
+    height: 15px;
+    border: 1px solid #555;
+    font: 9px/13px Verdana, sans-serif;
+    color: #fff;
+  }
+  .tm-buttons b {
+    padding: 0 3px;
+    background: #fff;
+    color: #1a5aa0;
+  }
+  .tm-buttons i {
+    padding: 0 4px;
+    font-style: normal;
+    background: #fe9a00;
+  }
+  .tm-buttons > a:hover,
+  .tm-buttons > a:focus-visible {
+    border-color: #000;
+    filter: brightness(1.1);
+  }
+  .tm-buttons .b-css i { background: #3a7cc3; }
+  .tm-buttons .b-ff b { background: #e66000; color: #fff; }
+  .tm-buttons .b-ff i { background: #2a4f8f; }
+
+  /* Strip: a marquee, scrolling for ever. */
+  .tm-strip {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    height: 34px;
+    overflow: hidden;
+    background: linear-gradient(#fffbe0, #ffe98a);
+    border-top: 1px solid #e0b400;
+    font: bold 0.8125rem/34px Verdana, sans-serif;
+    color: #7a4b00;
+    white-space: nowrap;
+  }
+  .tm-strip .s09 {
+    flex: none;
+    padding-right: 2.5em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tm-strip .s09 {
+      animation: w09-marquee 26s linear infinite;
+    }
+  }
+  /* It scrolls for ever, so it gets a way to stop it (WCAG 2.2.2). A checkbox, so it
+     works without JavaScript too. Under reduced motion there's nothing to stop. */
+  .tm-strip .s09-stop {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 10px 0 14px;
+    background: linear-gradient(90deg, transparent, #fff3b8 12px);
+    font: bold 0.6875rem/1 Verdana, sans-serif;
+    color: #7a4b00;
+    cursor: pointer;
+  }
+  .tm-strip .s09-stop:has(:checked) {
+    color: #b35c00;
+  }
+  .tm-strip .s09-stop:has(:focus-visible) {
+    outline: 2px solid #7a4b00;
+    outline-offset: -4px;
+  }
+  .tm-strip:has(.s09-stop :checked) .s09 {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tm-strip .s09-stop {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .tm-panel {
+      justify-self: start;
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 420px) {
+    .nav .mark {
+      font-size: 1.375rem;
+    }
+    .nav ul {
+      gap: 4px;
+    }
+    .nav ul a {
+      padding: 7px 10px;
+      font-size: 0.8125rem;
+    }
+    /* No room beside the headline, so it goes on the sidebar's corner instead. */
+    .tm-badge {
+      top: auto;
+      bottom: 58px;
+      right: 10px;
+      width: 66px;
+    }
+  }
+}
+
+@keyframes w09-pulse {
+  to {
+    scale: 1.12;
+  }
+}
+@keyframes w09-marquee {
+  to {
+    translate: -100% 0;
+  }
+}

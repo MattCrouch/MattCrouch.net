@@ -1,0 +1,254 @@
+/* 2023: the dark, glowing landing page. A glass nav pill, a sparkly "AI" badge, a
+   centred headline in a silver gradient, a white pill button, the topics in a bento
+   grid, and a ⌘K search bar. Dark in both themes, which by now was the point. */
+
+.tm:has(#era-2023:checked) {
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --tile: #18181b;
+  --line: rgb(255 255 255 / 0.09);
+
+  .hero {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% -8%, rgb(124 92 255 / 0.5), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 88% 6%, rgb(34 211 238 / 0.22), transparent 70%),
+      radial-gradient(ellipse 40% 35% at 10% 30%, rgb(244 114 182 / 0.14), transparent 70%),
+      #09090b;
+    color: #fafafa;
+    font-family: var(--sans);
+  }
+  .hero .wrap {
+    padding-bottom: 112px;
+  }
+
+  /* A frosted pill in the middle of the top. */
+  .nav {
+    max-width: 620px;
+    margin: 16px auto 0;
+    padding: 6px 6px 6px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.04);
+    backdrop-filter: blur(12px);
+  }
+  .nav svg {
+    display: none;
+  }
+  .nav .mark {
+    margin-left: 0;
+    font: 600 1.0625rem/1 var(--sans);
+    letter-spacing: -0.02em;
+  }
+  .nav ul {
+    gap: 2px;
+    font: 500 0.875rem/1 var(--sans);
+  }
+  .nav ul a {
+    padding: 9px 14px;
+    border-radius: 999px;
+    color: #a1a1aa;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .nav ul a:hover,
+  .nav ul a:focus-visible {
+    color: #fafafa;
+    background: rgb(255 255 255 / 0.07);
+  }
+
+  .hero h1 {
+    margin-top: clamp(84px, 10vw, 112px);
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: clamp(3rem, 10vw, 8rem);
+    letter-spacing: -0.055em;
+    line-height: 1;
+    text-align: center;
+  }
+  .hero .char {
+    background: linear-gradient(180deg, #fff 35%, #9a9aa3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .intro {
+    max-width: 40ch;
+    font-family: inherit;
+    font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+    line-height: 1.6;
+    color: #a1a1aa;
+  }
+  .hl {
+    animation: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-weight: 500;
+    color: #fafafa;
+  }
+
+  .hello a {
+    rotate: 0deg;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: #fafafa;
+    color: #09090b;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 8px 32px rgb(124 92 255 / 0.45);
+    font: 500 0.9375rem/1.2 var(--sans);
+    transition: background-color 0.2s;
+  }
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 0deg;
+    background: #e4e4e7;
+  }
+  .hello .wave {
+    display: none;
+  }
+
+  /* Badge: a glowing pill above the headline. */
+  .tm-badge {
+    position: absolute;
+    top: clamp(98px, 10vw, 112px);
+    left: 50%;
+    translate: -50% 0;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(#141418, #141418) padding-box,
+      linear-gradient(90deg, #a78bfa, #22d3ee, #f472b6) border-box;
+    box-shadow: 0 0 24px rgb(167 139 250 / 0.35);
+    font: 500 0.8125rem/1.2 var(--sans);
+    color: #e4e4e7;
+    white-space: nowrap;
+    transition: box-shadow 0.2s;
+  }
+  .tm-badge:has(a:hover, a:focus-visible) {
+    box-shadow: 0 0 32px rgb(167 139 250 / 0.6);
+  }
+
+  /* Panel: a bento grid. The list steps aside so the topics are tiles of the grid. */
+  .tm-panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: min(100%, 760px);
+    margin-top: 56px;
+    text-align: left;
+  }
+  .tm-panel-title {
+    grid-column: 1 / -1;
+    font: 500 0.75rem/1 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #71717a;
+    text-align: center;
+  }
+  .tm-topics {
+    display: contents;
+  }
+  .tm-topic,
+  .tm-panel-foot {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 128px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--tile);
+    font: 500 1.0625rem/1.2 var(--sans);
+  }
+  .tm-topic {
+    transition: border-color 0.2s;
+  }
+  .tm-topic:hover,
+  .tm-topic:focus-visible {
+    border-color: rgb(255 255 255 / 0.28);
+  }
+  .topic-1 {
+    grid-column: span 2;
+    background:
+      radial-gradient(circle at 100% 0%, rgb(124 92 255 / 0.35), transparent 60%),
+      var(--tile);
+  }
+  .topic-4 {
+    background:
+      radial-gradient(circle at 0% 100%, rgb(34 211 238 / 0.2), transparent 60%),
+      var(--tile);
+  }
+  .tm-icon {
+    font: 600 0.875rem/1 ui-monospace, "SF Mono", Menlo, monospace;
+    color: #a78bfa;
+  }
+  .tm-counter {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    height: 100%;
+    gap: 6px;
+    font: 400 0.8125rem/1.2 var(--sans);
+    color: #71717a;
+  }
+  .tm-counter .digits {
+    display: flex;
+    font: 600 2.25rem/1 var(--sans);
+    letter-spacing: -0.04em;
+    color: #fafafa;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Strip: a row of grey logos, the way every landing page said who it worked with. */
+  .tm-strip {
+    position: absolute;
+    left: 50%;
+    bottom: 32px;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    width: max-content;
+    font: 500 0.75rem/1 var(--sans);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #71717a;
+    white-space: nowrap;
+  }
+  .tm-strip .s23-logos {
+    display: flex;
+    gap: 20px;
+  }
+  .tm-strip svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    fill: #71717a;
+  }
+
+  @media (max-width: 600px) {
+    .nav {
+      padding-left: 14px;
+    }
+    .nav ul a {
+      padding: 8px 10px;
+    }
+    .tm-panel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tm-topic,
+    .tm-panel-foot {
+      min-height: 108px;
+      padding: 16px;
+    }
+  }
+}

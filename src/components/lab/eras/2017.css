@@ -1,0 +1,285 @@
+/* 2017: Material Design. An indigo app bar with tabs and a hamburger, Roboto where
+   it's installed, a raised pink button with a ripple, a card of chips, a floating
+   action button and a cookie notice in a snackbar. */
+
+.tm:has(#era-2017:checked) {
+  --elevation-2: 0 3px 1px -2px rgb(0 0 0 / 0.2), 0 2px 2px 0 rgb(0 0 0 / 0.14), 0 1px 5px 0 rgb(0 0 0 / 0.12);
+  --elevation-6: 0 3px 5px -1px rgb(0 0 0 / 0.2), 0 6px 10px 0 rgb(0 0 0 / 0.14), 0 1px 18px 0 rgb(0 0 0 / 0.12);
+  --elevation-8: 0 5px 5px -3px rgb(0 0 0 / 0.2), 0 8px 10px 1px rgb(0 0 0 / 0.14), 0 3px 14px 2px rgb(0 0 0 / 0.12);
+
+  .hero {
+    /* The app bar is a band of darker indigo, with its shadow underneath. */
+    background:
+      linear-gradient(#303f9f 0 64px, rgb(0 0 0 / 0.22) 64px, transparent 70px),
+      #3f51b5;
+    color: #fff;
+    font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .hero .wrap {
+    padding-bottom: 116px;
+  }
+
+  .nav {
+    min-height: 64px;
+    padding-block: 0;
+  }
+  .nav svg {
+    display: none;
+  }
+  .nav .mark {
+    margin-left: 0;
+    font: 500 1.25rem/1 Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.01em;
+  }
+  .nav ul {
+    gap: 0;
+    align-self: stretch;
+    font: 500 0.875rem/1 Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .nav ul a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 16px;
+    color: rgb(255 255 255 / 0.72);
+    transition:
+      color 0.2s,
+      box-shadow 0.2s;
+  }
+  .nav ul a:hover,
+  .nav ul a:focus-visible {
+    color: #fff;
+    box-shadow: inset 0 -2px #ff4081;
+  }
+
+  .hero h1 {
+    margin-top: clamp(40px, 6vw, 72px);
+    font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 7rem);
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+  }
+
+  .intro {
+    font-family: inherit;
+    font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.87);
+  }
+  .hl {
+    animation: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-weight: 500;
+    color: #ffd740;
+  }
+
+  /* A raised button. Pressing it sends a ripple out from the middle. */
+  .hello a {
+    rotate: 0deg;
+    padding: 12px 24px;
+    color: #fff;
+    border-radius: 2px;
+    background: #ff4081 radial-gradient(circle, rgb(255 255 255 / 0.35) 10%, transparent 10.5%) 50% 50% / 0% no-repeat;
+    box-shadow: var(--elevation-2);
+    font: 500 0.875rem/1.2 Roboto, "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    transition:
+      box-shadow 0.28s,
+      background-size 0.5s;
+  }
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 0deg;
+    box-shadow: var(--elevation-8);
+  }
+  .hello a:active {
+    background-size: 1200%;
+    transition: background-size 0s;
+  }
+  .hello .wave {
+    display: none;
+  }
+
+  /* Badge: the floating action button, which shares the page at this year. */
+  .tm-badge {
+    position: absolute;
+    right: max(24px, calc(50% - 566px));
+    bottom: 32px;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #ff4081;
+    box-shadow: var(--elevation-6);
+    font: 300 2.25rem/1 Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+    transition: box-shadow 0.28s;
+  }
+  .tm-badge:has(:hover, :focus-visible) {
+    box-shadow: var(--elevation-8);
+  }
+  .tm-badge > [data-y~="2017"] {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+  .tm-share svg {
+    width: 22px;
+    height: 22px;
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+  /* A Material tooltip, to say the link's copied. */
+  .tm-share-done {
+    position: absolute;
+    right: calc(100% + 12px);
+    top: 50%;
+    translate: 0 -50%;
+    padding: 6px 8px;
+    border-radius: 2px;
+    background: rgb(97 97 97 / 0.92);
+    font: 500 0.75rem/1.2 Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .tm-share-done:empty {
+    display: none;
+  }
+  /* Sharing needs JavaScript, so without it the button isn't there at all. */
+  @media (scripting: none) {
+    .tm-badge {
+      display: none;
+    }
+  }
+
+  /* Panel: a card, with the topics as chips. */
+  .tm-panel {
+    justify-self: end;
+    align-self: start;
+    width: min(100%, 340px);
+    margin-top: 12px;
+    overflow: hidden;
+    background: #fff;
+    color: rgb(0 0 0 / 0.87);
+    border-radius: 2px;
+    box-shadow: var(--elevation-2);
+  }
+  .tm-panel-title {
+    padding: 16px 16px 6px;
+    font: 500 1.25rem/1.4 Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .tm-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 16px 18px;
+  }
+  .tm-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px 0 4px;
+    border-radius: 16px;
+    background: #e0e0e0;
+    font: 400 0.875rem/1 Roboto, "Helvetica Neue", Arial, sans-serif;
+    transition: background-color 0.2s;
+  }
+  .tm-topic:hover,
+  .tm-topic:focus-visible {
+    background: #cfcfcf;
+  }
+  .tm-icon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #3f51b5;
+    font: 500 0.5625rem/1 Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+  }
+  .tm-panel-foot {
+    padding: 12px 16px 14px;
+    border-top: 1px solid rgb(0 0 0 / 0.12);
+  }
+  .tm-counter {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    font: 400 0.75rem/1.3 Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: rgb(0 0 0 / 0.54);
+  }
+  .tm-counter .digits {
+    display: flex;
+    font: 400 2rem/1.1 Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #3f51b5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Strip: a snackbar, asking about cookies. */
+  .tm-strip {
+    position: absolute;
+    left: max(16px, calc(50% - 574px));
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: calc(100% - 120px);
+    padding: 14px 16px 14px 24px;
+    border-radius: 2px;
+    background: #323232;
+    box-shadow: var(--elevation-6);
+    font: 400 0.875rem/1.4 Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #fff;
+  }
+  .tm-strip .tm-got-it {
+    margin: -8px -8px -8px 0;
+    padding: 8px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #ff4081;
+    white-space: nowrap;
+  }
+  .tm-strip .tm-got-it:hover,
+  .tm-strip .tm-got-it:focus-visible {
+    background: rgb(255 64 129 / 0.12);
+  }
+  /* Dismissed (remembered in localStorage), or no JavaScript to dismiss it with. */
+  &[data-cookies="ok"] .tm-strip {
+    display: none;
+  }
+  @media (scripting: none) {
+    .tm-strip .tm-got-it {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .tm-panel {
+      justify-self: start;
+    }
+  }
+  @media (max-width: 600px) {
+    .nav ul a {
+      padding: 0 10px;
+    }
+    .tm-strip {
+      gap: 14px;
+      padding: 12px 14px 12px 16px;
+      max-width: calc(100% - 104px);
+    }
+  }
+}

@@ -1,0 +1,319 @@
+/* 2020: neumorphism. Everything the same pale grey-blue, pressed out of the page
+   (or into it) with a light shadow on one side and a dark one on the other. Soft
+   topic buttons, a counter in a well, and a box with the feed address.
+
+   The dark mode switch works: it swaps the palette below for a dark one. It starts
+   out matching the device (TimeMachine.astro sets it). */
+
+.tm:has(#era-2020:checked) {
+  --base: #e0e5ec;
+  --accent: #6d5dfc;
+  --text: #4b5568;
+  --copy: #5b6577;
+  --quiet: #6b7a90;
+  --faint: #8a94a6;
+  --lit: rgb(255 255 255 / 0.65);
+  --shaded: rgb(163 177 198 / 0.6);
+  --knob: #fff;
+  --soft: 9px 9px 16px var(--shaded), -9px -9px 16px var(--lit);
+  --soft-small: 5px 5px 10px var(--shaded), -5px -5px 10px var(--lit);
+  --pressed: inset 5px 5px 10px var(--shaded), inset -5px -5px 10px var(--lit);
+
+  &:has(#tm-dark:checked) {
+    --base: #2a2e35;
+    --accent: #a99cff;
+    --text: #d5dae3;
+    --copy: #b9c0cc;
+    --quiet: #9aa3b2;
+    --faint: #7f8898;
+    --lit: rgb(255 255 255 / 0.06);
+    --shaded: rgb(0 0 0 / 0.5);
+    --knob: var(--accent);
+  }
+
+  .hero {
+    background: var(--base);
+    color: var(--text);
+    font-family: ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+  }
+  .hero .wrap {
+    padding-bottom: 124px;
+  }
+
+  .nav svg {
+    display: none;
+  }
+  .nav .mark {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    margin-left: 0;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: var(--soft-small);
+    font-size: 1.0625rem;
+    color: var(--accent);
+  }
+  .nav ul {
+    gap: 14px;
+    font: 600 0.9375rem/1 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+  }
+  .nav ul a {
+    padding: 11px 18px;
+    border-radius: 12px;
+    box-shadow: var(--soft-small);
+    transition:
+      box-shadow 0.25s,
+      color 0.25s;
+  }
+  .nav ul a:hover,
+  .nav ul a:focus-visible {
+    box-shadow: var(--pressed);
+    color: var(--accent);
+  }
+
+  /* Pressed out of the page, in the page's own colour. Beautiful; hard to read. */
+  .hero h1 {
+    margin-top: clamp(36px, 5vw, 60px);
+    font-family: ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 11vw, 8.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    /* The readability slider mixes the text colour in. */
+    color: color-mix(in srgb, var(--base), var(--text) var(--tm-contrast, 0%));
+    text-shadow:
+      5px 5px 9px var(--shaded),
+      -5px -5px 9px var(--lit);
+  }
+
+  .intro {
+    font-family: inherit;
+    font-weight: 500;
+    font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--copy);
+  }
+  .hl {
+    animation: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .hello a {
+    rotate: 0deg;
+    padding: 16px 28px;
+    border-radius: 16px;
+    background: var(--base);
+    box-shadow: var(--soft);
+    font: 700 1rem/1.2 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    color: var(--accent);
+    transition: box-shadow 0.25s;
+  }
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 0deg;
+    box-shadow: var(--pressed);
+  }
+
+  /* Badge: the dark mode switch. */
+  .tm-badge {
+    position: absolute;
+    top: clamp(100px, 10vw, 118px);
+    right: max(16px, calc(50% - 574px));
+    font: 600 0.875rem/1 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    color: var(--quiet);
+  }
+  .tm-badge .tm-switch {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .tm-track {
+    position: relative;
+    width: 58px;
+    height: 30px;
+    border-radius: 15px;
+    box-shadow: var(--pressed);
+  }
+  .tm-track::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--knob);
+    box-shadow: 2px 2px 4px var(--shaded);
+    transition: translate 0.3s var(--ease-out);
+  }
+  #tm-dark:checked ~ .tm-track::after {
+    translate: 28px 0;
+  }
+  #tm-dark:focus-visible ~ .tm-track {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Panel: a soft card of soft buttons. */
+  .tm-panel {
+    justify-self: end;
+    align-self: start;
+    width: min(100%, 330px);
+    padding: 22px;
+    border-radius: 26px;
+    box-shadow: var(--soft);
+  }
+  .tm-panel-title {
+    margin-bottom: 16px;
+    font: 700 1rem/1.2 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    color: var(--quiet);
+  }
+  .tm-topics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .tm-topic {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    padding: 16px 8px 14px;
+    border-radius: 18px;
+    box-shadow: var(--soft-small);
+    font: 600 0.8125rem/1 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    transition: box-shadow 0.25s;
+  }
+  .tm-topic:hover,
+  .tm-topic:focus-visible {
+    box-shadow: var(--pressed);
+  }
+  .tm-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    box-shadow: var(--pressed);
+    font: 800 0.8125rem/1 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    color: var(--accent);
+  }
+  .tm-panel-foot {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .tm-counter {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    font: 600 0.75rem/1 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    color: var(--faint);
+  }
+  .tm-counter .digits {
+    display: flex;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    box-shadow: var(--pressed);
+    font: 800 1.25rem/1 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    color: var(--accent);
+  }
+
+  /* Strip: a soft slider that fixes neumorphism's one problem. */
+  .tm-strip {
+    position: absolute;
+    left: 50%;
+    bottom: 30px;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 14px 24px;
+    border-radius: 20px;
+    box-shadow: var(--soft);
+    font: 600 0.9375rem/1 ui-rounded, "SF Pro Rounded", Nunito, system-ui, sans-serif;
+    color: var(--text);
+  }
+  /* The soft look on its own is far under the 3:1 contrast a control needs, so the
+     track gets a thin edge, the filled part is the accent colour, and the thumb has an
+     accent ring (all 3:1 or more against the page, in both palettes). */
+  .tm-strip .s20-range {
+    width: min(220px, 50vw);
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: linear-gradient(to right, var(--accent) var(--tm-contrast, 0%), transparent 0);
+    box-shadow:
+      var(--pressed),
+      inset 0 0 0 1px var(--quiet);
+    appearance: none;
+    cursor: pointer;
+  }
+  .tm-strip .s20-range::-webkit-slider-thumb {
+    width: 26px;
+    height: 26px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    background: var(--base);
+    box-shadow: var(--soft-small);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .tm-strip .s20-range::-moz-range-track {
+    background: transparent;
+  }
+  .tm-strip .s20-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 26px;
+    height: 26px;
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    background: var(--base);
+    box-shadow: var(--soft-small);
+  }
+  .tm-strip .s20-range:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 6px;
+  }
+  /* The slider needs JavaScript to do anything, so without it there's no slider. */
+  @media (scripting: none) {
+    .tm-strip {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .tm-panel {
+      justify-self: start;
+    }
+  }
+  @media (max-width: 600px) {
+    .nav ul {
+      gap: 8px;
+    }
+    .nav ul a {
+      padding: 10px 12px;
+    }
+    .tm-badge {
+      top: 82px;
+    }
+    /* Just the switch: there's no room for its label beside the headline. */
+    .tm-switch-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}

@@ -1,0 +1,52 @@
+---
+import "#styles/home.css";
+import Base from "#layouts/Base.astro";
+import Footer from "#components/Footer.astro";
+import TimeMachine from "#components/lab/TimeMachine.astro";
+---
+
+<Base
+  title="Time machine | Matt Crouch"
+  description="The homepage hero, restyled in the look of years gone by. Same HTML every time, only the CSS changes.">
+  <meta slot="head" name="robots" content="noindex" />
+  <TimeMachine />
+  <div class="tm-page">
+    <main class="wrap" id="content">
+      <div class="shead">
+        <h2><span>How it works</span></h2>
+        <p class="hand">no JavaScript required, as it happens</p>
+      </div>
+      <div class="tm-copy">
+        <p>
+          Every year on the dial shows exactly the same HTML. Each one is its own stylesheet, switched on by a radio
+          button and <code>:has()</code>, so it all works with JavaScript turned off. With JavaScript, the change runs as a
+          view transition.
+        </p>
+        <p>
+          The fonts are the ones every computer shipped with at the time, and the stock photo is a stack of gradients, so
+          going back in time needs no extra fonts or images. The styles for the past years load after the page has
+          appeared, so they don't slow it down.
+        </p>
+      </div>
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  .tm-page {
+    view-transition-name: tm-page;
+    view-transition-class: tm;
+  }
+  main {
+    padding-bottom: clamp(40px, 6vw, 72px);
+  }
+  .tm-copy {
+    max-width: var(--measure);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .tm-copy p + p {
+    margin-top: 1em;
+  }
+</style>

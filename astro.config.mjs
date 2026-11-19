@@ -19,8 +19,8 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
-      // The share-card endpoints are images, not pages.
-      filter: (page) => !page.includes("/og/"),
+      // The share-card endpoints are images, not pages, and lab experiments aren't for search.
+      filter: (page) => !page.includes("/og/") && !page.includes("/lab/"),
     }),
   ],
   // Self-hosted fonts. Astro writes the @font-face rules, preloads the Latin files

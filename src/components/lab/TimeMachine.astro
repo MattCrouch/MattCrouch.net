@@ -1,0 +1,558 @@
+---
+/**
+ * The time machine: the homepage hero, restyled in the look of a past year.
+ *
+ * Every year styles the same building blocks: the hero's nav, headline, intro and
+ * button, plus a corner badge, a side panel of topics with a visitor counter, and a
+ * strip along the bottom. Each block keeps its view-transition name in every year,
+ * so moving between years shows each block sliding and reshaping into the next one.
+ * Things only one year has (2009's tag cloud extras, the cookie notice's button)
+ * carry `data-y="<year>"` and only show in that year.
+ *
+ * Anything that looks clickable does what it looks like: tags link to their tag
+ * pages, the ribbon goes to GitHub, the dark mode switch switches, the cookie notice
+ * goes away. Where the real thing would be a project of its own (a working search
+ * box, a menu drawer), that year gets something simpler instead.
+ *
+ * Each year is a stylesheet in ./eras/ that applies while its radio button is
+ * checked (`.tm:has(#era-2009:checked)`), so the dial works with JavaScript off.
+ * With JavaScript, picking a year morphs straight to it with a view transition.
+ *
+ * The years' stylesheets are bundled into one file (./eras/index.css) that loads
+ * after the first paint, as nothing uses them until a year is picked. Only the dial
+ * and the rules in this file are in the page's own CSS.
+ *
+ * Adding a year: add it to `eras`, write ./eras/<year>.css, @import it in
+ * ./eras/index.css, and add its year to the `data-y` rules at the bottom of this file.
+ */
+import Hero from "#components/home/Hero.astro";
+import { PROFILES } from "#data/site.ts";
+import { getPosts, tagPath } from "#lib/posts.ts";
+import { siAstro, siCss, siTypescript, siVercel } from "simple-icons";
+// Imported as a URL, not as styles, so Astro doesn't put it in the <head> (see below).
+import erasHref from "./eras/index.css?url";
+
+const eras = [
+  { year: 2009, name: "Web 2.0" },
+  { year: 2011, name: "Skeuomorphism" },
+  { year: 2014, name: "Flat" },
+  { year: 2017, name: "Material" },
+  { year: 2020, name: "Neumorphism" },
+  { year: 2023, name: "Bento" },
+  { year: 2026, name: "Today" },
+];
+
+// The panel's topics, each linking to its tag page.
+const topics = [
+  { icon: "{ }", label: "CSS", tag: "css" },
+  { icon: "JS", label: "JavaScript", tag: "javascript" },
+  { icon: "</>", label: "HTML", tag: "html" },
+  { icon: "www", label: "The web", tag: "web" },
+];
+
+// 2009's tag cloud is the real tags from posts written 2009 to 2011, sized by how
+// often they were used, in alphabetical order like the clouds of the time. Back then
+// there was no "css" or "the web" tag, so each topic has a stand-in from the cloud
+// that morphs into it in later years.
+const standIns = ["css3", "javascript", "html5", "development"];
+const early = (await getPosts()).filter((post) => {
+  const year = post.data.date.getFullYear();
+  return year >= 2009 && year <= 2011;
+});
+const earlyCounts = new Map<string, number>();
+early.forEach((post) =>
+  new Set(post.data.tags.map((tag) => tag.toLowerCase())).forEach((tag) =>
+    earlyCounts.set(tag, (earlyCounts.get(tag) ?? 0) + 1),
+  ),
+);
+const popular = [...earlyCounts].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([tag]) => tag);
+const sizeFor = (count: number) => (count >= 10 ? 5 : count >= 5 ? 4 : count >= 3 ? 3 : count >= 2 ? 2 : 1);
+const cloud = [...new Set([...popular, ...standIns])]
+  .sort((a, b) => a.localeCompare(b))
+  .map((tag) => ({ tag, size: sizeFor(earlyCounts.get(tag) ?? 1), standIn: standIns.indexOf(tag) + 1 }));
+
+// Built-with logos for 2023's strip, all true of this site.
+const builtWith = [siAstro, siTypescript, siCss, siVercel];
+
+// The 80×15 buttons in 2009 do what they did: validate the page, or fetch Firefox.
+const page = new URL("/lab/time-machine", Astro.site).href;
+const validators = {
+  html: `https://validator.w3.org/nu/?doc=${encodeURIComponent(page)}`,
+  css: `https://jigsaw.w3.org/css-validator/validator?uri=${encodeURIComponent(page)}`,
+};
+---
+
+<div class="tm" data-eras={erasHref}>
+  <Hero>
+    <Fragment slot="era">
+      <div class="tm-badge">
+        <span data-y="2009" aria-hidden="true">beta!</span>
+        <a data-y="2011" href={PROFILES.github}>Find me on GitHub</a>
+        <a data-y="2014" href="#content" aria-label="Scroll down">
+          <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 2 L20 18 L38 2"></path></svg>
+        </a>
+        <button data-y="2017" class="tm-share" type="button" aria-label="Share this page">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path>
+          </svg>
+          <span class="tm-share-done" role="status"></span>
+        </button>
+        <label data-y="2020" class="tm-switch">
+          <input class="visually-hidden" type="checkbox" role="switch" id="tm-dark" />
+          <span class="tm-switch-label">Dark mode</span>
+          <span class="tm-track" aria-hidden="true"></span>
+        </label>
+        <a data-y="2023" href="/llms.txt">✨ Now with AI</a>
+      </div>
+
+      <div class="tm-panel">
+        <p class="tm-panel-title" aria-hidden="true">
+          <span data-y="2009">Tags</span>
+          <span data-y="2011">Notes to self</span>
+          <span data-y="2017 2020">Topics</span>
+          <span data-y="2023">What I write about</span>
+        </p>
+        <ul class="tm-topics" role="list">
+          {
+            cloud.map(({ tag, size, standIn }) => (
+              <li data-y="2009">
+                <a
+                  class={`tm-tag t${size}`}
+                  href={tagPath(tag)}
+                  style={standIn ? `view-transition-name:tm-topic-${standIn};view-transition-class:tm` : undefined}>
+                  {tag}
+                </a>
+              </li>
+            ))
+          }
+          {
+            topics.map((topic, i) => (
+              <li data-y="2011 2014 2017 2020 2023">
+                <a
+                  class={`tm-topic topic-${i + 1}`}
+                  href={tagPath(topic.tag)}
+                  style={`view-transition-name:tm-topic-${i + 1};view-transition-class:tm`}>
+                  <span class="tm-icon" aria-hidden="true">
+                    {topic.icon}
+                  </span>
+                  <span class="tm-label">{topic.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="tm-panel-foot">
+          <span class="tm-counter" aria-hidden="true">
+            <small data-y="2009 2011 2017 2020">You are visitor no.</small>
+            <small data-y="2023">Visitors so far</small>
+            <span class="digits" data-hits>{[0, 1, 2, 3, 4, 5].map(() => <i>-</i>)}</span>
+          </span>
+          <a class="tm-rss" data-y="2009" href="/rss.xml">Subscribe via RSS</a>
+        </div>
+        <p class="tm-buttons" data-y="2009">
+          <a class="b-xhtml" href={validators.html}><b>W3C</b><i>HTML</i><span class="visually-hidden"> validator</span></a>
+          <a class="b-css" href={validators.css}><b>W3C</b><i>CSS</i><span class="visually-hidden"> validator</span></a>
+          <a class="b-ff" href="https://www.mozilla.org/firefox/"><b>Get</b><i>Firefox</i></a>
+        </p>
+      </div>
+
+      <div class="tm-strip">
+        {
+          [0, 1].map((copy) => (
+            <span class="s09" data-y="2009" aria-hidden={copy ? "true" : undefined}>
+              ★ Welcome to my blog! ★ Thanks for stopping by ★ Best viewed at 1024×768 ★ Now on Twitter ★ Sign my
+              guestbook
+            </span>
+          ))
+        }
+        <label class="s09-stop" data-y="2009">
+          <input class="visually-hidden" type="checkbox" />
+          <span aria-hidden="true">■</span> Stop<span class="visually-hidden"> scrolling</span>
+        </label>
+        <span data-y="2011">Handcrafted in the UK</span>
+        <span data-y="2017">This site doesn't use cookies. It will remember you closed this, though, which feels like cheating.</span>
+        <button data-y="2017" class="tm-got-it" type="button">Got it</button>
+        <label class="s20-label" data-y="2020" for="tm-contrast">Readability</label>
+        <input class="s20-range" data-y="2020" id="tm-contrast" type="range" min="0" max="100" value="0" />
+        <span data-y="2023">Built with</span>
+        <span class="s23-logos" data-y="2023">
+          {
+            builtWith.map((icon) => (
+              <svg viewBox="0 0 24 24" role="img" aria-label={icon.title}>
+                <path d={icon.path} />
+              </svg>
+            ))
+          }
+        </span>
+      </div>
+    </Fragment>
+  </Hero>
+
+  <div class="dial">
+    <div class="wrap">
+      <p class="visually-hidden" id="tm-label">Take this page back to</p>
+      <div class="ruler" role="radiogroup" aria-labelledby="tm-label">
+        {
+          eras.map((era, i) => (
+            <>
+              <input
+                class="visually-hidden"
+                type="radio"
+                name="era"
+                id={`era-${era.year}`}
+                value={era.year}
+                autocomplete="off"
+                checked={i === eras.length - 1}
+              />
+              <label for={`era-${era.year}`} style={`--x:${i / (eras.length - 1)}`}>
+                <span class="year">
+                  <span class="year-full">{era.year}</span>
+                  <span class="year-short" aria-hidden="true">
+                    ’{String(era.year).slice(2)}
+                  </span>
+                </span>
+                <span class="visually-hidden">{era.name}</span>
+                <span class="marker" aria-hidden="true" />
+              </label>
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <!-- Without JavaScript, the past years' styles load the ordinary way. -->
+  <noscript><link rel="stylesheet" href={erasHref} /></noscript>
+</div>
+
+<script>
+  const tm = document.querySelector<HTMLElement>(".tm");
+
+  // The past years' styles load once the page is up, so they don't hold up the first
+  // paint. Nothing needs them until someone picks a year, and today's hero doesn't
+  // use them at all. (The <noscript> copy covers browsers without JavaScript.)
+  if (tm?.dataset.eras) {
+    const eras = document.createElement("link");
+    eras.rel = "stylesheet";
+    eras.href = tm.dataset.eras;
+    document.head.append(eras);
+  }
+  const inputs = [...(tm?.querySelectorAll<HTMLInputElement>('input[name="era"]') ?? [])];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // The dial always starts on today. autocomplete="off" stops browsers restoring a
+  // past year on reload; this catches any that do it anyway, before that year's
+  // styles have even arrived.
+  const today = inputs.at(-1);
+  if (today && !today.checked) today.checked = true;
+  // The year on screen, so the transition can start from it.
+  let shown = today;
+
+  /** Run a change as a view transition where there is one, or straight away. */
+  const transition = (update: () => void) => {
+    if (!document.startViewTransition || reduce.matches) return update();
+    // Skipped transitions (say, in a hidden tab) still make the change; they just reject.
+    document.startViewTransition(update).ready.catch(() => {});
+  };
+
+  // 2020's dark mode switch starts out matching the device, like the real ones did.
+  const dark = document.querySelector<HTMLInputElement>("#tm-dark");
+  if (dark) dark.checked = matchMedia("(prefers-color-scheme: dark)").matches;
+
+  tm?.addEventListener("change", (event) => {
+    const target = event.target as HTMLInputElement;
+    // Both have already changed by now, before anything is painted. Put the old state
+    // back so the transition can snapshot it, then change it again inside it.
+    if (target === dark) {
+      dark.checked = !dark.checked;
+      return transition(() => (dark.checked = !dark.checked));
+    }
+    if (target.name !== "era" || !shown) return;
+    const previous = shown;
+    shown = target;
+    previous.checked = true;
+    transition(() => (target.checked = true));
+  });
+
+  // 2017's cookie notice goes when you say "Got it", and stays gone.
+  try {
+    if (localStorage.getItem("tm-cookies") === "ok") tm?.setAttribute("data-cookies", "ok");
+  } catch {}
+  tm?.querySelector(".tm-got-it")?.addEventListener("click", () => {
+    // The button goes with the notice, so focus moves to the next thing along, the
+    // dial's current year, rather than falling back to the top of the page.
+    transition(() => {
+      tm.setAttribute("data-cookies", "ok");
+      tm.querySelector<HTMLInputElement>('input[name="era"]:checked')?.focus();
+    });
+    try {
+      localStorage.setItem("tm-cookies", "ok");
+    } catch {}
+  });
+
+  // 2017's floating button shares the page: the device's share sheet where there is
+  // one, otherwise the link goes on the clipboard.
+  const share = tm?.querySelector<HTMLButtonElement>(".tm-share");
+  const shareDone = share?.querySelector<HTMLElement>(".tm-share-done");
+  let shareTimer = 0;
+  share?.addEventListener("click", async () => {
+    const url = location.href;
+    if (navigator.share) return navigator.share({ title: document.title, url }).catch(() => {});
+    try {
+      await navigator.clipboard.writeText(url);
+      shareDone!.textContent = "Link copied";
+    } catch {
+      shareDone!.textContent = "Couldn't copy the link";
+    }
+    clearTimeout(shareTimer);
+    shareTimer = window.setTimeout(() => (shareDone!.textContent = ""), 2000);
+  });
+
+  // 2020's readability slider brings the headline out of the page. It syncs on load
+  // too, as the browser can restore its position when you come back to the page.
+  const contrast = tm?.querySelector<HTMLInputElement>("#tm-contrast");
+  const syncContrast = () => tm?.style.setProperty("--tm-contrast", `${contrast!.value}%`);
+  if (contrast) {
+    syncContrast();
+    contrast.addEventListener("input", syncContrast);
+  }
+</script>
+
+<style>
+  .tm {
+    --tm-dial-h: 58px;
+  }
+  /* A slim ruler under the hero: the years, and which one you're in. */
+  .dial {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: var(--ink);
+    color: var(--paper);
+    view-transition-name: tm-dial;
+    view-transition-class: tm;
+  }
+  .ruler {
+    position: relative;
+    height: var(--tm-dial-h);
+    max-width: 720px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .ruler::before,
+  .ruler::after {
+    content: "";
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 12px;
+    opacity: 0.4;
+  }
+  .ruler::before {
+    height: 6px;
+    background: linear-gradient(to right, currentColor 1px, transparent 1px) 0 0 / calc((100% - 1px) / 18) 100% repeat-x;
+  }
+  .ruler::after {
+    height: 1px;
+    background: currentColor;
+  }
+  .ruler label {
+    position: absolute;
+    left: calc(24px + var(--x) * (100% - 48px - 1px));
+    bottom: 12px;
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    padding-bottom: 14px;
+    cursor: pointer;
+    font-family: var(--f-display);
+    white-space: nowrap;
+  }
+  /* The year's own, taller tick. */
+  .ruler label::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 0.5px);
+    width: 1px;
+    height: 10px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .year {
+    font-weight: 600;
+    font-size: 0.875rem;
+    padding: 1px 7px;
+    border-radius: 999px;
+    opacity: 0.75;
+    transition:
+      rotate 0.3s var(--ease-out),
+      opacity 0.2s;
+  }
+  .year-short {
+    display: none;
+  }
+  @media (hover: hover) {
+    .ruler label:hover .year {
+      opacity: 1;
+    }
+  }
+  .ruler input:checked + label .year {
+    background: var(--pink);
+    color: var(--on-hl);
+    opacity: 1;
+    rotate: -3deg;
+  }
+  .ruler input:focus-visible + label .year {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .marker {
+    display: none;
+    position: absolute;
+    bottom: 1px;
+    width: 10px;
+    height: 7px;
+    background: var(--pink);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .ruler input:checked + label .marker {
+    display: block;
+    view-transition-name: tm-marker;
+    view-transition-class: tm;
+  }
+
+  /* Where the ruler is short, the years shorten to ’09. */
+  @media (max-width: 480px) {
+    .year-full {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .year-short {
+      display: inline;
+    }
+  }
+  /* In short windows, the dial stays where it is instead of following you. */
+  @media (max-height: 560px) {
+    .dial {
+      position: relative;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Bits only some years have. An era's stylesheet can give one of its own bits a
+     display, with two catches: target only that year's bits (a bare `.tm-badge a`
+     would show every year's link), and include a parent in the selector
+     (`.tm-badge .tm-switch`), or it ties with the rule below and loses. */
+  .tm [data-y] {
+    display: none;
+  }
+  .tm:has(#era-2009:checked) [data-y~="2009"],
+  .tm:has(#era-2011:checked) [data-y~="2011"],
+  .tm:has(#era-2014:checked) [data-y~="2014"],
+  .tm:has(#era-2017:checked) [data-y~="2017"],
+  .tm:has(#era-2020:checked) [data-y~="2020"],
+  .tm:has(#era-2023:checked) [data-y~="2023"] {
+    display: revert;
+  }
+  /* Today has the stickers instead of the badge, panel and strip; every other year
+     the other way round. */
+  .tm:has(#era-2026:checked) :is(.tm-badge, .tm-panel, .tm-strip),
+  .tm:not(:has(#era-2026:checked)) :is(.hero .note, sticker-board) {
+    display: none;
+  }
+  .tm-topics {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* The links are what each year lays out, so the list items step aside. */
+  .tm-topics > li {
+    display: contents;
+  }
+  .tm-topic,
+  .tm-tag,
+  .tm-badge :is(a, label),
+  .tm-strip a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .tm-badge label,
+  .tm-got-it,
+  .tm-share {
+    cursor: pointer;
+  }
+  .tm-got-it,
+  .tm-share {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .tm-counter i {
+    font-style: normal;
+  }
+  .tm-counter small {
+    font-size: inherit;
+  }
+
+  /* Each block keeps its name in every year, so it morphs smoothly from one year's
+     shape into the next. No overshoot: blocks settle straight into place. */
+  .tm .hero {
+    view-transition-name: tm-hero;
+  }
+  .tm .nav {
+    view-transition-name: tm-nav;
+  }
+  .tm .hero h1 {
+    view-transition-name: tm-title;
+  }
+  .tm .intro {
+    view-transition-name: tm-intro;
+  }
+  .tm .hello a {
+    view-transition-name: tm-hello;
+  }
+  .tm-badge {
+    view-transition-name: tm-badge;
+  }
+  .tm-panel {
+    view-transition-name: tm-panel;
+  }
+  .tm-panel-title {
+    view-transition-name: tm-panel-title;
+  }
+  .tm-counter {
+    view-transition-name: tm-counter;
+  }
+  .tm-strip {
+    view-transition-name: tm-strip;
+  }
+  .tm .hero,
+  .tm .nav,
+  .tm .hero h1,
+  .tm .intro,
+  .tm .hello a,
+  .tm-badge,
+  .tm-panel,
+  .tm-panel-title,
+  .tm-counter,
+  .tm-strip {
+    view-transition-class: tm;
+  }
+  ::view-transition-group(*.tm) {
+    animation-duration: 0.6s;
+    animation-timing-function: var(--ease-out);
+  }
+  ::view-transition-old(*.tm),
+  ::view-transition-new(*.tm) {
+    animation-duration: 0.3s;
+  }
+</style>
