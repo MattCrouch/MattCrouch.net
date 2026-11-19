@@ -268,11 +268,16 @@ const validators = {
     // Counted, so a transition that's cut short doesn't take them from the next one.
     running++;
     root.classList.add("tm-morphing");
-    // Safari snapshots a stuck sticky element where it would sit unstuck, which on a
-    // phone is below the screen, so the dial vanished for the length of the morph.
-    // While it's stuck, it's pinned in the same place with position: fixed instead.
+    // On iPhone, Safari misplaces anything held to the bottom of the screen (sticky
+    // or fixed) during a view transition, probably behind its toolbar, so the dial
+    // vanished for the length of the morph. While it's stuck, it's pinned to the page
+    // instead, at exactly the spot it's showing, so it's captured like everything else.
     const pin = dialStuck();
-    if (pin) tm!.classList.add("tm-pinned");
+    if (pin) {
+      const top = dial!.getBoundingClientRect().top - tm!.getBoundingClientRect().top;
+      tm!.style.setProperty("--tm-pin-top", `${top}px`);
+      tm!.classList.add("tm-pinned");
+    }
     const morph = document.startViewTransition(() => {
       update();
       // If the new year's hero is short enough that the dial no longer sticks, let it
@@ -464,13 +469,16 @@ const validators = {
       display: inline;
     }
   }
-  /* Pinned in place while a year changes, if it's stuck (see the script). Its space is
-     held, so nothing below it moves. */
+  /* Pinned to the page while a year changes, if it's stuck (see the script), at the
+     spot it was showing. Its space is held, so nothing below it moves. */
   .tm-pinned {
+    position: relative;
     padding-bottom: var(--tm-dial-h);
   }
   .tm-pinned .dial {
-    position: fixed;
+    position: absolute;
+    top: var(--tm-pin-top);
+    bottom: auto;
     left: 0;
     right: 0;
   }
