@@ -75,7 +75,7 @@ const cloud = [...new Set([...popular, ...standIns])]
 const builtWith = [siAstro, siTypescript, siCss, siVercel];
 
 // The 80×15 buttons in 2009 do what they did: validate the page, or fetch Firefox.
-const page = new URL("/lab/time-machine", Astro.site).href;
+const page = new URL("/", Astro.site).href;
 const validators = {
   html: `https://validator.w3.org/nu/?doc=${encodeURIComponent(page)}`,
   css: `https://jigsaw.w3.org/css-validator/validator?uri=${encodeURIComponent(page)}`,
@@ -122,7 +122,7 @@ const validators = {
                 <a
                   class={`tm-tag t${size}`}
                   href={tagPath(tag)}
-                  style={standIn ? `view-transition-name:tm-topic-${standIn};view-transition-class:tm` : undefined}>
+                  data-vt={standIn || undefined}>
                   {tag}
                 </a>
               </li>
@@ -134,7 +134,7 @@ const validators = {
                 <a
                   class={`tm-topic topic-${i + 1}`}
                   href={tagPath(topic.tag)}
-                  style={`view-transition-name:tm-topic-${i + 1};view-transition-class:tm`}>
+                  data-vt={i + 1}>
                   <span class="tm-icon" aria-hidden="true">
                     {topic.icon}
                   </span>
@@ -251,10 +251,20 @@ const validators = {
   let shown = today;
 
   /** Run a change as a view transition where there is one, or straight away. */
+  const root = document.documentElement;
+  let running = 0;
   const transition = (update: () => void) => {
     if (!document.startViewTransition || reduce.matches) return update();
+    // The blocks' view-transition names only exist for the length of the transition.
+    // Counted, so a transition that's cut short doesn't take them from the next one.
+    running++;
+    root.classList.add("tm-morphing");
+    const morph = document.startViewTransition(update);
     // Skipped transitions (say, in a hidden tab) still make the change; they just reject.
-    document.startViewTransition(update).ready.catch(() => {});
+    morph.ready.catch(() => {});
+    morph.finished.finally(() => {
+      if (--running === 0) root.classList.remove("tm-morphing");
+    });
   };
 
   // 2020's dark mode switch starts out matching the device, like the real ones did.
@@ -331,8 +341,6 @@ const validators = {
     z-index: 10;
     background: var(--ink);
     color: var(--paper);
-    view-transition-name: tm-dial;
-    view-transition-class: tm;
   }
   .ruler {
     position: relative;
@@ -420,8 +428,6 @@ const validators = {
   }
   .ruler input:checked + label .marker {
     display: block;
-    view-transition-name: tm-marker;
-    view-transition-class: tm;
   }
 
   /* Where the ruler is short, the years shorten to ’09. */
@@ -435,6 +441,12 @@ const validators = {
     }
     .year-short {
       display: inline;
+    }
+  }
+  /* Printed, it's just today's hero (global.css prints the page in today's styles). */
+  @media print {
+    .dial {
+      display: none;
     }
   }
   /* In short windows, the dial stays where it is instead of following you. */
@@ -504,48 +516,36 @@ const validators = {
   }
 
   /* Each block keeps its name in every year, so it morphs smoothly from one year's
-     shape into the next. No overshoot: blocks settle straight into place. */
-  .tm .hero {
-    view-transition-name: tm-hero;
-  }
-  .tm .nav {
-    view-transition-name: tm-nav;
-  }
-  .tm .hero h1 {
-    view-transition-name: tm-title;
-  }
-  .tm .intro {
-    view-transition-name: tm-intro;
-  }
-  .tm .hello a {
-    view-transition-name: tm-hello;
-  }
-  .tm-badge {
-    view-transition-name: tm-badge;
-  }
-  .tm-panel {
-    view-transition-name: tm-panel;
-  }
-  .tm-panel-title {
-    view-transition-name: tm-panel-title;
-  }
-  .tm-counter {
-    view-transition-name: tm-counter;
-  }
-  .tm-strip {
-    view-transition-name: tm-strip;
-  }
-  .tm .hero,
-  .tm .nav,
-  .tm .hero h1,
-  .tm .intro,
-  .tm .hello a,
-  .tm-badge,
-  .tm-panel,
-  .tm-panel-title,
-  .tm-counter,
-  .tm-strip {
-    view-transition-class: tm;
+     shape into the next. No overshoot: blocks settle straight into place.
+
+     The names only exist while a year is changing (the script adds .tm-morphing to
+     the root for the length of the transition). Otherwise they'd take part in the
+     transitions between pages too, where the homepage's post titles morph into the
+     post you open. */
+  :root.tm-morphing {
+    .tm .hero { view-transition-name: tm-hero; }
+    .tm .nav { view-transition-name: tm-nav; }
+    .tm .hero h1 { view-transition-name: tm-title; }
+    .tm .intro { view-transition-name: tm-intro; }
+    .tm .hello a { view-transition-name: tm-hello; }
+    .tm-badge { view-transition-name: tm-badge; }
+    .tm-panel { view-transition-name: tm-panel; }
+    .tm-panel-title { view-transition-name: tm-panel-title; }
+    .tm-counter { view-transition-name: tm-counter; }
+    .tm-strip { view-transition-name: tm-strip; }
+    [data-vt="1"] { view-transition-name: tm-topic-1; }
+    [data-vt="2"] { view-transition-name: tm-topic-2; }
+    [data-vt="3"] { view-transition-name: tm-topic-3; }
+    [data-vt="4"] { view-transition-name: tm-topic-4; }
+    .tm .dial { view-transition-name: tm-dial; }
+    .tm .ruler input:checked + label .marker { view-transition-name: tm-marker; }
+    /* The rest of the homepage slides with the hero as it changes height. */
+    .tm + main { view-transition-name: tm-page; }
+
+    :is(.tm .hero, .tm .nav, .tm .hero h1, .tm .intro, .tm .hello a, .tm-badge, .tm-panel, .tm-panel-title,
+      .tm-counter, .tm-strip, [data-vt], .tm .dial, .tm .ruler .marker, .tm + main) {
+      view-transition-class: tm;
+    }
   }
   ::view-transition-group(*.tm) {
     animation-duration: 0.6s;

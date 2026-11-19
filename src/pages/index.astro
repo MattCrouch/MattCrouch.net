@@ -2,7 +2,7 @@
 import "#styles/home.css";
 import Base from "#layouts/Base.astro";
 import Footer from "#components/Footer.astro";
-import Hero from "#components/home/Hero.astro";
+import TimeMachine from "#components/home/TimeMachine.astro";
 import WritingTile from "#components/tiles/WritingTile.astro";
 // Server islands need relative imports: Astro 7 cannot resolve "#" specifiers for them.
 import MusicTile from "../components/tiles/MusicTile.astro";
@@ -17,7 +17,7 @@ import { homeJsonLd } from "#lib/structured-data.ts";
 ---
 
 <Base title="Matt Crouch | Front end developer" jsonLd={homeJsonLd()}>
-  <Hero />
+  <TimeMachine />
   <main class="wrap" id="content">
     <div class="shead">
       <h2><span>Lately</span></h2>

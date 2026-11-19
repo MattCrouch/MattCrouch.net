@@ -43,6 +43,13 @@ Some things are kept in step by hand, and nothing fails when they drift apart. I
 
 **Print.** Print styles sit in `@media print` blocks in `tokens.css` (white paper in either theme), `global.css` (hides nav, footer and embeds) and `prose.css` (single column, link URLs written out). Shiki's dark code theme is screen-only, so printed code keeps the light colours. A new site-wide component that shouldn't print needs hiding there.
 
+**The time machine.** `TimeMachine.astro` wraps the homepage hero with a dial that restyles the same HTML as past years (2009 to 2023). Each year is a stylesheet in `src/components/home/eras/` that applies while its radio button is checked (`.tm:has(#era-2009:checked)`), so the dial works without JavaScript.
+- The era stylesheets target the hero's own classes (`.nav`, `h1`, `.intro`, `.hello`, `.note`, `sticker-board`). Renaming or restructuring those in `Hero.astro` breaks past years without any error, so check every year after changing the hero.
+- Pieces only some years have carry `data-y="<year>"`. An era stylesheet that gives one a `display` must target only its own year's pieces (a bare `.tm-badge a` shows every year's link) and include a parent in the selector (`.tm-badge .tm-switch`), or it ties with the rule that hides them and loses.
+- The years' styles are bundled by `eras/index.css`, imported with `?url` and added by script after the first paint, with a `<noscript>` copy. Adding a year means an entry in `eras`, a stylesheet, an `@import` there, and a line in the `data-y` rules.
+- View-transition names for the dial only exist under `:root.tm-morphing`, which the script adds for the length of each transition. Left on, they'd take part in the transitions between pages, where post titles morph.
+- The 2009 tag cloud is built from tags on posts written 2009 to 2011.
+
 ## Conventions from the rebuild
 
 Settled by trial and error, so stick to them:
@@ -54,6 +61,8 @@ Settled by trial and error, so stick to them:
 - A new intro animation needs a `:root.returning` rule so it doesn't replay on back/forward (see `Hero.astro`).
 - Keyframe names are global even in scoped styles, so make each one unique.
 - Hover effects and spins use `rotate`, `translate` and `scale` rather than `transform`, so animations don't override each other.
+- In the time machine, anything that looks clickable does what it looks like, in every year. If the real thing would be a project of its own (a search box, a menu drawer), swap it for something simpler rather than leave a fake.
+- Motion that loops for more than five seconds gets a way to stop it (WCAG 2.2.2), like the 2009 marquee's Stop button. Otherwise keep loops short.
 
 ## Copy
 
