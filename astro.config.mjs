@@ -19,8 +19,9 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     sitemap({
-      // The share-card endpoints are images, not pages.
-      filter: (page) => !page.includes("/og/"),
+      // The share-card endpoints are images, not pages, and /remote is only for phones
+      // that have scanned the homepage's QR code.
+      filter: (page) => !page.includes("/og/") && !/\/remote\/?$/.test(page),
     }),
   ],
   // Self-hosted fonts. Astro writes the @font-face rules, preloads the Latin files
