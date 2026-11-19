@@ -48,6 +48,32 @@ const labelFor = (sticker: Sticker) => {
         ))
       }
     </h1>
+    <!-- The phone remote's invite. Hidden unless src/scripts/remote/desktop.ts finds pairing
+         works, and only shown on desktop-type screens (see the CSS), so without JavaScript or
+         on a phone the hero is just as it was. Taped down, so it doesn't move on hover. -->
+    <div class="remote" data-remote data-state="waiting" aria-live="polite" hidden>
+      <span class="tape" aria-hidden="true"></span>
+      <div class="qr" data-qr data-show="waiting connecting" role="img" aria-label="A QR code that turns your phone into a remote for the stickers"></div>
+      <p class="hand" data-show="waiting">Scan with your phone to play</p>
+      <p class="hand" data-show="connecting">Connecting…</p>
+      <div class="status" data-show="connected">
+        <p class="live"><span class="dot" aria-hidden="true"></span>Connected</p>
+        <p class="hand">tilt, swipe or tap your phone</p>
+        <button type="button" data-action="disconnect">Disconnect</button>
+      </div>
+      <div class="status" data-show="stale">
+        <p class="hand">That code's gone stale</p>
+        <button type="button" data-action="again">New code</button>
+      </div>
+      <div class="status" data-show="ended">
+        <p class="hand">Thanks for playing!</p>
+        <button type="button" data-action="again">Play again</button>
+      </div>
+      <div class="status" data-show="failed">
+        <p class="hand">Couldn't reach your phone. Same Wi-Fi might help.</p>
+        <button type="button" data-action="again">Try again</button>
+      </div>
+    </div>
     <div class="body">
       <div>
         <p class="intro">
@@ -161,6 +187,26 @@ const labelFor = (sticker: Sticker) => {
 <script>
   import "../../scripts/sticker-board.ts";
   import "../../scripts/hit-counter.ts";
+
+  // The phone remote is only offered on desktop-type screens, and its code (QR encoder
+  // and all) only downloads once the page has settled.
+  const desktop = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 901px)");
+  const load = () => {
+    const go = () => import("../../scripts/remote/desktop.ts");
+    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 4000 });
+    else setTimeout(go, 2000);
+  };
+  if ("RTCPeerConnection" in window) {
+    if (desktop.matches) load();
+    else {
+      const wait = () => {
+        if (!desktop.matches) return;
+        desktop.removeEventListener("change", wait);
+        load();
+      };
+      desktop.addEventListener("change", wait);
+    }
+  }
 </script>
 
 <style>
@@ -197,7 +243,8 @@ const labelFor = (sticker: Sticker) => {
   :global(:root.returning) .char,
   :global(:root.returning) .hl,
   :global(:root.returning) .note path,
-  :global(:root.returning sticker-board.is-live) .sticker {
+  :global(:root.returning sticker-board.is-live) .sticker,
+  :global(:root.returning) .remote {
     animation-duration: 0s;
     animation-delay: 0s;
   }
@@ -207,6 +254,128 @@ const labelFor = (sticker: Sticker) => {
       opacity: 0;
     }
   }
+  /* The phone remote's invite: a card taped up beside the heading. It stays on top of
+     the stickers, so they can't hide the code or the button by rolling over them. */
+  .remote {
+    display: none;
+    position: absolute;
+    z-index: 10000;
+    top: clamp(88px, 8.6vw, 136px);
+    right: calc(max(0px, (100% - var(--wrap)) / 2) + var(--gutter-r));
+    width: 228px;
+    min-height: 136px;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px 14px 14px;
+    background: var(--face);
+    color: var(--on-hl);
+    border-radius: 10px;
+    box-shadow: var(--rest);
+    rotate: 3deg;
+  }
+  /* Only for a mouse or trackpad on a wide screen: on a phone there's nothing to scan it
+     with. Screen only, so it never prints. */
+  @media screen and (hover: hover) and (pointer: fine) and (min-width: 901px) {
+    .remote:not([hidden]) {
+      display: grid;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .remote:not([hidden]) {
+      animation: remote-on 0.5s var(--ease-spring) both;
+    }
+  }
+  @keyframes remote-on {
+    from {
+      scale: 0.6;
+      rotate: -8deg;
+      opacity: 0;
+    }
+  }
+  .remote .tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    translate: -50% 0;
+    width: 70px;
+    height: 22px;
+    background-color: var(--lemon);
+    rotate: -4deg;
+  }
+  .remote [data-show] {
+    display: none;
+  }
+  .remote[data-state="waiting"] [data-show~="waiting"],
+  .remote[data-state="connecting"] [data-show~="connecting"],
+  .remote[data-state="connected"] [data-show~="connected"],
+  .remote[data-state="stale"] [data-show~="stale"],
+  .remote[data-state="ended"] [data-show~="ended"],
+  .remote[data-state="failed"] [data-show~="failed"] {
+    display: block;
+  }
+  .qr {
+    width: 108px;
+    aspect-ratio: 1;
+    transition: opacity 0.3s var(--ease-out);
+  }
+  .remote[data-state="connecting"] .qr {
+    opacity: 0.25;
+  }
+  .qr :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: var(--on-hl);
+  }
+  .remote .hand {
+    --hs: 1.125rem;
+    text-wrap: balance;
+  }
+  /* Without the QR code, the status has the card to itself. */
+  .status {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  .status .hand {
+    margin-top: 4px;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 2px var(--on-hl);
+  }
+  .remote button {
+    margin-top: 10px;
+    font: 600 0.9375rem/1 var(--f-display);
+    background: var(--on-hl);
+    color: var(--face);
+    border: 0;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    rotate: -1deg;
+    transition: rotate 0.35s var(--ease-spring);
+  }
+  .remote button:hover,
+  .remote button:focus-visible {
+    rotate: 1.5deg;
+  }
+  .remote button:focus-visible {
+    outline: 3px solid var(--on-hl);
+    outline-offset: 3px;
+  }
+
   .body {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -400,7 +569,8 @@ const labelFor = (sticker: Sticker) => {
       box-shadow: var(--raised);
     }
   }
-  :global(.is-dragging) .face {
+  :global(.is-dragging) .face,
+  :global(.is-hopping) .face {
     transform: scale(1.08);
     box-shadow: var(--raised);
   }
@@ -483,7 +653,8 @@ const labelFor = (sticker: Sticker) => {
       filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
     }
   }
-  :global(.is-dragging) .cut {
+  :global(.is-dragging) .cut,
+  :global(.is-hopping) .cut {
     transform: scale(1.08);
     filter: drop-shadow(0 1px 0 rgb(23 24 44 / 0.12)) drop-shadow(0 14px 14px var(--lift));
   }

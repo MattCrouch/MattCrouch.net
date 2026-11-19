@@ -6,6 +6,10 @@
  * - On touch screens, press and hold to pick one up; a swipe scrolls the page.
  * - Arrow keys nudge the focused sticker (Shift for bigger steps).
  * - With reduced motion, stickers can still be dragged but don't fly.
+ * - A phone remote (src/scripts/remote) can tilt the board like a tray, fling the
+ *   stickers and make them hop, through tilt(), fling() and hop(). Only while a
+ *   remote is connected do the stickers bump into each other, so they pile up in
+ *   a corner instead of stacking on one spot.
  *
  * Attributes:
  *   bounds="selector"  confine stickers to an ancestor (defaults to the board itself)
@@ -36,14 +40,24 @@ const MIN_SPEED = 1.5;
 const HOLD_MS = 250;
 /** Moving further than this before the hold completes means it's a scroll, not a pick-up. */
 const HOLD_SLOP = 10;
+/** Pull at full tilt from the remote (px per 60fps frame, per frame). Friction caps the
+    speed it builds up to at about six times this. */
+const GRAVITY = 1.6;
+/** With reduced motion the remote still works, at a gentle roll. */
+const CALM = 0.3;
+/** Stickers only bump once they overlap by this much, as their corners are empty. */
+const BUMP = 0.82;
 
-class StickerBoard extends HTMLElement {
+export class StickerBoard extends HTMLElement {
   #bodies: StickerBody[] = [];
   #frame = 0;
   #z = 3;
   #reduce = matchMedia("(prefers-reduced-motion: reduce)");
   #resize = new ResizeObserver(() => this.#place());
   #bounds: HTMLElement = this;
+  /** Set while a phone remote is connected: the loop keeps running and stickers collide. */
+  #remote = false;
+  #gravity = { x: 0, y: 0 };
 
   connectedCallback() {
     this.#bounds = (this.getAttribute("bounds") && this.closest<HTMLElement>(this.getAttribute("bounds")!)) || this;
@@ -223,6 +237,106 @@ class StickerBoard extends HTMLElement {
     });
   }
 
+  /** A phone remote has connected or gone. */
+  set remote(on: boolean) {
+    this.#remote = on;
+    if (!on) this.#gravity = { x: 0, y: 0 };
+    this.#kick();
+  }
+  get remote() {
+    return this.#remote;
+  }
+
+  /** Tilt the board like a tray: x and y from -1 to 1, which way is downhill. */
+  tilt(x: number, y: number) {
+    const clamp = (n: number) => (Number.isFinite(n) ? Math.max(-1, Math.min(1, n)) : 0);
+    this.#gravity = { x: clamp(x), y: clamp(y) };
+    this.#kick();
+  }
+
+  /** Flick every sticker the same way, each a bit differently: x and y from -1 to 1. */
+  fling(x: number, y: number) {
+    const strength = this.#reduce.matches ? 5 : MAX_SPEED;
+    for (const body of this.#loose()) {
+      const share = 0.6 + Math.random() * 0.6;
+      body.vx += x * strength * share;
+      body.vy += y * strength * share;
+      this.#cap(body, strength);
+    }
+    this.#kick();
+  }
+
+  /** Make the stickers jump off the board and land a little way off. */
+  hop() {
+    const calm = this.#reduce.matches;
+    this.#loose().forEach((body, i) => {
+      const lift = calm ? 1.05 : 1.3;
+      body.el.classList.add("is-hopping");
+      const hop = body.el.animate(
+        [{ scale: 1 }, { scale: lift, offset: 0.45 }, { scale: calm ? 1 : 0.95, offset: 0.85 }, { scale: 1 }],
+        { duration: calm ? 300 : 560, delay: calm ? 0 : i * 35, easing: "cubic-bezier(0.3, 0.7, 0.4, 1)" },
+      );
+      hop.finished.then(
+        () => body.el.classList.remove("is-hopping"),
+        () => body.el.classList.remove("is-hopping"),
+      );
+      if (calm) return;
+      body.vx += (Math.random() - 0.5) * 8;
+      body.vy += (Math.random() - 0.5) * 8;
+      body.r += (Math.random() - 0.5) * 24;
+    });
+    this.#kick();
+  }
+
+  /** Stickers that aren't held and aren't hidden by the CSS. */
+  #loose() {
+    return this.#bodies.filter((body) => !body.dragging && body.el.offsetParent);
+  }
+
+  #cap(body: StickerBody, max: number) {
+    const speed = Math.hypot(body.vx, body.vy);
+    if (speed > max) [body.vx, body.vy] = [(body.vx / speed) * max, (body.vy / speed) * max];
+  }
+
+  /** Start the loop if it isn't already going. */
+  #kick() {
+    if (this.#last) return;
+    this.#run();
+  }
+
+  /** Push overlapping stickers apart along whichever way they overlap least. */
+  #collide() {
+    const shown = this.#bodies.filter((body) => body.el.offsetParent);
+    const sizes = shown.map((body) => [body.el.offsetWidth, body.el.offsetHeight]);
+    for (let i = 0; i < shown.length; i++) {
+      for (let j = i + 1; j < shown.length; j++) {
+        const [a, b] = [shown[i], shown[j]];
+        const [[aw, ah], [bw, bh]] = [sizes[i], sizes[j]];
+        const dx = b.x + bw / 2 - (a.x + aw / 2);
+        const dy = b.y + bh / 2 - (a.y + ah / 2);
+        const ox = ((aw + bw) / 2) * BUMP - Math.abs(dx);
+        const oy = ((ah + bh) / 2) * BUMP - Math.abs(dy);
+        if (ox <= 0 || oy <= 0) continue;
+        // A held sticker doesn't budge; the other one gets all of the push.
+        const aShare = a.dragging ? 0 : b.dragging ? 1 : 0.5;
+        const bShare = 1 - aShare;
+        if (ox < oy) {
+          const sign = Math.sign(dx) || 1;
+          a.x -= ox * aShare * sign;
+          b.x += ox * bShare * sign;
+          const closing = (b.vx - a.vx) * sign;
+          if (closing < 0) [a.vx, b.vx] = [a.vx + closing * sign * bShare, b.vx - closing * sign * aShare];
+        } else {
+          const sign = Math.sign(dy) || 1;
+          a.y -= oy * aShare * sign;
+          b.y += oy * bShare * sign;
+          const closing = (b.vy - a.vy) * sign;
+          if (closing < 0) [a.vy, b.vy] = [a.vy + closing * sign * bShare, b.vy - closing * sign * aShare];
+        }
+      }
+    }
+  }
+
   #constrain(body: StickerBody) {
     const W = this.#bounds.clientWidth;
     const H = this.#bounds.clientHeight;
@@ -243,11 +357,18 @@ class StickerBoard extends HTMLElement {
     const steps = this.#last ? Math.min(3, (now - this.#last) / (1000 / 60)) : 1;
     this.#last = now;
     const keep = FRICTION ** steps;
-    let moving = false;
+    // While a remote is connected the board is always live, as the phone may tilt it at any moment.
+    let moving = this.#remote;
+    const pull = GRAVITY * (this.#reduce.matches ? CALM : 1) * steps;
+    if (this.#remote) this.#collide();
     for (const body of this.#bodies) {
       if (body.dragging) {
         moving = true;
         continue;
+      }
+      if (this.#remote) {
+        body.vx += this.#gravity.x * pull;
+        body.vy += this.#gravity.y * pull;
       }
       body.x += body.vx * steps;
       body.y += body.vy * steps;
@@ -255,6 +376,8 @@ class StickerBoard extends HTMLElement {
       body.vy *= keep;
       this.#constrain(body);
       body.r = (body.r + body.vx * 0.25 * steps) * 0.97 ** steps;
+      // Rolling about on the tray shouldn't spin them upside down.
+      if (this.#remote) body.r = Math.max(-30, Math.min(30, body.r));
       if (Math.abs(body.vx) + Math.abs(body.vy) > 0.15) {
         moving = true;
       } else {
@@ -268,3 +391,9 @@ class StickerBoard extends HTMLElement {
 }
 
 customElements.define("sticker-board", StickerBoard);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "sticker-board": StickerBoard;
+  }
+}

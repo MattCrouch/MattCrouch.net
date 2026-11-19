@@ -40,14 +40,15 @@ const fontPreloads = (["--font-display", "--font-body", "--font-hand"] as const)
 
 // Fetch a page ahead when a link is hovered or pressed, so it (and its view transition) is ready
 // on click. Prefetch only, not prerender: a prerendered homepage would run the hit counter and
-// count a visit nobody made. Browsers without speculation rules ignore this.
+// count a visit nobody made. /remote is left out too: it's only reached by scanning a QR code.
+// Browsers without speculation rules ignore this.
 const speculationRules = {
   prefetch: [
     {
       where: {
         and: [
           { href_matches: "/*" },
-          { not: { href_matches: ["/api/*", "/og/*", "/*.pdf", "/*.xml"] } },
+          { not: { href_matches: ["/api/*", "/og/*", "/remote", "/*.pdf", "/*.xml"] } },
         ],
       },
       eagerness: "moderate",
