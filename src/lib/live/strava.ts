@@ -120,12 +120,16 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
     const token = await getAccessToken(store);
     if (!token) return null;
 
-    const response = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=1", {
+    // A few, so an "Only me" activity can be skipped. Everyone and Followers ones are fine to show.
+    const response = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=10", {
       headers: { Authorization: `Bearer ${token}` },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!response.ok) return null;
-    const [activity] = await response.json();
+    const activities = await response.json();
+    const activity = activities.find(
+      (a: { visibility?: string; private?: boolean }) => a.visibility !== "only_me" && !a.private,
+    );
     if (!activity) return null;
 
     const sport: string = activity.sport_type ?? activity.type ?? "";
