@@ -10,5 +10,5 @@ import {
 const url = UPSTASH_REDIS_REST_URL ?? KV_REST_API_URL;
 const token = UPSTASH_REDIS_REST_TOKEN ?? KV_REST_API_TOKEN;
 
-/** The Upstash Redis client, or null until its env vars are set. */
-export const redis = () => (url && token ? new Redis({ url, token }) : null);
+/** The Upstash Redis client, or null until its env vars are set. Pass a signal to give its requests a deadline. */
+export const redis = (signal?: AbortSignal) => (url && token ? new Redis({ url, token, signal }) : null);

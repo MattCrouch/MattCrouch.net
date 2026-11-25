@@ -31,7 +31,7 @@ interface SpotifyTrack {
  * Spotify access tokens last an hour. The refresh token comes from scripts/spotify-sign-in.mjs,
  * and Spotify sometimes sends a new one when refreshing, so it's stored back when it does.
  */
-const getAccessToken = async (store: Redis) => {
+const getAccessToken = async (store: Redis, signal: AbortSignal) => {
   const [access, expires, refresh] = await store.mget<[string | null, number | null, string | null]>(
     KEYS.access,
     KEYS.expires,
@@ -42,7 +42,7 @@ const getAccessToken = async (store: Redis) => {
 
   const response = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal,
     headers: { Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}` },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh }),
   });
@@ -68,15 +68,17 @@ const toTrack = (item: SpotifyTrack, nowPlaying: boolean, playedAt: Date | null)
 });
 
 export const getLatestTrack = async (): Promise<Track | null> => {
-  const store = redis();
+  // One deadline for every request the tile makes, Redis included, so they can't add up.
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  const store = redis(signal);
   if (!store) return null;
   try {
-    const token = await getAccessToken(store);
+    const token = await getAccessToken(store, signal);
     if (!token) return null;
     const get = (path: string) =>
       fetch(`https://api.spotify.com/v1/me/player/${path}`, {
         headers: { Authorization: `Bearer ${token}` },
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal,
       });
 
     // 204 when nothing is playing. A paused track counts as not playing, and podcasts are skipped.
