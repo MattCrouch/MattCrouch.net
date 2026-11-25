@@ -80,14 +80,16 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
     const [activity] = await response.json();
     if (!activity) return null;
 
-    const distanceKm = Math.round(activity.distance / 100) / 10;
+    const exactKm = activity.distance / 1000;
+    // Whole kilometres from 10 km up, so a long run's distance leaves the route room.
+    const distanceKm = exactKm >= 10 ? Math.round(exactKm) : Math.round(exactKm * 10) / 10;
     const onFoot = ["Run", "Walk", "Hike", "TrailRun"].includes(activity.type);
 
     return {
       type: activity.type,
       distanceKm,
       movingTime: formatDuration(activity.moving_time),
-      pace: onFoot && distanceKm > 0 ? formatDuration(activity.moving_time / distanceKm) : null,
+      pace: onFoot && exactKm > 0 ? formatDuration(activity.moving_time / exactKm) : null,
       day: new Date(activity.start_date_local).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }),
       url: `https://www.strava.com/activities/${activity.id}`,
       route: activity.map?.summary_polyline ? polylineToRoute(activity.map.summary_polyline, 120, 100) : null,
