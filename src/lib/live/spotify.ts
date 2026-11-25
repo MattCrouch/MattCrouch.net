@@ -23,7 +23,7 @@ interface SpotifyTrack {
   type: string;
   name: string;
   artists: { name: string }[];
-  album: { images: { url: string }[] };
+  album: { images: { url: string; width: number | null }[] };
   external_urls: { spotify: string };
 }
 
@@ -72,8 +72,9 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
 const toTrack = (item: SpotifyTrack, nowPlaying: boolean, playedAt: Date | null): Track => ({
   name: item.name,
   artist: item.artists.map((a) => a.name).join(", "),
-  // Largest first.
-  art: item.album.images[0]?.url ?? null,
+  // Largest first (640, 300, 64 px). The art shows at about 50px, so take the smallest
+  // that's still sharp on high-density screens.
+  art: (item.album.images.findLast((i) => (i.width ?? 0) >= 150) ?? item.album.images[0])?.url ?? null,
   url: item.external_urls.spotify,
   nowPlaying,
   playedAt,
