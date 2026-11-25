@@ -6,23 +6,33 @@ import { cacheTile } from "#lib/live/cache.ts";
 
 const run = await getLatestActivity();
 cacheTile(Astro, !!run, { fresh: 600, stale: 3600 });
+
+// A loop (most runs from home, and parkruns) finishes where it started, so only
+// the finish gets a marker; two dots on top of each other would just look smudged.
+const route = run?.route;
+const loop = route ? Math.hypot(route.start[0] - route.finish[0], route.start[1] - route.finish[1]) < 10 : false;
 ---
 
 {
   run ? (
-    <section class="tile t-run" aria-labelledby="run-heading" data-run>
+    <section class="tile t-run" aria-labelledby="run-heading">
       <h3 id="run-heading">
         Last {run.type === "Run" ? "run" : "activity"} <small>{run.day}</small>
       </h3>
-      {run.route && (
-        <svg class="route" viewBox="0 0 120 100" aria-hidden="true">
-          <path pathLength="1" d={run.route} />
-        </svg>
-      )}
-      <a class="big km" href={run.url}>
-        {run.distanceKm}
-        <small> km</small>
-      </a>
+      <div class="run-body">
+        <a class="big km" href={run.url}>
+          {run.distanceKm}
+          <small> km</small>
+        </a>
+        {route && (
+          <svg class="route" viewBox="0 0 120 100" aria-hidden="true">
+            <path pathLength="1" d={route.d} />
+            {!loop && <circle class="start" cx={route.start[0]} cy={route.start[1]} r="4.5" />}
+            <circle class="ping" cx={route.finish[0]} cy={route.finish[1]} r="5.5" />
+            <circle class="finish" cx={route.finish[0]} cy={route.finish[1]} r="5.5" />
+          </svg>
+        )}
+      </div>
       <ul class="stats">
         <li>
           {run.movingTime} <span>time</span>

@@ -301,13 +301,28 @@
 }
 
 /* Run */
+/* The distance sits bottom-left; the route takes whatever space is left beside it,
+   between the heading and the time and pace, and centres itself in it. */
+.t-run .run-body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+}
+/* Positioned in its grid cell rather than in the flow, so it fills the space without
+   making the tile any taller. The SVG's default "meet" fitting scales a wider or
+   taller route down until all of it fits, so it never spills into the text. */
 .t-run .route {
   position: absolute;
-  right: 10px;
-  top: 34px;
-  width: 58%;
-  height: 66%;
-  z-index: -1;
+  grid-column: 2;
+  grid-row: 1;
+  /* The same margin on both sides, so it's centred and keeps clear of the distance.
+     Width and height rather than right and bottom, which an SVG ignores. */
+  top: 0;
+  left: 16px;
+  width: calc(100% - 32px);
+  height: 100%;
   overflow: visible;
 }
 .t-run .route path {
@@ -320,15 +335,24 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
-.t-run.replay .route path {
-  animation: redraw 1.6s var(--ease-out);
+/* Start and finish: a ring where it began, a dot where it ended, and a ring that
+   pings out from the dot (hidden at rest, so it's only ever seen moving). */
+.t-run .route circle {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
 }
-@keyframes redraw {
-  from { stroke-dashoffset: 1; }
+.t-run .route .start {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.t-run .route .ping {
+  opacity: 0;
 }
 .t-run .km {
   font-size: 3.375rem;
-  margin-top: auto;
 }
 .t-run .km small {
   font-size: 1.25rem;
@@ -729,6 +753,34 @@
     to { clip-path: inset(-4px -4px -4px -4px); }
   }
 
+  /* Run: the route draws itself in. */
+  :root.reveal .t-run .route path {
+    animation: route-in 1.4s var(--ease-out) 0.4s both;
+  }
+  @keyframes route-in {
+    from { stroke-dashoffset: 1; }
+  }
+  /* The start pops in as the line sets off, the finish as it arrives, then the
+     finish pings three times (under five seconds, so it stops by itself). */
+  :root.reveal .t-run .route :is(.start, .finish) {
+    animation: marker-in 0.45s var(--ease-spring) 0.3s both;
+  }
+  :root.reveal .t-run .route .finish {
+    animation-delay: 1.5s;
+  }
+  :root.reveal .t-run .route .ping {
+    animation: ping 1.2s var(--ease-out) 1.9s 3;
+  }
+  @keyframes marker-in {
+    0% { scale: 0; }
+    70% { scale: 1.25; }
+    100% { scale: 1; }
+  }
+  @keyframes ping {
+    from { opacity: 0.6; scale: 1; }
+    to { opacity: 0; scale: 3.5; }
+  }
+
   /* GitHub: the bar fills segment by segment, the legend pops in, then the
      last commit types itself out. */
   :root.reveal .t-git .bar i {
@@ -767,7 +819,7 @@
 
   /* Native: each tile (and the section heading) is a trigger for its own
      reveals. Listed explicitly so other tile animations (the spinning record,
-     the run route replay) aren't affected. This comes after the animation
+     the equaliser) aren't affected. This comes after the animation
      shorthands above, which would otherwise reset animation-trigger. */
   @supports (timeline-trigger: --t view()) {
     :root.reveal :is(.tile, .shead) {
@@ -778,6 +830,7 @@
         .tile,
         .shead h2 span,
         .t-arch .growth svg,
+        .t-run .route :is(path, circle),
         .t-git .bar i,
         .t-git .langs li,
         .t-git .commit,
@@ -792,7 +845,7 @@
   @supports not (timeline-trigger: --t view()) {
     :root.reveal :is(.tile, .shead):not(.is-in),
     :root.reveal :is(.tile, .shead):not(.is-in)
-      :is(h2 span, .growth svg, .bar i, .langs li, .commit, .tagcloud li) {
+      :is(h2 span, .growth svg, .route path, .route circle, .bar i, .langs li, .commit, .tagcloud li) {
       animation-play-state: paused;
     }
   }

@@ -3,7 +3,7 @@ import {
   STRAVA_API_CLIENT_SECRET,
 } from "astro:env/server";
 import type { Redis } from "@upstash/redis";
-import { polylineToPath } from "../polyline.ts";
+import { polylineToRoute, type Route } from "../polyline.ts";
 import { redis } from "./redis.ts";
 import { TIMEOUT_MS } from "./cache.ts";
 
@@ -22,8 +22,8 @@ export interface Activity {
   pace: string | null;
   day: string;
   url: string;
-  /** SVG path data for the route, normalised to a 120×100 box, if the activity has a map. */
-  route: string | null;
+  /** The route, normalised to a 120×100 box, if the activity has a map. */
+  route: Route | null;
 }
 
 /** Strava access tokens last six hours; refresh tokens rotate on every refresh, so both are stored. */
@@ -90,7 +90,7 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
       pace: onFoot && distanceKm > 0 ? formatDuration(activity.moving_time / distanceKm) : null,
       day: new Date(activity.start_date_local).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }),
       url: `https://www.strava.com/activities/${activity.id}`,
-      route: activity.map?.summary_polyline ? polylineToPath(activity.map.summary_polyline, 120, 100) : null,
+      route: activity.map?.summary_polyline ? polylineToRoute(activity.map.summary_polyline, 120, 100) : null,
     };
   } catch {
     return null;
