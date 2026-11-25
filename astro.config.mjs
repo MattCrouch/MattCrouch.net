@@ -94,7 +94,8 @@ export default defineConfig({
   env: {
     schema: {
       GITHUB_PAT: envField.string({ context: "server", access: "secret", optional: true }),
-      LAST_FM_API_KEY: envField.string({ context: "server", access: "secret", optional: true }),
+      SPOTIFY_CLIENT_ID: envField.string({ context: "server", access: "secret", optional: true }),
+      SPOTIFY_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
       STRAVA_API_CLIENT_ID: envField.string({ context: "server", access: "secret", optional: true }),
       STRAVA_API_CLIENT_SECRET: envField.string({ context: "server", access: "secret", optional: true }),
       UPSTASH_REDIS_REST_URL: envField.string({ context: "server", access: "secret", optional: true }),
