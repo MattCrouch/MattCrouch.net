@@ -5,7 +5,7 @@ import {
 import type { Redis } from "@upstash/redis";
 import { polylineToRoute, type Route } from "../polyline.ts";
 import { redis } from "./redis.ts";
-import { TIMEOUT_MS } from "./cache.ts";
+import { TIMEOUT_MS, logFailure } from "./cache.ts";
 
 const KEYS = {
   access: "strava:access_token",
@@ -37,18 +37,21 @@ export interface Activity {
 }
 
 /** Strava access tokens last six hours; refresh tokens rotate on every refresh, so both are stored. */
-const getAccessToken = async (store: Redis) => {
+const getAccessToken = async (store: Redis, signal: AbortSignal) => {
   const [access, expires, refresh] = await store.mget<[string | null, number | null, string | null]>(
     KEYS.access,
     KEYS.expires,
     KEYS.refresh,
   );
   if (access && expires && expires * 1000 > Date.now() + 60_000) return access;
-  if (!refresh || !STRAVA_API_CLIENT_ID || !STRAVA_API_CLIENT_SECRET) return null;
+  if (!refresh || !STRAVA_API_CLIENT_ID || !STRAVA_API_CLIENT_SECRET) {
+    logFailure("run", "no refresh token or client credentials in Redis/env");
+    return null;
+  }
 
   const response = await fetch("https://www.strava.com/api/v3/oauth/token", {
     method: "POST",
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal,
     body: new URLSearchParams({
       client_id: STRAVA_API_CLIENT_ID,
       client_secret: STRAVA_API_CLIENT_SECRET,
@@ -56,15 +59,27 @@ const getAccessToken = async (store: Redis) => {
       refresh_token: refresh,
     }),
   });
-  if (!response.ok) return null;
+  if (!response.ok) {
+    logFailure("run", `token refresh failed: ${response.status}`);
+    return null;
+  }
   const token = await response.json();
+  // Don't overwrite the stored refresh token with an unexpected response.
+  if (
+    typeof token.access_token !== "string" ||
+    typeof token.refresh_token !== "string" ||
+    typeof token.expires_at !== "number"
+  ) {
+    logFailure("run", "token refresh returned no tokens");
+    return null;
+  }
 
   await store.mset({
     [KEYS.access]: token.access_token,
     [KEYS.expires]: token.expires_at,
     [KEYS.refresh]: token.refresh_token,
   });
-  return token.access_token as string;
+  return token.access_token;
 };
 
 const formatDuration = (seconds: number) => {
@@ -114,18 +129,28 @@ const durationHeadline = (seconds: number): Measure => {
 };
 
 export const getLatestActivity = async (): Promise<Activity | null> => {
-  const store = redis();
+  // One deadline for every request the tile makes, Redis included, so they can't add up.
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  const store = redis(signal);
   if (!store) return null;
   try {
-    const token = await getAccessToken(store);
+    const token = await getAccessToken(store, signal);
     if (!token) return null;
 
-    const response = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=1", {
+    // A few, so an "Only me" activity can be skipped. Everyone and Followers ones are fine to show.
+    const response = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=10", {
       headers: { Authorization: `Bearer ${token}` },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal,
     });
-    if (!response.ok) return null;
-    const [activity] = await response.json();
+    if (!response.ok) {
+      // 402 or 403 here can mean the Strava subscription lapsed.
+      logFailure("run", `activities: ${response.status}`);
+      return null;
+    }
+    const activities = await response.json();
+    const activity = activities.find(
+      (a: { visibility?: string; private?: boolean }) => a.visibility !== "only_me" && !a.private,
+    );
     if (!activity) return null;
 
     const sport: string = activity.sport_type ?? activity.type ?? "";
@@ -165,7 +190,8 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
       url: `https://www.strava.com/activities/${activity.id}`,
       route: activity.map?.summary_polyline ? polylineToRoute(activity.map.summary_polyline, 120, 100) : null,
     };
-  } catch {
+  } catch (error) {
+    logFailure("run", error);
     return null;
   }
 };
