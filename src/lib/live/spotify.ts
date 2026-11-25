@@ -1,7 +1,7 @@
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "astro:env/server";
 import type { Redis } from "@upstash/redis";
 import { redis } from "./redis.ts";
-import { TIMEOUT_MS } from "./cache.ts";
+import { TIMEOUT_MS, logFailure } from "./cache.ts";
 
 const KEYS = {
   access: "spotify:access_token",
@@ -38,7 +38,10 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
     KEYS.refresh,
   );
   if (access && expires && expires > Date.now() + 60_000) return access;
-  if (!refresh || !SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) return null;
+  if (!refresh || !SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) {
+    logFailure("music", "no refresh token or client credentials; run scripts/spotify-sign-in.mjs");
+    return null;
+  }
 
   const response = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
@@ -46,7 +49,11 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
     headers: { Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}` },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh }),
   });
-  if (!response.ok) return null;
+  if (!response.ok) {
+    // 400 invalid_grant means the refresh token was revoked: run scripts/spotify-sign-in.mjs.
+    logFailure("music", `token refresh failed: ${response.status}`);
+    return null;
+  }
   const token = await response.json();
 
   await store.mset({
@@ -88,12 +95,18 @@ export const getLatestTrack = async (): Promise<Track | null> => {
       if (is_playing && item?.type === "track") return toTrack(item, true, null);
     }
 
+    if (current.status !== 200 && current.status !== 204) logFailure("music", `currently playing: ${current.status}`);
+
     const recent = await get("recently-played?limit=1");
-    if (!recent.ok) return null;
+    if (!recent.ok) {
+      logFailure("music", `recently played: ${recent.status}`);
+      return null;
+    }
     const { items } = await recent.json();
     const last = items?.[0];
     return last ? toTrack(last.track, false, new Date(last.played_at)) : null;
-  } catch {
+  } catch (error) {
+    logFailure("music", error);
     return null;
   }
 };

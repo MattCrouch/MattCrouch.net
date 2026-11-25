@@ -5,7 +5,7 @@ import {
 import type { Redis } from "@upstash/redis";
 import { polylineToRoute, type Route } from "../polyline.ts";
 import { redis } from "./redis.ts";
-import { TIMEOUT_MS } from "./cache.ts";
+import { TIMEOUT_MS, logFailure } from "./cache.ts";
 
 const KEYS = {
   access: "strava:access_token",
@@ -44,7 +44,10 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
     KEYS.refresh,
   );
   if (access && expires && expires * 1000 > Date.now() + 60_000) return access;
-  if (!refresh || !STRAVA_API_CLIENT_ID || !STRAVA_API_CLIENT_SECRET) return null;
+  if (!refresh || !STRAVA_API_CLIENT_ID || !STRAVA_API_CLIENT_SECRET) {
+    logFailure("run", "no refresh token or client credentials in Redis/env");
+    return null;
+  }
 
   const response = await fetch("https://www.strava.com/api/v3/oauth/token", {
     method: "POST",
@@ -56,7 +59,10 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
       refresh_token: refresh,
     }),
   });
-  if (!response.ok) return null;
+  if (!response.ok) {
+    logFailure("run", `token refresh failed: ${response.status}`);
+    return null;
+  }
   const token = await response.json();
 
   await store.mset({
@@ -127,7 +133,11 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
       headers: { Authorization: `Bearer ${token}` },
       signal,
     });
-    if (!response.ok) return null;
+    if (!response.ok) {
+      // 402 or 403 here can mean the Strava subscription lapsed.
+      logFailure("run", `activities: ${response.status}`);
+      return null;
+    }
     const activities = await response.json();
     const activity = activities.find(
       (a: { visibility?: string; private?: boolean }) => a.visibility !== "only_me" && !a.private,
@@ -171,7 +181,8 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
       url: `https://www.strava.com/activities/${activity.id}`,
       route: activity.map?.summary_polyline ? polylineToRoute(activity.map.summary_polyline, 120, 100) : null,
     };
-  } catch {
+  } catch (error) {
+    logFailure("run", error);
     return null;
   }
 };
