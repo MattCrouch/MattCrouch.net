@@ -55,13 +55,18 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
     return null;
   }
   const token = await response.json();
+  // Don't overwrite the stored refresh token with an unexpected response.
+  if (typeof token.access_token !== "string" || typeof token.expires_in !== "number") {
+    logFailure("music", "token refresh returned no access token");
+    return null;
+  }
 
   await store.mset({
     [KEYS.access]: token.access_token,
     [KEYS.expires]: Date.now() + token.expires_in * 1000,
-    [KEYS.refresh]: token.refresh_token ?? refresh,
+    [KEYS.refresh]: typeof token.refresh_token === "string" ? token.refresh_token : refresh,
   });
-  return token.access_token as string;
+  return token.access_token;
 };
 
 const toTrack = (item: SpotifyTrack, nowPlaying: boolean, playedAt: Date | null): Track => ({

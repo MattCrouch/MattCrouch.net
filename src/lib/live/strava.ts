@@ -64,13 +64,22 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
     return null;
   }
   const token = await response.json();
+  // Don't overwrite the stored refresh token with an unexpected response.
+  if (
+    typeof token.access_token !== "string" ||
+    typeof token.refresh_token !== "string" ||
+    typeof token.expires_at !== "number"
+  ) {
+    logFailure("run", "token refresh returned no tokens");
+    return null;
+  }
 
   await store.mset({
     [KEYS.access]: token.access_token,
     [KEYS.expires]: token.expires_at,
     [KEYS.refresh]: token.refresh_token,
   });
-  return token.access_token as string;
+  return token.access_token;
 };
 
 const formatDuration = (seconds: number) => {
