@@ -437,6 +437,9 @@
   margin-right: 4px;
 }
 .t-git .when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   font-family: var(--f-display);
   font-size: 0.8125rem;
 }

@@ -5,8 +5,7 @@ import { getLatestProject } from "#lib/live/github.ts";
 import { ago } from "#lib/time.ts";
 import { cacheTile } from "#lib/live/cache.ts";
 
-const project = await getLatestProject();
-cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
+const project = await getLatestProject();cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
 ---
 
 {
@@ -42,8 +41,13 @@ cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
           </p>
         )}
         <p class="when">
-          Updated {ago(project.pushedAt)}
-          {project.stars > 0 && ` · ★ ${project.stars}`}
+          <span>Updated {ago(project.pushedAt)}</span>
+          {project.stars > 0 && (
+            <span>
+              <span aria-hidden="true">★</span> {project.stars}
+              <span class="visually-hidden"> {project.stars === 1 ? "star" : "stars"}</span>
+            </span>
+          )}
         </p>
       </div>
       <PlatformLink platform="github" />
