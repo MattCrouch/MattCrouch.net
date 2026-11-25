@@ -64,7 +64,7 @@ Settled by trial and error, so stick to them:
 ## Live tiles and testing
 
 - Vercel strips `s-maxage` before responses reach the browser, so check edge caching with `curl -sI` and `x-vercel-cache`, not devtools.
-- As of November 2026, Strava's API is paywalled and the run tile shows its fallback. That's expected.
+- Strava's API needs a Premium subscription. If the run tile shows its fallback, check the subscription is still active before debugging the code.
 - Never print the values in `.env.local`.
 - To watch a server island arrive, add a temporary delay to the tile, and remove it before committing.
 - Browser pane screenshots can be stale, so measure with JavaScript instead. Check overflow at several widths, not just 375px. To test the back button, call `history.back()` from the page.
