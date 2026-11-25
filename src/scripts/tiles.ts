@@ -1,21 +1,8 @@
 /**
- * Small hover interactions for the homepage tiles. Uses event delegation, so it
- * also works for live tiles that arrive later as server islands.
+ * Scroll-in reveals and count-ups for the homepage tiles. Also watches for live
+ * tiles that arrive later as server islands.
  */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-
-// Run tile: redraw the route on hover.
-document.addEventListener(
-  "pointerenter",
-  (event) => {
-    const tile = event.target instanceof Element && event.target.matches("[data-run]") ? event.target : null;
-    if (!tile || reduce.matches) return;
-    tile.classList.remove("replay");
-    void (tile as HTMLElement).offsetWidth;
-    tile.classList.add("replay");
-  },
-  true,
-);
 
 // Count-ups: numbers in `.count` (with data-to) tick up from 0 when they scroll
 // into view. The real number is in the HTML, so without JavaScript, with reduced
