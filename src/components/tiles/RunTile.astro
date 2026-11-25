@@ -11,7 +11,9 @@ cacheTile(Astro, !!run, { fresh: 600, stale: 3600 });
 {
   run ? (
     <section class="tile t-run" aria-labelledby="run-heading" data-run>
-      <h3 id="run-heading">Last {run.type === "Run" ? "run" : "activity"}</h3>
+      <h3 id="run-heading">
+        Last {run.type === "Run" ? "run" : "activity"} <small>{run.day}</small>
+      </h3>
       {run.route && (
         <svg class="route" viewBox="0 0 120 100" aria-hidden="true">
           <path pathLength="1" d={run.route} />
@@ -21,10 +23,16 @@ cacheTile(Astro, !!run, { fresh: 600, stale: 3600 });
         {run.distanceKm}
         <small> km</small>
       </a>
-      <div class="runmeta">
-        {run.movingTime}
-        {run.pace && ` · ${run.pace}/km`} · {run.day}
-      </div>
+      <ul class="stats">
+        <li>
+          {run.movingTime} <span>time</span>
+        </li>
+        {run.pace && (
+          <li>
+            {run.pace} <span>/km</span>
+          </li>
+        )}
+      </ul>
       <PlatformLink platform="strava" />
     </section>
   ) : (
