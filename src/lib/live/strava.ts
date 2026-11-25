@@ -15,6 +15,8 @@ const KEYS = {
 
 export interface Activity {
   type: string;
+  /** The name I gave it, e.g. "Poole Parkrun", or null if it kept Strava's automatic one. */
+  title: string | null;
   distanceKm: number;
   /** "52:14" or "1:52:14" */
   movingTime: string;
@@ -85,8 +87,13 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
     const distanceKm = exactKm >= 10 ? Math.round(exactKm) : Math.round(exactKm * 10) / 10;
     const onFoot = ["Run", "Walk", "Hike", "TrailRun"].includes(activity.type);
 
+    // Strava names untitled activities after the time of day, like "Morning Run".
+    const name = typeof activity.name === "string" ? activity.name.trim() : "";
+    const automatic = /^(Morning|Lunch|Afternoon|Evening|Night) \S+$/.test(name);
+
     return {
       type: activity.type,
+      title: name && !automatic ? name : null,
       distanceKm,
       movingTime: formatDuration(activity.moving_time),
       pace: onFoot && exactKm > 0 ? formatDuration(activity.moving_time / exactKm) : null,

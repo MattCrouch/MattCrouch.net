@@ -19,6 +19,7 @@ const loop = route ? Math.hypot(route.start[0] - route.finish[0], route.start[1]
       <h3 id="run-heading">
         Last {run.type === "Run" ? "run" : "activity"} <small>{run.day}</small>
       </h3>
+      {run.title && <p class="run-title">{run.title}</p>}
       <div class="run-body">
         <a class="big km" href={run.url}>
           {run.distanceKm}

@@ -354,6 +354,18 @@
 .t-run .km {
   font-size: 3.375rem;
 }
+/* The activity's own name, when it has one. One line, so the route keeps its room. */
+.t-run .run-title {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  margin-top: -4px;
+  /* hidden, not clip: Safari only draws the ellipsis with overflow: hidden. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .t-run .km small {
   font-size: 1.25rem;
   font-weight: 600;
