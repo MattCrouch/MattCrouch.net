@@ -17,13 +17,13 @@ const loop = route ? Math.hypot(route.start[0] - route.finish[0], route.start[1]
   run ? (
     <section class="tile t-run" aria-labelledby="run-heading">
       <h3 id="run-heading">
-        Last {run.type === "Run" ? "run" : "activity"} <small>{run.day}</small>
+        Last {run.noun} <small>{run.day}</small>
       </h3>
       {run.title && <p class="run-title">{run.title}</p>}
       <div class="run-body">
         <a class="big km" href={run.url}>
-          {run.distanceKm}
-          <small> km</small>
+          {run.headline.value}
+          <small> {run.headline.unit}</small>
         </a>
         {route && (
           <svg class="route" viewBox="0 0 120 100" aria-hidden="true">
@@ -34,16 +34,20 @@ const loop = route ? Math.hypot(route.start[0] - route.finish[0], route.start[1]
           </svg>
         )}
       </div>
-      <ul class="stats">
-        <li>
-          {run.movingTime} <span>time</span>
-        </li>
-        {run.pace && (
-          <li>
-            {run.pace} <span>/km</span>
-          </li>
-        )}
-      </ul>
+      {(run.movingTime || run.pace) && (
+        <ul class="stats">
+          {run.movingTime && (
+            <li>
+              {run.movingTime} <span>time</span>
+            </li>
+          )}
+          {run.pace && (
+            <li>
+              {run.pace.value} <span>{run.pace.unit}</span>
+            </li>
+          )}
+        </ul>
+      )}
       <PlatformLink platform="strava" />
     </section>
   ) : (

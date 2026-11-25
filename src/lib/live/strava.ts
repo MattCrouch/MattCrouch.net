@@ -13,15 +13,23 @@ const KEYS = {
   refresh: "strava:refresh_token",
 } as const;
 
+interface Measure {
+  value: string;
+  unit: string;
+}
+
 export interface Activity {
-  type: string;
-  /** The name I gave it, e.g. "Poole Parkrun", or null if it kept Strava's automatic one. */
+  /** What the heading calls it: "run", "walk", "hike", "swim", "ride" or "activity". */
+  noun: string;
+  /** The name I gave it, e.g. "Poole Parkrun". Otherwise, for anything that isn't a run,
+      walk, hike, swim or ride, the sport ("Elliptical"), so the tile says what it was. */
   title: string | null;
-  distanceKm: number;
-  /** "52:14" or "1:52:14" */
-  movingTime: string;
-  /** Pace per km for runs and walks, e.g. "5:07" */
-  pace: string | null;
+  /** The big number: the distance, or the time for activities without one (a workout). */
+  headline: Measure;
+  /** Time taken, shown beside the pace when the headline is the distance. */
+  movingTime: string | null;
+  /** Per km on foot, per 100 m in the pool, km/h on a bike. */
+  pace: Measure | null;
   day: string;
   url: string;
   /** The route, normalised to a 120×100 box, if the activity has a map. */
@@ -67,6 +75,44 @@ const formatDuration = (seconds: number) => {
   return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
 };
 
+/** Strava's sport types, grouped by what the heading calls them. */
+const NOUNS: Record<string, string> = {
+  Run: "run",
+  TrailRun: "run",
+  VirtualRun: "run",
+  Walk: "walk",
+  Hike: "hike",
+  Swim: "swim",
+  Ride: "ride",
+  GravelRide: "ride",
+  MountainBikeRide: "ride",
+  EBikeRide: "ride",
+  EMountainBikeRide: "ride",
+  VirtualRide: "ride",
+};
+
+/** "WeightTraining" → "Weight training" */
+const sportName = (sport: string) =>
+  sport.replace(/(?<=[a-z])(?=[A-Z])/g, " ").replace(/ \w/g, (c) => c.toLowerCase());
+
+/**
+ * Whether a name is one Strava made up: the time of day and then the sport, like
+ * "Morning Run", "Evening Weight Training" or (for yoga, oddly) "Morning Activity".
+ */
+const isAutomaticName = (name: string, sport: string, type: string) => {
+  const rest = /^(?:Morning|Lunch|Afternoon|Evening|Night) (.+)$/.exec(name)?.[1];
+  if (!rest) return false;
+  const known = [sportName(sport), sportName(type), "activity"].map((n) => n.toLowerCase());
+  return !rest.includes(" ") || known.includes(rest.toLowerCase());
+};
+
+/** Time as the headline, for activities without a distance: "45 min", or "1:52 hrs". */
+const durationHeadline = (seconds: number): Measure => {
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 100) return { value: String(minutes), unit: "min" };
+  return { value: `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`, unit: "hrs" };
+};
+
 export const getLatestActivity = async (): Promise<Activity | null> => {
   const store = redis();
   if (!store) return null;
@@ -82,21 +128,39 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
     const [activity] = await response.json();
     if (!activity) return null;
 
-    const exactKm = activity.distance / 1000;
-    // Whole kilometres from 10 km up, so a long run's distance leaves the route room.
-    const distanceKm = exactKm >= 10 ? Math.round(exactKm) : Math.round(exactKm * 10) / 10;
-    const onFoot = ["Run", "Walk", "Hike", "TrailRun"].includes(activity.type);
+    const sport: string = activity.sport_type ?? activity.type ?? "";
+    const noun = NOUNS[sport] ?? "activity";
+    const metres: number = activity.distance ?? 0;
+    const km = metres / 1000;
+    const seconds: number = activity.moving_time ?? 0;
+    // Workouts, yoga and the like have no distance. Under 50 m counts as none too,
+    // in case a phone's GPS drifted during a gym session.
+    const hasDistance = metres >= 50;
 
-    // Strava names untitled activities after the time of day, like "Morning Run".
+    let headline: Measure;
+    let pace: Measure | null = null;
+    if (!hasDistance) {
+      headline = durationHeadline(seconds);
+    } else if (noun === "swim") {
+      headline = { value: Math.round(metres).toLocaleString("en-GB"), unit: "m" };
+      pace = { value: formatDuration(seconds / (metres / 100)), unit: "/100m" };
+    } else {
+      // Whole kilometres from 10 km up, so a long run's distance leaves the route room.
+      headline = { value: String(km >= 10 ? Math.round(km) : Math.round(km * 10) / 10), unit: "km" };
+      if (noun === "ride") pace = { value: (km / (seconds / 3600)).toFixed(1), unit: "km/h" };
+      else if (noun !== "activity") pace = { value: formatDuration(seconds / km), unit: "/km" };
+    }
+    if (!seconds) pace = null;
+
     const name = typeof activity.name === "string" ? activity.name.trim() : "";
-    const automatic = /^(Morning|Lunch|Afternoon|Evening|Night) \S+$/.test(name);
+    const own = name && !isAutomaticName(name, sport, activity.type ?? "") ? name : null;
 
     return {
-      type: activity.type,
-      title: name && !automatic ? name : null,
-      distanceKm,
-      movingTime: formatDuration(activity.moving_time),
-      pace: onFoot && exactKm > 0 ? formatDuration(activity.moving_time / exactKm) : null,
+      noun,
+      title: own ?? (noun === "activity" && sport ? sportName(sport) : null),
+      headline,
+      movingTime: hasDistance && seconds ? formatDuration(seconds) : null,
+      pace,
       day: new Date(activity.start_date_local).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" }),
       url: `https://www.strava.com/activities/${activity.id}`,
       route: activity.map?.summary_polyline ? polylineToRoute(activity.map.summary_polyline, 120, 100) : null,
