@@ -13,7 +13,7 @@ npm run dev
 
 The site runs at http://localhost:4321.
 
-The homepage's live tiles (Last.fm, Strava, Bluesky, GitHub) and the hit counter need API keys. Without them, the tiles show plain links and the counter shows dashes, so everything else works without any setup. To fill them in, copy `.env.example` to `.env.local`, or pull the real values with `vercel env pull .env.local`.
+The homepage's live tiles (Spotify, Strava, Bluesky, GitHub) and the hit counter need API keys. Without them, the tiles show plain links and the counter shows dashes, so everything else works without any setup. To fill them in, copy `.env.example` to `.env.local`, or pull the real values with `vercel env pull .env.local`.
 
 ## Writing a post
 
