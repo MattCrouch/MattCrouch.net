@@ -63,7 +63,7 @@ Settled by trial and error, so stick to them:
 
 ## Live tiles and testing
 
-- Vercel strips `s-maxage` before responses reach the browser, so check edge caching with `curl -sI` and `x-vercel-cache`, not devtools.
+- Vercel strips `s-maxage` before responses reach the browser, so check edge caching with curl and `x-vercel-cache`, not devtools. Send a GET (`curl -s -D - -o /dev/null <url>`), not `curl -I`: HEAD requests always miss the cache. A tile's island URL, with its `e=` parameter, is in the homepage's network requests, and the site is served from `www.`.
 - Strava's API needs a Premium subscription. If the run tile shows its fallback, check the subscription is still active before debugging the code.
 - Never print the values in `.env.local`.
 - To watch a server island arrive, add a temporary delay to the tile, and remove it before committing.
