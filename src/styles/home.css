@@ -768,9 +768,10 @@
     to { clip-path: inset(-4px -4px -4px -4px); }
   }
 
-  /* Run: the route draws itself in. */
+  /* Run: the route draws itself in, setting off just behind the text and slowly
+     enough to follow. */
   :root.reveal .t-run .route path {
-    animation: route-in 1.4s var(--ease-out) 0.4s both;
+    animation: route-in 2.2s var(--ease-out) 0.5s both;
   }
   @keyframes route-in {
     from { stroke-dashoffset: 1; }
@@ -778,13 +779,13 @@
   /* The start pops in as the line sets off, the finish as it arrives, then the
      finish pings three times (under five seconds, so it stops by itself). */
   :root.reveal .t-run .route :is(.start, .finish) {
-    animation: marker-in 0.45s var(--ease-spring) 0.3s both;
+    animation: marker-in 0.45s var(--ease-spring) 0.4s both;
   }
   :root.reveal .t-run .route .finish {
-    animation-delay: 1.5s;
+    animation-delay: 2.4s;
   }
   :root.reveal .t-run .route .ping {
-    animation: ping 1.2s var(--ease-out) 1.9s 3;
+    animation: ping 1.2s var(--ease-out) 2.8s 3;
   }
   @keyframes marker-in {
     0% { scale: 0; }
