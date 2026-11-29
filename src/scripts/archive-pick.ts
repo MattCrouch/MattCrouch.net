@@ -7,7 +7,9 @@ import type { ArchivePick } from "../lib/archive-picks.ts";
 document.querySelectorAll("[data-from-archive]").forEach((box) => {
   const picks: ArchivePick[] = JSON.parse(box.querySelector("[data-picks]")?.textContent ?? "[]");
   const pick = picks[Math.floor(Math.random() * picks.length)];
-  if (!pick) return;
+  if (!pick) {
+    return;
+  }
   box.querySelectorAll<HTMLAnchorElement>("[data-pick-link]").forEach((link) => (link.href = pick.href));
   const title = box.querySelector("[data-pick]");
   if (title) title.textContent = pick.title;

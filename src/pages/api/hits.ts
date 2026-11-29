@@ -30,7 +30,9 @@ const respond = (count: number | null) => new Response(JSON.stringify({ count })
 
 export const GET: APIRoute = async () => {
   const store = redis();
-  if (!store) return respond(null);
+  if (!store) {
+    return respond(null);
+  }
   try {
     return respond(Number((await store.get<number>(KEY)) ?? 0));
   } catch {
@@ -40,14 +42,20 @@ export const GET: APIRoute = async () => {
 
 export const POST: APIRoute = async (context) => {
   // Local development shares the real counter, so it only reads it.
-  if (import.meta.env.DEV) return GET(context);
+  if (import.meta.env.DEV) {
+    return GET(context);
+  }
   const store = redis();
-  if (!store) return respond(null);
+  if (!store) {
+    return respond(null);
+  }
   try {
     // Addresses are stored hashed, and only for the length of the window.
     const seen = `site:hits:seen:${await hash(address(context))}`;
     const first = await store.set(seen, 1, { nx: true, ex: WINDOW_SECONDS });
-    if (!first) return GET(context);
+    if (!first) {
+      return GET(context);
+    }
     return respond(await store.incr(KEY));
   } catch {
     return respond(null);

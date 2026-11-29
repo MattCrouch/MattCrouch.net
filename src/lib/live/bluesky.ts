@@ -65,10 +65,14 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
       `https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${BLUESKY_HANDLE}&filter=posts_no_replies&limit=10`,
       { signal: AbortSignal.timeout(TIMEOUT_MS) },
     );
-    if (!response.ok) return null;
+    if (!response.ok) {
+      return null;
+    }
     const { feed } = (await response.json()) as { feed: FeedItem[] };
     const item = feed.find((entry) => !entry.reason);
-    if (!item) return null;
+    if (!item) {
+      return null;
+    }
 
     const { post } = item;
     const embed = post.embed?.media ?? post.embed;

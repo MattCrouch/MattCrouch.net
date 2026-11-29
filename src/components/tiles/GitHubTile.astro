@@ -5,7 +5,8 @@ import { getLatestProject } from "#lib/live/github.ts";
 import { ago } from "#lib/time.ts";
 import { cacheTile } from "#lib/live/cache.ts";
 
-const project = await getLatestProject();cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
+const project = await getLatestProject();
+cacheTile(Astro, !!project, { fresh: 600, stale: 3600 });
 ---
 
 {

@@ -53,7 +53,9 @@ const rewriteHtmlUrls = (html: string, rewrite: (url: string) => string) =>
   html.replace(MEDIA_TAG, (tagMatch, tag: string, attributes: string) =>
     tagMatch.replace(attributes, () =>
       attributes.replace(MEDIA_URL, (match, name: string, equals: string, double?: string, single?: string) => {
-        if (!isMediaAttribute(tag, name)) return match;
+        if (!isMediaAttribute(tag, name)) {
+          return match;
+        }
         const quote = double === undefined ? "'" : '"';
         return `${name}${equals}${quote}${rewrite(double ?? single ?? "")}${quote}`;
       }),
@@ -78,7 +80,9 @@ export const linkedFiles = (markdown: string) => {
 /** Rehype plugin: point links and media in a post at the published copies of its own files. */
 export const rehypeLinkedFiles = () => (tree: Root, file: VFile) => {
   const id = file.path?.match(/content\/posts\/(.+)\/index\.md$/)?.[1];
-  if (!id) return;
+  if (!id) {
+    return;
+  }
   const publish = (url: string) => (isLocal(url) ? `/blog/${id}/${url.slice(2)}` : url);
   visit(tree, (node) => {
     if (node.type === "raw") {

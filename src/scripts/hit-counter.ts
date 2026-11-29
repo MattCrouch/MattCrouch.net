@@ -14,7 +14,9 @@ const show = (count: number, animate: boolean) => {
   };
   // The sticker it sits on is what takes focus, so that's where the label goes.
   counter!.closest("li")?.setAttribute("aria-label", `You are visitor number ${count.toLocaleString("en-GB")}`);
-  if (!animate) return render(count);
+  if (!animate) {
+    return render(count);
+  }
   const start = performance.now();
   const step = (now: number) => {
     const t = Math.min(1, Math.max(0, (now - start) / 1400));
@@ -33,7 +35,9 @@ if (counter) {
   fetch("/api/hits", { method: counted ? "GET" : "POST" })
     .then((response) => response.json() as Promise<{ count: number | null }>)
     .then(({ count }) => {
-      if (count === null) return;
+      if (count === null) {
+        return;
+      }
       try {
         sessionStorage.setItem("counted", "1");
       } catch {}
