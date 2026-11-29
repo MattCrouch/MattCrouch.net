@@ -4,7 +4,7 @@ import { dirname, extname, join } from "node:path";
 import { linkedFiles } from "#lib/markdown/linked-files.ts";
 import { getPosts, postParams } from "#lib/posts.ts";
 
-/** Files that posts link to (rather than show), published next to the post. */
+/** Files that posts link to or play (rather than show as images), published next to the post. */
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
   return posts.flatMap((post) =>
@@ -23,6 +23,9 @@ const TYPES: Record<string, string> = {
   ".webp": "image/webp",
   ".svg": "image/svg+xml",
   ".pdf": "application/pdf",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".vtt": "text/vtt",
 };
 
 export const GET: APIRoute = async ({ props }) =>
