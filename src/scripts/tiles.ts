@@ -51,7 +51,9 @@ const revealing = nativeReveals
   : new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
+          if (!entry.isIntersecting) {
+            continue;
+          }
           entry.target.classList.add("is-in");
           revealing!.unobserve(entry.target);
         }
@@ -69,7 +71,9 @@ const watchReveals = () =>
 /** Whether a tile is far enough on screen that its reveal has already played. */
 const revealed = (tile: Element) => {
   const { top, bottom, height } = tile.getBoundingClientRect();
-  if (bottom <= 0) return false;
+  if (bottom <= 0) {
+    return false;
+  }
   return nativeReveals ? innerHeight - top >= height * 0.25 : top < innerHeight * 0.8;
 };
 
