@@ -44,10 +44,14 @@ export const rehypeFigures = () => (tree: Root) => {
   let seed = 0;
   visit(tree, "element", (node, index, parent) => {
     if (node.tagName === "img") node.properties.sizes ??= SIZES;
-    if (node.tagName !== "p" || !parent || typeof index !== "number") return;
+    if (node.tagName !== "p" || !parent || typeof index !== "number") {
+      return;
+    }
 
     const children = node.children.filter((child) => !isWhitespace(child));
-    if (children.length !== 1) return;
+    if (children.length !== 1) {
+      return;
+    }
 
     // Allow a linked image too: [![alt](src)](href)
     const only = children[0];
@@ -58,7 +62,9 @@ export const rehypeFigures = () => (tree: Root) => {
             only.tagName === "a" &&
             only.children.filter((c) => !isWhitespace(c)).length === 1 &&
             only.children.find((c): c is Element => c.type === "element" && c.tagName === "img");
-    if (!img) return;
+    if (!img) {
+      return;
+    }
 
     const caption = typeof img.properties.title === "string" ? img.properties.title : null;
     if (++count === 0) {

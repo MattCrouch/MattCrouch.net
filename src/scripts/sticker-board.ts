@@ -135,8 +135,12 @@ class StickerBoard extends HTMLElement {
     };
 
     el.addEventListener("pointerdown", (event) => {
-      if (event.button !== 0) return;
-      if (event.pointerType !== "touch") return pickUp(event.pointerId, event.clientX, event.clientY);
+      if (event.button !== 0) {
+        return;
+      }
+      if (event.pointerType !== "touch") {
+        return pickUp(event.pointerId, event.clientX, event.clientY);
+      }
       cancelHold();
       const { pointerId, clientX, clientY } = event;
       hold = {
@@ -146,7 +150,9 @@ class StickerBoard extends HTMLElement {
         timer: window.setTimeout(() => {
           const start = hold;
           hold = null;
-          if (!start) return;
+          if (!start) {
+            return;
+          }
           pickUp(start.id, start.x, start.y);
         }, HOLD_MS),
       };
@@ -164,7 +170,9 @@ class StickerBoard extends HTMLElement {
 
     el.addEventListener("pointermove", (event) => {
       if (hold && Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > HOLD_SLOP) cancelHold();
-      if (!body.dragging) return;
+      if (!body.dragging) {
+        return;
+      }
       const bounds = this.#bounds.getBoundingClientRect();
       const now = performance.now();
       const last = samples.at(-1)!;
@@ -180,7 +188,9 @@ class StickerBoard extends HTMLElement {
 
     const release = () => {
       cancelHold();
-      if (!body.dragging) return;
+      if (!body.dragging) {
+        return;
+      }
       body.dragging = false;
       el.classList.remove("is-dragging");
       // Throw speed is the average over the last SAMPLE_MS. If the pointer had
@@ -213,7 +223,9 @@ class StickerBoard extends HTMLElement {
         ArrowDown: [0, step],
       };
       const move = moves[event.key];
-      if (!move) return;
+      if (!move) {
+        return;
+      }
       event.preventDefault();
       el.style.zIndex = String(++this.#z);
       body.x += move[0];

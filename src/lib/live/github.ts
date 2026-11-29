@@ -34,7 +34,9 @@ interface Response {
 
 /** The most recently pushed public repo of mine (not a fork). */
 export const getLatestProject = async (): Promise<Project | null> => {
-  if (!GITHUB_PAT) return null;
+  if (!GITHUB_PAT) {
+    return null;
+  }
   const octokit = new Octokit({ auth: GITHUB_PAT });
 
   try {
@@ -54,7 +56,9 @@ export const getLatestProject = async (): Promise<Project | null> => {
     );
 
     const repo = user.repositories.nodes[0];
-    if (!repo) return null;
+    if (!repo) {
+      return null;
+    }
 
     const { totalSize, edges } = repo.languages;
     const languages = edges.map(({ size, node }) => ({

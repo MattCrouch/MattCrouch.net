@@ -29,7 +29,9 @@ export const linkedFiles = (markdown: string) => {
 /** Rehype plugin: point links to a post's own files at their published copies. */
 export const rehypeLinkedFiles = () => (tree: Root, file: VFile) => {
   const id = file.path?.match(/content\/posts\/(.+)\/index\.md$/)?.[1];
-  if (!id) return;
+  if (!id) {
+    return;
+  }
   visit(tree, "element", (node: Element) => {
     const href = node.tagName === "a" ? node.properties.href : undefined;
     if (typeof href === "string" && isLocal(href)) node.properties.href = `/blog/${id}/${href.slice(2)}`;

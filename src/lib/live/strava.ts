@@ -43,7 +43,9 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
     KEYS.expires,
     KEYS.refresh,
   );
-  if (access && expires && expires * 1000 > Date.now() + 60_000) return access;
+  if (access && expires && expires * 1000 > Date.now() + 60_000) {
+    return access;
+  }
   if (!refresh || !STRAVA_API_CLIENT_ID || !STRAVA_API_CLIENT_SECRET) {
     logFailure("run", "no refresh token or client credentials in Redis/env");
     return null;
@@ -116,7 +118,9 @@ const sportName = (sport: string) =>
  */
 const isAutomaticName = (name: string, sport: string, type: string) => {
   const rest = /^(?:Morning|Lunch|Afternoon|Evening|Night) (.+)$/.exec(name)?.[1];
-  if (!rest) return false;
+  if (!rest) {
+    return false;
+  }
   const known = [sportName(sport), sportName(type), "activity"].map((n) => n.toLowerCase());
   return !rest.includes(" ") || known.includes(rest.toLowerCase());
 };
@@ -124,7 +128,9 @@ const isAutomaticName = (name: string, sport: string, type: string) => {
 /** Time as the headline, for activities without a distance: "45 min", or "1:52 hrs". */
 const durationHeadline = (seconds: number): Measure => {
   const minutes = Math.round(seconds / 60);
-  if (minutes < 100) return { value: String(minutes), unit: "min" };
+  if (minutes < 100) {
+    return { value: String(minutes), unit: "min" };
+  }
   return { value: `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`, unit: "hrs" };
 };
 
@@ -132,10 +138,14 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
   // One deadline for every request the tile makes, Redis included, so they can't add up.
   const signal = AbortSignal.timeout(TIMEOUT_MS);
   const store = redis(signal);
-  if (!store) return null;
+  if (!store) {
+    return null;
+  }
   try {
     const token = await getAccessToken(store, signal);
-    if (!token) return null;
+    if (!token) {
+      return null;
+    }
 
     // A few, so an "Only me" activity can be skipped. Everyone and Followers ones are fine to show.
     const response = await fetch("https://www.strava.com/api/v3/athlete/activities?per_page=10", {
@@ -151,7 +161,9 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
     const activity = activities.find(
       (a: { visibility?: string; private?: boolean }) => a.visibility !== "only_me" && !a.private,
     );
-    if (!activity) return null;
+    if (!activity) {
+      return null;
+    }
 
     const sport: string = activity.sport_type ?? activity.type ?? "";
     const noun = NOUNS[sport] ?? "activity";

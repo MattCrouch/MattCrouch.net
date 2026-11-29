@@ -35,7 +35,9 @@ authorise.search = new URLSearchParams({
 
 const server = createServer(async (req, res) => {
   const params = new URL(req.url, redirectUri).searchParams;
-  if (!req.url.startsWith("/callback")) return res.writeHead(404).end();
+  if (!req.url.startsWith("/callback")) {
+    return res.writeHead(404).end();
+  }
 
   const fail = (message) => {
     res.writeHead(400, { "Content-Type": "text/plain" }).end(message);
@@ -43,15 +45,21 @@ const server = createServer(async (req, res) => {
     server.close();
     process.exitCode = 1;
   };
-  if (params.get("state") !== state) return fail("State didn't match, so the sign-in was ignored. Try again.");
-  if (!params.get("code")) return fail(`Spotify said: ${params.get("error") ?? "no code"}`);
+  if (params.get("state") !== state) {
+    return fail("State didn't match, so the sign-in was ignored. Try again.");
+  }
+  if (!params.get("code")) {
+    return fail(`Spotify said: ${params.get("error") ?? "no code"}`);
+  }
 
   const response = await fetch("https://accounts.spotify.com/api/token", {
     method: "POST",
     headers: { Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString("base64")}` },
     body: new URLSearchParams({ grant_type: "authorization_code", code: params.get("code"), redirect_uri: redirectUri }),
   });
-  if (!response.ok) return fail(`Token request failed: ${response.status} ${await response.text()}`);
+  if (!response.ok) {
+    return fail(`Token request failed: ${response.status} ${await response.text()}`);
+  }
   const tokens = await response.json();
 
   await new Redis({ url, token }).mset({
