@@ -265,11 +265,22 @@
   line-height: 1.05;
   max-width: 10ch;
   overflow-wrap: anywhere;
+  /* Long titles stop at two lines, so they don't stretch the tile. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 .t-music .artist {
   font-size: 1rem;
   margin-top: 4px;
   max-width: 14ch;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
 .t-music .eq {
   display: flex;

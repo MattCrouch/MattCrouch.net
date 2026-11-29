@@ -23,9 +23,9 @@ cacheTile(Astro, !!track, { fresh: 60, stale: 300 });
         {track.nowPlaying ? "Listening now" : "Last listened"}
       </h3>
       <a href={track.url}>
-        <div class="track">{track.name}</div>
+        <div class="track" title={track.name}>{track.name}</div>
         <span class="visually-hidden"> by </span>
-        <div class="artist">{track.artist}</div>
+        <div class="artist" title={track.artist}>{track.artist}</div>
       </a>
       <div class="eq" aria-hidden="true"><i /><i /><i /><i /></div>
       {!track.nowPlaying && track.playedAt && <div class="when">{ago(track.playedAt)}</div>}
