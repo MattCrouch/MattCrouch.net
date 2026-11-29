@@ -42,6 +42,16 @@ A short line to shout about.
 :::
 ```
 
+Videos live in the post's folder too. Compress a screen recording to MP4 first, put it next to `index.md` and add it as HTML, with the video's own width and height:
+
+```html
+<video controls muted loop playsinline preload="metadata" width="1920" height="1090">
+  <source src="./view-transition.mp4" type="video/mp4" />
+</video>
+```
+
+The file is published next to the post. Don't autoplay: animations only decorate, and motion must be something the reader can pause. Don't commit the original `.mov`.
+
 ## Commands
 
 | Command | What it does |

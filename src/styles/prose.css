@@ -190,6 +190,9 @@
 .prose embed {
   max-width: 100%;
 }
+.prose video {
+  height: auto;
+}
 .prose iframe[src*="youtube"],
 .prose iframe[src*="vimeo"] {
   width: 100%;
