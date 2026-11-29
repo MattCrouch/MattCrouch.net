@@ -47,7 +47,9 @@ const distanceToSegment = ([px, py]: Point, [ax, ay]: Point, [bx, by]: Point) =>
  * between the points either side of it, so only the corners that shape the route survive.
  */
 const simplify = (points: Point[], tolerance: number): Point[] => {
-  if (points.length < 3) return points;
+  if (points.length < 3) {
+    return points;
+  }
   const first = points[0];
   const last = points.at(-1)!;
   let furthest = 0;
@@ -56,7 +58,9 @@ const simplify = (points: Point[], tolerance: number): Point[] => {
     const distance = distanceToSegment(points[i], first, last);
     if (distance > furthest) [furthest, index] = [distance, i];
   }
-  if (furthest <= tolerance) return [first, last];
+  if (furthest <= tolerance) {
+    return [first, last];
+  }
   return [...simplify(points.slice(0, index + 1), tolerance).slice(0, -1), ...simplify(points.slice(index), tolerance)];
 };
 
@@ -69,7 +73,9 @@ const smoothPath = (points: Point[]) => {
   const f = (n: number) => n.toFixed(1);
   const mid = (a: Point, b: Point) => `${f((a[0] + b[0]) / 2)} ${f((a[1] + b[1]) / 2)}`;
   const [first, ...rest] = points;
-  if (rest.length < 2) return points.map(([x, y], i) => `${i ? "L" : "M"}${f(x)} ${f(y)}`).join(" ");
+  if (rest.length < 2) {
+    return points.map(([x, y], i) => `${i ? "L" : "M"}${f(x)} ${f(y)}`).join(" ");
+  }
 
   const last = rest.at(-1)!;
   let d = `M${f(first[0])} ${f(first[1])} L${mid(first, rest[0])}`;
@@ -88,7 +94,9 @@ const smoothPath = (points: Point[]) => {
  */
 export const polylineToRoute = (encoded: string, width: number, height: number, padding = 6, detail = 3): Route | null => {
   const points = decodePolyline(encoded);
-  if (points.length < 2) return null;
+  if (points.length < 2) {
+    return null;
+  }
 
   const midLat = (points.reduce((sum, [lat]) => sum + lat, 0) / points.length) * (Math.PI / 180);
   const xy = points.map(([lat, lng]) => [lng * Math.cos(midLat), -lat] as const);

@@ -28,7 +28,9 @@ export const postTransitionName = (post: Post) => `post-${post.id.replaceAll("/"
 
 /** The frontmatter summary if there is one, otherwise the first line of the post as plain text. */
 export const getSummary = (post: Post) => {
-  if (post.data.summary) return post.data.summary;
+  if (post.data.summary) {
+    return post.data.summary;
+  }
   const firstLine = (post.body ?? "").split("\n").filter((line) => !!line)[0] ?? "";
   // remove-markdown strips anything tag-shaped, which empties code like `<geolocation>`.
   // Unwrap inline code first and hide its angle brackets until the tags are gone.
@@ -45,7 +47,9 @@ export const getSummary = (post: Post) => {
  */
 export const toDescription = (text: string, max = 155) => {
   const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= max) return clean;
+  if (clean.length <= max) {
+    return clean;
+  }
   const cut = clean.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(" ");
   return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s.,;:!?'"‘“(–—-]+$/, "")}…`;

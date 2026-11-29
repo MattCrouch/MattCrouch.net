@@ -34,7 +34,9 @@ const COLOURS = { pink: "#ff9fd0", ink: "#17182c", lemon: "#fff07a", sky: "#a6d6
  */
 export const featuredImageData = async (image: ImageMetadata | undefined) => {
   const file = (image as (ImageMetadata & { fsPath?: string }) | undefined)?.fsPath;
-  if (!file) return null;
+  if (!file) {
+    return null;
+  }
   try {
     const jpeg = await sharp(file)
       .resize(520, 360, { fit: "cover" })

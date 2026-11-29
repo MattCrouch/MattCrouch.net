@@ -37,7 +37,9 @@ const getAccessToken = async (store: Redis, signal: AbortSignal) => {
     KEYS.expires,
     KEYS.refresh,
   );
-  if (access && expires && expires > Date.now() + 60_000) return access;
+  if (access && expires && expires > Date.now() + 60_000) {
+    return access;
+  }
   if (!refresh || !SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) {
     logFailure("music", "no refresh token or client credentials; run scripts/spotify-sign-in.mjs");
     return null;
@@ -84,10 +86,14 @@ export const getLatestTrack = async (): Promise<Track | null> => {
   // One deadline for every request the tile makes, Redis included, so they can't add up.
   const signal = AbortSignal.timeout(TIMEOUT_MS);
   const store = redis(signal);
-  if (!store) return null;
+  if (!store) {
+    return null;
+  }
   try {
     const token = await getAccessToken(store, signal);
-    if (!token) return null;
+    if (!token) {
+      return null;
+    }
     const get = (path: string) =>
       fetch(`https://api.spotify.com/v1/me/player/${path}`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -98,7 +104,9 @@ export const getLatestTrack = async (): Promise<Track | null> => {
     const current = await get("currently-playing");
     if (current.status === 200) {
       const { is_playing, item } = await current.json();
-      if (is_playing && item?.type === "track") return toTrack(item, true, null);
+      if (is_playing && item?.type === "track") {
+        return toTrack(item, true, null);
+      }
     }
 
     if (current.status !== 200 && current.status !== 204) logFailure("music", `currently playing: ${current.status}`);
