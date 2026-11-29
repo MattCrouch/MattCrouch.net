@@ -33,7 +33,7 @@ Some things are kept in step by hand, and nothing fails when they drift apart. I
 - YouTube embeds rely on fullscreen, autoplay and the motion sensors staying allowed, so don't add those to the policy.
 - There's deliberately no full Content-Security-Policy yet. Adding one means hashes for the inline scripts in `Base.astro` (the back/forward check and the speculation rules), and allowing the iframe hosts used in old posts (YouTube, youtube-nocookie, Slideshare).
 
-**Profiles.** `PROFILES` in `src/data/site.ts` feeds the footer, schema.org `sameAs`, `rel="me"` links, `/llms.txt` (which also has its own `PROFILE_NAMES`) and the live tiles. Adding or removing a profile means updating `PROFILE_NAMES` too. Mastodon also has `MASTODON_HANDLE` for the `fediverse:creator` tag. The Bluesky handle is the domain itself, verified by the `_atproto` DNS record, so changing DNS can break it.
+**Profiles.** `PROFILES` in `src/data/site.ts` feeds the footer, schema.org `sameAs`, `rel="me"` links, `/llms.txt` (which also has its own `PROFILE_NAMES`) and the live tiles. Adding or removing a profile means updating `PROFILE_NAMES` too. Mastodon also has `MASTODON_HANDLE` for the `fediverse:creator` tag. The music tile reads from Spotify but links to Last.fm, which only stays current while Spotify scrobbles to it. If scrobbling stops, switch the `lastfm` profile to Spotify. The Bluesky handle is the domain itself, verified by the `_atproto` DNS record, so changing DNS can break it.
 
 **Inline scripts and speculation rules.** Speculation rules in `Base.astro` prefetch same-site links but skip `/api/*`, `/og/*`, PDFs and XML. They prefetch rather than prerender on purpose: a prerendered homepage would run the hit counter for a visit nobody made.
 

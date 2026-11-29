@@ -8,6 +8,8 @@ import { cacheTile } from "#lib/live/cache.ts";
 const track = await getLatestTrack();
 // Cached at the edge for a minute, so "now playing" stays fresh.
 cacheTile(Astro, !!track, { fresh: 60, stale: 300 });
+// The track comes from Spotify, but the profile links go to Last.fm on purpose: Spotify
+// scrobbles to it, and its listening history makes a better page than a Spotify profile.
 ---
 
 {
