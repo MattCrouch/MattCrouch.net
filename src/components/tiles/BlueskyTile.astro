@@ -23,7 +23,7 @@ const stats = skeet
       <h3 id="bsky-heading">
         Bluesky <small>{ago(skeet.createdAt)}</small>
       </h3>
-      {skeet.text && <p class="skeet">{skeet.text}</p>}
+      {skeet.text && <p class="skeet" title={skeet.text}>{skeet.text}</p>}
       {skeet.image && (
         <figure class="bsky-img">
           <span class="tape" aria-hidden="true" />
