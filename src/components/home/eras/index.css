@@ -1,0 +1,8 @@
+/* Every past year's styles, in one file. TimeMachine.astro loads it after the page has
+   painted, as they only apply once a year is picked (see the comment there). */
+@import "./2009.css";
+@import "./2011.css";
+@import "./2014.css";
+@import "./2017.css";
+@import "./2020.css";
+@import "./2023.css";

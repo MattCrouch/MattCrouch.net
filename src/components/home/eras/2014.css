@@ -1,0 +1,213 @@
+/* 2014: flat design. A full-screen "stock photo" (gradients, no image) under a dark
+   overlay, ultra-thin capitals, a ghost button, long-shadow icons and a bouncing
+   chevron telling you to scroll. Same colours in both themes, as in 2009. */
+
+.tm:has(#era-2014:checked) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: max(560px, calc(100svh - var(--tm-dial-h)));
+    color: #fff;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background:
+      linear-gradient(rgb(34 47 62 / 0.7), rgb(34 47 62 / 0.84)),
+      radial-gradient(circle at 16% 28%, rgb(255 214 150 / 0.9) 0 3%, transparent 8%),
+      radial-gradient(circle at 70% 18%, rgb(255 240 200 / 0.85) 0 5%, transparent 11%),
+      radial-gradient(circle at 86% 64%, rgb(255 190 120 / 0.75) 0 4%, transparent 10%),
+      radial-gradient(circle at 34% 78%, rgb(200 230 255 / 0.6) 0 6%, transparent 13%),
+      radial-gradient(ellipse at 50% 125%, #7a5236, transparent 62%),
+      linear-gradient(160deg, #9b8b78, #3d3530);
+  }
+  .hero .wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-bottom: 88px;
+  }
+
+  .nav svg {
+    display: none;
+  }
+  .nav .mark {
+    margin-left: 0;
+    padding: 5px 10px;
+    border: 2px solid currentColor;
+    font: 300 1rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.12em;
+  }
+  .nav ul {
+    gap: 22px;
+    font: 400 0.75rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+  .nav ul a {
+    padding: 6px 0;
+    transition: color 0.3s;
+  }
+  .nav ul a:hover,
+  .nav ul a:focus-visible {
+    color: #1abc9c;
+  }
+
+  .hero h1 {
+    margin-top: auto;
+    padding-left: 0.14em;
+    font-family: "Helvetica Neue", var(--f-display), Helvetica, Arial, sans-serif;
+    font-weight: 100;
+    font-size: clamp(2.25rem, 8vw, 6.5rem);
+    line-height: 1.1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    margin-bottom: auto;
+    text-align: center;
+  }
+  .intro {
+    max-width: 38ch;
+    font-family: inherit;
+    font-weight: 300;
+    font-size: clamp(1.05rem, 1.8vw, 1.375rem);
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.9);
+  }
+  .hl {
+    animation: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    font-weight: 400;
+    color: #1abc9c;
+  }
+  .hl:nth-of-type(2) {
+    color: #f1c40f;
+  }
+
+  .hello a {
+    rotate: 0deg;
+    padding: 15px 36px;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #fff;
+    border-radius: 3px;
+    font: 400 0.8125rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .hello a:hover,
+  .hello a:focus-visible {
+    rotate: 0deg;
+    background: #fff;
+    color: #2c3e50;
+  }
+  .hello .wave {
+    display: none;
+  }
+
+  /* Badge: the chevron at the bottom, telling you there's more. */
+  .tm-badge {
+    position: absolute;
+    left: calc(50% - 18px);
+    bottom: 32px;
+    width: 36px;
+  }
+  .tm-badge > [data-y~="2014"] {
+    display: block;
+    padding-block: 6px;
+  }
+  .tm-badge svg {
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tm-badge svg {
+      /* A couple of nudges, then still: under five seconds, so it needs no pause button. */
+      animation: f14-bounce 2.2s 2;
+    }
+  }
+
+  /* Panel: just the topics, as round icons with long shadows. */
+  .tm-panel {
+    margin-top: 44px;
+  }
+  .tm-panel-title,
+  .tm-panel-foot,
+  .tm-strip {
+    display: none;
+  }
+  .tm-topics {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(14px, 4vw, 52px);
+    font: 400 0.6875rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .tm-topic {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+  }
+  .tm-topic:hover .tm-icon,
+  .tm-topic:focus-visible .tm-icon {
+    scale: 1.08;
+  }
+  .topic-1 { --bg: #1abc9c; --shade: #148f77; }
+  .topic-2 { --bg: #e74c3c; --shade: #b03a2e; }
+  .topic-3 { --bg: #9b59b6; --shade: #763f8c; }
+  .topic-4 { --bg: #f1c40f; --shade: #b7950b; }
+  /* The long shadow is the icon's text-shadow, many times over, cut off by the circle. */
+  .tm-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(60px, 8vw, 76px);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--bg);
+    font: 700 1.25rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    letter-spacing: 0;
+    color: #fff;
+    transition: scale 0.3s;
+    text-shadow:
+      1px 1px var(--shade), 2px 2px var(--shade), 3px 3px var(--shade), 4px 4px var(--shade), 5px 5px var(--shade),
+      6px 6px var(--shade), 7px 7px var(--shade), 8px 8px var(--shade), 9px 9px var(--shade), 10px 10px var(--shade),
+      11px 11px var(--shade), 12px 12px var(--shade), 13px 13px var(--shade), 14px 14px var(--shade),
+      15px 15px var(--shade), 16px 16px var(--shade), 17px 17px var(--shade), 18px 18px var(--shade),
+      19px 19px var(--shade), 20px 20px var(--shade), 21px 21px var(--shade), 22px 22px var(--shade),
+      23px 23px var(--shade), 24px 24px var(--shade), 25px 25px var(--shade), 26px 26px var(--shade),
+      27px 27px var(--shade), 28px 28px var(--shade), 29px 29px var(--shade), 30px 30px var(--shade),
+      31px 31px var(--shade), 32px 32px var(--shade), 33px 33px var(--shade), 34px 34px var(--shade),
+      35px 35px var(--shade), 36px 36px var(--shade), 37px 37px var(--shade), 38px 38px var(--shade),
+      39px 39px var(--shade), 40px 40px var(--shade);
+  }
+
+  @media (max-width: 480px) {
+    .tm-topics {
+      letter-spacing: 0.1em;
+      font-size: 0.625rem;
+    }
+  }
+}
+
+@keyframes f14-bounce {
+  0%, 20%, 50%, 80%, 100% { translate: 0 0; }
+  40% { translate: 0 10px; }
+  60% { translate: 0 5px; }
+}
