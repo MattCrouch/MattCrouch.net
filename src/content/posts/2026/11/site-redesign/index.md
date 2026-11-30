@@ -2,7 +2,7 @@
 title: Rebuilding the site
 date: 2026-11-29 12:00:00
 featuredImage: ./redesign-screenshot.png
-summary: "New coat of paint, new foundations, and not much of it built by me."
+summary: "Moving from Next to Astro, with server islands, view transitions and scroll-triggered animations along the way."
 tags:
   - Astro
   - CSS
