@@ -67,6 +67,7 @@ Settled by trial and error, so stick to them:
 - Strava's API needs a Premium subscription. If the run tile shows its fallback, check the subscription is still active before debugging the code.
 - Never print the values in `.env.local`.
 - To watch a server island arrive, add a temporary delay to the tile, and remove it before committing.
+- After changing a Markdown plugin in `src/lib/markdown/`, restart the dev server with `npm run dev -- --force`. Astro caches rendered posts and only re-renders one when it or `astro.config.mjs` changes, not when a plugin file the config imports changes, so a plain restart keeps showing the old output. The dev cache is `.astro/data-store.json`; builds have their own in `node_modules/.astro`, and `npm run build -- --force` clears that.
 - Browser pane screenshots can be stale, so measure with JavaScript instead. Check overflow at several widths, not just 375px. To test the back button, call `history.back()` from the page.
 
 ## Commits
