@@ -23,6 +23,11 @@ const stats = skeet
       <h3 id="bsky-heading">
         Bluesky <small>{ago(skeet.createdAt)}</small>
       </h3>
+      {skeet.repostOf && (
+        <p class="bsky-by">
+          Reposted from <b title={`@${skeet.repostOf.handle}`}>{skeet.repostOf.name}</b>
+        </p>
+      )}
       {skeet.text && <p class="skeet" title={skeet.text}>{skeet.text}</p>}
       {skeet.image && (
         <figure class="bsky-img">

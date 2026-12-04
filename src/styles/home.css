@@ -577,6 +577,15 @@
 }
 
 /* Bluesky */
+.t-bsky .bsky-by {
+  font-family: var(--f-display);
+  font-size: 0.8125rem;
+  margin-bottom: 4px;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .t-bsky .skeet {
   font-size: 1.1875rem;
   line-height: 1.4;

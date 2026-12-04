@@ -13,6 +13,8 @@ export interface Skeet {
   link: { url: string; title: string; domain: string; thumb: string | null } | null;
   /** The first attached image. */
   image: { src: string; alt: string } | null;
+  /** Whose post it is, when it's a repost of someone else's. */
+  repostOf: { name: string; handle: string } | null;
 }
 
 interface Facet {
@@ -31,9 +33,11 @@ interface EmbedView {
   media?: EmbedView;
 }
 interface FeedItem {
-  reason?: unknown;
+  /** Set on reposts (and on a pinned post, which leads the feed). */
+  reason?: { $type: string; indexedAt?: string };
   post: {
     uri: string;
+    author: { handle: string; displayName?: string };
     likeCount?: number;
     repostCount?: number;
     replyCount?: number;
@@ -58,7 +62,9 @@ const withoutLink = (text: string, facets: Facet[] = [], uri: string) => {
   return new TextDecoder().decode(bytes).trim();
 };
 
-/** My latest post (not a repost or reply). Public API, so no keys needed. */
+const REPOST = "app.bsky.feed.defs#reasonRepost";
+
+/** My latest post or repost (not a reply). Public API, so no keys needed. */
 export const getLatestSkeet = async (): Promise<Skeet | null> => {
   try {
     const response = await fetch(
@@ -69,12 +75,14 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
       return null;
     }
     const { feed } = (await response.json()) as { feed: FeedItem[] };
-    const item = feed.find((entry) => !entry.reason);
+    // Skip the pinned post: it isn't necessarily recent.
+    const item = feed.find((entry) => !entry.reason || entry.reason.$type === REPOST);
     if (!item) {
       return null;
     }
 
-    const { post } = item;
+    const { post, reason } = item;
+    const isRepost = reason?.$type === REPOST;
     const embed = post.embed?.media ?? post.embed;
     const external = embed?.external;
     const image = embed?.images?.[0];
@@ -84,8 +92,11 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
 
     return {
       text,
-      url: `${PROFILES.bluesky}/post/${post.uri.split("/").pop()}`,
-      createdAt: new Date(post.record.createdAt),
+      url: isRepost
+        ? `https://bsky.app/profile/${post.author.handle}/post/${post.uri.split("/").pop()}`
+        : `${PROFILES.bluesky}/post/${post.uri.split("/").pop()}`,
+      // For a repost, when I reposted it rather than when it was written.
+      createdAt: new Date((isRepost && reason?.indexedAt) || post.record.createdAt),
       likes: post.likeCount ?? 0,
       reposts: post.repostCount ?? 0,
       replies: post.replyCount ?? 0,
@@ -99,6 +110,9 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
           }
         : null,
       image: image ? { src: image.thumb, alt: image.alt } : null,
+      repostOf: isRepost
+        ? { name: post.author.displayName?.trim() || post.author.handle, handle: post.author.handle }
+        : null,
     };
   } catch {
     return null;
