@@ -8,12 +8,17 @@ import { cacheTile } from "#lib/live/cache.ts";
 
 const skeet = await getLatestSkeet();
 cacheTile(Astro, !!skeet, { fresh: 600, stale: 3600 });
+// Built as whole strings: split across lines in the template, the ending picks up a space.
 const stats = skeet
-  ? [
-      [skeet.replies, "repl", "y", "ies"],
-      [skeet.reposts, "repost", "", "s"],
-      [skeet.likes, "like", "", "s"],
-    ].filter(([count]) => (count as number) > 0)
+  ? (
+      [
+        [skeet.replies, "reply", "replies"],
+        [skeet.reposts, "repost", "reposts"],
+        [skeet.likes, "like", "likes"],
+      ] as const
+    )
+      .filter(([count]) => count > 0)
+      .map(([count, one, many]) => `${count} ${count === 1 ? one : many}`)
   : [];
 ---
 
@@ -23,6 +28,11 @@ const stats = skeet
       <h3 id="bsky-heading">
         Bluesky <small>{ago(skeet.createdAt)}</small>
       </h3>
+      {skeet.repostOf && (
+        <p class="bsky-by">
+          Reposted from <b title={`@${skeet.repostOf.handle}`}>{skeet.repostOf.name}</b>
+        </p>
+      )}
       {skeet.text && <p class="skeet" title={skeet.text}>{skeet.text}</p>}
       {skeet.image && (
         <figure class="bsky-img">
@@ -40,12 +50,7 @@ const stats = skeet
         </a>
       )}
       <p class="bsky-meta">
-        {stats.map(([count, word, one, many]) => (
-          <span>
-            {count} {word}
-            {count === 1 ? one : many}
-          </span>
-        ))}
+        {stats.map((stat) => <span>{stat}</span>)}
         <a href={skeet.url}>View post <Arrow /></a>
       </p>
       <PlatformLink platform="bluesky" />
