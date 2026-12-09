@@ -35,7 +35,7 @@
     "mdast-util-from-markdown": "^2.1.0",
     "remark-directive": "^4.0.0",
     "remove-markdown": "^0.8.0",
-    "satori": "^0.63.2",
+    "satori": "^0.64.3",
     "sharp": "^0.35.5",
     "simple-icons": "^16.36.0",
     "unist-util-visit": "^5.2.0"
@@ -49,5 +49,13 @@
     "mdast-util-directive": "^3.2.0",
     "typescript": "^6.0.3",
     "vfile": "^6.0.3"
+  },
+  "overrides": {
+    "@vercel/routing-utils": {
+      "path-to-regexp": "6.3.0"
+    },
+    "@mapbox/node-pre-gyp": {
+      "tar": "^8.1.6"
+    }
   }
 }
