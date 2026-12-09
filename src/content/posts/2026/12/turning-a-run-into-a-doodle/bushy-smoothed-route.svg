@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="400" height="333" role="img" aria-label="The route as the tile draws it: 135 points simplified to 14, with each corner rounded off">
+  <style>
+    .route { fill: none; stroke: #17182c; stroke-width: 0.60; stroke-linejoin: round; stroke-linecap: round; }
+    @media (prefers-color-scheme: dark) {
+      .route { stroke: #efeef8; }
+    }
+  </style>
+  <path class="route" d="M21.8 94.0 L86.1 81.3 Q90.0 80.6 90.3 76.6 L90.7 71.8 Q91.1 67.8 94.9 66.5 L95.8 66.2 Q99.6 64.9 99.3 60.9 L99.2 60.6 Q98.9 56.6 95.6 54.4 L86.3 48.2 Q82.9 45.9 78.9 45.7 L72.8 45.4 Q68.8 45.3 71.3 42.2 L79.0 32.6 Q81.6 29.5 78.1 27.6 L51.8 13.0 Q48.3 11.0 44.4 10.2 L29.3 6.9 Q25.4 6.0 24.7 10.0 L21.4 30.9 Q20.8 34.9 24.7 35.8 L61.1 45.2 Q64.9 46.2 62.2 49.1 L49.3 62.8 Q46.5 65.7 42.9 67.4 L29.0 74.2"/>
+</svg>
