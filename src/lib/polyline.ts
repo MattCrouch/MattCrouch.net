@@ -66,23 +66,30 @@ const simplify = (points: Point[], tolerance: number): Point[] => {
 
 /**
  * SVG path data through the points with every corner rounded off: each point becomes
- * the control point of a curve between the midpoints of its two segments. The curve
- * stays inside the original corner, so it never loops or overshoots.
+ * the control point of a curve that starts and ends `radius` units either side of it
+ * (or halfway along the segment, if that's shorter). The curve stays inside the
+ * original corner, so it never loops or overshoots, and capping it keeps a sharp turn
+ * between two long straights from turning into a wide arc.
  */
-const smoothPath = (points: Point[]) => {
+const smoothPath = (points: Point[], radius = 4) => {
   const f = (n: number) => n.toFixed(1);
-  const mid = (a: Point, b: Point) => `${f((a[0] + b[0]) / 2)} ${f((a[1] + b[1]) / 2)}`;
-  const [first, ...rest] = points;
-  if (rest.length < 2) {
-    return points.map(([x, y], i) => `${i ? "L" : "M"}${f(x)} ${f(y)}`).join(" ");
-  }
+  const xy = ([x, y]: Point) => `${f(x)} ${f(y)}`;
+  /** The point `radius` units from `corner` towards `other`, at most halfway. */
+  const toward = (corner: Point, other: Point): Point => {
+    const k = Math.min(0.5, radius / (Math.hypot(other[0] - corner[0], other[1] - corner[1]) || 1));
+    return [corner[0] + (other[0] - corner[0]) * k, corner[1] + (other[1] - corner[1]) * k];
+  };
 
-  const last = rest.at(-1)!;
-  let d = `M${f(first[0])} ${f(first[1])} L${mid(first, rest[0])}`;
-  for (let i = 0; i < rest.length - 1; i++) {
-    d += ` Q${f(rest[i][0])} ${f(rest[i][1])} ${mid(rest[i], rest[i + 1])}`;
+  let at = xy(points[0]);
+  let d = `M${at}`;
+  for (let i = 1; i < points.length - 1; i++) {
+    const from = xy(toward(points[i], points[i - 1]));
+    // Where the segment is short, the last curve already ended here.
+    if (from !== at) d += ` L${from}`;
+    at = xy(toward(points[i], points[i + 1]));
+    d += ` Q${xy(points[i])} ${at}`;
   }
-  return `${d} L${f(last[0])} ${f(last[1])}`;
+  return `${d} L${xy(points.at(-1)!)}`;
 };
 
 /**
