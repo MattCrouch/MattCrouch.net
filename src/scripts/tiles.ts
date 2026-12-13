@@ -56,6 +56,7 @@ const revealing = nativeReveals
           }
           entry.target.classList.add("is-in");
           revealing!.unobserve(entry.target);
+          if (entry.target.matches(".is-loading")) recordSlapInStart(entry.target);
         }
       },
       // Roughly a quarter of the way in, matching the native trigger.
@@ -68,22 +69,28 @@ const watchReveals = () =>
     revealing.observe(el);
   });
 
-/** Whether a tile is far enough on screen that its reveal has already played. */
-const revealed = (tile: Element) => {
-  const { top, bottom, height } = tile.getBoundingClientRect();
-  if (bottom <= 0) {
-    return false;
-  }
-  return nativeReveals ? innerHeight - top >= height * 0.25 : top < innerHeight * 0.8;
-};
+// Live tiles often replace their placeholder part-way through its slap-in, so
+// the tile takes over from wherever the placeholder had got to.
+const placeholderSlapIns = new Map<string, number | "finished">();
+const tileKind = (tile: Element) => [...tile.classList].find((c) => c.startsWith("t-")) ?? "";
+const slapInOf = (tile: Element) =>
+  tile.getAnimations().find((a) => (a as CSSAnimation).animationName === "tile-in");
+const isPlaceholderSlapIn = (event: AnimationEvent): event is AnimationEvent & { target: Element } =>
+  event.animationName === "tile-in" && event.target instanceof Element && event.target.matches(".is-loading");
 
-// A live tile replaces its loading placeholder. If the placeholder was already on
-// screen, it has slapped in once, so the real tile settles in place instead of
-// doing it again (its contents still play in). Measured with the animation off,
-// so the tile is where it will end up.
-const settle = (tile: Element) => {
-  tile.classList.add("is-settled");
-  if (!revealed(tile)) tile.classList.remove("is-settled");
+const recordSlapInStart = (placeholder: Element) => {
+  const startTime = slapInOf(placeholder)?.startTime;
+  placeholderSlapIns.set(tileKind(placeholder), typeof startTime === "number" ? startTime : performance.now());
+};
+const recordSlapInEnd = (placeholder: Element) => placeholderSlapIns.set(tileKind(placeholder), "finished");
+
+const takeOverFromPlaceholder = (tile: HTMLElement) => {
+  const slapIn = placeholderSlapIns.get(tileKind(tile));
+  if (slapIn === "finished") {
+    tile.classList.add("is-settled");
+  } else if (slapIn !== undefined) {
+    tile.style.animationDelay = `${slapIn - performance.now()}ms`;
+  }
 };
 
 // Coming back to the page with the back button, the tiles have been seen already,
@@ -92,11 +99,26 @@ if (!reduce.matches && !document.documentElement.classList.contains("returning")
   document.documentElement.classList.add("reveal");
   watchCounts();
   watchReveals();
+  // Without native reveals, the observer above records the start instead: there,
+  // animationstart can fire while the slap-in is still paused.
+  if (nativeReveals) {
+    document.querySelectorAll(".bento > .tile.is-loading").forEach((placeholder) => {
+      const playState = slapInOf(placeholder)?.playState;
+      if (playState === "running") recordSlapInStart(placeholder);
+      if (playState === "finished") recordSlapInEnd(placeholder);
+    });
+    document.addEventListener("animationstart", (event) => {
+      if (isPlaceholderSlapIn(event)) recordSlapInStart(event.target);
+    });
+  }
+  document.addEventListener("animationend", (event) => {
+    if (isPlaceholderSlapIn(event)) recordSlapInEnd(event.target);
+  });
   // Live tiles arrive later as server islands.
   new MutationObserver((records) => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node instanceof Element && node.matches(".bento > .tile")) settle(node);
+        if (node instanceof HTMLElement && node.matches(".bento > .tile")) takeOverFromPlaceholder(node);
       }
     }
     watchCounts();
