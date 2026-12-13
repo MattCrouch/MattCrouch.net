@@ -54,6 +54,7 @@ Settled by trial and error, so stick to them:
 - A new intro animation needs a `:root.returning` rule so it doesn't replay on back/forward (see `Hero.astro`).
 - Keyframe names are global even in scoped styles, so make each one unique.
 - Hover effects and spins use `rotate`, `translate` and `scale` rather than `transform`, so animations don't override each other.
+- Prefer self-documenting code to heavy commenting: clear names and small helpers should say what the code does. Keep comments for what the code can't say, such as a browser quirk or a non-obvious reason, and keep them short.
 
 ## Copy
 
@@ -70,6 +71,8 @@ Settled by trial and error, so stick to them:
 - After changing a Markdown plugin in `src/lib/markdown/`, restart the dev server with `npm run dev -- --force`. Astro caches rendered posts and only re-renders one when it or `astro.config.mjs` changes, not when a plugin file the config imports changes, so a plain restart keeps showing the old output. The dev cache is `.astro/data-store.json`; builds have their own in `node_modules/.astro`, and `npm run build -- --force` clears that.
 - Browser pane screenshots can be stale, so measure with JavaScript instead. Check overflow at several widths, not just 375px. To test the back button, call `history.back()` from the page.
 
-## Commits
+## Commits and pull requests
 
 Commit messages are one sentence describing the visible change, in plain language (for example "Stickers appear in place instead of jumping"), with detail in the body if needed.
+
+Pull request descriptions follow `.github/pull_request_template.md`: what changed, why, the fix, and testing. GitHub fills it in on the website, but `gh pr create --body` skips it, so copy the sections over when writing the body yourself. Write them in your own words, not as a retelling of how Matt reported the problem. They should make sense to someone reading the PR on its own, without the conversation behind it.
