@@ -1,6 +1,6 @@
 # mattcrouch.net
 
-My personal site and blog, built with [Astro](https://astro.build) and hosted on [Vercel](https://vercel.com).
+The source for [mattcrouch.net](https://www.mattcrouch.net), my little corner of the web. It's built with [Astro](https://astro.build) and plain CSS, and comes with stickers you can fling around the page and live tiles that tell on me: what I'm listening to, where I've run and what I've been posting.
 
 ## Running it
 
