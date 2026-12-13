@@ -42,6 +42,18 @@ A short line to shout about.
 :::
 ```
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/margin-note-dark.png" />
+  <img src="docs/margin-note-light.png" alt="A paragraph with a margin note beside it: a small uppercase label above a tilted handwritten line, with a pink rule down its left edge." width="1080" />
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pull-quote-dark.png" />
+  <img src="docs/pull-quote-light.png" alt="A pull quote: a short line in large bold type with a pink highlighter behind it." width="792" />
+</picture>
+
+On narrower screens, margin notes drop into the flow below the paragraph before them.
+
 Videos live in the post's folder too. Compress a screen recording to MP4 first, put it next to `index.md` and add it as HTML, with the video's own width and height:
 
 ```html
