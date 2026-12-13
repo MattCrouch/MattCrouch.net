@@ -4,7 +4,7 @@ My personal site and blog, built with [Astro](https://astro.build) and hosted on
 
 ## Running it
 
-Needs Node 24 (see `.nvmrc`).
+Needs Node 26 (see `.nvmrc`).
 
 ```bash
 npm install

@@ -57,5 +57,8 @@
     "@mapbox/node-pre-gyp": {
       "tar": "^8.1.6"
     }
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
