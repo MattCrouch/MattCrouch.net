@@ -56,7 +56,7 @@ const revealing = nativeReveals
           }
           entry.target.classList.add("is-in");
           revealing!.unobserve(entry.target);
-          if (entry.target.matches(".is-loading")) slapping(entry.target);
+          if (entry.target.matches(".is-loading")) recordSlapInStart(entry.target);
         }
       },
       // Roughly a quarter of the way in, matching the native trigger.
@@ -69,25 +69,27 @@ const watchReveals = () =>
     revealing.observe(el);
   });
 
-// A live tile replaces its loading placeholder, often while the placeholder is
-// still mid slap-in. So for each kind of tile ("t-music" and so on), note when its
-// placeholder's slap-in started, or "done" once it has finished.
-const slaps = new Map<string, number | "done">();
-const kind = (tile: Element) => [...tile.classList].find((c) => c.startsWith("t-")) ?? "";
-const slapping = (placeholder: Element) => {
-  const slap = placeholder.getAnimations().find((a) => (a as CSSAnimation).animationName === "tile-in");
-  slaps.set(kind(placeholder), typeof slap?.startTime === "number" ? slap.startTime : performance.now());
-};
+// Live tiles often replace their placeholder part-way through its slap-in, so
+// the tile takes over from wherever the placeholder had got to.
+const placeholderSlapIns = new Map<string, number | "finished">();
+const tileKind = (tile: Element) => [...tile.classList].find((c) => c.startsWith("t-")) ?? "";
+const slapInOf = (tile: Element) =>
+  tile.getAnimations().find((a) => (a as CSSAnimation).animationName === "tile-in");
+const isPlaceholderSlapIn = (event: AnimationEvent): event is AnimationEvent & { target: Element } =>
+  event.animationName === "tile-in" && event.target instanceof Element && event.target.matches(".is-loading");
 
-// When the real tile arrives: if the placeholder's slap-in finished, the tile
-// settles in place and only its contents play in. If it was cut off, the tile
-// carries on from the same point. If it never started, the tile has its own.
-const settle = (tile: Element) => {
-  const slap = slaps.get(kind(tile));
-  if (slap === "done") {
+const recordSlapInStart = (placeholder: Element) => {
+  const startTime = slapInOf(placeholder)?.startTime;
+  placeholderSlapIns.set(tileKind(placeholder), typeof startTime === "number" ? startTime : performance.now());
+};
+const recordSlapInEnd = (placeholder: Element) => placeholderSlapIns.set(tileKind(placeholder), "finished");
+
+const takeOverFromPlaceholder = (tile: HTMLElement) => {
+  const slapIn = placeholderSlapIns.get(tileKind(tile));
+  if (slapIn === "finished") {
     tile.classList.add("is-settled");
-  } else if (slap !== undefined) {
-    (tile as HTMLElement).style.animationDelay = `${slap - performance.now()}ms`;
+  } else if (slapIn !== undefined) {
+    tile.style.animationDelay = `${slapIn - performance.now()}ms`;
   }
 };
 
@@ -97,31 +99,26 @@ if (!reduce.matches && !document.documentElement.classList.contains("returning")
   document.documentElement.classList.add("reveal");
   watchCounts();
   watchReveals();
-  // Where the CSS starts the slap-ins, the placeholders say when, and any already
-  // under way started before this script ran. (Elsewhere they start in the
-  // observer above: a paused animation can fire animationstart.)
+  // Without native reveals, the observer above records the start instead: there,
+  // animationstart can fire while the slap-in is still paused.
   if (nativeReveals) {
     document.querySelectorAll(".bento > .tile.is-loading").forEach((placeholder) => {
-      const slap = placeholder.getAnimations().find((a) => (a as CSSAnimation).animationName === "tile-in");
-      if (slap?.playState === "running") slapping(placeholder);
-      if (slap?.playState === "finished") slaps.set(kind(placeholder), "done");
+      const playState = slapInOf(placeholder)?.playState;
+      if (playState === "running") recordSlapInStart(placeholder);
+      if (playState === "finished") recordSlapInEnd(placeholder);
     });
     document.addEventListener("animationstart", (event) => {
-      if (event.animationName === "tile-in" && event.target instanceof Element && event.target.matches(".is-loading")) {
-        slapping(event.target);
-      }
+      if (isPlaceholderSlapIn(event)) recordSlapInStart(event.target);
     });
   }
   document.addEventListener("animationend", (event) => {
-    if (event.animationName === "tile-in" && event.target instanceof Element && event.target.matches(".is-loading")) {
-      slaps.set(kind(event.target), "done");
-    }
+    if (isPlaceholderSlapIn(event)) recordSlapInEnd(event.target);
   });
   // Live tiles arrive later as server islands.
   new MutationObserver((records) => {
     for (const record of records) {
       for (const node of record.addedNodes) {
-        if (node instanceof Element && node.matches(".bento > .tile")) settle(node);
+        if (node instanceof HTMLElement && node.matches(".bento > .tile")) takeOverFromPlaceholder(node);
       }
     }
     watchCounts();
