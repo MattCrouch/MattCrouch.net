@@ -72,6 +72,7 @@ const watchReveals = () =>
 // Live tiles often replace their placeholder part-way through its slap-in, so
 // the tile takes over from wherever the placeholder had got to.
 const placeholderSlapIns = new Map<string, number | "finished">();
+const placeholderTilts = new Map<string, string>();
 const tileKind = (tile: Element) => [...tile.classList].find((c) => c.startsWith("t-")) ?? "";
 const slapInOf = (tile: Element) =>
   tile.getAnimations().find((a) => (a as CSSAnimation).animationName === "tile-in");
@@ -82,9 +83,13 @@ const recordSlapInStart = (placeholder: Element) => {
   const startTime = slapInOf(placeholder)?.startTime;
   placeholderSlapIns.set(tileKind(placeholder), typeof startTime === "number" ? startTime : performance.now());
 };
+const recordTilt = (placeholder: Element) =>
+  placeholderTilts.set(tileKind(placeholder), getComputedStyle(placeholder).getPropertyValue("--tile-tilt"));
 const recordSlapInEnd = (placeholder: Element) => placeholderSlapIns.set(tileKind(placeholder), "finished");
 
 const takeOverFromPlaceholder = (tile: HTMLElement) => {
+  const tilt = placeholderTilts.get(tileKind(tile));
+  if (tilt) tile.style.setProperty("--tile-tilt", tilt);
   const slapIn = placeholderSlapIns.get(tileKind(tile));
   if (slapIn === "finished") {
     tile.classList.add("is-settled");
@@ -99,6 +104,7 @@ if (!reduce.matches && !document.documentElement.classList.contains("returning")
   document.documentElement.classList.add("reveal");
   watchCounts();
   watchReveals();
+  document.querySelectorAll(".bento > .tile.is-loading").forEach(recordTilt);
   // Without native reveals, the observer above records the start instead: there,
   // animationstart can fire while the slap-in is still paused.
   if (nativeReveals) {
