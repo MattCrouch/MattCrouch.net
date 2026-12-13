@@ -738,10 +738,8 @@
 .bento > section:nth-of-type(7) { --tile-tilt: 4deg; }
 .bento > section:nth-of-type(8) { --tile-tilt: -2deg; }
 
-/* Where random() works, each tile tumbles in at a new angle on every visit, still
-   alternating sides. --tile-tilt is registered so random() settles once per tile:
-   as a plain custom property, each var(--tile-tilt) in tile-in would roll its own
-   angle. */
+/* Registered so random() picks one angle per tile. Unregistered, each var() in
+   tile-in would pick its own. */
 @property --tile-tilt {
   syntax: "<angle>";
   inherits: false;
