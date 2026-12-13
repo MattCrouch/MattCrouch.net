@@ -729,14 +729,28 @@
  *   natively.
  * - Elsewhere they wait, paused, until tiles.ts marks the tile .is-in.
  */
-.bento > section:nth-of-type(1) { --tr: -3deg; }
-.bento > section:nth-of-type(2) { --tr: 6deg; }
-.bento > section:nth-of-type(3) { --tr: -7deg; }
-.bento > section:nth-of-type(4) { --tr: 3deg; }
-.bento > section:nth-of-type(5) { --tr: -5deg; }
-.bento > section:nth-of-type(6) { --tr: 5deg; }
-.bento > section:nth-of-type(7) { --tr: 4deg; }
-.bento > section:nth-of-type(8) { --tr: -2deg; }
+.bento > section:nth-of-type(1) { --tile-tilt: -3deg; }
+.bento > section:nth-of-type(2) { --tile-tilt: 6deg; }
+.bento > section:nth-of-type(3) { --tile-tilt: -7deg; }
+.bento > section:nth-of-type(4) { --tile-tilt: 3deg; }
+.bento > section:nth-of-type(5) { --tile-tilt: -5deg; }
+.bento > section:nth-of-type(6) { --tile-tilt: 5deg; }
+.bento > section:nth-of-type(7) { --tile-tilt: 4deg; }
+.bento > section:nth-of-type(8) { --tile-tilt: -2deg; }
+
+/* Where random() works, each tile tumbles in at a new angle on every visit, still
+   alternating sides. --tile-tilt is registered so random() settles once per tile:
+   as a plain custom property, each var(--tile-tilt) in tile-in would roll its own
+   angle. */
+@property --tile-tilt {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -3deg;
+}
+@supports (rotate: random(1deg, 2deg)) {
+  .bento > section:nth-of-type(odd) { --tile-tilt: random(-7deg, -2deg); }
+  .bento > section:nth-of-type(even) { --tile-tilt: random(2deg, 7deg); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   :root.reveal .tile {
@@ -770,8 +784,8 @@
     animation-delay: 0.08s;
   }
   @keyframes tile-in {
-    0% { transform: translateY(120px) rotate(var(--tr, -3deg)) scale(0.82); }
-    70% { transform: translateY(-8px) rotate(calc(var(--tr, -3deg) * -0.2)) scale(1.015); }
+    0% { transform: translateY(120px) rotate(var(--tile-tilt, -3deg)) scale(0.82); }
+    70% { transform: translateY(-8px) rotate(calc(var(--tile-tilt, -3deg) * -0.2)) scale(1.015); }
     100% { transform: none; }
   }
 
