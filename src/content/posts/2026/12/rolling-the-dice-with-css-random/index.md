@@ -1,12 +1,23 @@
 ---
 title: Rolling the dice with CSS random()
 date: 2026-12-20 12:00:00
-summary: What CSS random() can do, and how the tiles on my homepage use it to land a little differently on every visit.
+summary: What CSS random() can do, and how this site uses it to make things a little bit kooky
 tags:
   - CSS
   - Animation
+  - Random
   - Personal site
 ---
+
+Like everyone in 2009 I was "so random". In an age of 1337 speak, OwO and [badgers][Badgers Weebl music video] you can find me sporting a hearty fringe giving out glowsticks in Trafalgar Square.
+
+![A selfie of Matt from 2009 standing on top the fourth plinth in Trafalgar square][so random]
+
+These days I leave my randomness up to the computers. They are far less cringe.
+
+On the web that's typically a JavaScript thing. If we wanted to add a bit of randomness into our styles, we would need either to inject it with `Math.random()` and some inline styles or preprocess it with Sass.
+
+Now your styles can do it natively - no build step required. Meet the `random()` function.
 
 <!--
 Intro: why it's worth a post.
@@ -106,13 +117,9 @@ The worked example, with the gotchas I hit along the way.
 
 ## Wrapping up
 
-<!--
-Where it fits and where it doesn't. Could be a quick list.
-- Where I didn't use it: the tag stickers hash the tag name so "CSS" always looks the same everywhere. The hero stickers' physics reads the angles from JavaScript.
-- Other places it could go: the music tile's equaliser bar delays, the post list thumbnails, the taped screenshots.
-- Anything I'd still change: to fill in.
--->
+You can make use of `random()` right now. It ships in the latest versions of the main browsers - Chrome/Edge 156, Firefox 161 and Safari 26.2.
 
-[CSS Values 5 random()]: https://drafts.csswg.org/css-values-5/#random
-[CSS Values 5 random-item()]: https://drafts.csswg.org/css-values-5/#funcdef-random-item
-[Site redesign post]: /blog/2026/11/site-redesign
+It might be tempting to chuck it on everything, but used sparingly it can be quite effective. Let out your quirky side!
+
+[Badgers Weebl music video]: https://www.youtube.com/watch?v=EIyixC9NsLI
+[so random]: ./so-random.jpg
