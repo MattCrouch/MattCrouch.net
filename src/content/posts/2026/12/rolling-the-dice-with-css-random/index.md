@@ -15,54 +15,81 @@ Like everyone in 2009 I was "so random". In an age of 1337 speak, OwO and [badge
 
 These days I leave my randomness up to the computers. They are far less cringe.
 
-On the web that's typically a JavaScript thing. If we wanted to add a bit of randomness into our styles, we would need either to inject it with `Math.random()` and some inline styles or preprocess it with Sass.
+On the web that's typically a JavaScript thing. If we wanted to add a bit of randomness into our styles, we would need either to inject it with `Math.random()` with some inline styles, or preprocess it with Sass.
 
 Now your styles can do it natively - no build step required. Meet the `random()` function.
 
-<!--
-Intro: why it's worth a post.
-- Randomness in CSS used to mean Sass's random(), picked once at build time so everyone gets the same "random" value, or JavaScript writing custom properties.
-- Now CSS does it natively, per element, with no build step or script.
-- Support: MDN lists Chrome and Edge 156, Firefox 161 and Safari 26.2. Safari only got some of the value-sharing options in 27.3.
--->
-
 ## What random() can do
 
+<iframe
+  height="400"
+  style="width: 100%;"
+  scrolling="no"
+  title="CSS random() basics"
+  src="https://codepen.io/MattCrouchUK/embed/preview/xbdoMwz?default-tab=css,result"
+  frameborder="no"
+  loading="lazy"
+  allowtransparency="true"
+  allowfullscreen="true"
+>
+See the [random() basics demo on CodePen][random() basics demo].
+</iframe>
+
+At its core it's very simple. By setting a property to `random()` and giving it a couple of values, it will settle on a value somewhere between them.
+
+It works like you would expect with any CSS value. Any numbers, lengths, angles and percentages work just fine. So you could have each paragraph on your site fade in, slide and rotate all with random offsets if you wanted. I'm not sure why you would want that, but you could.
+
+It even works inside other functions like `calc()` or colour functions like `hsl()`. Really bring that naughties vibe to your colour scheme.
+
+```css
+.stepped {
+  rotate: random(0deg, 360deg, 90deg);
+}
+```
+
+If you don't like your randomness _that_ random, you can always have it stepped. An optional third argument gives it increments it can go up in. In this case, it's a rotation that picks one of four directions in 90 degree chunks. But it can be useful if you've got a set of sizes to stick to or a grid to align with.
+
 <!--
-The tour. One short example for each.
--->
-
-### The basics
-
-<!--
-- random(min, max) returns a value between the two.
-- Any numeric type, as long as both ends match: numbers, lengths, angles, times, percentages. So rotations, sizes, positions, animation delays and durations.
-- Works inside calc() and colour functions, e.g. a random hue in hsl().
--->
-
-### Steps
-
-<!--
-- An optional third argument snaps to multiples: random(0deg, 360deg, 90deg) only ever gives quarter turns.
-- Handy for keeping things on a grid or to a fixed set of sizes.
+- Steps in action: random(0, 5, 1) picks a whole number, one per face, and the die turns to show it.
+- Each die gets its own roll, and its own random() delay before it drops.
+- "Roll again" swaps in fresh copies of the dice, because only a new element gets a new value. Leads into "When it's picked".
 -->
 
 ### When it's picked
 
-<!--
-- Once per page load, when styles are computed. It doesn't re-roll on hover or restyle.
-- Suits things that should look hand-placed and then stay put, not anything that should look the same on every visit.
--->
+When I first saw this my React-laden brain assumed it would then become a new random number every time the element changed like a hover effect and it would be incredibly annoying. But it doesn't.
 
-### Who gets the same value
+When the style is computed, the random value is fixed. You can add hover effects, reposition the element on screen or restyle it completely and the value stays with it. It makes it a nice addition for a drag-and-drop type interface for example.
 
-<!--
-- auto, the default: a fresh value per element, per property and per random() within one.
-- A name, random(--wobble, …): everything using that name gets the same value, across elements too. Add element-scoped to keep it varying per element.
-- property-scoped and property-index-scoped add the property, or the property and position, to the name.
-- fixed <number>: a point from 0 up to 1, used as the random value directly. Mainly for testing.
-- Check the exact syntax against the spec before publishing.
--->
+If you need to be a bit more specific you can change this seeding behaviour as needed.
+
+```css
+.scoped {
+  rotate: random(--custom-rotation element-scoped, 0deg, 360deg);
+}
+```
+
+Using a custom identifier like `--my-value` will mean any other use of the `--my-value` seed will use the same value.
+
+With `element-scoped` each copy of that element will get a new value. With `property-scoped` each property will. For properties with multiple values, `property-index-scoped` will vary across each value.
+
+A seed of `fixed <number>`, where the number is between 0 and 1, will use that number as the seed directly. It's for testing and not very fun or random.
+
+You can use `auto` for the default behaviour. That's the equivalent of saying `element-scoped property-index-scoped`.
+
+<iframe
+  height="400"
+  style="width: 100%;"
+  scrolling="no"
+  title="CSS random() keys"
+  src="https://codepen.io/MattCrouchUK/embed/preview/gbWNqgb?default-tab=result"
+  frameborder="no"
+  loading="lazy"
+  allowtransparency="true"
+  allowfullscreen="true"
+>
+See the [random() keys demo on CodePen][random() keys demo].
+</iframe>
 
 ### random-item()
 
@@ -119,7 +146,24 @@ The worked example, with the gotchas I hit along the way.
 
 You can make use of `random()` right now. It ships in the latest versions of the main browsers - Chrome/Edge 156, Firefox 161 and Safari 26.2.
 
-It might be tempting to chuck it on everything, but used sparingly it can be quite effective. Let out your quirky side!
+It might be tempting to chuck it on everything, but used sparingly it can be quite effective. Roll the dice and let out your quirky side!
+
+<iframe
+  height="400"
+  style="width: 100%;"
+  scrolling="no"
+  title="CSS random() dice"
+  src="https://codepen.io/MattCrouchUK/embed/preview/wBdLNWM?default-tab=result"
+  frameborder="no"
+  loading="lazy"
+  allowtransparency="true"
+  allowfullscreen="true"
+>
+See the [random() dice demo on CodePen][random() dice demo].
+</iframe>
 
 [Badgers Weebl music video]: https://www.youtube.com/watch?v=EIyixC9NsLI
 [so random]: ./so-random.jpg
+[random() basics demo]: https://codepen.io/MattCrouchUK/pen/xbdoMwz
+[random() dice demo]: https://codepen.io/MattCrouchUK/pen/wBdLNWM
+[random() keys demo]: https://codepen.io/MattCrouchUK/pen/gbWNqgb
