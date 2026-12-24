@@ -166,10 +166,11 @@
   }
 }
 
-/* Tables */
-.prose table {
-  display: block;
+/* Tables (the scrolling box is from rehype-tables) */
+.prose .table-scroll {
   overflow-x: auto;
+}
+.prose table {
   border-collapse: collapse;
   font-size: 1rem;
 }
@@ -384,8 +385,8 @@
   .prose pre.astro-code {
     background-color: transparent !important;
   }
-  .prose table {
-    display: table;
+  .prose .table-scroll {
+    overflow: visible;
   }
   .prose .tape {
     display: none;
