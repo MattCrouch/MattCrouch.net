@@ -1,0 +1,117 @@
+---
+import Arrow from "#components/Arrow.astro";
+import Base from "#layouts/Base.astro";
+import Footer from "#components/Footer.astro";
+import ListingHeader from "#components/ListingHeader.astro";
+import Nav from "#components/Nav.astro";
+import { HIGHLIGHTS } from "#data/site.ts";
+import { formatDate, getPosts, getPostsByYear, postPath } from "#lib/posts.ts";
+
+const total = (await getPosts()).length;
+const years = await getPostsByYear();
+const firstYear = years.at(-1)!.year;
+---
+
+<Base
+  title="Archive | Matt Crouch"
+  description={`All ${total} posts Matt Crouch has written since ${firstYear}, listed by year on one page.`}
+>
+  <div class="wrap">
+    <Nav current="writing" />
+    <main id="content">
+      <ListingHeader heading="Archive">
+        <a slot="before" href="/blog"><Arrow back /> All writing</a>
+        all {total} posts
+      </ListingHeader>
+      {
+        years.map(({ year, posts }, i) => (
+          <section style={`--c: var(--${HIGHLIGHTS[i % HIGHLIGHTS.length]})`}>
+            <h2>{year}</h2>
+            {/* No view-transition names here, unlike the other lists: every post is a lot to animate at once. */}
+            <ol class="posts">
+              {posts.map((post) => (
+                <li>
+                  <a href={postPath(post)}><span>{post.data.title}</span></a>
+                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+    </main>
+  </div>
+  <Footer />
+</Base>
+
+<style>
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+  a {
+    text-decoration: none;
+  }
+  section {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    border-top: 1.5px solid var(--rule);
+    padding-block: 26px;
+  }
+  h2 {
+    font-family: var(--f-display);
+    font-weight: 700;
+    font-size: clamp(1.875rem, 4vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .posts span {
+    background: linear-gradient(transparent var(--hl-from), var(--c) var(--hl-from), var(--c) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+    transition: background-size 0.45s var(--ease-out);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .posts a:is(:hover, :focus-visible) span {
+    background-size: 100% 100%;
+    color: var(--on-hl);
+  }
+
+  /* Keeps each date within easy reach of its title. */
+  .posts {
+    max-width: var(--measure);
+  }
+  .posts li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .posts a {
+    justify-self: start;
+    padding-block: 6px;
+    font-family: var(--f-display);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  time {
+    font-family: var(--f-display);
+    font-size: 0.875rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+  }
+  /* As a grid, a long year jumps to a new sheet and leaves half a page blank. */
+  @media print {
+    section {
+      display: block;
+    }
+  }
+</style>

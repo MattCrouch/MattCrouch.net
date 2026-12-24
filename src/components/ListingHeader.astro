@@ -1,0 +1,82 @@
+---
+/**
+ * The big highlighted heading on /blog, tag pages and the archive. The default slot is the
+ * handwritten line under it; "before" and "after" take a link above the heading or below the line.
+ */
+interface Props {
+  heading: string;
+  /** Small label above the heading. */
+  eyebrow?: string;
+}
+const { heading, eyebrow } = Astro.props;
+---
+
+<header>
+  <slot name="before" />
+  <h1>
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <span class="hl">{heading}</span>
+  </h1>
+  <p class="hand"><slot /></p>
+  <slot name="after" />
+</header>
+
+<style>
+  header {
+    padding-block: 32px 28px;
+  }
+  header > :global(a) {
+    display: inline-block;
+    font-family: var(--f-display);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  header > :global(a:hover) {
+    text-decoration: underline wavy;
+  }
+  .hand + :global(a) {
+    margin-top: 20px;
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    margin-top: 18px;
+  }
+  .eyebrow {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hl {
+    background: linear-gradient(transparent var(--hl-from), var(--lemon) var(--hl-from), var(--lemon) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
+    color: var(--ink);
+    padding-inline: 0.06em;
+    animation: heading-swipe 0.7s var(--ease-out) 0.2s forwards;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* Back on the page with the back button: finish the intro straight away. */
+  :global(:root.returning) .hl {
+    animation-duration: 0s;
+    animation-delay: 0s;
+  }
+  @keyframes heading-swipe {
+    to {
+      background-size: 100% 100%;
+      color: var(--on-hl);
+    }
+  }
+  .hand {
+    --hs: 1.5rem;
+    color: var(--muted);
+    margin-top: 16px;
+    rotate: -1deg;
+    transform-origin: left;
+  }
+</style>
