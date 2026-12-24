@@ -8,9 +8,7 @@ tags:
   - Xbox
 ---
 
-<div style="padding-bottom: 0px; padding-left: 0px; width: 448px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:a4e8ed17-b780-49ca-a81a-84e68ecceebe" class="wlWriterEditableSmartContent">
-<div><object width="448" height="252"><param name="movie" value="http://www.youtube.com/v/YuCFgaI_qEA?hl=en&amp;hd=1" /><embed src="http://www.youtube.com/v/YuCFgaI_qEA?hl=en&amp;hd=1" type="application/x-shockwave-flash" width="448" height="252"></embed></object></div>
-</div>
+<iframe title="Doritos Crash Course trailer, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/YuCFgaI_qEA" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Our next task as IMPs is to rebrand a stereotypically old school product by giving it a new web presence. Ultimately, this means a game needs making, but also a website to go along with it.
 

@@ -15,9 +15,7 @@ So where do you start with this sort of thing? Well, you need to do some backgro
 
 ## Hitting all the bases – World Class Commissioning
 
-<div style="padding-bottom: 0px; margin: 0px; padding-left: 0px; padding-right: 0px; display: inline; float: none; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:ec789104-f796-4585-a495-8b3cce84da4c" class="wlWriterEditableSmartContent">
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/dZAGQL9fUqc&amp;hl=en" /><embed src="http://www.youtube.com/v/dZAGQL9fUqc&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
+This video is no longer available.
 
 This animation aims to educate the population on World Class Commissioning – that is, the way the NHS commission their health and care services.
 
@@ -27,9 +25,7 @@ When released, it received criticism for “dumbing down” the situation, when 
 
 ## The nerds – Animator vs. Animation
 
-<div style="padding-bottom: 0px; margin: 0px; padding-left: 0px; padding-right: 0px; display: inline; float: none; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:e921994c-5d47-4ea0-abd4-865ab077b93a" class="wlWriterEditableSmartContent">
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/cgwxXKsZhAo&amp;hl=en" /><embed src="http://www.youtube.com/v/cgwxXKsZhAo&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
+<iframe title="Animator vs. Animation, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/cgwxXKsZhAo" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Okay, alright. This animation would appeal to other people as well as nerds, but it’s got the basis of some of the jokes based around whether you’ve used Flash before. People who haven’t aren’t going to understand him dragging instances of himself onto the timeline, are they? Ahah, clever little animation…
 
@@ -39,9 +35,7 @@ It has fast pace and high variety to keep it fresh throughout the short scene. I
 
 ## Pressure groups – Thought Bubble
 
-<div style="padding-bottom: 0px; margin: 0px; padding-left: 0px; padding-right: 0px; display: inline; float: none; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:2c390da0-c037-48f2-b1f6-f05963d3fca5" class="wlWriterEditableSmartContent">
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/svCQJvP1S8g&amp;hl=en" /><embed src="http://www.youtube.com/v/svCQJvP1S8g&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
+<iframe title="Thought Bubble: Health Care Overhaul, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/svCQJvP1S8g" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 The company that makes these particular motion graphic videos – Smart Bubble Society – create them for NGOs and other people who have a message to get across. Their philosophy is that these sorts of message encourage discussion and therefore change within the subject matter.
 
@@ -51,9 +45,7 @@ I quite like the simplistic style as it looks very clean and professional. It se
 
 ## Young adults – Weebl’s Stuff
 
-<div style="padding-bottom: 0px; margin: 0px; padding-left: 0px; padding-right: 0px; display: inline; float: none; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:39135ff9-9ab5-401b-b9f7-ae38db42a6f3" class="wlWriterEditableSmartContent">
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/JtLMzIOlmbs&amp;hl=en" /><embed src="http://www.youtube.com/v/JtLMzIOlmbs&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
+<iframe title="Weebl and Bob: Pastry, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/JtLMzIOlmbs" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 It’s no secret that young adults like random, crude humour. Just look at South Park. But what I love about the Weebl’s Stuff creation is their simplicity and sometimes bluntness with their humour.
 

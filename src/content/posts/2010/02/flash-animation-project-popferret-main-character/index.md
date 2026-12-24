@@ -13,9 +13,7 @@ The next project is an animation in Flash lasting a couple of minutes. Now I’v
 
 I’ve done some research into styles of animations I liked, and what I had finally decided to do was a simple, clean style as seen in many animations by Weebl and Bob:
 
-<div style="padding-bottom: 0px; padding-left: 0px; width: 425px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:6b63778a-4ecf-4b3a-92ba-048ced72573f" class="wlWriterEditableSmartContent">
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/4lRgKokBQbc&amp;hl=en" /><embed src="http://www.youtube.com/v/4lRgKokBQbc&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
+<iframe title="Goo Got Talent, episode 2, by Weebl&#x27;s Stuff, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/4lRgKokBQbc" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 In particular, I liked the style of the [Cat Face][cat face] series, in which a floating cat goes and does relatively normal things.
 
