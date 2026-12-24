@@ -7,6 +7,7 @@ import remarkDirective from "remark-directive";
 import { remarkAsides } from "./src/lib/markdown/remark-asides.ts";
 import { rehypeFigures } from "./src/lib/markdown/rehype-figures.ts";
 import { rehypeTables } from "./src/lib/markdown/rehype-tables.ts";
+import { rehypeLazyEmbeds } from "./src/lib/markdown/rehype-lazy-embeds.ts";
 import { rehypeLinkedFiles } from "./src/lib/markdown/linked-files.ts";
 import { fontsourceFaces } from "./src/lib/fonts.mjs";
 
@@ -85,7 +86,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkDirective, remarkAsides],
-      rehypePlugins: [rehypeFigures, rehypeTables, rehypeLinkedFiles],
+      rehypePlugins: [rehypeFigures, rehypeTables, rehypeLazyEmbeds, rehypeLinkedFiles],
     }),
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark-dimmed" },

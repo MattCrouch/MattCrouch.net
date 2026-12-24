@@ -62,7 +62,7 @@ Videos live in the post's folder too. Compress a screen recording to MP4 first (
 </video>
 ```
 
-The file is published next to the post. Short, silent clips can `autoplay`, as long as they keep `controls` so the reader can pause them. They stay paused for anyone who prefers reduced motion. Don't commit the original `.mov`.
+The file is published next to the post. Short, silent clips can `autoplay`, as long as they keep `controls` so the reader can pause them. They stay paused for anyone who prefers reduced motion. Videos and iframes get `loading="lazy"` automatically. Don't commit the original `.mov`.
 
 ## Commands
 
