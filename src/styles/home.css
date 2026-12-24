@@ -738,8 +738,8 @@
 .bento > section:nth-of-type(7) { --tile-tilt: 4deg; }
 .bento > section:nth-of-type(8) { --tile-tilt: -2deg; }
 
-/* Registered so random() picks one angle per tile. Unregistered, each var() in
-   tile-in would pick its own. */
+/* Registered so random() picks one angle per tile. Unregistered, each var() could
+   pick its own, depending on where it's used. */
 @property --tile-tilt {
   syntax: "<angle>";
   inherits: false;
