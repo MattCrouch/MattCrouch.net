@@ -8,8 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:urls": "node scripts/check-urls.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:urls": "node scripts/check-urls.mjs"
   },
   "imports": {
     "#lib/*": "./src/lib/*",

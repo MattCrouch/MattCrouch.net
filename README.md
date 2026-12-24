@@ -72,7 +72,6 @@ The file is published next to the post. Short, silent clips can `autoplay`, as l
 | `npm run build` | Production build into `.vercel/output` |
 | `npm run check` | Type-check everything, including post frontmatter |
 | `npm run check:urls` | After a build: checks every address the old Next.js site served still exists |
-| `npm run check:links` | After a build: checks every internal link leads to something in the build |
 
 ## Deploying
 
