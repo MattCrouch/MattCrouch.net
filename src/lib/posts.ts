@@ -108,6 +108,13 @@ export const getPostsPerYear = async () => {
   return [...counts.entries()].map(([year, count]) => ({ year, count }));
 };
 
+/** Posts grouped by calendar year, newest first. Years without posts are left out. */
+export const getPostsByYear = async () =>
+  [...Map.groupBy(await getPosts(), (post) => post.data.date.getFullYear())].map(([year, posts]) => ({
+    year,
+    posts,
+  }));
+
 export const tagPath = (tag: string) => `/blog/tag/${slugifyTag(tag)}`;
 
 export const formatDate = (date: Date, style: "long" | "short" = "long") =>
