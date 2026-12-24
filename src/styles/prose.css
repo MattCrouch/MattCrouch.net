@@ -28,6 +28,8 @@
   letter-spacing: -0.02em;
   line-height: 1.12;
   margin-top: 1.6em;
+  /* Only breaks a word that's too long for its line */
+  overflow-wrap: break-word;
 }
 .prose h2 {
   font-size: 2rem;
