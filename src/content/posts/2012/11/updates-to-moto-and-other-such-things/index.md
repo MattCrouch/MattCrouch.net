@@ -26,6 +26,10 @@ Half of why I want to rewrite Moto is because there's a class in Korea who's usi
 
 To those guys, I'm flattered. Thanks for the pictures in the Moto gallery. I'll try to help you guys when I develop it in XNA. Hope you come back to see how it progresses.
 
+:::note
+The Moto gallery isn't online any more.
+:::
+
 ![Moto Gallery photo][moto korea class]
 
 ## Other projects

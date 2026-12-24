@@ -12,7 +12,11 @@ tags:
 
 What turned out to become part of our site implementation of _Spangles Speed Sprint_ started out as a little experiment of mine. Following suit of sites such as DailyBooth, how hard can it be to grab an image from your webcam using Flash and add a watermark to it? Turns out, not too difficult at all.
 
-But what are we making after all this? Well, [take a look][flash webcam booth] for yourself. It's nothing exciting, but it's a page with a Flash file which takes a picture of your ugly mug, uploads it and will show the most recent picture underneath it. You'll need to refresh to see it appear when you've uploaded it, but hey, it's not the end of the world.
+But what are we making after all this? Well, take a look for yourself. It's nothing exciting, but it's a page with a Flash file which takes a picture of your ugly mug, uploads it and will show the most recent picture underneath it. You'll need to refresh to see it appear when you've uploaded it, but hey, it's not the end of the world.
+
+:::note
+The photobooth isn't online any more, so there's nothing left to look at.
+:::
 
 ## What you need
 
@@ -186,6 +190,5 @@ And that's all I can really show you before you try it yourself and start adapti
 
 [flash booth base]: ./flash-booth-base.png
 [permission requests]: ./permission-requests.png
-[flash webcam booth]: https://web.archive.org/web/20110513151154/http://mattcrouch.net:80/experiments/flash-webcam-booth/
 [as3 core lib]: https://github.com/mikechambers/as3corelib
 [installing tweener]: /blog/2010/07/playing-with-the-tweener-class
