@@ -332,6 +332,14 @@
 .prose .margin-body > * + * {
   margin-top: 0.4em;
 }
+/* No box around code: at this size and tilt, wrapped boxes run into each other. */
+.prose .margin code {
+  padding: 0 0.15em;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.7em;
+}
 
 @media (max-width: 900px) {
   .prose {

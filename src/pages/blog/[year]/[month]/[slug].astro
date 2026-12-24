@@ -117,6 +117,16 @@ const { title, date, tags } = post.data;
   <Footer />
 </Base>
 
+<script>
+  // HTML can't make autoplay respect reduced motion.
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLVideoElement>("video[autoplay]").forEach((video) => {
+      video.autoplay = false;
+      video.pause();
+    });
+  }
+</script>
+
 <style>
   .post-head {
     padding-block: 28px 10px;
