@@ -10,7 +10,11 @@ tags:
 
 So it was my friend [Steve][steve dacombe]'s birthday yesterday, so naturally I should have gotten him a present. Although, if you ever know me as a person, you'll rarely get an _actual_ present and usually either a card, some stupid little thing you'll never use, or some one-off hand made thing of awesome. This present was the awesome variety. And a chance to practice some PHP. Awesome.
 
-It's kind of an in joke that Steve is badass. Every now and then someone throws in a statement that makes him sound almost godly (think Chuck Norris Facts on the Internet a while back and you're getting the gist). So the idea – granted, formed in the 5 minute walk from the pub back home – was to make a random generator of [reasons why Steve is so badass][steve's so badass]. And this came out:
+It's kind of an in joke that Steve is badass. Every now and then someone throws in a statement that makes him sound almost godly (think Chuck Norris Facts on the Internet a while back and you're getting the gist). So the idea – granted, formed in the 5 minute walk from the pub back home – was to make a random generator of reasons why Steve is so badass. And this came out:
+
+:::note
+The generator isn't online any more, so you'll have to take my word for it.
+:::
 
 It just churns out random facts about Steve. Most of them in-jokes, sure, but you get the idea. But I'm sure you're more wondering how I made it seeing as you're at my development blog. Well, it's not exactly that complicated…
 
@@ -58,8 +62,7 @@ echo “<p>… “.$sentence.”</p>”;
 
 So this, in short, says that if the random number is less than or equal to 7, then it will show a 'verb, noun, reason' sentence, otherwise it would show just a random sentence. It's more likely a 'verb, noun, reason' would show up simply because there's more of them and if I made it an even chance, you're more likely to see the same sentence ones more than once.
 
-And that's it, really. That's how we find out why Steve's so badass. You can see for yourself why [Steve's So Badass][steve's so badass].
+And that's it, really. That's how we find out why Steve's so badass. You can see for yourself why Steve's So Badass.
 
 [php code]: ./php-coding.png
 [steve dacombe]: http://stevedacombe.com/
-[steve's so badass]: http://mattcrouch.net/experiments/stevessobadass/

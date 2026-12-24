@@ -44,4 +44,4 @@ But yeah. Next step, redesigning the PHP. Awesome. So much fun…
 
 [redesign]: ./redesign.png
 [1000words logo redesign]: ./1000words-logo-redesign.png
-[how to improve 1000words]: /blog/2010/11/how-to-improve-1000words
+[how to improve 1000words]: /blog/2010/11/2010-11-17-how-to-improve-1000words

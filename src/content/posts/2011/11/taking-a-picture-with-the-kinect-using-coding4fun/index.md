@@ -56,5 +56,5 @@ That’s it really. Hope this helps someone!
 [capture button]: ./capture-button.png
 [moto photo example]: ./moto-photo-example.jpg
 [wpf capture form]: ./wpf-capture-form.png
-[messing around with the kinect sdk]: http://www.mattcrouch.net/blog/2011/10/17/messing-around-with-the-kinect-sdk.html
+[messing around with the kinect sdk]: /blog/2011/10/messing-around-with-the-kinect-sdk
 [coding4fun]: https://web.archive.org/web/20111110132739/http://c4fkinect.codeplex.com/

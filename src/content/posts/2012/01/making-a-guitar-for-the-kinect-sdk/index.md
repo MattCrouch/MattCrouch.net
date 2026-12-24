@@ -12,7 +12,11 @@ tags:
   - WPF
 ---
 
-[Moto][moto] is my graduate project on my university course. It involves playing air instruments on the Kinect by mapping them to your body. But of course no band would be complete without at least one guitarist, so that’s what I’ll show you now.
+Moto is my graduate project on my university course. It involves playing air instruments on the Kinect by mapping them to your body. But of course no band would be complete without at least one guitarist, so that’s what I’ll show you now.
+
+:::note
+The Moto website isn't online any more.
+:::
 
 ## How it functions
 
@@ -161,7 +165,6 @@ That’s it really. Not _all_ that complex. That’s how it works! :)
 [guitar mechanism overview 2]: ./guitar-mechanism-overview-2.png
 [guitar mechanism overview 3]: ./guitar-mechanism-overview-3.png
 [guitar mechanism overview 4]: ./guitar-mechanism-overview-4.png
-[moto]: http://www.mattcrouch.net/moto
 
 ```
 

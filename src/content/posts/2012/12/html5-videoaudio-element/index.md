@@ -23,7 +23,11 @@ It's not just subtitles, you can use it as audio description for screen readers,
 
 ## Example
 
-I knocked up a bit of an [example][music sync experiment] as to what `track` does. In a supported browser\*, it will play an MP3 and the lyrics to the start of that infamous Gotye song alongside it.
+I knocked up a bit of an example as to what `track` does. In a supported browser\*, it will play an MP3 and the lyrics to the start of that infamous Gotye song alongside it.
+
+:::note
+The example isn't online any more.
+:::
 
 ![A browser showing the HTML5 audio sync experiment: a lyric line in huge text above an audio player][music track example]
 
@@ -98,4 +102,3 @@ That's it, really. The hard bit then is getting your .vtt file lined up appropri
 It's a great bit of tech, but the only problem being it's not properly implemented yet. Should see some good, and creative, things with this in the future.
 
 [music track example]: ./music-track-example.png
-[music sync experiment]: http://mattcrouch.net/experiments/music-sync/

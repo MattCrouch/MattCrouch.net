@@ -47,4 +47,4 @@ Tomorrow will see basic construction of the idea in Flash. Basic things such as 
 [screen construction]: ./screen-construction.jpg
 [the sun game idea]: ./the-sun-game.jpg
 [the ball game]: https://www.kongregate.com/en/games/stupler/the-ball-game
-[the sun game]: 2009/12/the-sun-game-ideas-stage
+[the sun game]: /blog/2009/12/the-sun-game-ideas-stage

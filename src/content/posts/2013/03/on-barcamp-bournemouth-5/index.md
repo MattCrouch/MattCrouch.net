@@ -39,4 +39,4 @@ All in all, go to a BarCamp. Prepare a short talk on something you're passionate
 [@i_renton]: https://web.archive.org/web/20150822120030/https://twitter.com/i_renton
 [raspberry tank]: https://www.slideshare.net/slideshow/raspberry-tank-barcamp-bournemouth-5/17064384
 [@kirisuteranza]: https://web.archive.org/web/20140714124101/https://twitter.com/kirisuteranza
-[kinect and why you're a prick]: blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk
+[kinect and why you're a prick]: /blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk

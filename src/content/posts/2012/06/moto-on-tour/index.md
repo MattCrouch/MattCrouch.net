@@ -13,7 +13,11 @@ tags:
   - SDK
 ---
 
-Over these past couple of weeks my final year project [Moto][moto] has been on show for a few days in Bournemouth and London. It’s been an interesting experience and I’ve met some great people in some surprisingly different areas of expertise, but it’s really taught me a massive load about not just Kinect, but development in general.
+Over these past couple of weeks my final year project Moto has been on show for a few days in Bournemouth and London. It’s been an interesting experience and I’ve met some great people in some surprisingly different areas of expertise, but it’s really taught me a massive load about not just Kinect, but development in general.
+
+:::note
+The Moto website isn't online any more.
+:::
 
 ## Bournemouth
 
@@ -91,7 +95,6 @@ Now that’s it. Moto v1 is done, but it is by no means finished. I start proper
 [moto capture 3]: ./moto-capture-3.jpg
 [moto capture 4]: ./moto-capture-4.jpg
 [moto setup]: ./moto-setup.jpg
-[moto]: http://www.mattcrouch.net/moto/
 [launch 2012]: https://web.archive.org/web/20120618093045/http://launch.bournemouth.ac.uk/
 [moto capture 1 link]: http://mattcrouch.net/moto/image/23
 [moto capture 2 link]: http://mattcrouch.net/moto/image/33

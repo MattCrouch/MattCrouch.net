@@ -11,9 +11,13 @@ tags:
   - WPF
 ---
 
-I’m creating a Kinect experience called [Moto][moto] at the moment (you’ve probably heard me banging on about it somewhere) where you get to play air instruments for realsies. There’s guitars and drum kits superimposed on the screen it’s magical:
+I’m creating a Kinect experience called Moto at the moment (you’ve probably heard me banging on about it somewhere) where you get to play air instruments for realsies. There’s guitars and drum kits superimposed on the screen it’s magical:
 
 ![Moto drawing an outlined guitar over Matt's body in the camera feed, the neck following his hand][guitar overlay]
+
+:::note
+The Moto website isn't online any more.
+:::
 
 But how do you make it follow the player? That bit’s pretty simple. On every frame you just map the dimensions of the image to the appropriate point on the player using `MapSkeletonPointToColor()`. It’s all just Cartesian co-ordinates – X and Y. The real complicated thing is when you get the Z-axis involved. Not exactly used to that.
 
@@ -66,5 +70,4 @@ So given the player’s Z position as X in the function it spits out a width for
 [excel graph equation]: ./excel-graph-equation.png
 [guitar overlay]: ./guitar-overlay.png
 [photoshop pixel measure]: ./photoshop-pixel-measure.png
-[moto]: http://www.mattcrouch.net/moto/
 [limb position snapshot github]: https://github.com/MattCrouch/Kinect-Limb-Position-Snapshot

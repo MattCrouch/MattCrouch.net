@@ -61,7 +61,7 @@ Kinect found a home in healthcare, too. The SDK opened up collaborations to help
 
 ## Moto
 
-Of course, my main connection to Kinect is [Moto][moto] - my final major project for university.
+Of course, my main connection to Kinect is Moto - my final major project for university.
 
 Born out of the Kinect SDK, Moto was an interactive music experience which allowed users to play virtual instruments either on their own or with a friend.
 
@@ -75,7 +75,11 @@ It took up a good chunk of my life at the time. It even encouraged my first Barc
 
 That connected me to a wider developer community too. Including the Korean college that took my project to help teach the SDK in classes. I got a lot of wonderful photos of people having a play with Moto that I'll treasure forever. Thank you.
 
-If you didn't know me at the time, or just want to find out more about the Moto project I made, it's all available on the [Moto website][moto].
+If you didn't know me at the time, or just want to find out more about the Moto project I made, it's all available on the Moto website.
+
+:::note
+The Moto website isn't online any more.
+:::
 
 ## The Next Big Thing
 
@@ -98,6 +102,5 @@ I hope that it's just another step towards changing the way we interact with tec
 [looking into kinect hacking]: /blog/2011/04/looking-into-kinect-hacking
 [kinect fusion]: https://www.microsoft.com/en-us/research/project/kinectfusion-project-page/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fprojects%2Fsurfacerecon%2F
 [kinect sign language translator]: https://www.microsoft.com/en-us/research/blog/kinect-sign-language-translator-part-1/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fcollaboration%2Fstories%2Fkinect-sign-language-translator.aspx
-[moto]: https://mattcrouch.net/moto/
 [barcamp talk reference]: https://x.com/bcbournemouth/status/310404788003151872/photo/1
 [moto gallery]: https://mattcrouch.net/moto/random

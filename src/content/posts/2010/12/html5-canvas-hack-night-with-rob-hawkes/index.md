@@ -20,9 +20,12 @@ But we all had a good time, to be honest. Completely informal gathering of peopl
 
 ![A randomly generated starry sky drawn on an HTML5 canvas: small white dots on a dark navy background][starry sky]
 
-So if you wanted to know what we got up to, we made a nice [starry sky][html5 space]. D'aww. It's all randomly generated when you run it. All it needs is some rockets and I've got an awesome idea for a game…
+So if you wanted to know what we got up to, we made a nice starry sky. D'aww. It's all randomly generated when you run it. All it needs is some rockets and I've got an awesome idea for a game…
+
+:::note
+The starry sky demo isn't online any more.
+:::
 
 [starry sky]: ./starry-sky.png
-[html5 space]: http://www.mattcrouch.net/experiments/HTML5-space
 [rawkets]: https://web.archive.org/web/20101102224633/http://rawkets.com/
 [ben nunney]: https://web.archive.org/web/20101130175916/http://www.bennunney.com/

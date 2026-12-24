@@ -9,8 +9,10 @@ tags:
   - Video
 ---
 
-Just another update to show where [Moto][moto] is at the moment if you can’t play it where you are.
+Just another update to show where Moto is at the moment if you can’t play it where you are.
+
+:::note
+The Moto website isn't online any more.
+:::
 
 <iframe title="Moto update 2, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/fCe3eppB7C8" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
-[moto]: http://www.mattcrouch.net/moto/

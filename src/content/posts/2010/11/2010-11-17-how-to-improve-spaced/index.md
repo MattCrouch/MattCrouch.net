@@ -86,7 +86,7 @@ If I give it a narrative, I can give it a chance to fork on the narrative.Say, i
 
 It's something I'll have to test out. I know I've been saying that a lot, but I feel getting the basics above sorted beforehand is more important.
 
-[how to build a rocket ship]: /blog/2010/11/how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d
+[how to build a rocket ship]: /blog/2010/11/2010-11-11-how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d
 [spaced hud]: ./spaced-hud.jpg
 [technoid]: https://www.dafont.com/technoid.font?text=Spaced
 [good times]: https://www.dafont.com/good-times.font?text=Spaced

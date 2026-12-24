@@ -45,7 +45,7 @@ This was an updated talk from one given at [State of the Browser][State of the B
 [ffconf 2024]: https://2024.ffconf.org/
 [Olu Niyi-Awosusi]: https://olu.online/
 [Léonie Watson]: https://tink.uk/
-[Amy Hupe]: www.amyhupe.co.uk
+[Amy Hupe]: https://www.amyhupe.co.uk
 [State of the Browser talk]: https://youtu.be/Q0v2YJLq8n8?si=z-Gd3y9BsC-kpquV
 [build better webs]: ./build-better-webs.jpeg
 [ai and accessibility]: ./ai-and-accessibility.jpeg

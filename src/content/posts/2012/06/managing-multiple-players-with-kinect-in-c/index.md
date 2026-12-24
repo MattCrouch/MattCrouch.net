@@ -11,7 +11,11 @@ tags:
   - Tracking
 ---
 
-I’m no C# expert – in fact, before making [Moto][moto] I had never touched it before – but I had the task of making a Kinect project which handled multiple players.
+I’m no C# expert – in fact, before making Moto I had never touched it before – but I had the task of making a Kinect project which handled multiple players.
+
+:::note
+The Moto website isn't online any more.
+:::
 
 The Kinect SDK gives me all the information I really need, but how do you track your players on screen? Who’s who, exactly. It all gets a bit confusing, but I’ll share with you how I accomplished it in Moto. This is by no means a definitive example, just how I accomplished it. Got a better solution? Feel free to make a comment and let me know. Always looking for ways to improve!
 
@@ -135,4 +139,3 @@ So, now we’ve got a record of all the skeletons, we can crunch some data witho
 To reference any player, we can do so through `activeSkeletons`. As it has an index of our skeleton’s tracking id, we can address a player by saying `activeSkeletons[23].skeleton.Position.Z` to get that players distance from the Kinect, for example. That, or loop through it and update the position of on-screen instruments. The possibilities are endless, really.
 
 [two players]: ./two-players.png
-[moto]: http://www.mattcrouch.net/moto/

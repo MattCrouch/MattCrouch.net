@@ -10,7 +10,11 @@ tags:
 
 With an ever impending need to find a placement for the upcoming summer in interactive design, I needed to make myself stand out a little bit. I got thinking and ended up taking that a little too literally and made myself stand out.
 
-If you want a go at editing a lovely picture of me, I've given you the full size .JPG file, a .PSD of the finished thing and a .PNG of the final outcome transparency and all in a handy .ZIP file in my [experiments site][editing me].
+If you want a go at editing a lovely picture of me, I've given you the full size .JPG file, a .PSD of the finished thing and a .PNG of the final outcome transparency and all in a handy .ZIP file in my experiments site.
+
+:::note
+The experiments site isn't online any more, so the .ZIP file has gone with it.
+:::
 
 ![Original photo of Matt in a blue polo shirt pointing at the camera in front of a textured white wall][plain photo]
 
@@ -65,5 +69,4 @@ Then you're done! You can play around with the levels like I did (which you can 
 [plain photo]: ./plain-photo.jpg
 [transparent eyes]: ./transparent-eyes.png
 [troublesome area]: ./troublesome-area.png
-[editing me]: http://mattcrouch.net/experiments/editingme/
 [czech front window]: https://www.dailymail.com/news/article-1192296/U-S-familys-shock-Christmas-card-photo-winds-splashed-enormous-Czech-shop-window.html

@@ -15,7 +15,11 @@ So it’s been all hush-hush here but I’ve found time today to test out a few 
 
 Example
 
-To see what we’re aiming towards, I’ve knocked up a little page in the past hour with a bunch of controls just to demonstrate some of the features of YouTube’s API. [Check it out, yo][youtube javascript example].
+To see what we’re aiming towards, I’ve knocked up a little page in the past hour with a bunch of controls just to demonstrate some of the features of YouTube’s API. Check it out, yo.
+
+:::note
+The example page isn't online any more.
+:::
 
 ![Demo page with an embedded YouTube video of a boy giving a thumbs up, links to skip back and forward, and the current time][youtube time screenshot]
 
@@ -203,6 +207,5 @@ never know, it could end up being quite useful for you too.
 
 [youtube time screenshot]: ./youtube-time-screenshot.png
 [youtube javascript api]: https://code.google.com/apis/youtube/js_api_reference.html
-[youtube javascript example]: http://www.mattcrouch.net/experiments/yt-js-time/
 [swfobject]: http://code.google.com/p/swfobject/
 [youtube api]: https://code.google.com/apis/youtube/getting_started.html
