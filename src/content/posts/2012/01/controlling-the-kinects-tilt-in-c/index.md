@@ -17,8 +17,6 @@ Here’s another video I made, by request, on how to move the Kinect using code.
 
 Of course, any other requests for videos do let me know. [@stupler][@stupler] on Twitter, or in the comments here, or literally anywhere. :)
 
-<div id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:2425da7a-0339-4c3c-a9f9-fd0d72c6e403" class="wlWriterEditableSmartContent" style="width: 448px; display: block; float: none; margin-left: auto; margin-right: auto; padding: 0px;">
-<div><object width="448" height="252" classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="src" value="http://www.youtube.com/v/SmwbNbiEluY?hl=en&amp;hd=1" /><embed width="448" height="252" type="application/x-shockwave-flash" src="http://www.youtube.com/v/SmwbNbiEluY?hl=en&amp;hd=1" /></object></div>
-</div>
+<iframe title="Adjusting Kinect tilt using the Kinect SDK and C#, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/SmwbNbiEluY" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 [@stupler]: https://www.twitter.com/stupler
