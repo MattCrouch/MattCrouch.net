@@ -24,7 +24,7 @@ The aim is to completely rewrite Moto to work with XNA, which is Microsoft's gam
 
 Half of why I want to rewrite Moto is because there's a class in Korea who's using Moto as an example of an implementation of the Kinect SDK. I've had comments here asking how to achieve things in XNA and I just have to reply "I don't know", followed by "...but I really want to know".
 
-To those guys, I'm flattered. Thanks for the [pictures in the Moto gallery][moto gallery photo]. I'll try to help you guys when I develop it in XNA. Hope you come back to see how it progresses.
+To those guys, I'm flattered. Thanks for the pictures in the Moto gallery. I'll try to help you guys when I develop it in XNA. Hope you come back to see how it progresses.
 
 ![Moto Gallery photo][moto korea class]
 
@@ -45,6 +45,5 @@ While that's not particularly interactive, it's the start of a bunch of ideas wh
 So stay tuned. More stuff's coming. It's predominantly Kinect based, but it's got to interact with the web somehow. So it's no doubt going to involve some kind of web tech too. How exciting!
 
 [moto korea class]: moto-korea-class.jpeg
-[moto gallery photo]: http://mattcrouch.net/moto/image/175
 [google web lab]: http://www.sciencemuseum.org.uk/visitmuseum/galleries/weblab.aspx
 [data mosh]: http://www.youtube.com/watch?v=tYytVzbPky8

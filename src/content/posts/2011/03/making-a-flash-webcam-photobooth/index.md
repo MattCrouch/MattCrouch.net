@@ -186,6 +186,6 @@ And that's all I can really show you before you try it yourself and start adapti
 
 [flash booth base]: ./flash-booth-base.png
 [permission requests]: ./permission-requests.png
-[flash webcam booth]: http://mattcrouch.net/experiments/flash-webcam-booth/
+[flash webcam booth]: https://web.archive.org/web/20110513151154/http://mattcrouch.net:80/experiments/flash-webcam-booth/
 [as3 core lib]: https://github.com/mikechambers/as3corelib
 [installing tweener]: /blog/2010/07/playing-with-the-tweener-class

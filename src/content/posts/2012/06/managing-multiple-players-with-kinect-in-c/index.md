@@ -135,4 +135,4 @@ So, now we’ve got a record of all the skeletons, we can crunch some data witho
 To reference any player, we can do so through `activeSkeletons`. As it has an index of our skeleton’s tracking id, we can address a player by saying `activeSkeletons[23].skeleton.Position.Z` to get that players distance from the Kinect, for example. That, or loop through it and update the position of on-screen instruments. The possibilities are endless, really.
 
 [two players]: ./two-players.png
-[moto]: http://www.mattcrouch.net/moto/
+[moto]: https://web.archive.org/web/20120621084952/http://mattcrouch.net:80/moto/

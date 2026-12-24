@@ -98,6 +98,6 @@ I hope that it's just another step towards changing the way we interact with tec
 [looking into kinect hacking]: /blog/2011/04/looking-into-kinect-hacking
 [kinect fusion]: https://www.microsoft.com/en-us/research/project/kinectfusion-project-page/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fprojects%2Fsurfacerecon%2F
 [kinect sign language translator]: https://www.microsoft.com/en-us/research/blog/kinect-sign-language-translator-part-1/?from=http%3A%2F%2Fresearch.microsoft.com%2Fen-us%2Fcollaboration%2Fstories%2Fkinect-sign-language-translator.aspx
-[moto]: https://mattcrouch.net/moto/
+[moto]: https://web.archive.org/web/20160721162141/http://www.mattcrouch.net:80/moto/
 [barcamp talk reference]: https://twitter.com/bcbournemouth/status/310404788003151872/photo/1
 [moto gallery]: https://mattcrouch.net/moto/random

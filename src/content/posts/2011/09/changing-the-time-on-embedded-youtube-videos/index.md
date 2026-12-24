@@ -203,6 +203,6 @@ never know, it could end up being quite useful for you too.
 
 [youtube time screenshot]: ./youtube-time-screenshot.png
 [youtube javascript api]: http://code.google.com/apis/youtube/js_api_reference.html
-[youtube javascript example]: http://www.mattcrouch.net/experiments/yt-js-time/
+[youtube javascript example]: https://web.archive.org/web/20120217075056/http://www.mattcrouch.net:80/experiments/yt-js-time/
 [swfobject]: http://code.google.com/p/swfobject/
 [youtube api]: http://code.google.com/apis/youtube/getting_started.html

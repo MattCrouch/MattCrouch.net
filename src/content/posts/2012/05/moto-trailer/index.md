@@ -17,4 +17,4 @@ So much stuff is changing late on so it might not be representative of the final
 <div><object width="506" height="284"><param name="movie" value="http://www.youtube.com/v/SoeZ73Q_oiI?hl=en&amp;hd=1" /><embed src="http://www.youtube.com/v/SoeZ73Q_oiI?hl=en&amp;hd=1" type="application/x-shockwave-flash" width="506" height="284"></embed></object></div>
 </div>
 
-[moto]: http://www.mattcrouch.net/moto/
+[moto]: https://web.archive.org/web/20120621084952/http://mattcrouch.net:80/moto/

@@ -98,4 +98,4 @@ That's it, really. The hard bit then is getting your .vtt file lined up appropri
 It's a great bit of tech, but the only problem being it's not properly implemented yet. Should see some good, and creative, things with this in the future.
 
 [music track example]: ./music-track-example.png
-[music sync experiment]: http://mattcrouch.net/experiments/music-sync/
+[music sync experiment]: https://web.archive.org/web/20160414152037/http://mattcrouch.net:80/experiments/music-sync/

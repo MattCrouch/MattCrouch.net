@@ -75,4 +75,4 @@ The original plan was to create a mobile site too to update on the go but it wou
 So that's it. All I need to do now is to knuckle down and work on it flat out until Christmas. Yay!
 
 [basic database layout]: ./basic-database-layout.png
-[designing a site with database interaction]: http://mattcrouch.net/blog/2010/11/designing-a-site-with-database-interaction/
+[designing a site with database interaction]: /blog/2010/11/2010-11-01-designing-a-site-with-database-interaction

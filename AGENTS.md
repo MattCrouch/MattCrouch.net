@@ -12,7 +12,7 @@ Notes for coding agents working on mattcrouch.net. See README.md for setup and h
 
 ## Before you finish
 
-- Run `npm run check` and `npm run build`. If you touched routing, URLs, redirects or `astro.config.mjs`, run `npm run check:urls` after the build. Old links from the Next.js site must keep working.
+- Run `npm run check` and `npm run build`, then `npm run check:links` for broken internal links. If you touched routing, URLs, redirects or `astro.config.mjs`, run `npm run check:urls` after the build. Old links from the Next.js site must keep working.
 - Check visual changes in both light and dark mode, and at phone width.
 - Write British English in user-facing copy.
 

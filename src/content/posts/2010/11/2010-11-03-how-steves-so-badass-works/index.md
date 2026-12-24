@@ -62,4 +62,4 @@ And that's it, really. That's how we find out why Steve's so badass. You can see
 
 [php code]: ./php-coding.png
 [steve dacombe]: http://stevedacombe.com/
-[steve's so badass]: http://mattcrouch.net/experiments/stevessobadass/
+[steve's so badass]: https://web.archive.org/web/20101210105330/http://mattcrouch.net:80/experiments/stevessobadass/

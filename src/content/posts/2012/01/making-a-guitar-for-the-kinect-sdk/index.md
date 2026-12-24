@@ -161,7 +161,7 @@ That’s it really. Not _all_ that complex. That’s how it works! :)
 [guitar mechanism overview 2]: ./guitar-mechanism-overview-2.png
 [guitar mechanism overview 3]: ./guitar-mechanism-overview-3.png
 [guitar mechanism overview 4]: ./guitar-mechanism-overview-4.png
-[moto]: http://www.mattcrouch.net/moto
+[moto]: https://web.archive.org/web/20120124024806/http://mattcrouch.net:80/moto/
 
 ```
 

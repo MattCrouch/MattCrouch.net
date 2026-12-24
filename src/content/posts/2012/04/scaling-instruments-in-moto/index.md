@@ -66,5 +66,5 @@ So given the player’s Z position as X in the function it spits out a width for
 [excel graph equation]: ./excel-graph-equation.png
 [guitar overlay]: ./guitar-overlay.png
 [photoshop pixel measure]: ./photoshop-pixel-measure.png
-[moto]: http://www.mattcrouch.net/moto/
+[moto]: https://web.archive.org/web/20120621084952/http://mattcrouch.net:80/moto/
 [limb position snapshot github]: https://github.com/MattCrouch/Kinect-Limb-Position-Snapshot
