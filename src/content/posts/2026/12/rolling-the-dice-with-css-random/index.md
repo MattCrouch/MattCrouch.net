@@ -45,7 +45,11 @@ It even works inside other functions like `calc()` or colour functions like `hsl
 }
 ```
 
-If you don't like your randomness _that_ random, you can always have it stepped. An optional third argument gives it increments it can go up in. In this case, it's a rotation that picks one of four directions in 90 degree chunks. It stops at `270deg` because the maximum counts too, and `360deg` is just `0deg` with extra steps. But it can be useful if you've got a set of sizes to stick to or a grid to align with.
+If you don't like your randomness _that_ random, you can always have it stepped. An optional third argument gives it increments it can go up in. In this case, it's a rotation that picks one of four directions in 90 degree chunks. But it can be useful if you've got a set of sizes to stick to or a grid to align with.
+
+:::note
+It stops at `270deg` because the maximum counts too, and `360deg` is just `0deg` with extra steps.
+:::
 
 <iframe
   height="400"
@@ -75,13 +79,19 @@ If you need to be a bit more specific you can change this seeding behaviour as n
 
 Using a custom identifier like `--custom-rotation` will mean any other use of the `--custom-rotation` seed shares the same roll of the dice. Give them the same range and they'll land on the same value.
 
-With `element-scoped` each copy of that element will get a new value. With `property-scoped` each property will. For properties with multiple values, `property-index-scoped` will vary across each value. Those last two need Safari 27.3 or above.
+With `element-scoped` each copy of that element will get a new value. With `property-scoped` each property will. For properties with multiple values, `property-index-scoped` will vary across each value.
+
+:::note
+`property-scoped` and `property-index-scoped` need Safari 27.3 or above.
+:::
 
 You can combine them too, like the example above. Just watch out - as soon as you set one, you lose the default behaviour. Use `property-scoped` by itself and every element gets the same value. Pop `element-scoped` back in and they'll go their separate ways again.
 
-A seed of `fixed <number>`, where the number is between 0 and 1, will use that number as the seed directly. It's for testing and not very fun or random.
-
 You can use `auto` for the default behaviour. That's the equivalent of saying `element-scoped property-index-scoped`.
+
+:::note
+A seed of `fixed <number>`, where the number is between 0 and 1, will use that number as the seed directly. It's for testing and not very fun or random.
+:::
 
 <iframe
   height="400"
