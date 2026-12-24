@@ -83,4 +83,14 @@ const pages = [...new Set([1, page - 1, page, page + 1, total])]
   .step:hover {
     text-decoration: underline wavy;
   }
+  /* Too narrow for one row, so the numbers go underneath. */
+  @media (max-width: 480px) {
+    .pagination {
+      grid-template-columns: 1fr 1fr;
+    }
+    ol {
+      grid-area: 2 / 1 / auto / -1;
+      justify-self: center;
+    }
+  }
 </style>
