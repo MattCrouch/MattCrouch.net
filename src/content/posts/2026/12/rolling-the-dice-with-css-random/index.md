@@ -49,11 +49,19 @@ It even works inside other functions like `calc()` or colour functions like `hsl
 
 If you don't like your randomness _that_ random, you can always have it stepped. An optional third argument gives it increments it can go up in. In this case, it's a rotation that picks one of four directions in 90 degree chunks. But it can be useful if you've got a set of sizes to stick to or a grid to align with.
 
-<!--
-- Steps in action: random(0, 5, 1) picks a whole number, one per face, and the die turns to show it.
-- Each die gets its own roll, and its own random() delay before it drops.
-- "Roll again" swaps in fresh copies of the dice, because only a new element gets a new value. Leads into "When it's picked".
--->
+<iframe
+  height="400"
+  style="width: 100%;"
+  scrolling="no"
+  title="CSS random() dice"
+  src="https://codepen.io/MattCrouchUK/embed/preview/wBdLNWM?default-tab=result"
+  frameborder="no"
+  loading="lazy"
+  allowtransparency="true"
+  allowfullscreen="true"
+>
+See the [random() dice demo on CodePen][random() dice demo].
+</iframe>
 
 ### When it's picked
 
@@ -93,54 +101,116 @@ See the [random() keys demo on CodePen][random() keys demo].
 
 ### random-item()
 
-<!--
-- Picks from a list of whole values instead of a range: keywords, colours, font lists (wrap ones with commas in {}).
-- The key is required here, for parsing reasons: random-item(--foo, --bar, --baz) would be ambiguous otherwise.
-- Behaves like var(): valid when parsed, substituted when styles are computed. A pick that doesn't suit the property makes it invalid, rather than falling back. Children inherit the pick.
-- fixed picks by slice: the 0 to 1 range is cut into one slice per item, so fixed 0 is always the first and fixed 1 the last.
-- Not in Chrome yet (Safari 27.3, Firefox only in preview), so maybe a short "coming soon" note.
--->
+Sometimes a number isn't quite what you need. You might want to randomise some font lists, named colours or custom properties for example.
 
-<!--
-CodePen embed: a grid of small squares, each with a random rotation, size and hue. Toggles for steps and for sharing a value, and a re-roll button that reloads the pen.
-Copy the iframe pattern from the "3 ways to build" post, with a link inside as the fallback.
-Keep one static figure beside it, because embeds are hidden when printing.
--->
+```css
+.item {
+  color: random-item(auto, red, green, blue);
+}
+```
+
+The function isn't too complicated. Add the key and as many options you want to randomly choose from. There's no limit and the browser handles the rest.
+
+The key definition is important for `random-item()` though. Without having it as the first argument, the browser would have no idea if the first item was the key or just another value you wanted to pick from.
+
+Otherwise that value behaves much like `random()`. It will stay static according to the key that you use, and children will inherit it like you'd expect.
+
+As of right now, it's only available in Safari 27.3 upwards. It's in Nightly builds of Firefox too, so will be available across browsers soon.
 
 ## Using it on this site
 
-<!--
-The worked example, with the gotchas I hit along the way.
-- The homepage tiles slap in like stickers. Each had a hand-set angle (eight nth-of-type rules), so they came in exactly the same way on every visit.
-- Now each picks its own: odd tiles from -7° to -2°, even tiles from 2° to 7°, so they still come in from alternate sides. Random, but not too random.
-- Link back to the site redesign post, which shows the tile-in keyframes (with the old --tr name).
-- Video: two reloads side by side, with the tiles landing at different angles.
--->
+To learn a bit more about it, I made use of it across this very site. It seemed quite straightforward, but I felt there would be gotchas along the way. And there were.
 
-### Custom properties
+### A wonky tile
 
-<!--
-- The angle lives in --tile-tilt, which tile-in uses twice: at 0%, and reversed and scaled down at 70% for the overshoot.
-- An unregistered custom property keeps random() as raw text, so each var() picks its own angle, and the overshoot stops mirroring the start.
-- Fix: register it with @property as an <angle>, so it resolves once per element.
--->
+Each tile slams into the page as you scroll to it, with a little overshoot. Previously these all had a predefined angle the dropped in at based on their `nth-of-type` rules. They use to come in the same way every time you loaded the site. Not particularly random.
 
-### Fallbacks
+Now they're random! Every odd tile drops in tilted left, and every even one to the right, but otherwise it's a random tilt between them. The effect is subtle, but it's a little different each time.
 
-<!--
-- The usual trick of a plain declaration followed by the new one doesn't work. Custom properties accept any value, so the browser never drops the random() line as invalid.
-- Use @supports (rotate: random(1deg, 2deg)) instead, and the fixed angles stay as the fallback.
--->
+<!-- TODO: Add video of slamming animation here -->
 
-### Elements that get replaced
+```css
+.tile {
+  --tile-tilt: random(-7deg, -2deg);
+}
+```
 
-<!--
-- The music, Strava, Bluesky and GitHub tiles are server islands. They replace a loading placeholder, often part-way through its slap-in.
-- The real tile is a new element, so random() gives it a new angle, and it jumped mid-tumble (up to about 5°).
-- Fix: tiles.ts records each placeholder's --tile-tilt and gives it to the tile that replaces it.
-- Related: the real tile also carries on the placeholder's slap-in from where it had got to, instead of skipping it.
-- The general point: the value belongs to the element, so anything that swaps elements (islands, frameworks re-rendering) needs to carry it over.
--->
+The tilt is stored as a variable called `tile-tilt`. As the browser doesn't know how this value will be used, it stores it as text. This causes the `random()` function to rerun each time it's evaluated. Fine for most uses, just not for the overshoot, which is calculated as a fraction of the original angle.
+
+To get around this, we use another bit of modern CSS magic - typed custom properties.
+
+```css
+@property --tile-tilt {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -3deg;
+}
+```
+
+As the browser knows it's going to be an angle, it can be calculated once at the tile level. It then retains the value for other uses like the overshoot. Clever stuff.
+
+### Applying fallbacks
+
+There's another quirk where `random()` meets custom properties. It's not specific to `random()` but I'll flag it here anyway.
+
+When a browser might not understand some styles we write a fallback above it. That way supporting browsers can overwrite the old syntax with the newer one, while the older browsers ignore the newer stuff and keep the older one in place. So something like this...
+
+```css
+.tile {
+  rotate: -3deg;
+  rotate: random(-7deg, -2deg);
+}
+```
+
+...works great. No notes.
+
+But something like this...
+
+```css
+.tile {
+  --tile-tilt: -3deg;
+  --tile-tilt: random(-7deg, -2deg);
+}
+```
+
+...doesn't. `--tile-tilt` just becomes `"random(-7deg, -2deg)"` whether the browser knows what to do or not.
+
+The fix is a classic one though. `@supports` will only apply its contents when the support check passes. That means you can work around it with something like this:
+
+```css
+.tile {
+  --tile-tilt: -3deg;
+}
+
+@supports (rotate: random(-7deg, -2deg)) {
+  .tile {
+    --tile-tilt: random(-7deg, -2deg);
+  }
+}
+```
+
+and it'll apply as you'd expect.
+
+### Server islands
+
+This site now [runs on Astro][Rebuilding the Site blog post]. The tiles load their dynamic content through server islands, which means they'll briefly show their placeholder content until they pop in with their actual content once loaded.
+
+This can happen at any time - including that tile animation. That swap in process is a new element, which means - if you've been paying attention - that it'll get a new random value. The result is an awkward switch of angles.
+
+To combat this, my first approach was to keep a running tab of all the computed random angles of each tile. Then - when the data is fetched and the island is populated - it can look up the tile's angle and applies that to the card directly. That way it keeps the angle it needs.
+
+That worked but was a bit clunky. Thankfully the platform had a fix already.
+
+```css
+.t-music {
+  --tilt-key: --music-tilt;
+}
+.t-run {
+  --tilt-key: --run-tilt;
+}
+```
+
+We now give each tile its own `--tilt-key`. Then every random value is seeded by that key and the pre and post-load wonkiness matches up regardless of when it comes in.
 
 ## Wrapping up
 
@@ -148,22 +218,9 @@ You can make use of `random()` right now. It ships in the latest versions of the
 
 It might be tempting to chuck it on everything, but used sparingly it can be quite effective. Roll the dice and let out your quirky side!
 
-<iframe
-  height="400"
-  style="width: 100%;"
-  scrolling="no"
-  title="CSS random() dice"
-  src="https://codepen.io/MattCrouchUK/embed/preview/wBdLNWM?default-tab=result"
-  frameborder="no"
-  loading="lazy"
-  allowtransparency="true"
-  allowfullscreen="true"
->
-See the [random() dice demo on CodePen][random() dice demo].
-</iframe>
-
 [Badgers Weebl music video]: https://www.youtube.com/watch?v=EIyixC9NsLI
 [so random]: ./so-random.jpg
 [random() basics demo]: https://codepen.io/MattCrouchUK/pen/xbdoMwz
 [random() dice demo]: https://codepen.io/MattCrouchUK/pen/wBdLNWM
 [random() keys demo]: https://codepen.io/MattCrouchUK/pen/gbWNqgb
+[Rebuilding the Site blog post]: /blog/2026/11/site-redesign
