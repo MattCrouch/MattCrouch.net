@@ -40,7 +40,9 @@ const { heading, eyebrow } = Astro.props;
   h1 {
     font-family: var(--f-display);
     font-weight: 800;
-    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    /* 14vw only applies below 400px, where long tag names wouldn't fit at 3.5rem. */
+    font-size: max(min(14vw, 3.5rem), min(10vw, 7.5rem));
+    overflow-wrap: break-word;
     line-height: 0.9;
     letter-spacing: -0.045em;
     margin-top: 18px;
