@@ -54,15 +54,15 @@ A short line to shout about.
 
 On narrower screens, margin notes drop into the flow below the paragraph before them.
 
-Videos live in the post's folder too. Compress a screen recording to MP4 first, put it next to `index.md` and add it as HTML, with the video's own width and height:
+Videos live in the post's folder too. Compress a screen recording to MP4 first (H.264, 960px wide, about 700kbps), put it next to `index.md` and add it as HTML, with the video's own width and height:
 
 ```html
-<video controls muted loop playsinline preload="metadata" width="1920" height="1090">
+<video autoplay controls muted loop playsinline width="960" height="548" aria-label="What the video shows">
   <source src="./view-transition.mp4" type="video/mp4" />
 </video>
 ```
 
-The file is published next to the post. Don't autoplay: animations only decorate, and motion must be something the reader can pause. Don't commit the original `.mov`.
+The file is published next to the post. Short, silent clips can `autoplay`, as long as they keep `controls` so the reader can pause them. They stay paused for anyone who prefers reduced motion. Don't commit the original `.mov`.
 
 ## Commands
 
@@ -77,3 +77,5 @@ The file is published next to the post. Don't autoplay: animations only decorate
 ## Deploying
 
 Pushing to GitHub deploys through Vercel: `main` goes live, and other branches get preview deployments.
+
+GitHub Actions type-checks every pull request (`.github/workflows/checks.yml`). It runs separately from the Vercel deploy and doesn't hold it up.
