@@ -206,7 +206,8 @@
   right: 14px;
   padding: 8px;
   color: inherit;
-  opacity: 0.45;
+  /* Keeps at least 3:1 contrast on every tile, in both themes */
+  opacity: 0.6;
   transition: opacity 0.2s, scale 0.3s var(--ease-spring);
 }
 .tile .platform svg {
