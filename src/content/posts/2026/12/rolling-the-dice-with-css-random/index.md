@@ -11,11 +11,11 @@ tags:
 
 Like everyone in 2009 I was "so random". In an age of 1337 speak, OwO and [badgers][Badgers Weebl music video] you can find me sporting a hearty fringe giving out glowsticks in Trafalgar Square.
 
-![A selfie of Matt from 2009 standing on top the fourth plinth in Trafalgar square][so random]
+![A selfie of Matt from 2009 standing on top of the fourth plinth in Trafalgar Square][so random]
 
 These days I leave my randomness up to the computers. They are far less cringe.
 
-On the web that's typically a JavaScript thing. If we wanted to add a bit of randomness into our styles, we would need either to inject it with `Math.random()` with some inline styles, or preprocess it with Sass.
+On the web that's typically a JavaScript thing. If we wanted to add a bit of randomness into our styles, we would need to either inject it with `Math.random()` and some inline styles, or preprocess it with Sass.
 
 Now your styles can do it natively - no build step required. Meet the `random()` function.
 
@@ -43,11 +43,11 @@ It even works inside other functions like `calc()` or colour functions like `hsl
 
 ```css
 .stepped {
-  rotate: random(0deg, 360deg, 90deg);
+  rotate: random(0deg, 270deg, 90deg);
 }
 ```
 
-If you don't like your randomness _that_ random, you can always have it stepped. An optional third argument gives it increments it can go up in. In this case, it's a rotation that picks one of four directions in 90 degree chunks. But it can be useful if you've got a set of sizes to stick to or a grid to align with.
+If you don't like your randomness _that_ random, you can always have it stepped. An optional third argument gives it increments it can go up in. In this case, it's a rotation that picks one of four directions in 90 degree chunks. It stops at `270deg` because the maximum counts too, and `360deg` is just `0deg` with extra steps. But it can be useful if you've got a set of sizes to stick to or a grid to align with.
 
 <iframe
   height="400"
@@ -77,9 +77,11 @@ If you need to be a bit more specific you can change this seeding behaviour as n
 }
 ```
 
-Using a custom identifier like `--my-value` will mean any other use of the `--my-value` seed will use the same value.
+Using a custom identifier like `--custom-rotation` will mean any other use of the `--custom-rotation` seed shares the same roll of the dice. Give them the same range and they'll land on the same value.
 
-With `element-scoped` each copy of that element will get a new value. With `property-scoped` each property will. For properties with multiple values, `property-index-scoped` will vary across each value.
+With `element-scoped` each copy of that element will get a new value. With `property-scoped` each property will. For properties with multiple values, `property-index-scoped` will vary across each value. Those last two need Safari 27.3 or above.
+
+You can combine them too, like the example above. Just watch out - as soon as you set one, you lose the default behaviour. Use `property-scoped` by itself and every element gets the same value. Pop `element-scoped` back in and they'll go their separate ways again.
 
 A seed of `fixed <number>`, where the number is between 0 and 1, will use that number as the seed directly. It's for testing and not very fun or random.
 
@@ -101,7 +103,7 @@ See the [random() keys demo on CodePen][random() keys demo].
 
 ### random-item()
 
-Sometimes a number isn't quite what you need. You might want to randomise some font lists, named colours or custom properties for example.
+Sometimes a number isn't quite what you need. You might want to randomise some font lists, named colours or custom properties for example. Just remember to wrap those last ones in `var()`.
 
 ```css
 .item {
@@ -109,13 +111,13 @@ Sometimes a number isn't quite what you need. You might want to randomise some f
 }
 ```
 
-The function isn't too complicated. Add the key and as many options you want to randomly choose from. There's no limit and the browser handles the rest.
+The function isn't too complicated. Add the key and as many options as you want to randomly choose from. There's no limit and the browser handles the rest.
 
 The key definition is important for `random-item()` though. Without having it as the first argument, the browser would have no idea if the first item was the key or just another value you wanted to pick from.
 
 Otherwise that value behaves much like `random()`. It will stay static according to the key that you use, and children will inherit it like you'd expect.
 
-As of right now, it's only available in Safari 27.3 upwards. It's in Nightly builds of Firefox too, so will be available across browsers soon.
+As of right now, it's only available in Safari 27.3 upwards. It's in Nightly builds of Firefox too, but there's no sign of it in Chrome just yet.
 
 ## Using it on this site
 
@@ -123,9 +125,9 @@ To learn a bit more about it, I made use of it across this very site. It seemed 
 
 ### A wonky tile
 
-Each tile slams into the page as you scroll to it, with a little overshoot. Previously these all had a predefined angle the dropped in at based on their `nth-of-type` rules. They use to come in the same way every time you loaded the site. Not particularly random.
+Each tile slams into the page as you scroll to it, with a little overshoot. Previously these all had a predefined angle they dropped in at based on their `nth-of-type` rules. They used to come in the same way every time you loaded the site. Not particularly random.
 
-Now they're random! Every odd tile drops in tilted left, and every even one to the right, but otherwise it's a random tilt between them. The effect is subtle, but it's a little different each time.
+Now they're random! Every odd tile drops in tilted left, and every even one to the right, but how far they tilt is random. The effect is subtle, but it's a little different each time.
 
 <!-- TODO: Add video of slamming animation here -->
 
@@ -135,7 +137,11 @@ Now they're random! Every odd tile drops in tilted left, and every even one to t
 }
 ```
 
-The tilt is stored as a variable called `tile-tilt`. As the browser doesn't know how this value will be used, it stores it as text. This causes the `random()` function to rerun each time it's evaluated. Fine for most uses, just not for the overshoot, which is calculated as a fraction of the original angle.
+The tilt is stored as a variable called `--tile-tilt`. As the browser doesn't know how this value will be used, it stores it as text. The dice don't get rolled until something uses it - and if two things use it, they can each get a roll of their own.
+
+My tiles get away with it. The tilt and the overshoot both use it in the same spot of the same property, so they share a roll. Random chance masquerading as skill.
+
+The dice from earlier aren't so lucky. Each one uses its roll a few times over to work out which face ends up on top. If those rolls don't match it still lands flat, but one number comes up more than a third of the time. Leave it like that and you've made yourself some loaded dice.
 
 To get around this, we use another bit of modern CSS magic - typed custom properties.
 
@@ -147,7 +153,7 @@ To get around this, we use another bit of modern CSS magic - typed custom proper
 }
 ```
 
-As the browser knows it's going to be an angle, it can be calculated once at the tile level. It then retains the value for other uses like the overshoot. Clever stuff.
+As the browser knows it's going to be an angle, it can be calculated once at the tile level. Everything that uses it from then on gets the same number, no matter where it's used. Clever stuff.
 
 ### Applying fallbacks
 
@@ -189,15 +195,15 @@ The fix is a classic one though. `@supports` will only apply its contents when t
 }
 ```
 
-and it'll apply as you'd expect.
+...and it'll apply as you'd expect.
 
 ### Server islands
 
 This site now [runs on Astro][Rebuilding the Site blog post]. The tiles load their dynamic content through server islands, which means they'll briefly show their placeholder content until they pop in with their actual content once loaded.
 
-This can happen at any time - including that tile animation. That swap in process is a new element, which means - if you've been paying attention - that it'll get a new random value. The result is an awkward switch of angles.
+This can happen at any time - including that tile animation. The tile that swaps in is a new element, which means - if you've been paying attention - that it'll get a new random value. The result is an awkward switch of angles.
 
-To combat this, my first approach was to keep a running tab of all the computed random angles of each tile. Then - when the data is fetched and the island is populated - it can look up the tile's angle and applies that to the card directly. That way it keeps the angle it needs.
+To combat this, my first approach was to keep a running tab of all the computed random angles of each tile. Then - when the data is fetched and the island is populated - it can look up the tile's angle and apply that to the card directly. That way it keeps the angle it needs.
 
 That worked but was a bit clunky. Thankfully the platform had a fix already.
 
@@ -208,13 +214,17 @@ That worked but was a bit clunky. Thankfully the platform had a fix already.
 .t-run {
   --tilt-key: --run-tilt;
 }
+
+.tile {
+  --tile-tilt: random(var(--tilt-key, auto), -7deg, -2deg);
+}
 ```
 
-We now give each tile its own `--tilt-key`. Then every random value is seeded by that key and the pre and post-load wonkiness matches up regardless of when it comes in.
+We now give each live tile its own `--tilt-key`, and the rest fall back to `auto`. The placeholder and the real tile are both seeded by that key, so the pre and post-load wonkiness matches up regardless of when it comes in.
 
 ## Wrapping up
 
-You can make use of `random()` right now. It ships in the latest versions of the main browsers - Chrome/Edge 156, Firefox 161 and Safari 26.2.
+You can make use of `random()` right now. It's in all the main browsers - from Chrome/Edge 156, Firefox 161 and Safari 26.2 onwards.
 
 It might be tempting to chuck it on everything, but used sparingly it can be quite effective. Roll the dice and let out your quirky side!
 
