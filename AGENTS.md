@@ -6,6 +6,7 @@ Notes for coding agents working on mattcrouch.net. See README.md for setup and h
 
 - Astro 7 with the Vercel adapter. Almost every page is static; the exceptions are the homepage's live tiles (server islands, `server:defer`) and `/api/hits`.
 - Posts are Markdown in `src/content/posts/<year>/<month>/<slug>/index.md`, with their images alongside. The folder path is the URL under `/blog`. The schema is in `src/content.config.ts`.
+- Iframes and videos in posts are written as HTML. Give each one `loading="lazy"`, unless it's on screen when the page opens.
 - Styles are plain CSS. Design tokens (colours, fonts, spacing) live in `src/styles/tokens.css`, with a dark theme under `prefers-color-scheme: dark`. Use the tokens rather than new hex values.
 - `src/data/` holds hand-edited content: profile links and handles (`site.ts`), homepage stickers, and favourite posts.
 - Import paths use the aliases in `package.json` (`#lib/*`, `#components/*`, and so on).

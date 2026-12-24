@@ -19,7 +19,7 @@ Originally, the Kinect was introduced as a new control mechanism for the Xbox 36
 
 Well, actually. Let's rewind a little bit.
 
-<iframe title="Project Natal Milo demo at E3 2009, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/CPIbGnBQcJY?rel=0" frameborder="0" allowfullscreen></iframe>
+<iframe title="Project Natal Milo demo at E3 2009, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/CPIbGnBQcJY?rel=0" frameborder="0" allowfullscreen loading="lazy"></iframe>
 
 Kinect originally came to light as Project Natal - a demo performed at E3 way back in 2009. Lots of people were sold on an way of interacting that wasn't just button-pushing and mouse-moving.
 
@@ -49,7 +49,7 @@ As soon as the original Kinect was released, people were making all-sorts with i
 
 Even at the point where there _was_ no official SDK for the device, people were grabbing the information out of the device and having a little play around.
 
-<iframe title="Dubstep wobbles with Xbox Kinect, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/lqxUzhDIdqo" frameborder="0" gesture="media" allowfullscreen></iframe>
+<iframe title="Dubstep wobbles with Xbox Kinect, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/lqxUzhDIdqo" frameborder="0" gesture="media" allowfullscreen loading="lazy"></iframe>
 
 I was a big fan of those that used movement to make music. This dubstep mixer, while very much of its time, was one of many projects that took depth data and mapped it to other controls. For those who could grab their own skeleton data from the vast array of points available, anything was possible.
 

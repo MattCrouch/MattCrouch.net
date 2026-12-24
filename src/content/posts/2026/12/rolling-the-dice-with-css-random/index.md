@@ -133,7 +133,7 @@ Each tile slams into the page as you scroll to it, with a little overshoot. Prev
 
 Now they're random! Every odd tile drops in tilted left, and every even one to the right, but how far they tilt is random. The effect is subtle, but it's a little different each time.
 
-<video autoplay controls muted loop playsinline width="960" height="764" aria-label="Homepage tiles slamming into place, each landing at a slightly different angle">
+<video autoplay controls muted loop playsinline width="960" height="764" aria-label="Homepage tiles slamming into place, each landing at a slightly different angle" loading="lazy">
   <source src="./tile-tilt.mp4" type="video/mp4" />
 </video>
 
