@@ -50,4 +50,4 @@ So stay tuned. More stuff's coming. It's predominantly Kinect based, but it's go
 
 [moto korea class]: moto-korea-class.jpeg
 [google web lab]: http://www.sciencemuseum.org.uk/visitmuseum/galleries/weblab.aspx
-[data mosh]: http://www.youtube.com/watch?v=tYytVzbPky8
+[data mosh]: https://www.youtube.com/watch?v=tYytVzbPky8

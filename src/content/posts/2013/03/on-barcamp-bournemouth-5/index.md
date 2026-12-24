@@ -32,11 +32,11 @@ While these things are all pretty awesome, I probably learned the most practical
 All in all, go to a BarCamp. Prepare a short talk on something you're passionate about. I can guarantee you'll get something out of the time you're there, and you'll find other people who will be just as interested in your thoughts. I came out of that weekend feeling like I educated a handful of people on Kinect development which otherwise would never have thought about it. That's a win in my books.
 
 [barcamp talk photo]: ./barcamp-talk-photo.jpg
-[barcamp bournemouth]: http://barcampbournemouth.org/
-[barcamp twitter post]: https://twitter.com/bcbournemouth/status/310404788003151872/photo/1
-[@andytouch]: https://twitter.com/andytouch
-[@brandonhawkes]: https://twitter.com/brandonhawkes
-[@i_renton]: https://twitter.com/i_renton
-[raspberry tank]: http://www.slideshare.net/ianrenton/raspberry-tank-barcamp-bournemouth-5?
-[@kirisuteranza]: https://twitter.com/kirisuteranza
+[barcamp bournemouth]: https://barcampbournemouth.org/
+[barcamp twitter post]: https://x.com/bcbournemouth/status/310404788003151872/photo/1
+[@andytouch]: https://x.com/andytouch
+[@brandonhawkes]: https://x.com/brandonhawkes
+[@i_renton]: https://web.archive.org/web/20150822120030/https://twitter.com/i_renton
+[raspberry tank]: https://www.slideshare.net/slideshow/raspberry-tank-barcamp-bournemouth-5/17064384
+[@kirisuteranza]: https://web.archive.org/web/20140714124101/https://twitter.com/kirisuteranza
 [kinect and why you're a prick]: /blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk

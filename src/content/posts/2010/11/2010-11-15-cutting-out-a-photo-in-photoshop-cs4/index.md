@@ -69,4 +69,4 @@ Then you're done! You can play around with the levels like I did (which you can 
 [plain photo]: ./plain-photo.jpg
 [transparent eyes]: ./transparent-eyes.png
 [troublesome area]: ./troublesome-area.png
-[czech front window]: http://www.dailymail.co.uk/news/worldnews/article-1192296/U-S-familys-shock-Christmas-card-photo-winds-splashed-enormous-Czech-shop-window.html
+[czech front window]: https://www.dailymail.com/news/article-1192296/U-S-familys-shock-Christmas-card-photo-winds-splashed-enormous-Czech-shop-window.html

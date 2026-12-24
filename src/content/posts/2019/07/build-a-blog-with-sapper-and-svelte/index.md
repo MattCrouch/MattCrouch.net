@@ -27,7 +27,7 @@ In this issue's tutorial we create a simple blogging site. It follows much a sim
 The end result is a speedy blogging site that has a few neat tricks up its sleeve. To find out what they are, you'll need to pick up [Web Designer 290][web designer] and follow along. Always leave you wanting more.
 
 [build a blog with sapper and svelte]: ./build-a-blog-with-sapper-and-svelte.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-290/
-[sapper]: https://sapper.svelte.dev/https://sapper.svelte.dev/
+[web designer]: https://web.archive.org/web/20190819052739/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-290/
+[sapper]: https://sapper.svelte.dev/
 [svelte]: https://svelte.dev/
 [sapper template repo]: https://github.com/sveltejs/sapper-template

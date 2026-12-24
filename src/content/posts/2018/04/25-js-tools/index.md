@@ -25,7 +25,7 @@ Vidsy also uses [Circle CI][circle ci] and of what I've experienced I can't beli
 
 If that all sounds interesting, then go and pick up your copy of [Net Magazine][net magazine]! If nothing else, it's got my face in it, which is worth the price on its own.
 
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-june-2018-issue-306/
+[net magazine]: https://web.archive.org/web/20190821142914/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-june-2018-issue-306/
 [prettier]: https://prettier.io/
 [typescript]: https://www.typescriptlang.org/
 [circle ci]: https://circleci.com/

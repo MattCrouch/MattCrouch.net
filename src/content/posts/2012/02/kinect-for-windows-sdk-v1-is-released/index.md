@@ -24,10 +24,9 @@ I’ll do a new blog post probably tomorrow about doing this in more detail, but
 
 If you used any of the Speech APIs within Kinect make sure you uninstall those first before trying to install v1 as it will just fail on you. Sad times.
 
-But all in all upgrading from Beta 2 should be something fairly high on your to-do list. And I’ll show you how tomorrow, but before then Channel 9 have updated their [Quickstart Videos][kinect quickstart video] for your viewing pleasure.
+But all in all upgrading from Beta 2 should be something fairly high on your to-do list. And I’ll show you how tomorrow, but before then Channel 9 have updated their Quickstart Videos for your viewing pleasure.
 
 Best of luck and I’ll help you out tomorrow with any luck!
 
 [kinect for windows]: http://www.kinectforwindows.org
-[coding4fun update]: http://c4fkinect.codeplex.com/releases/view/81523
-[kinect quickstart video]: http://channel9.msdn.com/Series/KinectQuickstart/Installing-and-Using-the-Kinect-Sensor?utm_source=dlvr.it&utm_medium=twitter
+[coding4fun update]: https://web.archive.org/web/20120212095328/http://c4fkinect.codeplex.com/releases/view/81523

@@ -75,4 +75,4 @@ As always, [Stack Overflow][stack overflow] to the rescue! That issue isn't dire
 [normal svg starburst]: ./svg-starburst-normal.gif
 [firefox svg starburst]: ./svg-starburst-firefox.gif
 [firefox css inspector]: ./firefox-dev-tools.png
-[stack overflow]: http://stackoverflow.com/questions/27866893/svg-fill-not-being-applied-in-firefox/27872310#27872310
+[stack overflow]: https://stackoverflow.com/questions/27866893/svg-fill-not-being-applied-in-firefox/27872310#27872310

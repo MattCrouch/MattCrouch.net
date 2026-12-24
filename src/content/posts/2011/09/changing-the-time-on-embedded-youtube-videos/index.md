@@ -206,6 +206,6 @@ often to see what this stuff could lead to in my projects down the line. You
 never know, it could end up being quite useful for you too.
 
 [youtube time screenshot]: ./youtube-time-screenshot.png
-[youtube javascript api]: http://code.google.com/apis/youtube/js_api_reference.html
+[youtube javascript api]: https://code.google.com/apis/youtube/js_api_reference.html
 [swfobject]: http://code.google.com/p/swfobject/
-[youtube api]: http://code.google.com/apis/youtube/getting_started.html
+[youtube api]: https://code.google.com/apis/youtube/getting_started.html

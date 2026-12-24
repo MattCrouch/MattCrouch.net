@@ -38,6 +38,6 @@ All of this is available in a tutorial inside [Web Designer 288][web designer]. 
 
 [animate a rating component with react spring]: ./animate-a-rating-component-with-react-spring.jpg
 [example]: ./example.png
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-288/
-[react spring]: https://www.react-spring.io/
+[web designer]: https://web.archive.org/web/20190819054331/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-288/
+[react spring]: https://www.react-spring.dev/
 [demo]: https://mattcrouch.github.io/reactspring/

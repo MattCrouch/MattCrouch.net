@@ -27,5 +27,5 @@ The starry sky demo isn't online any more.
 :::
 
 [starry sky]: ./starry-sky.png
-[rawkets]: http://rawkets.com/
-[ben nunney]: http://www.bennunney.com/
+[rawkets]: https://web.archive.org/web/20101102224633/http://rawkets.com/
+[ben nunney]: https://web.archive.org/web/20101130175916/http://www.bennunney.com/

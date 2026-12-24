@@ -26,5 +26,5 @@ In this tutorial, we make a dynamically styled league table just in time for the
 While you may not be making a football league table any time soon, the tips in this post go through how Fela works, how to use it and what approaches should be used for CSS-in-JS tools in the future. Grab a copy and see what you can make!
 
 [styling react with fela]: ./style-react-apps-with-fela.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-276/
-[fela]: http://fela.js.org/
+[web designer]: https://web.archive.org/web/20181207192215/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-276/
+[fela]: https://fela.js.org/

@@ -11,7 +11,7 @@ tags:
   - Functional Programming
 ---
 
-The latest edition of [Web Designer][web designer] features a bit more of me than the usual. This time I dive into some common questions JavaScript developers are going to need answering at some point.
+The latest edition of Web Designer features a bit more of me than the usual. This time I dive into some common questions JavaScript developers are going to need answering at some point.
 
 There's plenty there to get stuck into. We discuss weighty topics like performance and future-proofing, as well as more specific questions like how JavaScript can improve accessibility.
 
@@ -26,6 +26,5 @@ So pick up a copy, let me know your thoughts. Although please don't point out an
 ![A printed magazine box on debugging performance with DevTools, where the steps are misnumbered 1, 3, 2][misprint]
 
 [misprint]: ./misprint.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-265/
-[shoptalk show - vanilla js with chris ferdinandi]: http://shoptalkshow.com/episodes/274-vanilla-js-chris-ferdinandi/
-[funfunfunction youtube channel]: https://www.youtube.com/c/mpjmevideos
+[shoptalk show - vanilla js with chris ferdinandi]: https://shoptalkshow.com/274-vanilla-js-chris-ferdinandi/
+[funfunfunction youtube channel]: https://www.youtube.com/@funfunfunction

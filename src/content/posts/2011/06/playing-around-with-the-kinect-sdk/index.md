@@ -30,6 +30,6 @@ So one tip for you if you've never tried this before, just give it a go. Even if
 
 [kinect]: ./kinect.jpg
 [body point example]: ./body-point-example.png
-[channel 9 kinect quickstarts]: http://channel9.msdn.com/series/KinectSDKQuickstarts/
-[kinect actionscript library]: http://www.blog.mpcreation.pl/as3-libraries-for-microsoft-kinect/
-[kinect dubstep]: http://www.youtube.com/watch?v=lqxUzhDIdqo
+[channel 9 kinect quickstarts]: https://web.archive.org/web/20110618044440/http://channel9.msdn.com/series/KinectSDKQuickstarts/
+[kinect actionscript library]: https://web.archive.org/web/20110623232652/http://www.blog.mpcreation.pl/as3-libraries-for-microsoft-kinect/
+[kinect dubstep]: https://www.youtube.com/watch?v=lqxUzhDIdqo

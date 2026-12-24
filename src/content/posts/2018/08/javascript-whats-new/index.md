@@ -15,7 +15,7 @@ tags:
 
 New things in JavaScript are popping up all the time. From frameworks to features, it never stands still. Keeping up is often a tricky and time-consuming process, but if we don't keep up we risk not making the best product we can.
 
-In the latest issue of [Web Designer][web designer] we take a running jump into the latest and greatest. Not only what's in the latest specification, but the shiny features coming to the frameworks that run the web.
+In the latest issue of Web Designer we take a running jump into the latest and greatest. Not only what's in the latest specification, but the shiny features coming to the frameworks that run the web.
 
 ![Web Designer magazine feature spread "JavaScript: What's new?" with a giant yellow "JS"][javascript - what's new?]
 
@@ -34,5 +34,4 @@ But by far my favourite updates to any framework is Vue. Recent updates have not
 If all that sounds interesting, pick up a copy and we go into a load more detail. Find out not only what's new, but what they might be used for and their benefits for everyone. There's a right mix, so there's something for everyone!
 
 [javascript - what's new?]: ./javascript-whats-new.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-278/
 [vue cli 3.0]: https://medium.com/the-vue-point/vue-cli-3-0-is-here-c42bebe28fbb

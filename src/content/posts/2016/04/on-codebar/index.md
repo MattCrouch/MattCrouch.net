@@ -34,7 +34,7 @@ Not sure you'll get anything out of it? There's plenty of [tutorials][codebar tu
 But what if you're already well versed in the tech industry? [Go along][codebar events]! There's always a need for more coaches, and there's always someone who needs to know what you know. Give one a try. I can't recommend them enough.
 
 [codebar logo]: ./codebar-logo.png
-[codebar]: http://codebar.io
-[bournemouth codebar]: https://codebar.io/bournemouth
+[codebar]: https://codebar.io
+[bournemouth codebar]: https://web.archive.org/web/20150907023159/https://codebar.io/bournemouth
 [codebar events]: https://codebar.io/events
 [codebar tutorials]: https://tutorials.codebar.io

@@ -30,5 +30,5 @@ You can have a [play with the final product][react redux modal], but ultimately 
 
 But by going through the tutorial, you can learn how to use any component as a modal window, or even create a generic one that gets filled with content that's dispatched at the same time. It's very handy and something that's in use inside Cinolla's new portal right now, so you know it's got real world uses!
 
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-267/
-[react redux modal]: http://mattcrouch.github.io/reactmodal/
+[web designer]: https://web.archive.org/web/20190819001746/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-267/
+[react redux modal]: https://mattcrouch.github.io/reactmodal/

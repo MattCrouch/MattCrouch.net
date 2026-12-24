@@ -48,7 +48,7 @@ At that point you can Deal and save the number, or No Deal and press your luck. 
 
 Overall it's not pretty but it worked. A miracle for any game written in Excel. It was one of the earliest things I made that I still have hanging around. Frankly it's a miracle it worked at all, let alone still working now.
 
-[deal or no deal]: https://www.youtube.com/watch?v=jT4S18bMo18
+[deal or no deal]: https://web.archive.org/web/20231226034758/https://www.youtube.com/watch?v=jT4S18bMo18
 [stack overflow vba question]: https://stackoverflow.com/a/1026561
 [deal or no deal promo shot]: ./deal-or-no-deal.jpeg
 [excel]: ./excel.png

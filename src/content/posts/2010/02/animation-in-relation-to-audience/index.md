@@ -55,4 +55,4 @@ It’s presented in a cartoon-like way for the “young at heart” and takes sp
 
 There’s another series done by the Weebl’s Stuff people called [Cat Face][cat face] where a floating, accentuated head of a cat does generally human things out and about in this cartoon world. I really like the style of bringing a completely surreal entity into the quote-unquote “real” world within a cartoon. It’s something I’ll have to give a go. :)
 
-[cat face]: http://www.weebls-stuff.com/catface/Cat+Face/
+[cat face]: https://www.weebls-stuff.com/toons/cat-face/

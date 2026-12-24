@@ -61,5 +61,5 @@ So take a look at Polymer and the Polymer Summit. Even if you don't come out of 
 [build an autocomplete component with polymer]: /blog/2016/09/autocomplete-component-with-polymer
 [google chrome developers]: https://www.youtube.com/channel/UCnUYZLuoy1rq1aVMwx4aTzw
 [supercharged]: https://www.youtube.com/playlist?list=PLNYkxOF6rcIBz9ACEQRmO9Lw8PW7vn0lr
-[rail]: https://developers.google.com/web/fundamentals/performance/rail
+[rail]: https://web.dev/articles/rail
 [flip]: https://aerotwist.com/blog/flip-your-animations/

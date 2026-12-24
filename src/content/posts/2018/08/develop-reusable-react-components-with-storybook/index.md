@@ -30,7 +30,7 @@ Take a look at the sort of thing we will be building over in my [Github][github]
 If you think it is, pick up a copy and give it a try. Hopefully the next redesign your company goes through Storybook can be introduced as part of that process and everyone can start to feel the benefits it can bring!
 
 [develop reusable react components]: ./develop-reusable-react-components.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-september-2018-issue-310/
+[net magazine]: https://web.archive.org/web/20181207081313/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-september-2018-issue-310/
 [storybook]: https://storybook.js.org/
 [github]: https://github.com/MattCrouch/storybook-tutorial
 [demo]: https://mattcrouch.github.io/storybookexample/

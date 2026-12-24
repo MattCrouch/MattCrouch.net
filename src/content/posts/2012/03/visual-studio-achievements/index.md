@@ -13,9 +13,6 @@ As a means of procrastination while still having Visual Studio open, I buckled a
 
 Nothing beats a bit of gamification, does it?
 
-So you can follow the trials and tribulations of creating Moto over on my profile at [Coding4Fun][coding4fun profile]. I can only apologise if I get all the bad practice ones first. I’m a massive n00b.
+So you can follow the trials and tribulations of creating Moto over on my profile at Coding4Fun. I can only apologise if I get all the bad practice ones first. I’m a massive n00b.
 
-<script src="https://video.ch9.ms/widgets/VSachievements.min.js?user=MattCrouch" id="ch9VSachievements" defer="defer"></script>
-
-[visual studio achievements]: https://channel9.msdn.com/achievements/visualstudio
-[coding4fun profile]: https://channel9.msdn.com/niners/MattCrouch/achievements/visualstudio
+[visual studio achievements]: https://web.archive.org/web/20120313062027/https://channel9.msdn.com/achievements/visualstudio

@@ -29,4 +29,4 @@ But I'm keen to dip my toes in things outside just PHP and JS. Trying out some n
 But yes. Much to do. This gets said so much these days, but I hope to keep this blog a bit more lively when I get the time to do things other than the daily grind that I can make some noise about. Hopefully when I finally decide on a design a like for the personal site, I can copy it over to the blog side and might inspire a few blog posts along the way!
 
 [cinolla development screenshot]: ./cinolla-development-screenshot.png
-[cinolla]: http://www.cinolla.com
+[cinolla]: https://www.cinolla.com

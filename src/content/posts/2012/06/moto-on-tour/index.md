@@ -95,9 +95,9 @@ Now that’s it. Moto v1 is done, but it is by no means finished. I start proper
 [moto capture 3]: ./moto-capture-3.jpg
 [moto capture 4]: ./moto-capture-4.jpg
 [moto setup]: ./moto-setup.jpg
-[launch 2012]: http://launch.bournemouth.ac.uk/
+[launch 2012]: https://web.archive.org/web/20120618093045/http://launch.bournemouth.ac.uk/
 [moto capture 1 link]: http://mattcrouch.net/moto/image/23
 [moto capture 2 link]: http://mattcrouch.net/moto/image/33
 [moto capture 3 link]: http://mattcrouch.net/moto/image/67
-[dare]: http://www.thisisdare.com/
+[dare]: https://web.archive.org/web/20120723163044/http://www.thisisdare.com/
 [moto capture 4 link]: http://mattcrouch.net/moto/image/81

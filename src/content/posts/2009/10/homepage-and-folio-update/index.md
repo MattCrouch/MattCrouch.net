@@ -46,4 +46,4 @@ While this idea is very much still a work-in-progress, I'll leave it off of Phot
 [home design]: ./home-design.jpg
 [rough home mockup]: ./rough-home-mockup.png
 [one day project]: /blog/2009/10/one-day-project-conceptual-development-of-the-portfolio
-[channel4.com]: http://www.channel4.com/
+[channel4.com]: https://www.channel4.com/

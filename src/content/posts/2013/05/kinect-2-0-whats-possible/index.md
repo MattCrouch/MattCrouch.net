@@ -26,5 +26,5 @@ While we got a vague taste of it in the recent updates to the Kinect SDK, we're 
 There's still a lot of questions to answer about the Xbox One and Kinect device, but a lot of time to answer them. The start looks promising, but it will be interesting to see what the devs get access to on the new iteration.
 
 [kinect 2]: ./kinect-2.jpg
-[xbox one kinect sensor]: http://gizmodo.com/kinect-2-full-video-walkthrough-the-xbox-sees-you-like-509155673
-[xbox one demo]: http://www.wired.com/gadgetlab/2013/05/xbox-one/#mission
+[xbox one kinect sensor]: https://gizmodo.com/kinect-2-full-video-walkthrough-the-xbox-sees-you-like-509155673
+[xbox one demo]: https://web.archive.org/web/20130523210218/http://www.wired.com/gadgetlab/2013/05/xbox-one/#mission

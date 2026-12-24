@@ -79,4 +79,4 @@ So that’s Popferret. You can watch it around on places, but I’ll link you he
 [set design]: ./set-design.png
 [timeline of mouth movement and voices]: ./timeline-of-mouth-movement-and-voices.png
 [flash animation project - popferret main character]: /blog/2010/02/flash-animation-project-popferret-main-character
-[studio image]: http://www.919films.com/index.php?p=4
+[studio image]: https://www.919films.com/index.php?p=4

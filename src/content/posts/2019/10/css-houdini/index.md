@@ -33,4 +33,4 @@ In the latest [Web Designer][web designer] we take look at exactly what Houdini 
 This is also the final issue of Web Designer. Over the past three years, I've covered a bunch of topics for them and learned a lot along the way myself. While I'm sad to see it go, I'm glad I got the chance to feature in the final issue. It's a shame to see it leave, but glad it helped so many people over the 293 issues.
 
 [css houdini]: ./css-houdini.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-293/
+[web designer]: https://web.archive.org/web/20191112002041/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-293/

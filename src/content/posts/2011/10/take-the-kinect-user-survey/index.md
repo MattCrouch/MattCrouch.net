@@ -13,4 +13,4 @@ I hate to be _that guy_ but I need to perform some audience research for my proj
 
 So if you’ve ever played on Kinect – or just like filling out the N/A options on polls, then head on over to [my poll][kinect poll] to get started. Ey up, I didn’t mean like that...
 
-[kinect poll]: http://mattcrouch.polldaddy.com/s/kinect-music-game
+[kinect poll]: https://mattcrouch.survey.fm/kinect-music-game

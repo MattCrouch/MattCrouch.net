@@ -58,7 +58,7 @@ While that's great in theory, I couldn't get it to work on my machine as it ran 
 
 There's a creative way of using Dropbox and its automatic syncing to allow you to create stylesheets locally and use Tumblr's HTML Editor to make the theme building process that little bit easier.
 
-It's a bit long but quite useful so I've given it its own post - [Using CSS Preprocessors To Create Tumblr Themes][using css preprocessors to create tumblr themes]. It covers using Compass to generate them, but you can use plain jane CSS if you like.
+It's a bit long but quite useful so I've given it its own post - [Using CSS Preprocessors To Create Tumblr Themes][using css preprocessors to develop tumblr themes]. It covers using Compass to generate them, but you can use plain jane CSS if you like.
 
 Once you get into the flow of it, I think Dropbox is the way to go. But feel free to see which approach suits you the best. Of course, if you here of any other elegant solutions, do let me know.
 
@@ -83,7 +83,7 @@ Learning to create Tumblr themes locally is no walk in the park, but they provid
 [tumblr asset upload image]: ./tumblr-asset-upload.png
 [tumblr theme gallery]: https://www.tumblr.com/themes
 [theme guide]: https://www.tumblr.com/docs/en/custom_themes
-[tumblrthemr]: http://tumblrthemr.icelab.com.au/
+[tumblrthemr]: https://web.archive.org/web/20150214033528/http://tumblrthemr.icelab.com.au/
 [using css preprocessors to develop tumblr themes]: http://mattcrouch.net/blog/2015/02/using-css-preprocessors-to-develop-tumblr-themes
 [tumblr theme gallery submission guidelines]: https://www.tumblr.com/docs/en/theme_submission_guidelines
-[browser accordion]: http://artpolikarpov.github.io/garmoshka/
+[browser accordion]: https://artpolikarpov.github.io/garmoshka/

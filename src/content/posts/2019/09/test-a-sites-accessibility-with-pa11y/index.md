@@ -38,7 +38,7 @@ You can take a sneaky peek at the [tutorial files][github tutorial files] and se
 If this sounds interesting, we explore Pa11y in more depth looking at how it works, what it's capable of and some useful accessibility resources in the latest issue of [Net magazine][net magazine], which is out now.
 
 [test a site's accessibility with pa11y]: ./test-a-sites-accessibility-with-pa11y.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-october-2019-issue-324/
+[net magazine]: https://web.archive.org/web/20190918155937/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-october-2019-issue-324/
 [pa11y]: https://pa11y.org/
 [webaim million]: https://webaim.org/projects/million/
 [puppeteer]: https://pptr.dev/

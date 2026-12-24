@@ -12,7 +12,7 @@ tags:
 
 I only seem to make conferences when they're a) at a weekend and/or b) when they're free. So it's a rare treat for me to head along to [Web Progressions][web progressions] over at Google's Campus London.
 
-It's run by [three lovely people][bruce lawson - post event drink] - Daniel, Natasha and Bruce - who were more than welcoming to a lot of eager developers.
+It's run by three lovely people - Daniel, Natasha and Bruce - who were more than welcoming to a lot of eager developers.
 
 While I'm in the process (Like I always am...) of bringing my skills up to date, I figured maybe it's time to get one step ahead for a change. That's exactly what Web Progressions was all about. Well... mainly about service workers, I guess. But there were other things featured alongside.
 
@@ -59,13 +59,12 @@ In all, a great event and one I'm glad I got to be a part of. Who knows what suc
 [bruce lawson - progressive web introduction]: ./brucel-talk.jpg
 [ilario gressi - physical web]: ./ilario-gressi-physical-web.jpg
 [web progressions]: https://webprogressions.org/
-[bruce lawson - post event drink]: https://twitter.com/brucel/status/729730156898717696
-[caniuse.com - service worker]: http://caniuse.com/#feat=serviceworkers
+[caniuse.com - service worker]: https://caniuse.com/#feat=serviceworkers
 [twitter - bruce lawson - progressive web introduction]: https://twitter.com/torgo/status/729602542817185792
 [service worker api]: https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API
-[guardian development blog - service worker]: https://www.theguardian.com/info/developer-blog/2015/nov/04/building-an-offline-page-for-theguardiancom
-[ruth john - twitter]: https://twitter.com/Rumyra
-[caniuse.com - midi]: http://caniuse.com/#feat=midi
+[guardian development blog - service worker]: https://theguardian.engineering/blog/info-developer-blog-2015-nov-04-building-an-offline-page-for-theguardiancom
+[ruth john - twitter]: https://x.com/Rumyra
+[caniuse.com - midi]: https://caniuse.com/#feat=midi
 [ilario gressi - linkedin]: https://www.linkedin.com/in/ilario-gressi-633a503
 [physical web]: https://google.github.io/physical-web/
 [twitter - ilario gressi - physical web]: https://twitter.com/torgo/status/729679175892774914
