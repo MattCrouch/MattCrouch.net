@@ -31,9 +31,7 @@ Now your styles can do it natively - no build step required. Meet the `random()`
   loading="lazy"
   allowtransparency="true"
   allowfullscreen="true"
->
-See the [random() basics demo on CodePen][random() basics demo].
-</iframe>
+></iframe>
 
 At its core it's very simple. By setting a property to `random()` and giving it a couple of values, it will settle on a value somewhere between them.
 
@@ -59,9 +57,7 @@ If you don't like your randomness _that_ random, you can always have it stepped.
   loading="lazy"
   allowtransparency="true"
   allowfullscreen="true"
->
-See the [random() dice demo on CodePen][random() dice demo].
-</iframe>
+></iframe>
 
 ### When it's picked
 
@@ -97,9 +93,7 @@ You can use `auto` for the default behaviour. That's the equivalent of saying `e
   loading="lazy"
   allowtransparency="true"
   allowfullscreen="true"
->
-See the [random() keys demo on CodePen][random() keys demo].
-</iframe>
+></iframe>
 
 ### random-item()
 
@@ -129,7 +123,9 @@ Each tile slams into the page as you scroll to it, with a little overshoot. Prev
 
 Now they're random! Every odd tile drops in tilted left, and every even one to the right, but how far they tilt is random. The effect is subtle, but it's a little different each time.
 
-<!-- TODO: Add video of slamming animation here -->
+<video controls muted loop playsinline preload="metadata" width="960" height="764" aria-label="Homepage tiles slamming into place, each landing at a slightly different angle">
+  <source src="./tile-tilt.mp4" type="video/mp4" />
+</video>
 
 ```css
 .tile {
@@ -230,7 +226,4 @@ It might be tempting to chuck it on everything, but used sparingly it can be qui
 
 [Badgers Weebl music video]: https://www.youtube.com/watch?v=EIyixC9NsLI
 [so random]: ./so-random.jpg
-[random() basics demo]: https://codepen.io/MattCrouchUK/pen/xbdoMwz
-[random() dice demo]: https://codepen.io/MattCrouchUK/pen/wBdLNWM
-[random() keys demo]: https://codepen.io/MattCrouchUK/pen/gbWNqgb
 [Rebuilding the Site blog post]: /blog/2026/11/site-redesign
