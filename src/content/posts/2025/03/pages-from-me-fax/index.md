@@ -70,5 +70,5 @@ This was mostly just an exploratory exercise, but I ended up loving it. It's not
 [screenshot of homepage]: ./screenshot-of-homepage.png
 [ModeSeven font]: https://www.fontspace.com/modeseven-font-f2369
 [blue text]: ./blue-text.png
-[Image to Teletext]: https://imagetoteletext.tech-and-software.ltd.uk/
+[Image to Teletext]: https://web.archive.org/web/20250320215204/https://imagetoteletext.tech-and-software.ltd.uk/
 [SVGOMG]: https://jakearchibald.github.io/svgomg/

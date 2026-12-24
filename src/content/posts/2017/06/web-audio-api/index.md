@@ -22,6 +22,6 @@ In this tutorial, we're honouring sci-fi's wonder instrument - the [Theremin][th
 
 If you want to learn more about the Web Audio API and how these various bits and pieces fit together, pick up the latest [Web Designer][web designer] and follow along!
 
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-263/
+[web designer]: https://web.archive.org/web/20190920152019/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-263/
 [theremin]: https://www.youtube.com/watch?v=w5qf9O6c20o
 [tutorial demo]: https://codepen.io/MattCrouchUK/full/JNmzrr/

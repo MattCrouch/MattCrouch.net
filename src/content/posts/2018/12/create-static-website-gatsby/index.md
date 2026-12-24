@@ -30,8 +30,8 @@ The code behind the tutorial is up on [Github][github]. If you want to see the e
 If it taught _me_ anything, it's that this blog could become a Gatsby-powered one in the future. Right now it's Jekyll as Github Pages seems to love it. It's powered by Ruby, which is a little out of my wheelhouse. Giving it some React love might give it some life...
 
 [create a static website with gatsby]: ./create-static-website-gatsby.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-january-2019-issue-314/
-[gatsby]: https://gatsbyjs.org
+[net magazine]: https://web.archive.org/web/20190821143310/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-january-2019-issue-314/
+[gatsby]: https://www.gatsbyjs.com/
 [graphql]: https://graphql.org/
 [github]: https://github.com/MattCrouch/gatsby-tutorial
 [demo]: https://mattcrouch.github.io/gatsbyblog/

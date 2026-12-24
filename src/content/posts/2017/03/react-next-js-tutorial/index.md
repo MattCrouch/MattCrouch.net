@@ -10,7 +10,7 @@ tags:
   - Univeral
 ---
 
-[Web Designer][web designer] issue 259 is out now! In this issue I'm talking you through how to create a universal React site with Next.js. Spoiler: It's actually really easy.
+Web Designer issue 259 is out now! In this issue I'm talking you through how to create a universal React site with Next.js. Spoiler: It's actually really easy.
 
 React is a view framework for the web. On it's own it's super handy, but its power comes from the amount of external libraries and plugins available for it for all manner of behaviour - from routing to data management, offline support and server-side rendering.
 
@@ -24,6 +24,5 @@ Unfortunately this was written before v2 came out, so it's still dealing with a 
 
 Sidenote: The people behind Next.js - Zeit - also created [Now][now], which is a quick and easy deployment tool that reads through config files to get all the bits you need. I used its free tier while writing this tutorial and it's a great take on development and deployment flows. Why not try it out alongside the tutorial?
 
-[web designer]: https://www.greatdigitalmags.com/view/webdesigner/4853/web-designer-issue-259
-[next.js]: https://zeit.co/blog/next
+[next.js]: https://vercel.com/blog/next
 [now]: https://zeit.co/now

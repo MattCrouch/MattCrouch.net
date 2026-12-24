@@ -42,7 +42,7 @@ It needs to be something that will look clear on a background that's mostly blac
 
 After looking around the Internet, there's three reasons why this could be happening – one of which I have control over, one is a screen refresh problem and the other is a reported bug in Unity. So I'll do what I can to see if that helps at all.
 
-As you saw in my scripts in my [How To Build A Rocket Ship][link reference] post the other day, I use the `Update()` function quite a bit. It's the function which will run every keyframe and, if you've ever worked with any sort of moving image, keyframes are determined by the hardware on the user's system.
+As you saw in my scripts in my [How To Build A Rocket Ship][how to build a rocket ship] post the other day, I use the `Update()` function quite a bit. It's the function which will run every keyframe and, if you've ever worked with any sort of moving image, keyframes are determined by the hardware on the user's system.
 
 A way to make sure all the things happen at the same speed on every system (if they're running in the `Update()` function) is to make sure they're multiplied by a variable called`Time.deltaTime`. This works out how long it was since the last frame ran. It essentially translate the speed variable (say, travelling at 30 metres every frame) to an independent one (30 metres per second). It should just be a case of finding all of my movement codes and add that little gem in and all should be well.
 
@@ -86,6 +86,7 @@ If I give it a narrative, I can give it a chance to fork on the narrative.Say, i
 
 It's something I'll have to test out. I know I've been saying that a lot, but I feel getting the basics above sorted beforehand is more important.
 
+[how to build a rocket ship]: /blog/2010/11/how-to-build-a-pretty-ropey-rocket-ship-in-unity-3d
 [spaced hud]: ./spaced-hud.jpg
-[technoid]: http://www.dafont.com/technoid.font?text=Spaced
-[good times]: http://www.dafont.com/good-times.font?text=Spaced
+[technoid]: https://www.dafont.com/technoid.font?text=Spaced
+[good times]: https://www.dafont.com/good-times.font?text=Spaced

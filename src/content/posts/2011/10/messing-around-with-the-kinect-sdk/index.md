@@ -139,4 +139,4 @@ Hey ho, it’s off to work we go…
 [perspective]: ./perspective.png
 [example capture]: ./example-capture.jpg
 [my first kinect app]: /blog/2011/10/my-first-kinect-app
-[kinect adventures flickr]: http://www.flickr.com/photos/clopin/5174195627/
+[kinect adventures flickr]: https://www.flickr.com/photos/clopin/5174195627/

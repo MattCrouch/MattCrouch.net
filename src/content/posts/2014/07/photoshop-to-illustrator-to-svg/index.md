@@ -75,5 +75,5 @@ I'll do another post to sum up how to put SVGs into your web page, then how to a
 [editing cave image]: ./editing-cave-image.png
 [illustrator svg settings]: ./illustrator-svg-settings.png
 [photoshop pen tool]: https://www.google.co.uk/search?q=Photoshop+Pen+Tool
-[frontpage]: http://en.wikipedia.org/wiki/Microsoft_FrontPage
-[can i use? svg]: http://caniuse.com/svg
+[frontpage]: https://en.wikipedia.org/wiki/Microsoft_FrontPage
+[can i use? svg]: https://caniuse.com/svg

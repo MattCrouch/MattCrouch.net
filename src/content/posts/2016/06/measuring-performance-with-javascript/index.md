@@ -16,4 +16,4 @@ In the latest edition of [Web Designer][web designer], I talk you through the st
 
 It's available wherever you would find a nerdy magazine - including WHSmith. It's the illusive 250th edition, too. Seeing as it's got my face in it, it's also a collectors item.
 
-[web designer]: http://www.webdesignermag.co.uk/
+[web designer]: https://web.archive.org/web/20160627194458/http://www.webdesignermag.co.uk/

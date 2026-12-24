@@ -76,6 +76,6 @@ There’s a cornucopia of different parameters and if you have no life you can [
 [convert to symbol]: ./convert-to-symbol-mc-box.png
 [flash desktop screenshot]: ./flash-desktop-screenshot.png
 [flash save as]: ./flash-save-as.png
-[tweener]: http://code.google.com/p/tweener/
-[tweener transitions]: http://hosted.zeh.com.br/tweener/docs/en-us/misc/transitions.html
-[tweener docs]: http://hosted.zeh.com.br/tweener/docs/en-us/
+[tweener]: https://code.google.com/archive/p/tweener
+[tweener transitions]: https://hosted.zeh.com.br/tweener/docs/en-us/misc/transitions.html
+[tweener docs]: https://hosted.zeh.com.br/tweener/docs/en-us/

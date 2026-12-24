@@ -27,8 +27,8 @@ Victory is simple enough to get building pretty much straight away, but is also 
 To get started, grab a copy of the latest [Net Magazine][net magazine]. You can find the [tutorial files][github tutorial files] online to follow along and get building your own charts.
 
 [generate dynamic charts with victory]: ./generate-dynamic-charts-with-victory.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2020-issue-330/
+[net magazine]: https://web.archive.org/web/20200809000733/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2020-issue-330/
 [d3]: https://d3js.org/
-[victory]: https://formidable.com/open-source/victory/
-[history of sumo]: https://projects.fivethirtyeight.com/sumo/
+[victory]: https://nearform.com/open-source/victory/
+[history of sumo]: https://web.archive.org/web/20191213074157/https://projects.fivethirtyeight.com/sumo/
 [github tutorial files]: https://github.com/mattcrouch/victory-tutorial

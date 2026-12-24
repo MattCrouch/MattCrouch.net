@@ -28,7 +28,7 @@ This tutorial plays around with a couple of ideas - one that generates an intera
 Here's a preview of the sort of thing you'll be making (assuming you're on a browser that supports it, like Chrome 65):
 
 <p data-height="300" data-theme-id="0" data-slug-hash="GdrjdX" data-default-tab="result" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="CSS Paint API - Mask" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/GdrjdX/">CSS Paint API - Mask</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
-<script async src="https://static.codepen.io/assets/embed/ei.js"></script>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
 
 But I digress. The CSS Paint API is a lot of fun and it's going to completely change the way we work with CSS. It's worth picking up a copy of [Web Designer][web designer] and getting in on the ground floor. It's a lot of fun!
 
@@ -36,5 +36,5 @@ But I digress. The CSS Paint API is a lot of fun and it's going to completely ch
 
 [css paint api]: ./code-dynamic-backgrounds.jpg
 [css paint api - squiggle]: ./css-paint-api-squiggle.gif
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-274/
-[houdini]: https://developers.google.com/web/updates/2016/05/houdini
+[web designer]: https://web.archive.org/web/20181207192550/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-274/
+[houdini]: https://developer.chrome.com/docs/css-ui/houdini

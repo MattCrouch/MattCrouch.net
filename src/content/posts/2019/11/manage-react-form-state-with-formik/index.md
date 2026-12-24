@@ -26,10 +26,10 @@ In this tutorial, we make a small voting application that takes a question and f
 If this all sounds like something that might help your next React project, the [tutorial files][github tutorial files] are online to look at. Better still, go and buy the latest issue of [Net Magazine][net magazine]. In there I go through making that component step by step.
 
 [manage react form state with formik]: ./manage-react-form-state-with-formik.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-january-2020-issue-327/
+[net magazine]: https://web.archive.org/web/20191211063537/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-january-2020-issue-327/
 [redux-form]: https://redux-form.com/
-[formik]: https://jaredpalmer.com/formik
-[controlled components]: https://reactjs.org/docs/forms.html#controlled-components
-[formik - formik component]: https://jaredpalmer.com/formik/docs/api/formik
-[formik - field component]: https://jaredpalmer.com/formik/docs/api/field
+[formik]: https://formik.org/
+[controlled components]: https://legacy.reactjs.org/docs/forms.html#controlled-components
+[formik - formik component]: https://formik.org/docs/api/formik
+[formik - field component]: https://formik.org/docs/api/field
 [github tutorial files]: https://github.com/mattcrouch/formik-tutorial

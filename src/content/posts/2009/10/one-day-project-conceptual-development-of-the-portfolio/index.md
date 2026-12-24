@@ -13,7 +13,7 @@ The brief was to develop a concept for our portfolio site, which will eventually
 
 ## THE INFLUENTIAL DESIGN
 
-Following some work in the workshop talking about portfolios, I did my own research on the type of thing that needs to be going on within a media design portfolio. During this research I found a portfolio created by a guy called Danny Blackman at his site [DannyBlackman.com][danny blackman].
+Following some work in the workshop talking about portfolios, I did my own research on the type of thing that needs to be going on within a media design portfolio. During this research I found a portfolio created by a guy called Danny Blackman at his site [DannyBlackman.com][dannyblackman.com].
 
 ![Danny Blackman's portfolio homepage: his name in big blue, green and orange capitals, a short bio and an "Employ me!" sticker][danny blackman site 1]
 ![A project on Danny Blackman's site for the D&AD awards, with a large Flash preview, thumbnails and a short brief][danny blackman site 2]
@@ -97,6 +97,6 @@ However, this is the nature of development. If at first you don't succeed, try t
 [new site logo design]: ./new-site-logo-design.jpg
 [new site mockup]: ./new-site-mockup.png
 [mattcrouch.net]: http://www.mattcrouch.net
-[dannyblackman.com]: http://www.dannyblackman.com/
-[red campaign]: http://en.wikipedia.org/wiki/Product_Red
-[raconteurblog.net]: http://www.raconteurblog.net/
+[dannyblackman.com]: https://www.dannyblackman.com/
+[red campaign]: https://en.wikipedia.org/wiki/Product_Red
+[raconteurblog.net]: https://web.archive.org/web/20091202204851/http://www.raconteurblog.net/

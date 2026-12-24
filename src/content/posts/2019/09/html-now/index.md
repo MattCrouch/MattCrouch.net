@@ -38,5 +38,5 @@ To prove how useful the right markup is, it can even be digested using tools lik
 
 [html now]: ./html-now.jpg
 [reader view]: ./reader-view.png
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-292/
+[web designer]: https://web.archive.org/web/20191019142425/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-292/
 [html now site]: https://mattcrouch.github.io/htmlin2019/

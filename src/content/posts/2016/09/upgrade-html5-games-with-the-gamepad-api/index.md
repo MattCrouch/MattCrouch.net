@@ -19,4 +19,4 @@ In this tutorial, we make a little RC car game which can be controlled by either
 
 But enough spoilers, grab the latest edition of Web Designer Magazine and give it a whirl yourself!
 
-[web designer]: http://www.webdesignermag.co.uk/
+[web designer]: https://web.archive.org/web/20160627194458/http://www.webdesignermag.co.uk/

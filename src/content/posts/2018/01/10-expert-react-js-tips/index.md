@@ -27,5 +27,5 @@ Don't forget, go pick up a copy of [Net Magazine][net magazine] in... pretty muc
 Sidenote - _Really_ not a fan of the "expert" in that title. Their choice, not mine. My goal is to help build your React knowledge, not spout some "holier than thou" doctrine on to you. Do what works for you. If that's what is outlined here, then super! :)
 
 [react tips cover]: ./10-expert-react-js-tips.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-march-2018-issue-303/
+[net magazine]: https://web.archive.org/web/20181207184235/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-march-2018-issue-303/
 [cinolla]: https://www.cinolla.com/

@@ -96,5 +96,5 @@ But that's how it's done in _1000words_! I hope you find it useful and put it in
 
 [1000words youtube embed]: ./1000words-YouTube-embed.png
 [iframe embed code]: ./iframe-embed-code.png
-[youtube - pre-made player]: http://www.youtube.com/embed/l-DcYZZQlJw
-[regular expressions reference]: http://www.regular-expressions.info/reference.html
+[youtube - pre-made player]: https://www.youtube.com/embed/l-DcYZZQlJw
+[regular expressions reference]: https://www.regular-expressions.info/reference.html

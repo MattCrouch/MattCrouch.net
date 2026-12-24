@@ -29,4 +29,4 @@ I think I’ve got the foundations of C# nailed. That is, I’m from a coding ba
 Baby steps, I know. But if I’m going to build the most awesome indie music game on the Kinect, then that’s the direction I’m to go!
 
 [my first app]: ./my-first-app.png
-[channel 9 quickstarts]: http://channel9.msdn.com/Series/KinectSDKQuickstarts
+[channel 9 quickstarts]: https://web.archive.org/web/20111020135327/http://channel9.msdn.com/Series/KinectSDKQuickstarts

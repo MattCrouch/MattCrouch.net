@@ -31,6 +31,6 @@ Before you take a look, it may be worth taking a look at [Jest][jest] to get a g
 To take a look for yourself, get yourself a copy of [Web Designer 285][web designer] download the assets and get testing!
 
 [write tests for react-based redux apps]: ./write-tests-for-react-based-redux-apps.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-285/
+[web designer]: https://web.archive.org/web/20190602152845/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-285/
 [jest]: https://jestjs.io/
 [immutable.js tutorial]: /blog/2019/02/manage-redux-state-with-immutable-js

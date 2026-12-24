@@ -122,5 +122,5 @@ Follow my development… developments on Twitter [@stupler][@stupler] and you’
 [solution explorer error resources]: ./solution-explorer-error-resources.png
 [sound app]: ./sound-app.png
 [kinect for windows]: http://kinectforwindows.org/
-[codeplex]: http://c4fkinect.codeplex.com/
-[@stupler]: https://www.twitter.com/stupler
+[codeplex]: https://web.archive.org/web/20111110132739/http://c4fkinect.codeplex.com/
+[@stupler]: https://x.com/stupler

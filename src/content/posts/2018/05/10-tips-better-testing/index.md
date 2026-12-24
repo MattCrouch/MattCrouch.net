@@ -27,4 +27,4 @@ Testing is the key to a successful project, whichever way you slice it. Nobody s
 This issue goes through ten tips scanning the whole field in regards to testing. Give it a read and decide which tools, tips and techniques could work for your project. Find it in the July edition of [Net magazine][net magazine].
 
 [10 tips for better testing]: ./10-tips-for-better-testing-cover.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-july-2018-issue-307/
+[net magazine]: https://web.archive.org/web/20181120044344/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-july-2018-issue-307/

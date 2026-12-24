@@ -55,9 +55,9 @@ Oh, and now I want a Surface Pro 4. For reasons.
 [chris heilmann machine learning]: ./chris-heilmann-machine-learning.jpg
 [pete daukintis mixed reality]: ./pete-daukintis-hololens-mixed-reality.jpg
 [future decoded 2015]: /blog/2015/11/future-decoded
-[joseph sirosh]: https://twitter.com/josephsirosh
-[microsoft cognitive services - video api]: https://www.microsoft.com/cognitive-services/en-us/video-api
-[abe davis]: https://twitter.com/abedavis
+[joseph sirosh]: https://x.com/josephsirosh
+[microsoft cognitive services - video api]: https://web.archive.org/web/20161123171954/https://www.microsoft.com/cognitive-services/en-us/video-api
+[abe davis]: https://x.com/abedavis
 [abe davis ted talk]: https://www.ted.com/talks/abe_davis_new_video_technology_that_reveals_an_object_s_hidden_properties?language=en
-[chris heilmann]: https://twitter.com/codepo8
-[pete daukintis]: https://twitter.com/peted70
+[chris heilmann]: https://x.com/codepo8
+[pete daukintis]: https://x.com/peted70

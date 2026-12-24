@@ -90,4 +90,4 @@ And that's it, really. That's a simple, old-school character selection for you. 
 [character selection]: ./character-selection.png
 [animation window]: ./animation-window.png
 [what makes doritos crash course so playable]: /blog/2011/01/what-makes-doritos-crash-course-so-playable
-[unity 2d gameplay tutorial]: http://unity3d.com/support/resources/tutorials/2d-gameplay-tutorial
+[unity 2d gameplay tutorial]: https://web.archive.org/web/20110130122646/http://unity3d.com/support/resources/tutorials/2d-gameplay-tutorial

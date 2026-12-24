@@ -52,5 +52,5 @@ But what needs to happen now is to draw up a few plans and navigation ideas to m
 
 [disneyland magic kingdom]: ./disneyland-magic-kingdom.jpg
 [thorpe park]: ./thorpe-park-app.png
-[mobile magic]: http://disneyparksmobile.com/mobilemagic/
-[thorpe park app]: http://www.thorpepark.com/plan-your-visit/thorpe-park-official-app.aspx
+[mobile magic]: https://web.archive.org/web/20110514025116/http://disneyparksmobile.com/mobilemagic/
+[thorpe park app]: https://web.archive.org/web/20110519154122/http://www.thorpepark.com/plan-your-visit/thorpe-park-official-app.aspx

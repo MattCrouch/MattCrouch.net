@@ -19,7 +19,7 @@ Here, in no particular order, are five totally rad APIs that you can start using
 ## Payment Request
 
 <p data-height="265" data-theme-id="0" data-slug-hash="ZXmLje" data-default-tab="js" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="Payment Request API" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/ZXmLje/">Payment Request API</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
-<script async src="https://production-assets.codepen.io/assets/embed/ei.js"></script>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
 
 It may not be a surprise I mention the Payment Request API first off. I have talked about it a lot in the past, including a [Web Designer tutorial][payment request api tutorial] on it about a year ago. Since then it's competely taken off.
 
@@ -32,7 +32,7 @@ It's available in most browsers. Firefox and Safari are known to be working on i
 ## Intersection Observer
 
 <p data-height="265" data-theme-id="0" data-slug-hash="KXraEN" data-default-tab="js,result" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="Intersection Observer API" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/KXraEN/">Intersection Observer API</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
-<script async src="https://production-assets.codepen.io/assets/embed/ei.js"></script>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
 
 Detect when a page element has come in and out of view with the `IntersectionObserver` API. Yes, it has a limited scope in terms of usefulness, but it's a big improvement on what had to be done to get a similar effect previously.
 
@@ -47,7 +47,7 @@ It's an API that's been around for a little while. At time of writing, only Safa
 ## window.performance
 
 <p data-height="400" data-theme-id="0" data-slug-hash="oGQZvJ" data-default-tab="js,result" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="window.performance" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/oGQZvJ/">window.performance</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
-<script async src="https://production-assets.codepen.io/assets/embed/ei.js"></script>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
 
 This one's a little crafty. This is technically a whole object full of various APIs, and it has been around for a while now, but surprisingly few people seem to know about it.
 
@@ -62,7 +62,7 @@ Browser support is pretty good here. All major browsers have at least an impleme
 ## Internationalisation
 
 <p data-height="400" data-theme-id="0" data-slug-hash="MEzpwE" data-default-tab="js,result" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="Internationalization API" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/MEzpwE/">Internationalization API</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
-<script async src="https://production-assets.codepen.io/assets/embed/ei.js"></script>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
 
 The Web suffers from a chronic lack of internationalisation (i18n) and localisation (l10n) support. Without taking users from other countries into account, dates and number can become ambiguous at best and just plain wrong at worst.
 
@@ -77,7 +77,7 @@ In terms of browser support, every major browser supports some aspects of i18n. 
 ## Web Animations
 
 <p data-height="453" data-theme-id="0" data-slug-hash="MEzpyO" data-default-tab="js,result" data-user="MattCrouchUK" data-embed-version="2" data-pen-title="Web Animations API" class="codepen">See the Pen <a href="https://codepen.io/MattCrouchUK/pen/MEzpyO/">Web Animations API</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>) on <a href="https://codepen.io">CodePen</a>.</p>
-<script async src="https://production-assets.codepen.io/assets/embed/ei.js"></script>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
 
 Finally, another API that's been around for years but yet largely flown under the radar. Web Animations are essentially CSS animations you control through objects, rather than delicate manipulation of classes.
 
@@ -91,8 +91,8 @@ Implementations are a bit patchy across browsers, but most do support the `anima
 
 That's that! I hope that serves as a useful starting point for some great implementations in the future. I hope this blog post doesn't age as quickly as some of my Flash work ended up doing back in the day, but I hope I can look back at this next year and see these things being used on the day to day.
 
-[barcamp southampton]: http://www.barcampsouthampton.org/
+[barcamp southampton]: https://web.archive.org/web/20171005080404/http://www.barcampsouthampton.org/
 [payment request api tutorial]: /blog/2016/12/payment-request-api
 [iron-list]: https://www.webcomponents.org/element/PolymerElements/iron-list
 [web animations api tutorial]: /blog/2016/10/electron-web-animations
-[space jam]: https://www.warnerbros.com/archive/spacejam/movie/jam.htm
+[space jam]: https://web.archive.org/web/20171015211430/https://www.warnerbros.com/archive/spacejam/movie/jam.htm

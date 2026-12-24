@@ -19,4 +19,4 @@ Of course, any other requests for videos do let me know. [@stupler][@stupler] on
 
 <iframe title="Adjusting Kinect tilt using the Kinect SDK and C#, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/SmwbNbiEluY" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-[@stupler]: https://www.twitter.com/stupler
+[@stupler]: https://x.com/stupler
