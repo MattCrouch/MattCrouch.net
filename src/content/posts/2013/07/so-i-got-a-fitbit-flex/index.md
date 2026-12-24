@@ -41,7 +41,7 @@ This experience is wholly customisable, too. You see what you want to see. You c
 
 ## There's an API, too
 
-If you don't like what you see, and you're a bit of a web nerd, you can tap into their [API][http://dev.fitbit.com/]. It's a service for all their products, not just the Flex. With a bit of oAuth magic, you can get all the data you need from a synced Flex. It's on my to-do list to make a cool little personal diary of activity once I've given it a bit more data to munch on, but as long as you can do a bit of caching magic to avoid the request limit, your data is there for the taking.
+If you don't like what you see, and you're a bit of a web nerd, you can tap into their [API][fitbit api]. It's a service for all their products, not just the Flex. With a bit of oAuth magic, you can get all the data you need from a synced Flex. It's on my to-do list to make a cool little personal diary of activity once I've given it a bit more data to munch on, but as long as you can do a bit of caching magic to avoid the request limit, your data is there for the taking.
 
 ## Sleepier than a narcoleptic
 
@@ -53,6 +53,6 @@ But in conclusion, it's awesome and you should totally get one if you're a numbe
 
 [fitbit flex]: ./fitbit-flex.jpg
 [fitbit dashboard]: ./fitbit-dashboard.png
-[jawbone up]: https://jawbone.com/up
+[jawbone up]: https://web.archive.org/web/20130626033955/https://jawbone.com/up
 [jawbone up app screenshots]: https://www.google.co.uk/search?q=Jawbone+Up+App+screenshot&bav=on.2,or.r_cp.r_qf.&bvm=bv.48572450,d.d2k&biw=1440&bih=723&um=1&ie=UTF-8&hl=en&tbm=isch&source=og&sa=N&tab=wi&ei=0-fRUZe3JISQ0AXr3oHgCA
-[fitbit api]: http://dev.fitbit.com/
+[fitbit api]: https://dev.fitbit.com/

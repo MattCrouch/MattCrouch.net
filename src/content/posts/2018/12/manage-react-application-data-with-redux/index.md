@@ -35,5 +35,5 @@ Over the series we will be making PhotoShare - an application where users can co
 That's all waiting in [Web Designer 282][web designer] right now! Go pick up a copy!
 
 [manage react application data with redux]: ./react-application-data-with-redux.jpg
-[context api]: https://reactjs.org/docs/context.html
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-282/
+[context api]: https://legacy.reactjs.org/docs/context.html
+[web designer]: https://web.archive.org/web/20190330090107/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-282/

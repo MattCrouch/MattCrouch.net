@@ -29,4 +29,4 @@ It also guest stars Buddy, the little Boston Terrier that claimed the hearts of 
 <blockquote class="twitter-tweet" data-lang="en-gb"><p lang="en" dir="ltr">The dog on the cover is this little terror, Buddy. <a href="https://t.co/tNE5jFJCRt">pic.twitter.com/tNE5jFJCRt</a></p>&mdash; Matt C (@stupler) <a href="https://twitter.com/stupler/status/910517117933572096">20 September 2017</a></blockquote>
 <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
 
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-266/
+[web designer]: https://web.archive.org/web/20181207140438/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-266/

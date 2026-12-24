@@ -11,7 +11,7 @@ tags:
   - Components
 ---
 
-In the latest issue of [Web Designer][web designer] take a dive into the wonderful world of React applications by building out a dashboard for your company's data.
+In the latest issue of Web Designer take a dive into the wonderful world of React applications by building out a dashboard for your company's data.
 
 After some of the responses from the [Next.js Tutorial], it sounded like a lot of people were struggling to get a grip on some of the concepts of React outside of the usual "Hello World" scenarios. Things like ES2015 classes were tripping people up, as were getting their heads around server-side rendering.
 
@@ -23,7 +23,6 @@ There's also extensive use of [CSS Grid][css grid] behind the scenes, which make
 
 A static version can be found on my [GitHub page][tutorial demo] if you want to see the finished article (so to speak). The data isn't going to change as there's no server generating it, but just pretend it does...
 
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-262/
-[next.js tutorial]: https://mattcrouch.github.io/blog/2017/03/react-next-js-tutorial/
-[css grid]: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout
-[tutorial demo]: http://mattcrouch.github.io/reactdashboard/
+[next.js tutorial]: /blog/2017/03/react-next-js-tutorial
+[css grid]: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout
+[tutorial demo]: https://mattcrouch.github.io/reactdashboard/

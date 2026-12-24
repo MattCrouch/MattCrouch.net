@@ -40,4 +40,4 @@ But anyway. If any of this sounds like something you might be interested in, [We
 
 [cinolla error boundary]: ./cinolla-error-boundary.png
 [kings of javascript]: ./kings-of-javascript.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-269/
+[web designer]: https://web.archive.org/web/20181207184601/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-269/

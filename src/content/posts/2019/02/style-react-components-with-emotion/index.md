@@ -40,10 +40,10 @@ Similarly [server-side rendering][emotion - ssr] just works. Like genuinely, no 
 If that all sounds interesting, there's a [demo][demo] up on my Github that goes over what we'll be making. The final code is up there too, but if you want a bit more explanation as to what's going on pick up a copy of [Net Magazine][net magazine] and follow along!
 
 [style react components with emotion]: ./style-react-components-with-emotion.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2019-issue-317/
+[net magazine]: https://web.archive.org/web/20190718032903/https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-april-2019-issue-317/
 [emotion]: https://emotion.sh/
-[fela tutorial]: http://mattcrouch.github.io/blog/2018/06/styling-react-with-fela/
+[fela tutorial]: /blog/2018/06/styling-react-with-fela
 [emotion - theming]: https://emotion.sh/docs/theming
-[react - context api]: https://reactjs.org/docs/context.html
+[react - context api]: https://legacy.reactjs.org/docs/context.html
 [emotion - ssr]: https://emotion.sh/docs/ssr
 [demo]: https://mattcrouch.github.io/gradientpicker/

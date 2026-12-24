@@ -27,4 +27,4 @@ In this tutorial, we make a `<Countdown />` component. It's written, but it does
 Unit tests are a small step on being totally sure the application works correctly. There's integration tests and end-to-end tests to deal with how everything works together, but also user testing, smoke testing and all sorts of other aspects that can (and should) be checked. This tutorial should get you in the right mindset to start checking over React components and write them in a way that's easily testable. Grab your copy now!
 
 [unit testing react applications]: ./test-react-with-jest-and-enzyme.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-273/
+[web designer]: https://web.archive.org/web/20181207194707/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-273/

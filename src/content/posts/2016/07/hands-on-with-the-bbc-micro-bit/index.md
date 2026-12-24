@@ -39,5 +39,5 @@ Getting kids to code en masse seems to me like the wrong approach. As long as it
 The Micro:bit itself is a fantastic device and the development tools are usable for all ability levels. If you can get your hands on one then do. If you've got kids even better. Go work through the tutorials together and who knows what might happen after that.
 
 [microbit image]: micro-bit-source-pimoroni.jpeg
-[pimoroni]: https://shop.pimoroni.com/products/microbit
-[microbit website]: http://www.microbit.co.uk
+[pimoroni]: https://web.archive.org/web/20161024191330/https://shop.pimoroni.com/products/microbit
+[microbit website]: https://microbit.org/

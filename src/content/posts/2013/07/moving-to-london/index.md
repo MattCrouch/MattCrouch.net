@@ -34,6 +34,6 @@ I'll be back, certainly. Work will need me in sometimes, there's [B&W Meet][b&w 
 But the best is yet to come, I'm sure. Who knows what good/bad London might bring. I guess that's half the fun...
 
 [adventure may hurt you sticker]: adventure-may-kill-you.jpeg
-[b&w meet]: http://www.bwmeet.co.uk/
-[hackbmth]: http://hackbmth.org/
+[b&w meet]: https://web.archive.org/web/20130601010829/http://www.bwmeet.co.uk/
+[hackbmth]: https://web.archive.org/web/20130725212003/http://hackbmth.org/
 [poole quays image - twitter]: https://twitter.com/stupler/status/353947385082310656/photo/1

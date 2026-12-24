@@ -34,6 +34,6 @@ This tutorial focuses on making a preloading animation. Granted, I'm no graphic 
 
 [electron app image]: ./electron.jpg
 [web animations api image]: ./web-animations-api.jpg
-[web designer]: http://www.webdesignermag.co.uk/
-[electron]: http://electron.atom.io/
-[space jam]: http://www.warnerbros.com/archive/spacejam/movie/jam.htm
+[web designer]: https://web.archive.org/web/20160627194458/http://www.webdesignermag.co.uk/
+[electron]: https://www.electronjs.org/
+[space jam]: https://web.archive.org/web/20161030014415/http://www.warnerbros.com/archive/spacejam/movie/jam.htm

@@ -38,8 +38,8 @@ There's all this and a load more in [Web Designer 287][web designer]. Go pick up
   User Comment Autonomous Web Component</a> by Matt Crouch (<a href="https://codepen.io/MattCrouchUK">@MattCrouchUK</a>)
   on <a href="https://codepen.io">CodePen</a>.</span>
 </p>
-<script async src="https://static.codepen.io/assets/embed/ei.js"></script>
+<script async src="https://public.codepenassets.com/embed/index.js"></script>
 
 [build your own web components]: ./build-your-own-web-components.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-287/
+[web designer]: https://web.archive.org/web/20190717023436/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-287/
 [codepen - web components feature]: https://codepen.io/collection/DBePOG/

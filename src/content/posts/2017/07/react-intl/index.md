@@ -22,6 +22,6 @@ This tutorial goes through the steps in implementing i18n in an _obviously_ fict
 
 If this sounds like the sort of thing that would interest you pick up a copy of [Web Designer][web designer] and give it a try!
 
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-264/
+[web designer]: https://web.archive.org/web/20190819001845/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-264/
 [react-intl]: https://github.com/yahoo/react-intl
-[tutorial demo]: http://mattcrouch.github.io/reactintl/
+[tutorial demo]: https://mattcrouch.github.io/reactintl/

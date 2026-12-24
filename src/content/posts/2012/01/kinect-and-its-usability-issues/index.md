@@ -45,7 +45,7 @@ Dance Central 2 did a bit more to educate the public, as well as give the user a
 
 ## Too much engagement
 
-[Neilsen][neilsen - kinect posture and ux] did his own research into Kinect usability around the time it came out and garnered a lot of interesting tidbits about getting the user’s to pay attention to feedback.
+[Neilsen][neilson - kinect posture and ux] did his own research into Kinect usability around the time it came out and garnered a lot of interesting tidbits about getting the user’s to pay attention to feedback.
 
 ![Kinect Adventures River Rush: a player in a dinghy, with a "Move forward" warning in the top-left corner][kinect adventures feedback]
 
@@ -62,9 +62,9 @@ And that’s where I’ll leave this. No doubt looking back on a year’s time w
 [dance central 2 menu]: ./dance-central-2-menu.jpg
 [dance central menu]: ./dance-central-menu.jpg
 [kinect adventures feedback]: ./kinect-adventures-feedback.jpg
-[kinect - 18 million units]: http://www.telegraph.co.uk/technology/microsoft/9005667/Microsoft-chief-Ballmer-says-Kinect-sales-gathers-pace.html
-[worldwide telescope]: http://www.youtube.com/watch?v=_qvMHAvu-yc
-[kinect controller usability test]: http://www.slideshare.net/NoelKehoe/kinect-controller-usability-test
-[dance central ui video]: http://www.youtube.com/watch?v=weEUvXMRA3g
-[xbox kinect advertisement]: http://www.youtube.com/watch?v=SFRzAH3sHy0
-[neilson - kinect posture and ux]: http://www.useit.com/alertbox/kinect-gesture-ux.html
+[kinect - 18 million units]: https://www.telegraph.co.uk/technology/microsoft/9005667/Microsoft-chief-Ballmer-says-Kinect-sales-gathers-pace.html
+[worldwide telescope]: https://www.youtube.com/watch?v=_qvMHAvu-yc
+[kinect controller usability test]: https://www.slideshare.net/slideshow/kinect-controller-usability-test/6065122
+[dance central ui video]: https://www.youtube.com/watch?v=weEUvXMRA3g
+[xbox kinect advertisement]: https://www.youtube.com/watch?v=SFRzAH3sHy0
+[neilson - kinect posture and ux]: https://www.nngroup.com/articles/kinect-gestural-ui-first-impressions/

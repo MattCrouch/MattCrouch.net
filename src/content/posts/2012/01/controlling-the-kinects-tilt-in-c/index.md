@@ -21,4 +21,4 @@ Of course, any other requests for videos do let me know. [@stupler][@stupler] on
 <div><object width="448" height="252" classid="clsid:d27cdb6e-ae6d-11cf-96b8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,40,0"><param name="src" value="http://www.youtube.com/v/SmwbNbiEluY?hl=en&amp;hd=1" /><embed width="448" height="252" type="application/x-shockwave-flash" src="http://www.youtube.com/v/SmwbNbiEluY?hl=en&amp;hd=1" /></object></div>
 </div>
 
-[@stupler]: https://www.twitter.com/stupler
+[@stupler]: https://x.com/stupler

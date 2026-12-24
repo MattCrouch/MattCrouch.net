@@ -38,4 +38,4 @@ Lastly, it's just a bit of fun. They could have made this a tonne more realistic
 
 Well, a bunch of prototypes of game mechanics have been made and we're just refining some of the basics like jump height and speed, but we're getting there. Taking into account the good elements of Sonic and Doritos Crash Course, we can make an awesome game people will want to play again and again, right?
 
-[total wipeout trailer]: http://www.youtube.com/watch?v=iAi-EJdGRiI
+[total wipeout trailer]: https://www.youtube.com/watch?v=iAi-EJdGRiI

@@ -42,7 +42,7 @@ In essence it's very similar to Tumblr, but it's done mainly through mobile devi
 
 ![Moblog's map view, with a geotagged photo pinned on a Google Map of Northampton][map location system]
 
-If pictures are geotagged automatically by the phone, it will plot the photo on a map (like on [my profile][moblog - matt crouch]) and will show the user where they have been since they've been uploading to the service. It's a nice little touch that I'm sure a lot of people find useful.
+If pictures are geotagged automatically by the phone, it will plot the photo on a map (like on my profile) and will show the user where they have been since they've been uploading to the service. It's a nice little touch that I'm sure a lot of people find useful.
 
 The site also has integration with other sites such as Technorati for the tagging portion of the site, so you can see other related things if you see a picture you like, for example one relating to [Bournemouth][moblog - bournemouth].
 
@@ -75,8 +75,7 @@ I'll draw out some ideas and see what I come up with. See you later, alligator!
 [moblog image]: ./moblog.png
 [tumblr dashboard]: ./tumblr-dashboard.png
 [tumblr post]: ./tumblr-post.png
-[wordpress]: http://wordpress.com/
-[tumblr]: http://www.tumblr.com/
-[moblog]: http://moblog.net/
-[moblog - matt crouch]: http://moblog.net/map/blog/MattCrouch/
-[moblog - bournemouth]: http://moblog.net/tag/bournemouth
+[wordpress]: https://wordpress.com/
+[tumblr]: https://www.tumblr.com/
+[moblog]: https://web.archive.org/web/20081011161521/http://moblog.net/
+[moblog - bournemouth]: https://web.archive.org/web/20130412030717/http://moblog.net/tag/bournemouth

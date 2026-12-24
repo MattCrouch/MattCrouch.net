@@ -15,7 +15,7 @@ HTML doesn't get the attention it deserves. It's at the core of every page, site
 
 Over the years, HTML has steadily improved to include elements for all sorts of things. Before you reach for that `<div>`, why not check out what's right under your nose?
 
-In the latest [Web Designer][web designer], we do exactly that. 25 HTML elements I'm sure you weren't aware of.
+In the latest Web Designer, we do exactly that. 25 HTML elements I'm sure you weren't aware of.
 
 ![Web Designer magazine feature spread "30 best HTML, CSS & JS APIs", with a pull quote from Matt][30 html apis]
 
@@ -27,10 +27,9 @@ My personal favourite is `<dialog>`, an element to make exactly that - dialog bo
 
 There's plenty more on top of that, as well as stuff that's not even new but just forgotten about that can help make your website be marked up as best as possible.
 
-That's all in [Web Designer 280][web designer]. Go grab a copy!
+That's all in Web Designer 280. Go grab a copy!
 
 ![Pull quote from Matt in Web Designer: semantic markup is vital for accessibility, so treat CSS and JavaScript as an enhancement][30 html apis quote]
 
 [30 html apis]: ./30-html-apis-cover.jpg
 [30 html apis quote]: ./30-html-apis-quote.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-280/

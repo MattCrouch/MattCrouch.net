@@ -30,4 +30,4 @@ Pick up an issue if you get the chance. There's plenty of great things to learn 
 
 [custom elements v1 image]: ./reusable-tab-module.jpg
 [hot 100 image]: ./hot-100.jpg
-[web designer]: http://www.webdesignermag.co.uk/
+[web designer]: https://web.archive.org/web/20160627194458/http://www.webdesignermag.co.uk/

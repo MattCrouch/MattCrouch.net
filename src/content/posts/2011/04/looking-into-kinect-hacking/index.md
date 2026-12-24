@@ -43,7 +43,7 @@ Even if we go back to the likes of _Dance Dance Revolution_, people just love da
 So in summary, I think the route I want to go down is some sort of physical music making furore that isn't too challenging. Perhaps go a bit [Rowan Atkinson][rowan atkinson], who knows…
 
 [dance central]: ./dance-central.jpg
-[kinect]: http://www.xbox.com/en-GB/kinect
-[kinect hacks]: http://kinecthacks.net/
-[dance central video]: http://www.youtube.com/watch?v=OAwx-BfAQKk
-[rowan atkinson]: http://www.youtube.com/watch?v=6Sf_pogZ8jE
+[kinect]: https://web.archive.org/web/20110424050950/http://www.xbox.com/en-GB/kinect
+[kinect hacks]: https://web.archive.org/web/20110423215251/http://kinecthacks.net/
+[dance central video]: https://www.youtube.com/watch?v=OAwx-BfAQKk
+[rowan atkinson]: https://web.archive.org/web/20110423042429/http://www.youtube.com/watch?v=6Sf_pogZ8jE

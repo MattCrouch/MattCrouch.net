@@ -16,7 +16,7 @@ This project is centred around teamwork. Different members of our 6-person team 
 
 ![Photoshop mock-up of the Marvin and Tracy website, with a large party scene at the top and news posts underneath][marvin and tracey site design]
 
-This was our initial Photoshop mock-up of the site after [drawing up a plan][drawing up a plan]. While the design has changed and will change further, this was what I went on when creating the Flash video player, which is going to be set up as the main feature where the big image is, Marvin and Tracy-style.
+This was our initial Photoshop mock-up of the site after drawing up a plan. While the design has changed and will change further, this was what I went on when creating the Flash video player, which is going to be set up as the main feature where the big image is, Marvin and Tracy-style.
 
 Another member of my group was coding an AJAX script to control what Flash video showed up when clicking on one of the four images which would appear in the white box underneath the video, ala iPlayer.
 
@@ -51,4 +51,4 @@ A bit of spit and polish and it should be up and shining as soon as we have the 
 [timeline]: ./timeline.png
 [video player in use]: ./video-player-in-use.png
 [drawn plan]: ./drawn-plan.jpg
-[gavin and stacey]: http://en.wikipedia.org/wiki/Gavin_&_Stacey
+[gavin and stacey]: https://en.wikipedia.org/wiki/Gavin_&_Stacey

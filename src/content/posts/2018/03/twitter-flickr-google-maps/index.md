@@ -13,7 +13,7 @@ tags:
   - API
 ---
 
-If you're looking for a way to get into JavaScript, work with a new API or just want to flex your muscles then the latest edition of [Web Designer][web designer] has you covered.
+If you're looking for a way to get into JavaScript, work with a new API or just want to flex your muscles then the latest edition of Web Designer has you covered.
 
 ![Web Designer magazine tutorial spread "Visualise data mashups with APIs", showing a map of London with photo pins][visualise data mashups]
 
@@ -28,5 +28,4 @@ We end up going through setting up different API libraries (working with their v
 It's a great tutorial even for a little bit of escapism. Who knows, you might find some juicy gossip or some stunning views in your local area you weren't even aware of!
 
 [visualise data mashups]: ./visualise-data-mashups.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-272/
 [6 ways to get into creative coding]: /blog/2018/01/6-ways-to-get-into-creative-coding

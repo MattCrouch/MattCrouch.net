@@ -46,7 +46,7 @@ Finally, the day signs off with a round of 10 minute lightning talks for those s
 
 There was plenty being talked about. On one end of the spectrum you've got a guy coming up talking through his favourite command line entries and on the other a brief primer on the Japanese language. Variety is the spice of life I guess.
 
-[I gave a small talk][photo from my talk by @jemgillam], in fact. It was all about the Payment Request API, which you'll be able to read more about in December's Web Designer Magazine. I haven't gotten round to doing a Barcamp talk since [Barcamp Bournemouth 5][barcamp bournemouth 5], so it was great to give it another go.
+I gave a small talk, in fact. It was all about the Payment Request API, which you'll be able to read more about in December's Web Designer Magazine. I haven't gotten round to doing a Barcamp talk since [Barcamp Bournemouth 5][barcamp bournemouth 5], so it was great to give it another go.
 
 All in all, great fun as always. Even if it meant an early start on a Saturday morning. I can suffer for it afterwards.
 
@@ -54,4 +54,3 @@ All in all, great fun as always. Even if it meant an early start on a Saturday m
 [martin reid - education]: ./martin-reid-education.jpg
 [sean tracey - ft ocr]: ./sean-tracey-ft.jpg
 [barcamp bournemouth 5]: /blog/2013/03/on-barcamp-bournemouth-5
-[photo from my talk by @jemgillam]: https://twitter.com/jemgillam/status/797495979754852352
