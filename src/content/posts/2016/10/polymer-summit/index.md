@@ -11,7 +11,7 @@ tags:
 
 Over the 17th and 18th of October, Google ran their [Polymer Summit][polymer summit] over in Tobacco Dock in London. While I couldn't go in person, I kept up to date with the live stream. Here's what happened.
 
-<iframe title="Polymer Summit 2016 opening keynote, on YouTube" width="640" height="360" src="https://www.youtube.com/embed/VBbejeKHrjg?list=PLNYkxOF6rcICc687SxHQRuo9TVNOJelSZ" frameborder="0" allowfullscreen></iframe>
+<iframe title="Polymer Summit 2016 opening keynote, on YouTube" width="640" height="360" src="https://www.youtube.com/embed/VBbejeKHrjg?list=PLNYkxOF6rcICc687SxHQRuo9TVNOJelSZ" frameborder="0" allowfullscreen loading="lazy"></iframe>
 
 ## The Polymer Framework
 
@@ -23,7 +23,7 @@ There's even a migration layer you can use so Polymer components created on 1.0 
 
 ## Supercharged Live
 
-<iframe title="Flip Switch live code session, Polymer Summit 2016, on YouTube" width="640" height="360" src="https://www.youtube.com/embed/r94IxRRKR0A" frameborder="0" allowfullscreen></iframe>
+<iframe title="Flip Switch live code session, Polymer Summit 2016, on YouTube" width="640" height="360" src="https://www.youtube.com/embed/r94IxRRKR0A" frameborder="0" allowfullscreen loading="lazy"></iframe>
 
 In general, one of my favourite learning resources is the [Google Chrome Developers][google chrome developers] channel on YouTube. There's plenty of videos that go on there from Chrome release information to Polymer tutorials and accessibility tips.
 
@@ -33,7 +33,7 @@ At the summit they did Supercharged Live, which as the name suggests was the sam
 
 ## The Mobile Web and Performance
 
-<iframe title="Adapting to the Mobile Web Present, Polymer Summit 2016, on YouTube" width="640" height="360" src="https://www.youtube.com/embed/K1SFnrf4jZo?rel=0" frameborder="0" allowfullscreen></iframe>
+<iframe title="Adapting to the Mobile Web Present, Polymer Summit 2016, on YouTube" width="640" height="360" src="https://www.youtube.com/embed/K1SFnrf4jZo?rel=0" frameborder="0" allowfullscreen loading="lazy"></iframe>
 
 Another interesting talk (and perhaps the most sobering) was Alex Russell's "Adapting to the Mobile Web future/present", which delves into what you really need to be doing to support mobile browsers. It extends more to just testing responsiveness on your expensive laptop.
 

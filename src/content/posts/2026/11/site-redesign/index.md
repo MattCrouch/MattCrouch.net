@@ -56,7 +56,7 @@ So there's no need to slow down the loading of the entire page just to fetch the
 
 I went back to bricks with this site design, which allowed me to add some newer tricks of the web. I've wanted an excuse to play with [view transitions][CSS View Transitions]. No JavaScript required!
 
-<video autoplay controls muted loop playsinline width="960" height="548" aria-label="Clicking a post title on the homepage, which morphs into the post's heading, then going back">
+<video autoplay controls muted loop playsinline width="960" height="548" aria-label="Clicking a post title on the homepage, which morphs into the post's heading, then going back" loading="lazy">
   <source src="./view-transition.mp4" type="video/mp4" />
 </video>
 
@@ -92,7 +92,7 @@ A little progressive enhancement. So 2009.
 
 Speaking of. You may have spotted a neat animation on the homepage too.
 
-<video autoplay controls muted loop playsinline width="960" height="548" aria-label="Scrolling down the homepage as the tiles and their contents animate into place">
+<video autoplay controls muted loop playsinline width="960" height="548" aria-label="Scrolling down the homepage as the tiles and their contents animate into place" loading="lazy">
   <source src="./scroll-animation.mp4" type="video/mp4" />
 </video>
 

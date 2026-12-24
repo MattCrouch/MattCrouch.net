@@ -16,7 +16,7 @@ What can you do with some bluetooth buttons, web sockets and a spare weekend? Ma
 
 These days I rarely get a chance to play around with something purely to see what happens. Once I had the opportunity to try something out without consequence if it didn't work out, I jumped at the chance.
 
-<iframe title="On The Buzzer demo on YouTube" width="560" height="315" src="https://www.youtube.com/embed/mpVUxImwcM4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="On The Buzzer demo on YouTube" width="560" height="315" src="https://www.youtube.com/embed/mpVUxImwcM4" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 
 Last week we had a product team hack day at Vidsy. Weirdly this wasn't the opportunity to "play around" that I was lacking, but it did require some post-hack entertainment for a dozen burned out engineers and project managers. Faced with a lack of time and budget, we planned out a quiz for everyone to play.
 
@@ -42,7 +42,7 @@ After looking into the buttons, I came across [Sam Decrock's teardown][echo butt
 
 What now? I'm no hardware whizz kid - I'm a web guy. Thankfully I can do a bit of Node, which came in handy.
 
-<iframe title="On The Buzzer server demo on YouTube" width="560" height="315" src="https://www.youtube.com/embed/zpPxXOW13To" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="On The Buzzer server demo on YouTube" width="560" height="315" src="https://www.youtube.com/embed/zpPxXOW13To" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 
 Following the advice of the teardown article, I made use of the [bluetooth-serial-port][bluetooth-serial-port] package on npm. Through some magic I don't _particularly_ understand, it lets me listen in on the Bluetooth devices connected to my machine.
 
@@ -96,7 +96,7 @@ Web sockets are great. They help connect browsers up to events in real time with
 
 That came in very handy when it came to writing the front end here. I reused a lot of the connection and initialisation logic to connect a small React application to the socket.
 
-<iframe title="On The Buzzer front end demo on YouTube" width="560" height="315" src="https://www.youtube.com/embed/d_2PqpKwT6w" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="On The Buzzer front end demo on YouTube" width="560" height="315" src="https://www.youtube.com/embed/d_2PqpKwT6w" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
 
 On the Node side, it was sending out events using the [ws][ws] package. To listen to these events we needed a `WebSocket` connection linked to that port. We initialise this inside a React component, which passes in a callback to our own `WebSocketConnection` class. When the socket sends a message, it runs a method inside that component.
 
