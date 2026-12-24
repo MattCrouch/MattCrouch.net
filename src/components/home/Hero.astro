@@ -335,6 +335,8 @@ const labelFor = (sticker: Sticker) => {
     :global(sticker-board:not(.is-live)) .sticker {
       visibility: hidden;
       animation: sticker-failsafe 0s 3s forwards;
+      /* A timeout rather than motion, so reduced motion (global.css) mustn't skip it. */
+      animation-delay: 3s !important;
     }
   }
   @keyframes sticker-on {
