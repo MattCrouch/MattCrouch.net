@@ -25,25 +25,11 @@ It's essentially a bold and colourful show of his work and it goes "_Bish, bash,
 
 Another idea which had caught my eye for a while were the style of some YouTube videos I had seen from a while back. They are typographic animations, where text is usually animated over an audio clip from a song, film or inspirational speech for example. The idea is to get fluid movement using the words of the audio to drive home its message, whatever it might be. Here are a few examples:
 
-<div style="padding-bottom: 0px; padding-left: 0px; width: 425px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:1b0bb86f-b0f0-47fb-b9f7-e0dc7dedd699" class="wlWriterEditableSmartContent">
+<iframe title="Let The Drummer Kick by Citizen Cope, kinetic typography, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/xAuQmJzt_q0" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/xAuQmJzt_q0&amp;hl=en" /><embed src="http://www.youtube.com/v/xAuQmJzt_q0&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
+<iframe title="Online Songs by Blink-182, kinetic typography, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/N0LIvrxf-R0" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<div style="padding-bottom: 0px; padding-left: 0px; width: 425px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:07dfcb73-8492-43a9-ae77-35a2ca9404b7" class="wlWriterEditableSmartContent">
-
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/pxkM3YTWu9s&amp;hl=en" /><embed src="http://www.youtube.com/v/pxkM3YTWu9s&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
-
-<div style="padding-bottom: 0px; padding-left: 0px; width: 425px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:b76376f8-8c87-4ff5-ad7d-21f82518d38e" class="wlWriterEditableSmartContent">
-
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/N0LIvrxf-R0&amp;hl=en" /><embed src="http://www.youtube.com/v/N0LIvrxf-R0&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
-
-<div style="padding-bottom: 0px; padding-left: 0px; width: 425px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:1ae61b9c-05b3-42bf-9ca6-93c3bf99a621" class="wlWriterEditableSmartContent">
-
-<div><object width="425" height="355"><param name="movie" value="http://www.youtube.com/v/zVPfTlpCKaw&amp;hl=en" /><embed src="http://www.youtube.com/v/zVPfTlpCKaw&amp;hl=en" type="application/x-shockwave-flash" width="425" height="355"></embed></object></div>
-</div>
+<iframe title="Typolution, a typographic animation, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/zVPfTlpCKaw" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 All of these share common themes that I mentioned with the portfolio website mentioned above:
 

@@ -12,9 +12,7 @@ tags:
 
 _Kinectimals_. _EA Sports Active 2_. _Dance Masters_. There’s a bunch of games available for Kinect at launch, but nothing that made a massive furore in the gaming market. There’s no stand out _Modern Warfare-_ or _Fable_-type game out there at the moment and there’s probably a good reason for that rather than just because it’s not had a chance to yet.
 
-<div style="padding-bottom: 0px; padding-left: 0px; width: 448px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:ae4c1859-3812-4920-8b92-1b07fb324994" class="wlWriterEditableSmartContent">
-<div><object width="448" height="252"><param name="movie" value="http://www.youtube.com/v/f3mb57i-Odw?hl=en&amp;hd=1" /><embed src="http://www.youtube.com/v/f3mb57i-Odw?hl=en&amp;hd=1" type="application/x-shockwave-flash" width="448" height="252"></embed></object></div>
-</div>
+[Watch the Kinect advert on YouTube][kinect advert]
 
 _Kinect Adventures_ - the game that comes bundled with the Kinect – is a perfect example of the type of game that’s out there at the moment. There’s five game types for all sorts of people to play with varying difficulty and, while there is a story mode, it basically has you playing the same five games but in a certain order.
 
@@ -30,10 +28,10 @@ There’s the argument that says the thing stopping Kinect going into the “har
 
 The real reason why there’s no hardcore games? I don’t know. These are really just punts into nothing here. But I think Kinect’s route into the hardcore would be not as a sole controller, but as a supplement to it. Using aspects of it’s technology to immerse the gamer further. Keeping a straight face in an interrogation scene, for example, would make an average game something pretty cool.
 
-<div style="padding-bottom: 0px; padding-left: 0px; width: 448px; padding-right: 0px; display: block; float: none; margin-left: auto; margin-right: auto; padding-top: 0px" id="scid:5737277B-5D6D-4f48-ABFC-DD9C333F4C5D:5e9cf593-190b-4ee5-bcc0-54439dcfb2ee" class="wlWriterEditableSmartContent">
-<div><object width="448" height="252"><param name="movie" value="http://www.youtube.com/v/gesJDORzfoI?hl=en&amp;hd=1" /><embed src="http://www.youtube.com/v/gesJDORzfoI?hl=en&amp;hd=1" type="application/x-shockwave-flash" width="448" height="252"></embed></object></div>
-</div>
+<iframe title="Mass Effect 3 Kinect demo at E3 2011, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/gesJDORzfoI" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Mass Effect 3 is doing something along that line. It’s integrating the processing prowess of the Kinect’s speech recognition engine (which is massively under-rated, of which a later post will point out) to shout out commands to your squad. It’s not for everyone, but that sort of mechanic gives the player something else to immerse themselves in with.
 
 There’s countless other examples in the making to go through all of them, but you get the point. The “Better with Kinect” sticker is going to have to become a bit more prominent if it’s going to have a punt at that audience.
+
+[kinect advert]: https://www.youtube.com/watch?v=f3mb57i-Odw

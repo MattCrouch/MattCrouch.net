@@ -31,7 +31,7 @@ But what sold it was this experience. Nobody had seen a virtual interaction like
 
 Imagine our surprise, then, when it came out with stuff like this.
 
-<iframe title="Kinect game footage on YouTube" width="560" height="315" src="https://www.youtube.com/embed/ZkYm7YVJ7o8" frameborder="0" allowfullscreen></iframe>
+This video is no longer available.
 
 Whilst games like [Kinectimals][kinectimals] offered the Milo-esque interaction, the rest seemed crowbarred in to existing ideas. Whether that's [unnecessary dancing sections][kinect star wars], [clumsy voice commands][mass effect voice commands] or [repetitive mini-games][kinect adventures]. It's [something I looked into at the time][why are there no hard hitting kinect games?] with no real conclusion as to what would _make_ a hard-hitting Kinect game. It's a tricky one.
 
