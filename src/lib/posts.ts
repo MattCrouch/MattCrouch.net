@@ -26,16 +26,24 @@ export const postParams = (post: Post) => {
 /** Used for view-transition-name, so a post's title can morph between pages. */
 export const postTransitionName = (post: Post) => `post-${post.id.replaceAll("/", "-")}`;
 
-/** The frontmatter summary if there is one, otherwise the first line of the post as plain text. */
+/** The frontmatter summary if there is one, otherwise the first line of the post that has any plain text. */
 export const getSummary = (post: Post) => {
   if (post.data.summary) {
     return post.data.summary;
   }
-  const firstLine = (post.body ?? "").split("\n").filter((line) => !!line)[0] ?? "";
+  // Lines that are only HTML, such as an embed, come out empty.
+  for (const line of (post.body ?? "").split("\n")) {
+    const text = toPlainText(line);
+    if (text) return text;
+  }
+  return "";
+};
+
+const toPlainText = (line: string) => {
   // remove-markdown strips anything tag-shaped, which empties code like `<geolocation>`.
   // Unwrap inline code first and hide its angle brackets until the tags are gone.
   const LT = "\u0000", GT = "\u0001";
-  const protectedCode = firstLine.replace(/`([^`]+)`/g, (_, code: string) =>
+  const protectedCode = line.replace(/`([^`]+)`/g, (_, code: string) =>
     code.replaceAll("<", LT).replaceAll(">", GT),
   );
   return removeMd(protectedCode).replaceAll(LT, "<").replaceAll(GT, ">").trim();
