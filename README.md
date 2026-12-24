@@ -77,4 +77,4 @@ The file is published next to the post. Don't autoplay: animations only decorate
 
 Pushing to GitHub deploys through Vercel: `main` goes live, and other branches get preview deployments.
 
-GitHub Actions type-checks and builds every pull request, and checks the old addresses still work (`.github/workflows/checks.yml`). It runs separately from the Vercel deploy and doesn't hold it up.
+GitHub Actions type-checks every pull request (`.github/workflows/checks.yml`). It runs separately from the Vercel deploy and doesn't hold it up.
