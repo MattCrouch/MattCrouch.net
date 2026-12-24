@@ -28,6 +28,8 @@
   letter-spacing: -0.02em;
   line-height: 1.12;
   margin-top: 1.6em;
+  /* Only breaks a word that's too long for its line */
+  overflow-wrap: break-word;
 }
 .prose h2 {
   font-size: 2rem;
@@ -166,10 +168,11 @@
   }
 }
 
-/* Tables */
-.prose table {
-  display: block;
+/* Tables (the scrolling box is from rehype-tables) */
+.prose .table-scroll {
   overflow-x: auto;
+}
+.prose table {
   border-collapse: collapse;
   font-size: 1rem;
 }
@@ -183,7 +186,8 @@
   font-family: var(--f-display);
 }
 
-/* Embeds from old posts */
+/* Embeds from old posts, some in a wrapper with a fixed inline width */
+.prose > div,
 .prose iframe,
 .prose video,
 .prose object,
@@ -392,8 +396,8 @@
   .prose pre.astro-code {
     background-color: transparent !important;
   }
-  .prose table {
-    display: table;
+  .prose .table-scroll {
+    overflow: visible;
   }
   .prose .tape {
     display: none;
