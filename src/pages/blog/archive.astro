@@ -5,11 +5,16 @@ import Footer from "#components/Footer.astro";
 import ListingHeader from "#components/ListingHeader.astro";
 import Nav from "#components/Nav.astro";
 import { HIGHLIGHTS } from "#data/site.ts";
-import { formatDate, getPosts, getPostsByYear, postPath } from "#lib/posts.ts";
+import { formatDate, getPosts, getPostsByYear, getPostsPerYear, postPath } from "#lib/posts.ts";
 
 const total = (await getPosts()).length;
 const years = await getPostsByYear();
 const firstYear = years.at(-1)!.year;
+
+// The chart keeps the empty years, so the quiet spell shows as a gap.
+const chart = (await getPostsPerYear()).reverse();
+const busiest = Math.max(...chart.map(({ count }) => count));
+const colours = new Map(years.map(({ year }, i) => [year, `var(--${HIGHLIGHTS[i % HIGHLIGHTS.length]})`]));
 ---
 
 <Base
@@ -24,13 +29,27 @@ const firstYear = years.at(-1)!.year;
         all {total} posts
       </ListingHeader>
       <nav aria-label="Years">
-        <ul class="years">
-          {years.map(({ year }) => <li><a href={`#${year}`}>{year}</a></li>)}
+        <ul class="years" style={`--columns: ${chart.length}`}>
+          {
+            chart.map(({ year, count }, i) =>
+              count ? (
+                <li style={`--c: ${colours.get(year)}; --height: ${count / busiest}; --i: ${i}`}>
+                  <a href={`#${year}`} aria-label={`${year}, ${count} post${count === 1 ? "" : "s"}`}>
+                    <span class="count">{count}</span>
+                    <span class="bar" />
+                    <span class="year">{year}</span>
+                  </a>
+                </li>
+              ) : (
+                <li class="quiet" aria-hidden="true">{year}</li>
+              ),
+            )
+          }
         </ul>
       </nav>
       {
-        years.map(({ year, posts }, i) => (
-          <section style={`--c: var(--${HIGHLIGHTS[i % HIGHLIGHTS.length]})`}>
+        years.map(({ year, posts }) => (
+          <section style={`--c: ${colours.get(year)}`}>
             <h2 id={`${year}`}><span>{year}</span></h2>
             {/* No view-transition names here, unlike the other lists: 166 is a lot to animate. */}
             <ol class="posts">
@@ -58,21 +77,64 @@ const firstYear = years.at(-1)!.year;
   a {
     text-decoration: none;
   }
+  /* A bar chart of posts per year that doubles as the way to jump to one. */
   .years {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
+    --bar-max: 110px;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 20px 6px;
     font-family: var(--f-display);
-    font-weight: 500;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
     font-variant-numeric: tabular-nums;
-    padding-bottom: 28px;
+    padding-bottom: 32px;
+  }
+  .years li {
+    display: grid;
+    align-items: end;
   }
   .years a {
-    display: inline-block;
-    padding-block: 6px;
+    display: grid;
+    align-content: end;
+    height: 100%;
   }
-  .years a:hover {
+  .count {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .bar {
+    height: calc(var(--height) * var(--bar-max));
+    margin-block: 4px 6px;
+    background: var(--c);
+    border-radius: 4px 4px 0 0;
+    transform-origin: bottom;
+    transition: scale 0.35s var(--ease-spring);
+  }
+  .years a:is(:hover, :focus-visible) .bar {
+    scale: 1 1.08;
+  }
+  .years a:hover .year {
     text-decoration: underline wavy;
+  }
+  .quiet {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      animation: archive-bar-grow 0.6s var(--ease-spring) calc(0.2s + var(--i) * 25ms) backwards;
+    }
+    :global(:root.returning) .bar {
+      animation: none;
+    }
+  }
+  @keyframes archive-bar-grow {
+    from {
+      scale: 1 0;
+    }
   }
 
   section {
@@ -129,6 +191,21 @@ const firstYear = years.at(-1)!.year;
     white-space: nowrap;
   }
 
+  @media (max-width: 900px) {
+    .years {
+      font-size: 0.8125rem;
+    }
+  }
+  @media (max-width: 760px) {
+    /* Two rows, so each year stays wide enough to read and tap. */
+    .years {
+      --bar-max: 72px;
+      grid-template-columns: repeat(round(up, var(--columns) / 2, 1), minmax(0, 1fr));
+      gap: 20px 3px;
+      font-size: 0.75rem;
+      letter-spacing: -0.03em;
+    }
+  }
   @media (max-width: 640px) {
     section {
       grid-template-columns: minmax(0, 1fr);
