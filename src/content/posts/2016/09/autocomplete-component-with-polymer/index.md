@@ -19,6 +19,6 @@ In this tutorial, we make an autocomplete component to easily search names of pe
 
 If you're interested in Polymer at all, there's a [free 2-day web summit][polymer summit] over in Tobacco Dock in London to help you get up to speed and get all the best features out of it. There's a lot more information up for grabs there than I could ever fit in a 5 page tutorial!
 
-[web designer]: http://www.webdesignermag.co.uk/
+[web designer]: https://web.archive.org/web/20160627194458/http://www.webdesignermag.co.uk/
 [polymer]: https://www.polymer-project.org/1.0/
 [polymer summit]: https://www.polymer-project.org/summit/

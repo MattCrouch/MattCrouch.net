@@ -31,6 +31,6 @@ Pick up a copy if you're interested. It's a nice little app that can be used for
 
 [create a feedback app with react and websockets]: ./feedback-app-react-websockets.jpg
 [websocket app on xbox]: ./websocket-app-xbox.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-277/
-[mad sad glad]: http://retrospectivewiki.org/index.php?title=Glad,_Sad,_Mad
+[web designer]: https://web.archive.org/web/20181207191811/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-277/
+[mad sad glad]: https://retrospectivewiki.org/index.php?title=Glad,_Sad,_Mad
 [ws]: https://www.npmjs.com/package/ws

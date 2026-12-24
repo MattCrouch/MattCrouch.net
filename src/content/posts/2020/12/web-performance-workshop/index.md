@@ -94,12 +94,12 @@ Performance improvements require everyone to be on board. By taking small steps 
 [webpagetest run]: ./webpagetest.png
 [lighthouse run]: ./lighthouse.png
 [chrome dev summit]: https://developer.chrome.com/devsummit/
-[cds adventure website]: https://developer.chrome.com/devsummit/adventure/
+[cds adventure website]: https://web.archive.org/web/20201212103454/https://developer.chrome.com/devsummit/adventure/
 [cds 2020 playlist]: https://www.youtube.com/playlist?list=PLNYkxOF6rcIDzLmWaDwfHVZJl1Q5RFgOR
-[twitter - tameverts]: https://twitter.com/tameverts
-[twitter - tkadlec]: https://twitter.com/tkadlec
-[core web vitals]: https://web.dev/vitals/
-[lighthouse]: https://developers.google.com/web/tools/lighthouse
+[twitter - tameverts]: https://x.com/tameverts
+[twitter - tkadlec]: https://x.com/tkadlec
+[core web vitals]: https://web.dev/articles/vitals
+[lighthouse]: https://developer.chrome.com/docs/lighthouse/overview/
 [know your meme - hawaii missile false alarm]: https://knowyourmeme.com/photos/1333130-hawaii-missile-false-alarm
 [webpagetest]: http://webpagetest.org
 [webpagetest easy mode]: http://webpagetest.org/easy

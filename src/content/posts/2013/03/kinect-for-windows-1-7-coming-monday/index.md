@@ -23,5 +23,5 @@ The second important inclusion is Kinect Fusion - tech that was demoed a while b
 There's a couple of other things included, but they're what are being billed as the big hitters, and rightly too. All this coming to Kinect developers Monday morning, so don't forget to update! Any projects all the way back from v1.0 will still work, so it can't hurt to at least benefit from any performance updates it brings.
 
 [kinect fusion]: ./kinect-fusion.jpg
-[msdn - new version of kinect sdk]: http://blogs.msdn.com/b/kinectforwindows/archive/2013/03/16/kinect-for-windows-announces-new-version-of-sdk-coming-march-18.aspx
+[msdn - new version of kinect sdk]: https://learn.microsoft.com/en-us/archive/blogs/kinectforwindows/kinect-for-windows-announces-new-version-of-sdk-coming-march-18
 [kinect and why you're a prick]: http://mattcrouch.net/blog/2013/03/kinect-and-why-youre-a-prick-barcamp-bournemouth-talk/

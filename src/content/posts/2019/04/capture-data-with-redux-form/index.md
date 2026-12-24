@@ -31,6 +31,6 @@ In this final tutorial in the Redux series, we look into what we can get out thi
 Grab a copy of [Web Designer 286][web designer] and see what we get up to - and finally complete that application!
 
 [capture data with redux form]: ./capture-data-with-redux-form.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-286/
+[web designer]: https://web.archive.org/web/20190719204905/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-286/
 [redux form]: https://redux-form.com/
 [redux form docs]: https://redux-form.com/8.1.0/docs/api/

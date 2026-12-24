@@ -29,4 +29,4 @@ Pick up a copy and see what's possible with the tech of today - and tomorrow - a
 
 [creative coding cover]: ./6-ways-to-get-into-creative-coding.jpg
 [dwitter hello world]: https://www.dwitter.net/d/6113
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-270/
+[web designer]: https://web.archive.org/web/20181207184250/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-270/

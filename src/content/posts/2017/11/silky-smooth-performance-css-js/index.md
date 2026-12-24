@@ -24,4 +24,4 @@ This tutorial goes through making up a simple ticket buying site, making a nice 
 
 So why not pick up a copy and see how you can improve the animations on your site? I'm sure there's something you can find in there that you can put to good use immediately.
 
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-268/
+[web designer]: https://web.archive.org/web/20181207192416/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-268/

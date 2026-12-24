@@ -96,5 +96,5 @@ Was it worth it? I think so, but I'm a nerd. I find this kind of science-y numbe
 [chromosome highlight]: ./chromosome-highlight.png
 [amd variants]: ./amd-variants.png
 [widows peak]: ./widows-peak.png
-[23andme]: https://www.23andme.com/
+[23andme]: https://www.23andme.org/
 [my ancestry report]: https://you.23andme.com/published/reports/f04867b13409432f/?share_id=4b8b1d65b6334053

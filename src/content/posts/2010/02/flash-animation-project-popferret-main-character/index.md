@@ -95,5 +95,5 @@ Steve will most likely have strips of colour, with a light brown (most likely th
 [popferret test]: ./popferret-test.png
 [standing still]: ./standing-still.jpg
 [top down alley scene]: ./top-down-alley-scene.jpg
-[the ball game]: http://www.raconteurblog.net/2009/10/the-ball-game-now-available-on-kongregate/
-[cat face]: http://www.youtube.com/watch?v=dBQNQ6qzCA0
+[the ball game]: https://www.kongregate.com/en/games/stupler/the-ball-game
+[cat face]: https://www.youtube.com/watch?v=dBQNQ6qzCA0

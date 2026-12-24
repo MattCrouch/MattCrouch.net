@@ -62,9 +62,9 @@ All in all, it was a very enjoyable event. It opened my eyes to what's out there
 [gds autocomplete testing]: ./gds-autocomplete-testing.jpg
 [visitor badge]: ./visitor-badge.jpg
 [meetup]: https://www.meetup.com/
-[london accessibility meetup]: https://www.meetup.com/London-Accessibility-Meetup/
-[alastair twitter]: https://twitter.com/alastc
+[london accessibility meetup]: https://www.meetup.com/london-accessibility-meetup/
+[alastair twitter]: https://x.com/alastc
 [wcag 2.1]: https://www.w3.org/TR/WCAG21/
-[ed twitter]: https://twitter.com/edwardhorsford
-[theodor twitter]: https://twitter.com/tvararu
-[rob twitter]: https://twitter.com/RobLeQuesne
+[ed twitter]: https://x.com/edwardhorsford
+[theodor twitter]: https://web.archive.org/web/20211203140000/https://twitter.com/tvararu
+[rob twitter]: https://x.com/RobLeQuesne

@@ -40,7 +40,7 @@ Our first line is rather important, but has nothing to do with Flash at all, rea
 import com.adobe.images.JPGEncoder;
 ```
 
-That's importing a set of important scripts to make it so we can upload and manipulate our picture from the webcam. You'll need to download the lovely [AS3 Core library][as3 core library] from GitHub and just have it sitting in a folder where your .fla is. (Having trouble? It's a similar process to [installing Tweener][installing tweener], just we'll want the folder 'com' instead of 'caurina')
+That's importing a set of important scripts to make it so we can upload and manipulate our picture from the webcam. You'll need to download the lovely [AS3 Core library][as3 core lib] from GitHub and just have it sitting in a folder where your .fla is. (Having trouble? It's a similar process to [installing Tweener][installing tweener], just we'll want the folder 'com' instead of 'caurina')
 
 ## Setting up the camera
 

@@ -33,4 +33,4 @@ One thing I need to get my head around before I start going into this project is
 
 [sun game ideas 1]: ./sun-game-ideas-1.jpg
 [sun game ideas 2]: ./sun-game-ideas-2.jpg
-[the ball game]: http://www.kongregate.com/games/stupler/the-ball-game
+[the ball game]: https://www.kongregate.com/en/games/stupler/the-ball-game

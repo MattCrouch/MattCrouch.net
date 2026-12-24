@@ -117,7 +117,7 @@ It's far from elegant, but it works. It's a shame I couldn't work it into the We
 [theme files]: ./theme-files.png
 [theme result]: ./theme-files.png
 [context values]: ./context-values.png
-[cinolla]: http://www.cinolla.com
+[cinolla]: https://www.cinolla.com
 [css modules]: https://github.com/css-modules/css-modules
-[context]: https://facebook.github.io/react/docs/context.html
+[context]: https://legacy.reactjs.org/docs/context.html
 [providers and higher order components]: https://medium.com/@bloodyowl/the-provider-and-higher-order-component-patterns-with-react-d16ab2d1636

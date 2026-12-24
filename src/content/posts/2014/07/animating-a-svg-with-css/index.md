@@ -108,7 +108,7 @@ That's just a snippet of the code. Thanks to vendor prefixes the entire code's a
 It's just a case of trial and error with your animations as per usual, but at least this way there's no compiling needed. Not like the [Flash days of yore][flash category].
 
 [cave 404]: ./cave-404.png
-[svg styling properties]: http://www.w3.org/TR/SVG/styling.html
-[using css animations]: https://developer.mozilla.org/en-US/docs/Web/Guide/CSS/Using_CSS_animations
+[svg styling properties]: https://www.w3.org/TR/SVG/styling.html
+[using css animations]: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Animations/Using
 [photoshop to illustrator to svg]: /blog/2014/07/photoshop-to-illustrator-to-svg
 [flash category]: /blog/tags/flash

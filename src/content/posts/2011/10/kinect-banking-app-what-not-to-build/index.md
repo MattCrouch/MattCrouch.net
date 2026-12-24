@@ -30,4 +30,4 @@ There’s the bit with the dog selecting things on screen which just makes me sc
 
 All in all, even if it is just a proof of concept or a little bit of fun, it’s a good learning experience for me at least. What not to aim for. Although I might take that diving metaphor into my own work. Maybe.
 
-[kinect camouflage]: http://www.youtube.com/watch?v=4qhXQ_1CQjg
+[kinect camouflage]: https://www.youtube.com/watch?v=4qhXQ_1CQjg

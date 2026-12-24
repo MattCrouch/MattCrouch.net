@@ -75,13 +75,13 @@ Anyway. I better finish writing this post as all the Flash running while writing
 [click to enable flash]: ./click-to-enable-flash.png
 [nhs healthy eating]: /assets/2017/07/flash-in-memoriam/nhs-healthy-eating.png
 [helen actionscript]: ./helen-actionscript.png
-[flash and the future of interactive content]: https://blogs.adobe.com/conversations/2017/07/adobe-flash-update.html
+[flash and the future of interactive content]: https://web.archive.org/web/20170729072619/https://blogs.adobe.com/conversations/2017/07/adobe-flash-update.html
 [newgrounds]: http://www.newgrounds.com/
-[bbc iplayer]: http://www.bbc.co.uk/blogs/internet/entries/19d875b8-c966-465b-880a-e38c71900c4c
+[bbc iplayer]: https://www.bbc.co.uk/webarchive/https%3A%2F%2Fwww.bbc.co.uk%2Fblogs%2Finternet%2Fentries%2F19d875b8-c966-465b-880a-e38c71900c4c
 [line rider]: https://www.linerider.com/
-[thoughts on flash]: https://www.apple.com/hotnews/thoughts-on-flash/
-[vanishing point game]: http://vanishingpointwiki.com/wiki/Main_Page
-[kalium echo forums]: https://www.tdnforums.com/forum/63-kalium-echo/
+[thoughts on flash]: https://web.archive.org/web/20170728230454/https://www.apple.com/hotnews/thoughts-on-flash/
+[vanishing point game]: https://web.archive.org/web/20170816111657/http://vanishingpointwiki.com/wiki/Main_Page
+[kalium echo forums]: https://tdnforums.com/forum/63-kalium-echo/
 [popferret main character]: /blog/2010/02/flash-animation-project-popferret-main-character
 [popferret storyboard]: /blog/2010/02/popferret-storyboard
 [popferret ins and outs]: /blog/2010/03/popferret-the-ins-and-outs

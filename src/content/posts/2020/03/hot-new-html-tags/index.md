@@ -11,7 +11,7 @@ tags:
 
 All the momentum is with JavaScript these days. Granted, frameworks are enabling some of the biggest sites out there, but they all rely on one core language - HTML.
 
-It's often more capable than we realise. There's some great elements out there that provide complex functionality without a single line of JavaScript. In the latest issue of [Net Magazine][net magazine] we go over some of those unsung heroes.
+It's often more capable than we realise. There's some great elements out there that provide complex functionality without a single line of JavaScript. In the latest issue of Net Magazine we go over some of those unsung heroes.
 
 ![Net magazine feature spread "Hot new HTML tags", in graffiti style on a brick wall][hot new html tags]
 
@@ -25,7 +25,6 @@ In this issue, we go through some really useful HTML elements that don't get the
 
 For me, that was using different media queries inside `<picture>` elements to provide content more appropriate for different situations other than just screen width. For example, you could provide a less bright image for users in dark mode or a still image instead of an animated GIF for those who prefer reduced motion. All of this just works without JavaScript - even fallback content!
 
-Pick up a copy of [Net Magazine][net magazine] today and see what you could learn!
+Pick up a copy of Net Magazine today and see what you could learn!
 
 [hot new html tags]: ./hot-new-html-tags.jpg
-[net magazine]: https://www.myfavouritemagazines.co.uk/design/net-magazine-back-issues/net-may-2020-issue-331/

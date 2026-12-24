@@ -34,4 +34,4 @@ Is there any way you prefer to keep on-track? I'm always interested to hear how 
 
 [post-its]: ./post-its.jpg
 [date calculation notes]: ./date-calculation-notes.jpg
-[clear]: http://realmacsoftware.com/clear
+[clear]: https://www.realmacsoftware.com/past-apps/#clear

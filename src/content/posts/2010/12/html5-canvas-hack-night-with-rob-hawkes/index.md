@@ -24,5 +24,5 @@ So if you wanted to know what we got up to, we made a nice [starry sky][html5 sp
 
 [starry sky]: ./starry-sky.png
 [html5 space]: http://www.mattcrouch.net/experiments/HTML5-space
-[rawkets]: http://rawkets.com/
-[ben nunney]: http://www.bennunney.com/
+[rawkets]: https://web.archive.org/web/20101102224633/http://rawkets.com/
+[ben nunney]: https://web.archive.org/web/20101130175916/http://www.bennunney.com/

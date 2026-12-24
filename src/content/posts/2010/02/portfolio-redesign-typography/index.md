@@ -32,7 +32,7 @@ So now all I need to do is mash these ideas up and come up with some sort of con
 Let’s see how that runs...
 
 [grid lines]: ./grid-lines.png
-[bbc website redesign]: http://www.bbc.co.uk/blogs/bbcinternet/2010/02/a_new_global_visual_language_f.html
-[ilovetypography.com]: http://ilovetypography.com/
-[carsonified]: http://carsonified.com/mission/
-[whatalovelyname.com]: http://www.whatalovelyname.com/
+[bbc website redesign]: https://www.bbc.co.uk/blogs/bbcinternet/2010/02/a_new_global_visual_language_f.html
+[ilovetypography.com]: https://ilovetypography.com/
+[carsonified]: https://web.archive.org/web/20100207215737/http://carsonified.com/mission/
+[whatalovelyname.com]: https://web.archive.org/web/20100214094044/http://www.whatalovelyname.com/

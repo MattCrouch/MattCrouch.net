@@ -163,8 +163,8 @@ You’ve made your first Kinect app. Woo!
 [visual studio loaded event]: ./visual-studio-loaded-event.png
 [visual studio new project]: ./visual-studio-new-project.png
 [visual studio toolbox image]: ./visual-studio-toolbox-image.png
-[beta 2]: http://www.youtube.com/watch?v=NTNLhyLbqFo
-[visual c# express]: http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-csharp-express
-[.net framework 4.0]: http://www.microsoft.com/download/en/details.aspx?id=17851
-[kinect for windows sdk]: http://www.microsoft.com/en-us/kinectforwindows/develop/overview.aspx
-[coding4fun kinect toolkit]: http://c4fkinect.codeplex.com/
+[beta 2]: https://www.youtube.com/watch?v=NTNLhyLbqFo
+[visual c# express]: https://web.archive.org/web/20120328173705/http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-csharp-express
+[.net framework 4.0]: https://web.archive.org/web/20120328085853/http://www.microsoft.com/download/en/details.aspx?id=17851
+[kinect for windows sdk]: https://web.archive.org/web/20120323063021/http://www.microsoft.com/en-us/kinectforwindows/develop/overview.aspx
+[coding4fun kinect toolkit]: https://web.archive.org/web/20111110132739/http://c4fkinect.codeplex.com/

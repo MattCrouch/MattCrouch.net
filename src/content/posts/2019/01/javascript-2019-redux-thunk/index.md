@@ -61,11 +61,11 @@ There's plenty to keep thinking about through January! Pick up a copy of [Web De
 
 [javascript in 2019]: ./javascript-in-2019.jpg
 [manage actions with redux thunk]: ./manage-actions-with-redux-thunk.jpg
-[web designer]: https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-283/
+[web designer]: https://web.archive.org/web/20190719205005/https://www.myfavouritemagazines.co.uk/web-designer-print-back-issues/web-designer-issue-283/
 [prettier]: https://prettier.io/
 [typescript]: https://www.typescriptlang.org/
 [typescript in 2019]: https://github.com/Microsoft/TypeScript/issues/29288
-[svelte]: https://svelte.technology/
+[svelte]: https://svelte.dev/
 [state of js - other libraries]: https://2018.stateofjs.com/front-end-frameworks/other-libraries/
 [polymer]: https://www.polymer-project.org/
 [manage react application data with redux]: /blog/2018/12/manage-react-application-data-with-redux

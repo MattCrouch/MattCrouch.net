@@ -18,4 +18,4 @@ This article goes through the top 10 features of ES2015 - from the building bloc
 
 It's out now if you wanted to take a look. You never know, you might even learn a thing or two along the way!
 
-[web designer]: http://www.webdesignermag.co.uk/
+[web designer]: https://web.archive.org/web/20160627194458/http://www.webdesignermag.co.uk/
