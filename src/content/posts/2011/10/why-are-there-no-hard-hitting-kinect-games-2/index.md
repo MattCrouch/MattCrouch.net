@@ -28,7 +28,7 @@ There’s the argument that says the thing stopping Kinect going into the “har
 
 The real reason why there’s no hardcore games? I don’t know. These are really just punts into nothing here. But I think Kinect’s route into the hardcore would be not as a sole controller, but as a supplement to it. Using aspects of it’s technology to immerse the gamer further. Keeping a straight face in an interrogation scene, for example, would make an average game something pretty cool.
 
-<iframe title="Mass Effect 3 Kinect demo at E3 2011, on YouTube" width="560" height="315" src="https://www.youtube-nocookie.com/embed/gesJDORzfoI" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Mass Effect 3 Kinect demo at E3 2011, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/gesJDORzfoI" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Mass Effect 3 is doing something along that line. It’s integrating the processing prowess of the Kinect’s speech recognition engine (which is massively under-rated, of which a later post will point out) to shout out commands to your squad. It’s not for everyone, but that sort of mechanic gives the player something else to immerse themselves in with.
 

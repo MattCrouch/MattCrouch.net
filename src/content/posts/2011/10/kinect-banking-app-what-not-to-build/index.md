@@ -14,7 +14,7 @@ It takes a lot of courage for a newbie to the field of NUI such as myself to mak
 
 This really isn’t what you should use the Kinect for.
 
-<iframe title="Etronika Kinect banking app, on YouTube" width="560" height="315" src="https://www.youtube-nocookie.com/embed/TEnFhyOIlVA" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Etronika Kinect banking app, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/TEnFhyOIlVA" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Okay, there’s fun things out there for the Kinect (like [making yourself invisible][kinect camouflage]) but there’s not a lot of things out there dedicated to making mundane chores seem effortless. We’ve got your “Xbox Play” commands, but that’s about it.
 

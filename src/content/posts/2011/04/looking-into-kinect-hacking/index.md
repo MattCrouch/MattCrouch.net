@@ -18,13 +18,13 @@ The first hurdle, of course, is what. What can you possibly build using Kinect t
 
 It comes in the form of music.
 
-<iframe title="Dubstep wobbles with Xbox Kinect, on YouTube" width="560" height="315" src="https://www.youtube-nocookie.com/embed/lqxUzhDIdqo" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Dubstep wobbles with Xbox Kinect, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/lqxUzhDIdqo" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 I saw a few of them around before, back when the Kinect first came out, but it was really this dubstep one above which sold the idea to me. The person's left hand was controlling the reverb of the music in both the X, Y and Z axis. Anyone could jump in and affect the music. While it was a pre-made beat they were merely modifying, you could obviously see they were enjoying making something that sounded like it was straight out of any club chain's underground bar.
 
 There's a more detailed video of a similar system done by a person going by the oh-so-DJ-sounding pseudonym 'Synaecide', showing how he interacts with the program making the sound:
 
-<iframe title="Dubstep bassline using Kinect, function demo, on YouTube" width="560" height="315" src="https://www.youtube-nocookie.com/embed/uhr_0dm6Rp4" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Dubstep bassline using Kinect, function demo, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/uhr_0dm6Rp4" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 See, now, I don't know all about this music scene. Of course, dubstep is a very specialised area and of course someone better's going to be better at it than I am. And I'd rather create something fun and enjoyable for all. Something more *Wii Music *than _DJ Hero_.
 

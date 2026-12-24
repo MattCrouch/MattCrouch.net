@@ -25,7 +25,7 @@ When released, it received criticism for “dumbing down” the situation, when 
 
 ## The nerds – Animator vs. Animation
 
-<iframe title="Animator vs. Animation, on YouTube" width="420" height="315" src="https://www.youtube-nocookie.com/embed/cgwxXKsZhAo" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Animator vs. Animation, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/cgwxXKsZhAo" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 Okay, alright. This animation would appeal to other people as well as nerds, but it’s got the basis of some of the jokes based around whether you’ve used Flash before. People who haven’t aren’t going to understand him dragging instances of himself onto the timeline, are they? Ahah, clever little animation…
 
@@ -35,7 +35,7 @@ It has fast pace and high variety to keep it fresh throughout the short scene. I
 
 ## Pressure groups – Thought Bubble
 
-<iframe title="Thought Bubble: Health Care Overhaul, on YouTube" width="560" height="315" src="https://www.youtube-nocookie.com/embed/svCQJvP1S8g" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Thought Bubble: Health Care Overhaul, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/svCQJvP1S8g" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 The company that makes these particular motion graphic videos – Smart Bubble Society – create them for NGOs and other people who have a message to get across. Their philosophy is that these sorts of message encourage discussion and therefore change within the subject matter.
 
@@ -45,7 +45,7 @@ I quite like the simplistic style as it looks very clean and professional. It se
 
 ## Young adults – Weebl’s Stuff
 
-<iframe title="Weebl and Bob: Pastry, on YouTube" width="560" height="315" src="https://www.youtube-nocookie.com/embed/JtLMzIOlmbs" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Weebl and Bob: Pastry, on YouTube" width="560" height="315" src="https://www.youtube.com/embed/JtLMzIOlmbs" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 It’s no secret that young adults like random, crude humour. Just look at South Park. But what I love about the Weebl’s Stuff creation is their simplicity and sometimes bluntness with their humour.
 

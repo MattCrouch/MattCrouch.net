@@ -25,11 +25,11 @@ It's essentially a bold and colourful show of his work and it goes "_Bish, bash,
 
 Another idea which had caught my eye for a while were the style of some YouTube videos I had seen from a while back. They are typographic animations, where text is usually animated over an audio clip from a song, film or inspirational speech for example. The idea is to get fluid movement using the words of the audio to drive home its message, whatever it might be. Here are a few examples:
 
-<iframe title="Let The Drummer Kick by Citizen Cope, kinetic typography, on YouTube" width="420" height="315" src="https://www.youtube-nocookie.com/embed/xAuQmJzt_q0" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Let The Drummer Kick by Citizen Cope, kinetic typography, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/xAuQmJzt_q0" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe title="Online Songs by Blink-182, kinetic typography, on YouTube" width="420" height="315" src="https://www.youtube-nocookie.com/embed/N0LIvrxf-R0" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Online Songs by Blink-182, kinetic typography, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/N0LIvrxf-R0" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<iframe title="Typolution, a typographic animation, on YouTube" width="420" height="315" src="https://www.youtube-nocookie.com/embed/zVPfTlpCKaw" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe title="Typolution, a typographic animation, on YouTube" width="420" height="315" src="https://www.youtube.com/embed/zVPfTlpCKaw" loading="lazy" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 All of these share common themes that I mentioned with the portfolio website mentioned above:
 
