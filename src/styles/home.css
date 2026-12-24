@@ -738,16 +738,22 @@
 .bento > section:nth-of-type(7) { --tile-tilt: 4deg; }
 .bento > section:nth-of-type(8) { --tile-tilt: -2deg; }
 
-/* Registered so random() picks one angle per tile. Unregistered, each var() in
-   tile-in would pick its own. */
+/* Registered so random() picks one angle per tile. Unregistered, each var() could
+   pick its own, depending on where it's used. */
 @property --tile-tilt {
   syntax: "<angle>";
   inherits: false;
   initial-value: -3deg;
 }
+/* A live tile replaces its placeholder, so both use the same random() key to land
+   on the same angle. */
+.t-music { --tilt-key: --music-tilt; }
+.t-run { --tilt-key: --run-tilt; }
+.t-bsky { --tilt-key: --bsky-tilt; }
+.t-git { --tilt-key: --git-tilt; }
 @supports (rotate: random(1deg, 2deg)) {
-  .bento > section:nth-of-type(odd) { --tile-tilt: random(-7deg, -2deg); }
-  .bento > section:nth-of-type(even) { --tile-tilt: random(2deg, 7deg); }
+  .bento > section:nth-of-type(odd) { --tile-tilt: random(var(--tilt-key, auto), -7deg, -2deg); }
+  .bento > section:nth-of-type(even) { --tile-tilt: random(var(--tilt-key, auto), 2deg, 7deg); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
