@@ -11,13 +11,16 @@ export const LASTFM_USER = "stupler";
 export const STRAVA_ATHLETE_ID = "28765108";
 
 export const PROFILES = {
-  linkedin: "https://uk.linkedin.com/in/mattcrouchuk",
-  github: `https://github.com/${GITHUB_USER}`,
-  bluesky: `https://bsky.app/profile/${BLUESKY_HANDLE}`,
-  mastodon: "https://mastodon.social/@mattcrouch",
-  lastfm: `https://www.last.fm/user/${LASTFM_USER}`,
-  strava: `https://www.strava.com/athletes/${STRAVA_ATHLETE_ID}`,
+  linkedin: { name: "LinkedIn", href: "https://uk.linkedin.com/in/mattcrouchuk" },
+  github: { name: "GitHub", href: `https://github.com/${GITHUB_USER}` },
+  bluesky: { name: "Bluesky", href: `https://bsky.app/profile/${BLUESKY_HANDLE}` },
+  mastodon: { name: "Mastodon", href: "https://mastodon.social/@mattcrouch" },
+  lastfm: { name: "Last.fm", href: `https://www.last.fm/user/${LASTFM_USER}` },
+  strava: { name: "Strava", href: `https://www.strava.com/athletes/${STRAVA_ATHLETE_ID}` },
 } as const;
+
+/** Every profile's address, for rel="me" links and schema.org sameAs. */
+export const PROFILE_URLS = Object.values(PROFILES).map(({ href }) => href);
 
 /**
  * The highlighter colours, as named in src/styles/tokens.css (--lemon, --sky, ...).

@@ -4,6 +4,7 @@ import type { ImageMetadata } from "astro";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import sharp from "sharp";
+import { COLOURS } from "./palette.ts";
 
 const require = createRequire(import.meta.url);
 const font = (file: string) => readFile(require.resolve(`@fontsource/${file}`));
@@ -21,9 +22,6 @@ const h = (type: string, style: Record<string, unknown>, ...children: (Node | st
   type,
   props: { style: { display: "flex", ...style }, children: children.filter(Boolean) },
 });
-
-// Satori can't read CSS custom properties, so these mirror the light theme in src/styles/tokens.css.
-const COLOURS = { pink: "#ff9fd0", ink: "#17182c", lemon: "#fff07a", sky: "#a6d6f6", mint: "#b6eabf", face: "#fffdf8" };
 
 /**
  * A post's featured image (as resolved by the content schema) as a small JPEG data URI.

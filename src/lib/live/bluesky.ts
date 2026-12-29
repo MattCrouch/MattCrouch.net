@@ -94,7 +94,7 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
       text,
       url: isRepost
         ? `https://bsky.app/profile/${post.author.handle}/post/${post.uri.split("/").pop()}`
-        : `${PROFILES.bluesky}/post/${post.uri.split("/").pop()}`,
+        : `${PROFILES.bluesky.href}/post/${post.uri.split("/").pop()}`,
       // For a repost, when I reposted it rather than when it was written.
       createdAt: new Date((isRepost && reason?.indexedAt) || post.record.createdAt),
       likes: post.likeCount ?? 0,

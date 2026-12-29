@@ -1,13 +1,7 @@
 import { SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET } from "astro:env/server";
-import type { Redis } from "@upstash/redis";
+import { getAccessToken, type OAuthService } from "./oauth.ts";
 import { redis } from "./redis.ts";
 import { TIMEOUT_MS, logFailure } from "./cache.ts";
-
-const KEYS = {
-  access: "spotify:access_token",
-  expires: "spotify:expires_at",
-  refresh: "spotify:refresh_token",
-} as const;
 
 export interface Track {
   name: string;
@@ -28,47 +22,24 @@ interface SpotifyTrack {
 }
 
 /**
- * Spotify access tokens last an hour. The refresh token comes from scripts/spotify-sign-in.mjs,
- * and Spotify sometimes sends a new one when refreshing, so it's stored back when it does.
+ * Access tokens last an hour. The refresh token comes from scripts/spotify-sign-in.mjs,
+ * and Spotify only sometimes sends a new one when refreshing.
  */
-const getAccessToken = async (store: Redis, signal: AbortSignal) => {
-  const [access, expires, refresh] = await store.mget<[string | null, number | null, string | null]>(
-    KEYS.access,
-    KEYS.expires,
-    KEYS.refresh,
-  );
-  if (access && expires && expires > Date.now() + 60_000) {
-    return access;
-  }
-  if (!refresh || !SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) {
-    logFailure("music", "no refresh token or client credentials; run scripts/spotify-sign-in.mjs");
-    return null;
-  }
-
-  const response = await fetch("https://accounts.spotify.com/api/token", {
-    method: "POST",
-    signal,
-    headers: { Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}` },
-    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh }),
-  });
-  if (!response.ok) {
-    // 400 invalid_grant means the refresh token was revoked: run scripts/spotify-sign-in.mjs.
-    logFailure("music", `token refresh failed: ${response.status}`);
-    return null;
-  }
-  const token = await response.json();
-  // Don't overwrite the stored refresh token with an unexpected response.
-  if (typeof token.access_token !== "string" || typeof token.expires_in !== "number") {
-    logFailure("music", "token refresh returned no access token");
-    return null;
-  }
-
-  await store.mset({
-    [KEYS.access]: token.access_token,
-    [KEYS.expires]: Date.now() + token.expires_in * 1000,
-    [KEYS.refresh]: typeof token.refresh_token === "string" ? token.refresh_token : refresh,
-  });
-  return token.access_token;
+const SPOTIFY: OAuthService = {
+  name: "spotify",
+  tile: "music",
+  tokenUrl: "https://accounts.spotify.com/api/token",
+  refreshRequest: (refresh_token) =>
+    SPOTIFY_CLIENT_ID && SPOTIFY_CLIENT_SECRET
+      ? {
+          headers: { Authorization: `Basic ${btoa(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}` },
+          body: new URLSearchParams({ grant_type: "refresh_token", refresh_token }),
+        }
+      : null,
+  expiry: ({ expires_in }) => (typeof expires_in === "number" ? Date.now() + expires_in * 1000 : null),
+  expiryUnit: 1,
+  alwaysRotates: false,
+  setupHint: "run scripts/spotify-sign-in.mjs",
 };
 
 const toTrack = (item: SpotifyTrack, nowPlaying: boolean, playedAt: Date | null): Track => ({
@@ -90,7 +61,7 @@ export const getLatestTrack = async (): Promise<Track | null> => {
     return null;
   }
   try {
-    const token = await getAccessToken(store, signal);
+    const token = await getAccessToken(SPOTIFY, store, signal);
     if (!token) {
       return null;
     }
