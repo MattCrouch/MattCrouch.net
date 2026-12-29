@@ -1,4 +1,4 @@
-import { TIMEOUT_MS } from "./cache.ts";
+import { TIMEOUT_MS, logFailure } from "./cache.ts";
 
 import { BLUESKY_HANDLE, PROFILES } from "#data/site.ts";
 
@@ -72,6 +72,7 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
       { signal: AbortSignal.timeout(TIMEOUT_MS) },
     );
     if (!response.ok) {
+      logFailure("bluesky", `author feed: ${response.status}`);
       return null;
     }
     const { feed } = (await response.json()) as { feed: FeedItem[] };
@@ -114,7 +115,8 @@ export const getLatestSkeet = async (): Promise<Skeet | null> => {
         ? { name: post.author.displayName?.trim() || post.author.handle, handle: post.author.handle }
         : null,
     };
-  } catch {
+  } catch (error) {
+    logFailure("bluesky", error);
     return null;
   }
 };

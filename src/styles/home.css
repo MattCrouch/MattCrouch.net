@@ -709,16 +709,6 @@
   initial-value: 1;
 }
 
-/* Loading state for server islands */
-.tile.is-loading .shimmer {
-  margin-top: auto;
-  height: 1.4em;
-  width: 70%;
-  border-radius: 6px;
-  background: currentColor;
-  opacity: 0.12;
-}
-
 /*
  * Reveals: tiles get slapped down like stickers, then their contents play in,
  * once, when each tile scrolls into view, and then on their own time (they don't

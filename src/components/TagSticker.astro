@@ -6,27 +6,24 @@ import { HIGHLIGHTS } from "#data/site.ts";
 interface Props {
   tag: string;
   count?: number;
-  /** Render as a plain span (e.g. decorative hover tags) rather than a link. */
-  static?: boolean;
   size?: "sm" | "md";
 }
-const { tag, count, static: isStatic = false, size = "sm" } = Astro.props;
+const { tag, count, size = "sm" } = Astro.props;
 
 // A stable colour and tilt per tag, so "CSS" always looks the same everywhere.
 const hash = [...slugifyTag(tag)].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);
 const colour = HIGHLIGHTS[hash % HIGHLIGHTS.length];
 // Up to ±3deg, gentler on longer tags, where the same angle looks far steeper.
 const tilt = +(((((hash >>> 3) % 7) - 3) * Math.min(1, 5 / tag.length)).toFixed(1));
-const Tag = isStatic ? "span" : "a";
 ---
 
-<Tag
+<a
   class:list={["sticker-tag", `bg-${colour}`, size]}
   style={`--r:${tilt}deg`}
-  href={isStatic ? undefined : tagPath(tag)}
+  href={tagPath(tag)}
 >
   {tag}{count !== undefined && <em>{count}</em>}
-</Tag>
+</a>
 
 <style>
   .sticker-tag {
@@ -61,8 +58,8 @@ const Tag = isStatic ? "span" : "a";
     margin-left: 6px;
     opacity: 0.85;
   }
-  a.sticker-tag:hover,
-  a.sticker-tag:focus-visible {
+  .sticker-tag:hover,
+  .sticker-tag:focus-visible {
     transform: rotate(0) translateY(-2px) scale(1.06);
     box-shadow: var(--raised);
   }

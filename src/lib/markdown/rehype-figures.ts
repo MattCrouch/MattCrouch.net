@@ -5,7 +5,7 @@ const isWhitespace = (node: ElementContent) => node.type === "text" && !node.val
 
 // Each figure in a post gets the next tape layout, colour pair and tilt. The cycles
 // have different lengths so neighbouring figures never match and combinations rarely
-// repeat. Layouts are styled in the post page as .tape-a to .tape-d.
+// repeat. Layouts are styled in prose.css as .tape-a to .tape-d.
 const LAYOUTS = ["a", "b", "c", "d"];
 const COLOURS = [
   ["lemon", "sky"],
