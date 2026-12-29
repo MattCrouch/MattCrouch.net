@@ -1,9 +1,7 @@
 ---
 import Arrow from "#components/Arrow.astro";
-import Base from "#layouts/Base.astro";
-import Footer from "#components/Footer.astro";
+import Page from "#layouts/Page.astro";
 import ListingHeader from "#components/ListingHeader.astro";
-import Nav from "#components/Nav.astro";
 import { HIGHLIGHTS } from "#data/site.ts";
 import { formatDate, getPosts, getPostsByYear, postPath } from "#lib/posts.ts";
 
@@ -12,37 +10,32 @@ const years = await getPostsByYear();
 const firstYear = years.at(-1)!.year;
 ---
 
-<Base
+<Page
+  current="writing"
   title="Archive | Matt Crouch"
   description={`All ${total} posts Matt Crouch has written since ${firstYear}, listed by year on one page.`}
 >
-  <div class="wrap">
-    <Nav current="writing" />
-    <main id="content">
-      <ListingHeader heading="Archive">
-        <a slot="before" href="/blog"><Arrow back /> All writing</a>
-        all {total} posts
-      </ListingHeader>
-      {
-        years.map(({ year, posts }, i) => (
-          <section style={`--c: var(--${HIGHLIGHTS[i % HIGHLIGHTS.length]})`}>
-            <h2>{year}</h2>
-            {/* No view-transition names here, unlike the other lists: every post is a lot to animate at once. */}
-            <ol class="posts">
-              {posts.map((post) => (
-                <li>
-                  <a href={postPath(post)}><span>{post.data.title}</span></a>
-                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))
-      }
-    </main>
-  </div>
-  <Footer />
-</Base>
+  <ListingHeader heading="Archive">
+    <a slot="before" href="/blog"><Arrow back /> All writing</a>
+    all {total} posts
+  </ListingHeader>
+  {
+    years.map(({ year, posts }, i) => (
+      <section style={`--c: var(--${HIGHLIGHTS[i % HIGHLIGHTS.length]})`}>
+        <h2>{year}</h2>
+        {/* No view-transition names here, unlike the other lists: every post is a lot to animate at once. */}
+        <ol class="posts">
+          {posts.map((post) => (
+            <li>
+              <a href={postPath(post)}><span class="highlight-hover">{post.data.title}</span></a>
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</Page>
 
 <style>
   ol {
@@ -66,17 +59,6 @@ const firstYear = years.at(-1)!.year;
     line-height: 1;
     letter-spacing: -0.03em;
   }
-  .posts span {
-    background: linear-gradient(transparent var(--hl-from), var(--c) var(--hl-from), var(--c) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
-    transition: background-size 0.45s var(--ease-out);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-  .posts a:is(:hover, :focus-visible) span {
-    background-size: 100% 100%;
-    color: var(--on-hl);
-  }
-
   /* Keeps each date within easy reach of its title. */
   .posts {
     max-width: var(--measure);

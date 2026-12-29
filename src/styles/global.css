@@ -116,6 +116,28 @@ a {
   outline-color: var(--lemon);
 }
 
+/* The highlighter: a band of --c (lemon by default) behind some text. .highlight is
+   always drawn; .highlight-hover is swiped on when its link is hovered or focused. */
+.highlight,
+.highlight-hover {
+  --band: var(--c, var(--lemon));
+  background: linear-gradient(transparent var(--hl-from), var(--band) var(--hl-from), var(--band) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.highlight {
+  color: var(--on-hl);
+}
+.highlight-hover {
+  background-size: 0% 100%;
+  transition: background-size 0.45s var(--ease-out);
+}
+a:is(:hover, :focus-visible) .highlight-hover,
+a.highlight-hover:is(:hover, :focus-visible) {
+  background-size: 100% 100%;
+  color: var(--on-hl);
+}
+
 /* Highlighter colour helpers, used by stickers and chips */
 .bg-pink { --bg: var(--pink); }
 .bg-peach { --bg: var(--peach); }

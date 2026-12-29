@@ -2,9 +2,8 @@
 import "#styles/prose.css";
 import { Image } from "astro:assets";
 import Arrow from "#components/Arrow.astro";
-import Base from "#layouts/Base.astro";
-import Nav from "#components/Nav.astro";
-import Footer from "#components/Footer.astro";
+import Page from "#layouts/Page.astro";
+import ListingHeader from "#components/ListingHeader.astro";
 import PostPicks from "#components/PostPicks.astro";
 import { PROFILES } from "#data/site.ts";
 import { getPosts } from "#lib/posts.ts";
@@ -19,100 +18,59 @@ const favourites = FAVOURITES.flatMap(({ id, why }) => {
 });
 ---
 
-<Base
+<Page
+  current="about"
   title="About | Matt Crouch"
   description="Matt Crouch is a senior front end engineer in Poole, UK, and has been building for the web and writing about it since 2009."
   jsonLd={aboutJsonLd()}
 >
-  <div class="wrap">
-    <Nav current="about" />
-    <main id="content">
-      <header class="about-head">
-        <h1><span class="hl">About</span></h1>
-        <p class="hand">the short version</p>
-      </header>
+  <ListingHeader heading="About" colour="pink">the short version</ListingHeader>
 
-      <article class="prose about">
-        <figure class="shot tape-b portrait" style="--tape-1: var(--pink); --tilt: 1.2deg">
-          <span class="tape" aria-hidden="true"></span>
-          <div class="frame">
-            <Image src={photo} alt="Matt Crouch" widths={[230, 460]} sizes="230px" loading="eager" />
-          </div>
-        </figure>
+  <article class="prose about">
+    <figure class="shot tape-b portrait" style="--tape-1: var(--pink); --tilt: 1.2deg">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="frame">
+        <Image src={photo} alt="Matt Crouch" widths={[230, 460]} sizes="230px" loading="eager" />
+      </div>
+    </figure>
 
-        <p class="lead">
-          Hi, I'm Matt. I'm a front end engineer in Poole, on the south coast of the UK, and I've been building for the web - and
-          writing about it here - since 2009. Along the way I've given talks, written for <em>net magazine</em> and <em>Web Designer</em>, and had my projects shared around the world. So that's nice.
-        </p>
-        <p>
-          Right now I'm at <a href="https://vidsy.co">Vidsy</a>, helping brands like L'Oréal, Amazon and PepsiCo work with tens of
-          thousands of video creators. Day to day that's platform features, and the component library they're built from.
-          Every so often it's a performance fix - one took a 36-second wait down to three.
-        </p>
-        <p>
-          I'm happiest when a brief is still a bit fuzzy. Working out what it should really be is the fun part.
-        </p>
-        <p>Away from the keyboard, I'm getting into my running. These days I'm one of those parkrun types, with the odd half marathon thrown in. I'm also a big gamer, but I'm most often playing Pokémon Go. You can take the child out of the 90s...
-        </p>
-      </article>
+    <p class="lead">
+      Hi, I'm Matt. I'm a front end engineer in Poole, on the south coast of the UK, and I've been building for the web - and
+      writing about it here - since 2009. Along the way I've given talks, written for <em>net magazine</em> and <em>Web Designer</em>, and had my projects shared around the world. So that's nice.
+    </p>
+    <p>
+      Right now I'm at <a href="https://vidsy.co">Vidsy</a>, helping brands like L'Oréal, Amazon and PepsiCo work with tens of
+      thousands of video creators. Day to day that's platform features, and the component library they're built from.
+      Every so often it's a performance fix - one took a 36-second wait down to three.
+    </p>
+    <p>
+      I'm happiest when a brief is still a bit fuzzy. Working out what it should really be is the fun part.
+    </p>
+    <p>Away from the keyboard, I'm getting into my running. These days I'm one of those parkrun types, with the odd half marathon thrown in. I'm also a big gamer, but I'm most often playing Pokémon Go. You can take the child out of the 90s...
+    </p>
+  </article>
 
-      <section class="favourites" aria-labelledby="favourites-heading">
-        <h2 id="favourites-heading">A few favourite posts</h2>
-        <p class="hand">good places to start</p>
-        <PostPicks items={favourites} />
-      </section>
+  <section class="favourites" aria-labelledby="favourites-heading">
+    <h2 id="favourites-heading">A few favourite posts</h2>
+    <p class="hand">good places to start</p>
+    <PostPicks items={favourites} />
+  </section>
 
-      <section class="say-hello" aria-labelledby="hello-heading">
-        <h2 id="hello-heading">Say hello</h2>
-        <p>Always happy to talk front end, something I've written, or anything else.</p>
-        <ul class="hello" role="list">
-          <li><a class="bg-sky" href={PROFILES.linkedin}>LinkedIn <Arrow /></a></li>
-          <li><a class="bg-peach" href={PROFILES.bluesky}>Bluesky <Arrow /></a></li>
-          <li><a class="bg-lemon" href="/MattCrouchCV.pdf">CV <span class="pdf">(PDF)</span> <Arrow /></a></li>
-        </ul>
-      </section>
-    </main>
-  </div>
-  <Footer />
-</Base>
+  <section class="say-hello" aria-labelledby="hello-heading">
+    <h2 id="hello-heading">Say hello</h2>
+    <p>Always happy to talk front end, something I've written, or anything else.</p>
+    <ul class="hello" role="list">
+      <li><a class="bg-sky" href={PROFILES.linkedin}>LinkedIn <Arrow /></a></li>
+      <li><a class="bg-peach" href={PROFILES.bluesky}>Bluesky <Arrow /></a></li>
+      <li><a class="bg-lemon" href="/MattCrouchCV.pdf">CV <span class="pdf">(PDF)</span> <Arrow /></a></li>
+    </ul>
+  </section>
+</Page>
 
 <style>
-  .about-head {
-    padding-block: 32px 4px;
-  }
-  h1 {
-    font-family: var(--f-display);
-    font-weight: 800;
-    font-size: clamp(3.5rem, 10vw, 7.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.045em;
-    margin-top: 18px;
-  }
-  .hl {
-    background: linear-gradient(transparent var(--hl-from), var(--pink) var(--hl-from), var(--pink) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
-    color: var(--ink);
-    padding-inline: 0.06em;
-    animation: about-swipe 0.7s var(--ease-out) 0.2s forwards;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-  /* Back on the page with the back button: finish the intro straight away. */
-  :global(:root.returning) .hl {
-    animation-duration: 0s;
-    animation-delay: 0s;
-  }
-  @keyframes about-swipe {
-    to {
-      background-size: 100% 100%;
-      color: var(--on-hl);
-    }
-  }
-  .about-head .hand {
-    --hs: 1.5rem;
-    color: var(--muted);
+  /* The intro sits closer to the heading than a list of posts does. */
+  .about {
     margin-top: 16px;
-    rotate: -1deg;
-    transform-origin: left;
   }
 
   /* The photo hangs in the prose's margin column, next to the opening. */

@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogListing from "#components/BlogListing.astro";
+import { getPosts, listingPages } from "#lib/posts.ts";
+
+export const getStaticPaths = (async () =>
+  listingPages(await getPosts()).map(({ param, ...props }) => ({
+    params: { page: param },
+    props,
+  }))) satisfies GetStaticPaths;
+---
+
+<BlogListing {...Astro.props} base="/blog" />

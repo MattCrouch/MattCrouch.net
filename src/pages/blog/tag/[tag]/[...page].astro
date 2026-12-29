@@ -1,0 +1,20 @@
+---
+import type { GetStaticPaths } from "astro";
+import BlogListing from "#components/BlogListing.astro";
+import { getPostsByTag, getTagSlugMap, listingPages } from "#lib/posts.ts";
+
+export const getStaticPaths = (async () => {
+  const tags = [...(await getTagSlugMap())];
+  const paths = await Promise.all(
+    tags.map(async ([slug, tag]) =>
+      listingPages(await getPostsByTag(slug)).map(({ param, ...props }) => ({
+        params: { tag: slug, page: param },
+        props: { ...props, tag },
+      })),
+    ),
+  );
+  return paths.flat();
+}) satisfies GetStaticPaths;
+---
+
+<BlogListing {...Astro.props} base={`/blog/tag/${Astro.params.tag}`} />

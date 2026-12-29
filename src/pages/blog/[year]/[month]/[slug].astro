@@ -3,9 +3,7 @@ import Arrow from "#components/Arrow.astro";
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
 import "#styles/prose.css";
-import Base from "#layouts/Base.astro";
-import Nav from "#components/Nav.astro";
-import Footer from "#components/Footer.astro";
+import Page from "#layouts/Page.astro";
 import TagSticker from "#components/TagSticker.astro";
 import PostPicks from "#components/PostPicks.astro";
 import { relatedPosts } from "#lib/related.ts";
@@ -41,7 +39,8 @@ const { Content } = await render(post);
 const { title, date, tags } = post.data;
 ---
 
-<Base
+<Page
+  current="writing"
   title={`${title} | Matt Crouch`}
   description={getSummary(post)}
   ogImage={`/og/${post.id}.png`}
@@ -54,68 +53,62 @@ const { title, date, tags } = post.data;
        blog list finds the h1 and morphs instead of falling back to a cross-fade. Only the header,
        not all of <main>: that would wait for the whole article. -->
   <link slot="head" rel="expect" href="#post-head" blocking="render" />
-  <div class="wrap">
-    <Nav current="writing" />
-    <main id="content">
-      <header class="post-head" id="post-head">
-        <a class="back" href="/blog"><Arrow back /> All writing</a>
-        <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
-        <div class="meta">
-          <time datetime={date.toISOString()}>{formatDate(date)}</time>
-          <span aria-hidden="true">·</span>
-          <span>{readingTime(post)} min read</span>
-          {
-            tags.length > 0 && (
-              <ul class="tags" aria-label="Tags">
-                {tags.map((tag) => (
-                  <li>
-                    <TagSticker tag={tag} />
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-        </div>
-      </header>
-
-      <article class="prose">
-        <Content />
-        <p class="sign hand">- Matt</p>
-      </article>
-
+  <header class="post-head" id="post-head">
+    <a class="back" href="/blog"><Arrow back /> All writing</a>
+    <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
+    <div class="meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime(post)} min read</span>
       {
-        related.length > 0 && (
-          <section class="related" aria-labelledby="related-heading">
-            <h2 id="related-heading">Related posts</h2>
-            <PostPicks items={related.map((post) => ({ post }))} />
-          </section>
+        tags.length > 0 && (
+          <ul class="tags" aria-label="Tags">
+            {tags.map((tag) => (
+              <li>
+                <TagSticker tag={tag} />
+              </li>
+            ))}
+          </ul>
         )
       }
+    </div>
+  </header>
 
-      {
-        (older || newer) && (
-          <nav class="next" aria-label="More posts">
-            {older ? (
-              <a href={postPath(older)} class="older">
-                <small><Arrow back /> Older</small>
-                {older.data.title}
-              </a>
-            ) : (
-              <span />
-            )}
-            {newer && (
-              <a href={postPath(newer)} class="newer">
-                <small>Newer <Arrow /></small>
-                {newer.data.title}
-              </a>
-            )}
-          </nav>
-        )
-      }
-    </main>
-  </div>
-  <Footer />
-</Base>
+  <article class="prose">
+    <Content />
+    <p class="sign hand">- Matt</p>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="related" aria-labelledby="related-heading">
+        <h2 id="related-heading">Related posts</h2>
+        <PostPicks items={related.map((post) => ({ post }))} />
+      </section>
+    )
+  }
+
+  {
+    (older || newer) && (
+      <nav class="next" aria-label="More posts">
+        {older ? (
+          <a href={postPath(older)} class="older">
+            <small><Arrow back /> Older</small>
+            {older.data.title}
+          </a>
+        ) : (
+          <span />
+        )}
+        {newer && (
+          <a href={postPath(newer)} class="newer">
+            <small>Newer <Arrow /></small>
+            {newer.data.title}
+          </a>
+        )}
+      </nav>
+    )
+  }
+</Page>
 
 <script>
   // HTML can't make autoplay respect reduced motion.

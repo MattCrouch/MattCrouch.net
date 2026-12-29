@@ -1,7 +1,5 @@
 ---
-import Base from "#layouts/Base.astro";
-import Nav from "#components/Nav.astro";
-import Footer from "#components/Footer.astro";
+import Page from "#layouts/Page.astro";
 import Arrow from "#components/Arrow.astro";
 import { archivePicks, picksJson } from "#lib/archive-picks.ts";
 import { getPosts } from "#lib/posts.ts";
@@ -12,50 +10,46 @@ const picks = await archivePicks(withImages, { sample: 24, image: { width: 520, 
 const initial = picks[0];
 ---
 
-<Base title="Page not found | Matt Crouch">
-  <div class="wrap">
-    <Nav />
-    <main id="content">
-      <p class="code">404</p>
-      <h1>This page has <span>gone walkabout</span>.</h1>
+<Page title="Page not found | Matt Crouch">
+  <div class="missing">
+    <p class="code">404</p>
+    <h1>This page has <span class="highlight" style="--c: var(--pink)">gone walkabout</span>.</h1>
 
-      <div class="board">
-        <figure class="gone">
-          <div class="frame">
-            <span class="tape tl" aria-hidden="true"></span>
-            <span class="tape tr" aria-hidden="true"></span>
-            <span class="tape br" aria-hidden="true"></span>
-          </div>
-          <figcaption class="hand">something used to be stuck here…</figcaption>
-        </figure>
+    <div class="board">
+      <figure class="gone">
+        <div class="frame">
+          <span class="tape tl" aria-hidden="true"></span>
+          <span class="tape tr" aria-hidden="true"></span>
+          <span class="tape br" aria-hidden="true"></span>
+        </div>
+        <figcaption class="hand">something used to be stuck here…</figcaption>
+      </figure>
 
-        <figure class="kept" data-from-archive>
-          <a class="frame" href={initial.href} data-pick-link>
-            <span class="tape tl" aria-hidden="true"></span>
-            <span class="tape tr" aria-hidden="true"></span>
-            {initial.image && <img src={initial.image} alt="" width="520" height="340" data-pick-img />}
-            <span class="title" data-pick>{initial.title}</span>
-          </a>
-          <figcaption>
-            <span class="hand">…but this one's still hanging on</span>
-            <time datetime={initial.date} data-when>{initial.shown}</time>
-          </figcaption>
-          <script type="application/json" data-picks set:html={picksJson(picks)} />
-        </figure>
-      </div>
+      <figure class="kept" data-from-archive>
+        <a class="frame" href={initial.href} data-pick-link>
+          <span class="tape tl" aria-hidden="true"></span>
+          <span class="tape tr" aria-hidden="true"></span>
+          {initial.image && <img src={initial.image} alt="" width="520" height="340" data-pick-img />}
+          <span class="title" data-pick>{initial.title}</span>
+        </a>
+        <figcaption>
+          <span class="hand">…but this one's still hanging on</span>
+          <time datetime={initial.date} data-when>{initial.shown}</time>
+        </figcaption>
+        <script type="application/json" data-picks set:html={picksJson(picks)} />
+      </figure>
+    </div>
 
-      <p class="links"><a href="/">Go home <Arrow /></a> <a href="/blog">Read something else <Arrow /></a></p>
-    </main>
+    <p class="links"><a href="/">Go home <Arrow /></a> <a href="/blog">Read something else <Arrow /></a></p>
   </div>
-  <Footer />
-</Base>
+</Page>
 
 <script>
   import "../scripts/archive-pick.ts";
 </script>
 
 <style>
-  main {
+  .missing {
     padding-block: 64px 24px;
   }
   .code {
@@ -79,12 +73,6 @@ const initial = picks[0];
     letter-spacing: -0.045em;
     margin-top: 28px;
     max-width: 12ch;
-  }
-  h1 span {
-    background: linear-gradient(transparent var(--hl-from), var(--pink) var(--hl-from), var(--pink) var(--hl-to), transparent var(--hl-to));
-    color: var(--on-hl);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
   }
 
   /* Two photos on the wall: one gone (just its tape left), one still stuck down. */

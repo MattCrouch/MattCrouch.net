@@ -4,7 +4,7 @@ import { slugifyTag } from "./tags.ts";
 
 export type Post = CollectionEntry<"posts">;
 
-export const MAX_PER_PAGE = 10;
+const MAX_PER_PAGE = 10;
 
 let sorted: Post[] | undefined;
 
@@ -67,10 +67,20 @@ export const wordCount = (post: Post) => removeMd(post.body ?? "").split(/\s+/).
 
 export const readingTime = (post: Post) => Math.max(1, Math.round(wordCount(post) / 230));
 
-export const pageCount = (items: unknown[]) => Math.ceil(items.length / MAX_PER_PAGE);
-
-export const pageSlice = <T>(items: T[], page: number) =>
-  items.slice((page - 1) * MAX_PER_PAGE, page * MAX_PER_PAGE);
+/**
+ * A list of posts split into pages. Page 1 lives at the list's own URL and later ones at
+ * /page/2, /page/3, ..., so `param` (for a [...page] route) is empty on the first.
+ */
+export const listingPages = (posts: Post[]) => {
+  const total = Math.ceil(posts.length / MAX_PER_PAGE);
+  return Array.from({ length: total }, (_, i) => ({
+    param: i === 0 ? undefined : `page/${i + 1}`,
+    page: i + 1,
+    total,
+    posts: posts.slice(i * MAX_PER_PAGE, (i + 1) * MAX_PER_PAGE),
+    postCount: posts.length,
+  }));
+};
 
 /** Tag slug -> display name. When two spellings share a slug, the alphabetically-first one wins. */
 export const getTagSlugMap = async () => {

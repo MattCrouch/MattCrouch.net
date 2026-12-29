@@ -16,7 +16,7 @@ const total = all.length;
         <li style={`--c: var(--${HIGHLIGHTS[i]})`}>
           <a href={postPath(post)}>
             <span class="pt" style={`view-transition-name: ${postTransitionName(post)}`}>
-              <span>{post.data.title}</span>
+              <span class="highlight-hover">{post.data.title}</span>
             </span>
             <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
             {i === 0 && <span class="ex">{getSummary(post)}</span>}
