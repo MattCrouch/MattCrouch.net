@@ -18,7 +18,7 @@ const { items } = Astro.props;
     items.map(({ post, note }, i) => (
       <li style={`--c: var(--${HIGHLIGHTS[(i * 2) % HIGHLIGHTS.length]})`}>
         <a href={postPath(post)}>
-          <span>{post.data.title}</span>
+          <span class="highlight-hover">{post.data.title}</span>
         </a>
         <p class:list={{ summary: !note }}>{note ?? getSummary(post)}</p>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, "short")}</time>
@@ -50,17 +50,6 @@ const { items } = Astro.props;
     line-height: 1.12;
     letter-spacing: -0.02em;
     text-decoration: none;
-  }
-  .picks a span {
-    background: linear-gradient(transparent var(--hl-from), var(--c) var(--hl-from), var(--c) var(--hl-to), transparent var(--hl-to)) no-repeat 0 0 / 0% 100%;
-    transition: background-size 0.45s var(--ease-out);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-  .picks a:hover span,
-  .picks a:focus-visible span {
-    background-size: 100% 100%;
-    color: var(--on-hl);
   }
   .picks p {
     font-size: 1.0625rem;

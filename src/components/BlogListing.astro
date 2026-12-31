@@ -1,8 +1,6 @@
 ---
 import Arrow from "./Arrow.astro";
-import Base from "#layouts/Base.astro";
-import Nav from "./Nav.astro";
-import Footer from "./Footer.astro";
+import Page from "#layouts/Page.astro";
 import ListingHeader from "./ListingHeader.astro";
 import PostList from "./PostList.astro";
 import Pagination from "./Pagination.astro";
@@ -33,23 +31,17 @@ const description = [
   .join(" ");
 ---
 
-<Base title={`${title} | Matt Crouch`} description={description}>
-  <div class="wrap">
-    <Nav current="writing" />
-    <main id="content">
-      <ListingHeader heading={heading} eyebrow={tag && "Tagged"}>
-        {tag && <a slot="before" href="/blog"><Arrow back /> All writing</a>}
-        {
-          tag
-            ? `${postCount} post${postCount === 1 ? "" : "s"} about this`
-            : `${postCount} posts since 2009, give or take a quiet year or two`
-        }
-        {page > 1 && ` · page ${page} of ${total}`}
-        {!tag && page === 1 && <a slot="after" href="/blog/archive">Every post on one page <Arrow /></a>}
-      </ListingHeader>
-      <PostList posts={posts} />
-      <Pagination page={page} total={total} base={base} />
-    </main>
-  </div>
-  <Footer />
-</Base>
+<Page current="writing" title={`${title} | Matt Crouch`} description={description}>
+  <ListingHeader heading={heading} eyebrow={tag && "Tagged"}>
+    {tag && <a slot="before" href="/blog"><Arrow back /> All writing</a>}
+    {
+      tag
+        ? `${postCount} post${postCount === 1 ? "" : "s"} about this`
+        : `${postCount} posts since 2009, give or take a quiet year or two`
+    }
+    {page > 1 && ` (page ${page} of ${total})`}
+    {!tag && page === 1 && <a slot="after" href="/blog/archive">Every post on one page <Arrow /></a>}
+  </ListingHeader>
+  <PostList posts={posts} />
+  <Pagination page={page} total={total} base={base} />
+</Page>

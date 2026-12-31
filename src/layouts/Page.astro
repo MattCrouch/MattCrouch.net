@@ -1,0 +1,21 @@
+---
+import type { ComponentProps } from "astro/types";
+import Base from "./Base.astro";
+import Nav from "#components/Nav.astro";
+import Footer from "#components/Footer.astro";
+
+type Props = ComponentProps<typeof Base> & Pick<ComponentProps<typeof Nav>, "current">;
+
+const { current, ...base } = Astro.props;
+---
+
+<Base {...base}>
+  <slot name="head" slot="head" />
+  <div class="wrap">
+    <Nav current={current} />
+    <main id="content">
+      <slot />
+    </main>
+  </div>
+  <Footer />
+</Base>
