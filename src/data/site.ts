@@ -19,7 +19,6 @@ export const PROFILES = {
   strava: { name: "Strava", href: `https://www.strava.com/athletes/${STRAVA_ATHLETE_ID}` },
 } as const;
 
-/** Every profile's address, for rel="me" links and schema.org sameAs. */
 export const PROFILE_URLS = Object.values(PROFILES).map(({ href }) => href);
 
 /**

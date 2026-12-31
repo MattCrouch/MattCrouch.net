@@ -30,7 +30,6 @@ export interface Activity {
   route: Route | null;
 }
 
-/** Access tokens last six hours, and Strava stores expiry in seconds. */
 const STRAVA: OAuthService = {
   name: "strava",
   tile: "run",
@@ -46,8 +45,8 @@ const STRAVA: OAuthService = {
           }),
         }
       : null,
-  expiry: ({ expires_at }) => (typeof expires_at === "number" ? expires_at : null),
-  expiryUnit: 1000,
+  expiryToStore: ({ expires_at }) => (typeof expires_at === "number" ? expires_at : null),
+  msPerExpiryUnit: 1000,
   alwaysRotates: true,
   setupHint: "check the strava:* keys in Redis and the env vars",
 };

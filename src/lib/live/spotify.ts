@@ -21,10 +21,6 @@ interface SpotifyTrack {
   external_urls: { spotify: string };
 }
 
-/**
- * Access tokens last an hour. The refresh token comes from scripts/spotify-sign-in.mjs,
- * and Spotify only sometimes sends a new one when refreshing.
- */
 const SPOTIFY: OAuthService = {
   name: "spotify",
   tile: "music",
@@ -36,8 +32,8 @@ const SPOTIFY: OAuthService = {
           body: new URLSearchParams({ grant_type: "refresh_token", refresh_token }),
         }
       : null,
-  expiry: ({ expires_in }) => (typeof expires_in === "number" ? Date.now() + expires_in * 1000 : null),
-  expiryUnit: 1,
+  expiryToStore: ({ expires_in }) => (typeof expires_in === "number" ? Date.now() + expires_in * 1000 : null),
+  msPerExpiryUnit: 1,
   alwaysRotates: false,
   setupHint: "run scripts/spotify-sign-in.mjs",
 };

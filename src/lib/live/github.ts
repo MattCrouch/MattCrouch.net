@@ -16,7 +16,7 @@ export interface Project {
 }
 
 interface GraphQLResponse {
-  /** Problems come back as a 200 with these, and without the data. */
+  /** GraphQL reports these with a 200. */
   errors?: { type?: string }[];
   data?: {
     user: {

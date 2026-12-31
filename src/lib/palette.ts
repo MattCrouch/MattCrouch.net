@@ -1,7 +1,4 @@
-/**
- * Colours for places that can't use CSS variables (share cards, theme-color tags), read from
- * tokens.css so there's one copy. A token that goes missing or stops being a hex value fails the build.
- */
+/** For share cards and theme-color tags, which can't use CSS variables. */
 import tokens from "../styles/tokens.css?raw";
 
 const [light, dark] = tokens.split("@media (prefers-color-scheme: dark)");
@@ -14,7 +11,6 @@ const colour = (theme: string, name: string) => {
   return value;
 };
 
-/** The light theme's colours, for the share cards. */
 export const COLOURS = {
   pink: colour(light, "pink"),
   ink: colour(light, "ink"),
@@ -22,5 +18,5 @@ export const COLOURS = {
   sky: colour(light, "sky"),
 };
 
-/** The browser's own chrome matches the hero, which is pink in light mode. */
+// In light mode --hero is var(--pink), so there's no hex value to read.
 export const THEME_COLOURS = { light: colour(light, "pink"), dark: colour(dark, "hero") };
