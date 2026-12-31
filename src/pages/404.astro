@@ -13,7 +13,7 @@ const initial = picks[0];
 <Page title="Page not found | Matt Crouch">
   <div class="missing">
     <p class="code">404</p>
-    <h1>This page has <span class="highlight" style="--c: var(--pink)">gone walkabout</span>.</h1>
+    <h1>This page has <span class="highlight">gone walkabout</span>.</h1>
 
     <div class="board">
       <figure class="gone">
@@ -73,6 +73,10 @@ const initial = picks[0];
     letter-spacing: -0.045em;
     margin-top: 28px;
     max-width: 12ch;
+  }
+
+  .highlight {
+    --c: var(--pink);
   }
 
   /* Two photos on the wall: one gone (just its tape left), one still stuck down. */

@@ -3,13 +3,11 @@
  * The big highlighted heading on /blog, tag pages, the archive and /about. The default slot is the
  * handwritten line under it; "before" and "after" take a link above the heading or below the line.
  */
-import type { Highlight } from "#data/site.ts";
-
 interface Props {
   heading: string;
   /** Small label above the heading. */
   eyebrow?: string;
-  colour?: Highlight;
+  colour?: "lemon" | "pink";
 }
 const { heading, eyebrow, colour = "lemon" } = Astro.props;
 ---
@@ -18,7 +16,7 @@ const { heading, eyebrow, colour = "lemon" } = Astro.props;
   <slot name="before" />
   <h1>
     {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-    <span class="highlight swipe" style={`--c: var(--${colour})`}>{heading}</span>
+    <span class:list={["highlight", "swipe", colour]}>{heading}</span>
   </h1>
   <p class="hand"><slot /></p>
   <slot name="after" />
@@ -63,6 +61,9 @@ const { heading, eyebrow, colour = "lemon" } = Astro.props;
     color: var(--ink);
     padding-inline: 0.06em;
     animation: heading-swipe 0.7s var(--ease-out) 0.2s forwards;
+  }
+  .pink {
+    --c: var(--pink);
   }
   /* Back on the page with the back button: finish the intro straight away. */
   :global(:root.returning) .swipe {

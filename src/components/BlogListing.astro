@@ -39,7 +39,7 @@ const description = [
         ? `${postCount} post${postCount === 1 ? "" : "s"} about this`
         : `${postCount} posts since 2009, give or take a quiet year or two`
     }
-    {page > 1 && ` · page ${page} of ${total}`}
+    {page > 1 && ` (page ${page} of ${total})`}
     {!tag && page === 1 && <a slot="after" href="/blog/archive">Every post on one page <Arrow /></a>}
   </ListingHeader>
   <PostList posts={posts} />

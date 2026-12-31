@@ -27,7 +27,7 @@ const favourites = FAVOURITES.flatMap(({ id, why }) => {
   <ListingHeader heading="About" colour="pink">the short version</ListingHeader>
 
   <article class="prose about">
-    <figure class="shot tape-b portrait" style="--tape-1: var(--pink); --tilt: 1.2deg">
+    <figure class="shot tape-b portrait">
       <span class="tape" aria-hidden="true"></span>
       <div class="frame">
         <Image src={photo} alt="Matt Crouch" widths={[230, 460]} sizes="230px" loading="eager" />
@@ -74,6 +74,8 @@ const favourites = FAVOURITES.flatMap(({ id, why }) => {
 
   /* The photo hangs in the prose's margin column, next to the opening. */
   .about .portrait {
+    --tape-1: var(--pink);
+    --tilt: 1.2deg;
     grid-column: 2;
     grid-row: 1 / span 3;
     align-self: start;

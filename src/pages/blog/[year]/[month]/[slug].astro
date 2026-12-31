@@ -58,7 +58,6 @@ const { title, date, tags } = post.data;
     <h1 style={`view-transition-name: ${postTransitionName(post)}`}>{title}</h1>
     <div class="meta">
       <time datetime={date.toISOString()}>{formatDate(date)}</time>
-      <span aria-hidden="true">·</span>
       <span>{readingTime(post)} min read</span>
       {
         tags.length > 0 && (
@@ -151,7 +150,7 @@ const { title, date, tags } = post.data;
   .meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 10px 18px;
     align-items: center;
     margin-top: 24px;
     font-family: var(--f-display);
@@ -164,7 +163,6 @@ const { title, date, tags } = post.data;
     gap: 8px;
     list-style: none;
     padding: 0;
-    margin-left: 6px;
   }
 
   .sign {
