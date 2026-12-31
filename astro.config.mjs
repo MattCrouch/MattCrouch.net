@@ -82,6 +82,8 @@ export default defineConfig({
     layout: "constrained",
     breakpoints: [480, 720, 1080, 1440],
   },
+  // Left external, all 11 MB of simple-icons ships in the server function.
+  vite: { ssr: { noExternal: ["simple-icons"] } },
   markdown: {
     processor: unified({
       remarkPlugins: [remarkDirective, remarkAsides],
