@@ -116,8 +116,6 @@ a {
   outline-color: var(--lemon);
 }
 
-/* The highlighter: a band of --c (lemon by default) behind some text. .highlight is
-   always drawn; .highlight-hover is swiped on when its link is hovered or focused. */
 .highlight,
 .highlight-hover {
   --band: var(--c, var(--lemon));

@@ -67,13 +67,10 @@ export const wordCount = (post: Post) => removeMd(post.body ?? "").split(/\s+/).
 
 export const readingTime = (post: Post) => Math.max(1, Math.round(wordCount(post) / 230));
 
-/**
- * A list of posts split into pages. Page 1 lives at the list's own URL and later ones at
- * /page/2, /page/3, ..., so `param` (for a [...page] route) is empty on the first.
- */
 export const listingPages = (posts: Post[]) => {
   const total = Math.ceil(posts.length / MAX_PER_PAGE);
   return Array.from({ length: total }, (_, i) => ({
+    // With no param, a [...page] route serves the list's own URL.
     param: i === 0 ? undefined : `page/${i + 1}`,
     page: i + 1,
     total,
