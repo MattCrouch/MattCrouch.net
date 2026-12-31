@@ -82,8 +82,7 @@ export default defineConfig({
     layout: "constrained",
     breakpoints: [480, 720, 1080, 1440],
   },
-  // simple-icons is thousands of logos and the live tiles use four. Bundled, only those ship
-  // in the server function; left external, the whole 11 MB package does.
+  // Left external, all 11 MB of simple-icons ships in the server function.
   vite: { ssr: { noExternal: ["simple-icons"] } },
   markdown: {
     processor: unified({
