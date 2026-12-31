@@ -6,10 +6,8 @@ import { formatDate, getSummary, postPath, postTransitionName, type Post } from 
 
 interface Props {
   posts: Post[];
-  /** Show the featured image as a taped-in thumbnail. */
-  thumbnails?: boolean;
 }
-const { posts, thumbnails = true } = Astro.props;
+const { posts } = Astro.props;
 ---
 
 <ol class="posts">
@@ -37,7 +35,7 @@ const { posts, thumbnails = true } = Astro.props;
             )}
           </div>
         </div>
-        {thumbnails && post.data.featuredImage && (
+        {post.data.featuredImage && (
           <div class="thumb" style={`--tilt:${i % 2 ? 2 : -2}deg`}>
             <span class="tape" aria-hidden="true" />
             <Image src={post.data.featuredImage} alt="" width={180} height={123} widths={[96, 192, 288, 360]} sizes="(max-width: 640px) 88px, 168px" fit="cover" loading="lazy" />
