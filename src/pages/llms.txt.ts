@@ -11,15 +11,6 @@ import { formatDate, getPosts, getSummary, getTagCounts, postPath, tagPath, toDe
 const RECENT_YEARS = 10;
 const TOP_TAGS = 12;
 
-const PROFILE_NAMES: Record<keyof typeof PROFILES, string> = {
-  linkedin: "LinkedIn",
-  github: "GitHub",
-  bluesky: "Bluesky",
-  mastodon: "Mastodon",
-  lastfm: "Last.fm",
-  strava: "Strava",
-};
-
 export const GET: APIRoute = async ({ site }) => {
   const url = (path: string) => new URL(path, site).href;
   const text = (s: string) => s.replace(/([[\]])/g, "\\$1");
@@ -49,9 +40,7 @@ export const GET: APIRoute = async ({ site }) => {
     "",
     `- [About Matt](${url("/about")}): background, work and how to get in touch`,
     `- [CV](${url("/MattCrouchCV.pdf")}): PDF`,
-    ...Object.entries(PROFILES).map(
-      ([key, href]) => `- [${PROFILE_NAMES[key as keyof typeof PROFILES]}](${href})`,
-    ),
+    ...Object.values(PROFILES).map(({ name, href }) => `- [${name}](${href})`),
     "",
     ...(favourites.length ? ["## Start here", "", ...favourites, ""] : []),
     "## Topics",

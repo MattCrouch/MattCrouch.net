@@ -21,10 +21,7 @@ Notes for coding agents working on mattcrouch.net. See README.md for setup and h
 
 Some things are kept in step by hand, and nothing fails when they drift apart. If you change one side, change the other.
 
-**Colours outside the CSS.** These copy values from `src/styles/tokens.css` because they can't read CSS variables:
-- `src/lib/og.ts` (`COLOURS`): the share-card images.
-- `theme-color` meta tags in `src/layouts/Base.astro`.
-- `public/site.webmanifest`: `theme_color` and `background_color`.
+**Colours outside the CSS.** `src/lib/palette.ts` reads the share-card and `theme-color` colours from `src/styles/tokens.css`, so those follow by themselves. `public/site.webmanifest` is a static file that copies them by hand: `theme_color` and `background_color`.
 
 **The favicon and the app icons.** `public/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` are static copies of the "mc." sticker in `public/favicon.svg`. If the favicon changes, regenerate them. The maskable icon keeps the sticker within the middle 80% on a solid background, because Android crops it.
 
@@ -34,7 +31,7 @@ Some things are kept in step by hand, and nothing fails when they drift apart. I
 - YouTube embeds rely on fullscreen, autoplay and the motion sensors staying allowed, so don't add those to the policy.
 - There's deliberately no full Content-Security-Policy yet. Adding one means hashes for the inline scripts in `Base.astro` (the back/forward check and the speculation rules), and allowing the iframe hosts used in old posts (YouTube, Slideshare).
 
-**Profiles.** `PROFILES` in `src/data/site.ts` feeds the footer, schema.org `sameAs`, `rel="me"` links, `/llms.txt` (which also has its own `PROFILE_NAMES`) and the live tiles. Adding or removing a profile means updating `PROFILE_NAMES` too. Mastodon also has `MASTODON_HANDLE` for the `fediverse:creator` tag. The music tile reads from Spotify but links to Last.fm, which only stays current while Spotify scrobbles to it. If scrobbling stops, switch the `lastfm` profile to Spotify. The Bluesky handle is the domain itself, verified by the `_atproto` DNS record, so changing DNS can break it.
+**Profiles.** `PROFILES` in `src/data/site.ts` feeds the footer, schema.org `sameAs`, `rel="me"` links, `/llms.txt` and the live tiles. Each entry has the `name` to show and its `href`. Mastodon also has `MASTODON_HANDLE` for the `fediverse:creator` tag. The music tile reads from Spotify but links to Last.fm, which only stays current while Spotify scrobbles to it. If scrobbling stops, switch the `lastfm` profile to Spotify. The Bluesky handle is the domain itself, verified by the `_atproto` DNS record, so changing DNS can break it.
 
 **Inline scripts and speculation rules.** Speculation rules in `Base.astro` prefetch same-site links but skip `/api/*`, `/og/*`, PDFs and XML. They prefetch rather than prerender on purpose: a prerendered homepage would run the hit counter for a visit nobody made.
 

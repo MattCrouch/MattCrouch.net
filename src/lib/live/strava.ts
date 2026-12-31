@@ -2,16 +2,10 @@ import {
   STRAVA_API_CLIENT_ID,
   STRAVA_API_CLIENT_SECRET,
 } from "astro:env/server";
-import type { Redis } from "@upstash/redis";
 import { polylineToRoute, type Route } from "../polyline.ts";
+import { getAccessToken, type OAuthService } from "./oauth.ts";
 import { redis } from "./redis.ts";
 import { TIMEOUT_MS, logFailure } from "./cache.ts";
-
-const KEYS = {
-  access: "strava:access_token",
-  expires: "strava:expires_at",
-  refresh: "strava:refresh_token",
-} as const;
 
 interface Measure {
   value: string;
@@ -36,52 +30,25 @@ export interface Activity {
   route: Route | null;
 }
 
-/** Strava access tokens last six hours; refresh tokens rotate on every refresh, so both are stored. */
-const getAccessToken = async (store: Redis, signal: AbortSignal) => {
-  const [access, expires, refresh] = await store.mget<[string | null, number | null, string | null]>(
-    KEYS.access,
-    KEYS.expires,
-    KEYS.refresh,
-  );
-  if (access && expires && expires * 1000 > Date.now() + 60_000) {
-    return access;
-  }
-  if (!refresh || !STRAVA_API_CLIENT_ID || !STRAVA_API_CLIENT_SECRET) {
-    logFailure("run", "no refresh token or client credentials in Redis/env");
-    return null;
-  }
-
-  const response = await fetch("https://www.strava.com/api/v3/oauth/token", {
-    method: "POST",
-    signal,
-    body: new URLSearchParams({
-      client_id: STRAVA_API_CLIENT_ID,
-      client_secret: STRAVA_API_CLIENT_SECRET,
-      grant_type: "refresh_token",
-      refresh_token: refresh,
-    }),
-  });
-  if (!response.ok) {
-    logFailure("run", `token refresh failed: ${response.status}`);
-    return null;
-  }
-  const token = await response.json();
-  // Don't overwrite the stored refresh token with an unexpected response.
-  if (
-    typeof token.access_token !== "string" ||
-    typeof token.refresh_token !== "string" ||
-    typeof token.expires_at !== "number"
-  ) {
-    logFailure("run", "token refresh returned no tokens");
-    return null;
-  }
-
-  await store.mset({
-    [KEYS.access]: token.access_token,
-    [KEYS.expires]: token.expires_at,
-    [KEYS.refresh]: token.refresh_token,
-  });
-  return token.access_token;
+const STRAVA: OAuthService = {
+  name: "strava",
+  tile: "run",
+  tokenUrl: "https://www.strava.com/api/v3/oauth/token",
+  refreshRequest: (refresh_token) =>
+    STRAVA_API_CLIENT_ID && STRAVA_API_CLIENT_SECRET
+      ? {
+          body: new URLSearchParams({
+            client_id: STRAVA_API_CLIENT_ID,
+            client_secret: STRAVA_API_CLIENT_SECRET,
+            grant_type: "refresh_token",
+            refresh_token,
+          }),
+        }
+      : null,
+  expiryToStore: ({ expires_at }) => (typeof expires_at === "number" ? expires_at : null),
+  msPerExpiryUnit: 1000,
+  alwaysRotates: true,
+  setupHint: "check the strava:* keys in Redis and the env vars",
 };
 
 const formatDuration = (seconds: number) => {
@@ -142,7 +109,7 @@ export const getLatestActivity = async (): Promise<Activity | null> => {
     return null;
   }
   try {
-    const token = await getAccessToken(store, signal);
+    const token = await getAccessToken(STRAVA, store, signal);
     if (!token) {
       return null;
     }
