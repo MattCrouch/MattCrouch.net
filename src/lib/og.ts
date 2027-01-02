@@ -11,9 +11,9 @@ const font = (file: string) => readFile(require.resolve(`@fontsource/${file}`));
 
 let fonts: Awaited<ReturnType<typeof loadFonts>> | undefined;
 const loadFonts = async () => [
-  { name: "Bricolage", data: await font("bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff"), weight: 800 as const },
-  { name: "Bricolage", data: await font("bricolage-grotesque/files/bricolage-grotesque-latin-500-normal.woff"), weight: 500 as const },
-  { name: "Caveat", data: await font("caveat/files/caveat-latin-500-normal.woff"), weight: 500 as const },
+  { name: "Bricolage", data: await font("bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2"), weight: 800 as const },
+  { name: "Bricolage", data: await font("bricolage-grotesque/files/bricolage-grotesque-latin-500-normal.woff2"), weight: 500 as const },
+  { name: "Caveat", data: await font("caveat/files/caveat-latin-500-normal.woff2"), weight: 500 as const },
 ];
 
 // Satori takes a React-like element tree; this keeps it readable without JSX.
