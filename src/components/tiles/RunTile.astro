@@ -33,21 +33,21 @@ const loop = route ? Math.hypot(route.start[0] - route.finish[0], route.start[1]
             <circle class="finish" cx={route.finish[0]} cy={route.finish[1]} r="5.5" />
           </svg>
         )}
+        {(run.movingTime || run.pace) && (
+          <ul class="stats">
+            {run.movingTime && (
+              <li>
+                {run.movingTime} <span>time</span>
+              </li>
+            )}
+            {run.pace && (
+              <li>
+                {run.pace.value} <span>{run.pace.unit}</span>
+              </li>
+            )}
+          </ul>
+        )}
       </div>
-      {(run.movingTime || run.pace) && (
-        <ul class="stats">
-          {run.movingTime && (
-            <li>
-              {run.movingTime} <span>time</span>
-            </li>
-          )}
-          {run.pace && (
-            <li>
-              {run.pace.value} <span>{run.pace.unit}</span>
-            </li>
-          )}
-        </ul>
-      )}
       <PlatformLink platform="strava" />
     </section>
   ) : (

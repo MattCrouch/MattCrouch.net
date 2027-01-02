@@ -37,7 +37,8 @@
   flex-direction: column;
   min-width: 0;
   border-radius: 22px;
-  padding: 20px 22px;
+  --tile-pad-x: 22px;
+  padding: 20px var(--tile-pad-x);
   /* clip, not hidden: hidden would make each tile a scroll container, and
      scroll-driven animations inside it would track the (unscrolling) tile. */
   overflow: clip;
@@ -298,27 +299,37 @@
 }
 
 /* Run */
-/* The distance sits bottom-left; the route takes whatever space is left beside it,
-   between the heading and the time and pace, and centres itself in it. */
+.t-run {
+  container-type: inline-size;
+}
 .t-run .run-body {
   position: relative;
   flex: 1;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template:
+    "distance route" 1fr
+    "stats    stats" auto
+    / auto minmax(0, 1fr);
+  /* Matches the tile's padding, so the route is midway between the text and the edge. */
+  column-gap: var(--tile-pad-x);
   align-items: end;
 }
-/* Positioned in its grid cell rather than in the flow, so it fills the space without
-   making the tile any taller. The SVG's default "meet" fitting scales a wider or
-   taller route down until all of it fits, so it never spills into the text. */
+@container (min-width: 280px) {
+  .t-run .run-body {
+    grid-template-areas:
+      "distance route"
+      "stats    route";
+  }
+}
+.t-run .stats {
+  grid-area: stats;
+}
+/* Out of the flow, so it fills its area without making the tile any taller. */
 .t-run .route {
+  grid-area: route;
   position: absolute;
-  grid-column: 2;
-  grid-row: 1;
-  /* The same margin on both sides, so it's centred and keeps clear of the distance.
-     Width and height rather than right and bottom, which an SVG ignores. */
-  top: 0;
-  left: 16px;
-  width: calc(100% - 32px);
+  inset: 0;
+  width: 100%;
   height: 100%;
   overflow: visible;
 }
@@ -328,7 +339,7 @@
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+  /* Don't add non-scaling-stroke: an enlarged route would stop short of its finish. */
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
@@ -343,12 +354,12 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
-  vector-effect: non-scaling-stroke;
 }
 .t-run .route .ping {
   opacity: 0;
 }
 .t-run .km {
+  grid-area: distance;
   font-size: 3.375rem;
 }
 /* The activity's own name, when it has one. One line, so the route keeps its room. */
