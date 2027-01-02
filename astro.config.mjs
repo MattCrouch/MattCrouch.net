@@ -56,6 +56,26 @@ export default defineConfig({
       subsets: ["latin", "latin-ext"],
       fallbacks: ["Marker Felt", "cursive"],
     },
+    // Only for the share cards (see og.ts), because Satori can't use variable fonts.
+    // They're TTF because Google serves that format as one file per weight.
+    {
+      provider: fontProviders.google(),
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-card-display",
+      weights: [500, 800],
+      styles: ["normal"],
+      subsets: ["latin"],
+      formats: ["ttf"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Caveat",
+      cssVariable: "--font-card-hand",
+      weights: [500],
+      styles: ["normal"],
+      subsets: ["latin"],
+      formats: ["ttf"],
+    },
   ],
   // Images in posts get a srcset, so phones download a size that fits instead of the
   // full desktop width. Astro's responsive styles stay off: prose.css sizes them.

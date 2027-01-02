@@ -38,8 +38,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@fontsource/bricolage-grotesque": "^6.0.3",
-    "@fontsource/caveat": "^6.0.3",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/remove-markdown": "^0.3.4",

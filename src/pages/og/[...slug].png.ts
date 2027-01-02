@@ -13,14 +13,15 @@ export const getStaticPaths = (async () => [
   ...(await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } })),
 ]) satisfies GetStaticPaths;
 
-export const GET: APIRoute<{ post: Post | null }> = async ({ props: { post } }) => {
+export const GET: APIRoute<{ post: Post | null }> = async ({ props: { post }, url }) => {
   const png = post
     ? await renderCard({
         title: post.data.title,
         eyebrow: post.data.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" }),
         image: await featuredImageData(post.data.featuredImage),
+        requestUrl: url,
       })
-    : await renderCard({ title: "Hi, I'm Matt.", eyebrow: "mattcrouch.net" });
+    : await renderCard({ title: "Hi, I'm Matt.", eyebrow: "mattcrouch.net", requestUrl: url });
 
   return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
 };
