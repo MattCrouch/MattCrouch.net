@@ -37,7 +37,8 @@
   flex-direction: column;
   min-width: 0;
   border-radius: 22px;
-  padding: 20px 22px;
+  --tile-pad-x: 22px;
+  padding: 20px var(--tile-pad-x);
   /* clip, not hidden: hidden would make each tile a scroll container, and
      scroll-driven animations inside it would track the (unscrolling) tile. */
   overflow: clip;
@@ -298,9 +299,6 @@
 }
 
 /* Run */
-/* The distance and the time and pace sit bottom-left; the route centres itself in the
-   space beside them. The gap matches the tile's side padding, so the route sits midway
-   between the text and the tile's edge. */
 .t-run {
   container-type: inline-size;
 }
@@ -308,35 +306,32 @@
   position: relative;
   flex: 1;
   display: grid;
-  grid-template: 1fr auto / auto minmax(0, 1fr);
-  column-gap: 22px;
+  grid-template:
+    "distance route" 1fr
+    "stats    stats" auto
+    / auto minmax(0, 1fr);
+  /* Matches the tile's padding, so the route is midway between the text and the edge. */
+  column-gap: var(--tile-pad-x);
   align-items: end;
 }
-.t-run .stats {
-  grid-column: 1 / -1;
+@container (min-width: 280px) {
+  .t-run .run-body {
+    grid-template-areas:
+      "distance route"
+      "stats    route";
+  }
 }
-/* Positioned in its grid area rather than in the flow, so it fills the space without
-   making the tile any taller. The SVG's default "meet" fitting scales a wider or
-   taller route down until all of it fits, so it never spills into the text. */
+.t-run .stats {
+  grid-area: stats;
+}
+/* Out of the flow, so it fills its area without making the tile any taller. */
 .t-run .route {
+  grid-area: route;
   position: absolute;
-  /* End lines too: left out, they'd mean the edge of .run-body, not the next line. */
-  grid-area: 1 / 2 / 2 / 3;
-  /* Width and height because an SVG ignores right and bottom. */
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-}
-/* With room beside the time and pace as well, the route runs the full height. */
-@container (min-width: 280px) {
-  .t-run .stats {
-    grid-column: 1;
-  }
-  .t-run .route {
-    grid-row-end: 3;
-  }
 }
 .t-run .route path {
   fill: none;
@@ -344,8 +339,7 @@
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  /* No non-scaling-stroke: it measures dashes in screen pixels, so an enlarged route
-     would stop short of its finish. */
+  /* Don't add non-scaling-stroke: an enlarged route would stop short of its finish. */
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
@@ -365,6 +359,7 @@
   opacity: 0;
 }
 .t-run .km {
+  grid-area: distance;
   font-size: 3.375rem;
 }
 /* The activity's own name, when it has one. One line, so the route keeps its room. */
