@@ -8,7 +8,6 @@ import { remarkAsides } from "./src/lib/markdown/remark-asides.ts";
 import { rehypeFigures } from "./src/lib/markdown/rehype-figures.ts";
 import { rehypeTables } from "./src/lib/markdown/rehype-tables.ts";
 import { rehypeLinkedFiles } from "./src/lib/markdown/linked-files.ts";
-import { fontsourceFaces } from "./src/lib/fonts.mjs";
 
 export default defineConfig({
   site: "https://mattcrouch.net",
@@ -24,53 +23,58 @@ export default defineConfig({
       filter: (page) => !page.includes("/og/"),
     }),
   ],
-  // Self-hosted fonts. Astro writes the @font-face rules, preloads the Latin files
-  // (see Base.astro) and adds metric-matched fallbacks so text doesn't jump when they arrive.
+  // Self-hosted fonts: Astro downloads them from Google at build time and serves them from this
+  // site. It writes the @font-face rules, preloads the Latin files (see Base.astro) and adds
+  // metric-matched fallbacks so text doesn't jump when they arrive.
   fonts: [
     {
-      provider: fontProviders.local(),
+      provider: fontProviders.google(),
       name: "Bricolage Grotesque",
       cssVariable: "--font-display",
+      weights: ["200 800"],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
       fallbacks: ["Arial Narrow", "system-ui", "sans-serif"],
-      options: {
-        variants: fontsourceFaces(
-          "@fontsource-variable/bricolage-grotesque",
-          (subset) => `bricolage-grotesque-${subset}-opsz-normal.woff2`,
-          { weight: "200 800", style: "normal" },
-        ),
-      },
+      // The optical-size axis matters from 13px tags up to the huge hero heading.
+      options: { experimental: { variableAxis: { opsz: [["12", "96"]] } } },
     },
     {
-      provider: fontProviders.local(),
+      provider: fontProviders.google(),
       name: "Newsreader",
       cssVariable: "--font-body",
+      weights: ["200 800"],
+      styles: ["normal", "italic"],
+      subsets: ["latin", "latin-ext"],
       fallbacks: ["Georgia", "Times New Roman", "serif"],
-      options: {
-        variants: [
-          ...fontsourceFaces(
-            "@fontsource-variable/newsreader",
-            (subset) => `newsreader-${subset}-wght-normal.woff2`,
-            { weight: "200 800", style: "normal" },
-          ),
-          ...fontsourceFaces(
-            "@fontsource-variable/newsreader",
-            (subset) => `newsreader-${subset}-wght-italic.woff2`,
-            { weight: "200 800", style: "italic" },
-          ),
-        ],
-      },
     },
     {
-      provider: fontProviders.local(),
+      provider: fontProviders.google(),
       name: "Caveat",
       cssVariable: "--font-hand",
+      weights: [500],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
       fallbacks: ["Marker Felt", "cursive"],
-      options: {
-        variants: fontsourceFaces("@fontsource/caveat", (subset) => `caveat-${subset}-500-normal.woff2`, {
-          weight: "500",
-          style: "normal",
-        }),
-      },
+    },
+    // Only for the share cards (see og.ts), because Satori can't use variable fonts.
+    // They're TTF because Google serves that format as one file per weight.
+    {
+      provider: fontProviders.google(),
+      name: "Bricolage Grotesque",
+      cssVariable: "--font-card-display",
+      weights: [500, 800],
+      styles: ["normal"],
+      subsets: ["latin"],
+      formats: ["ttf"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Caveat",
+      cssVariable: "--font-card-hand",
+      weights: [500],
+      styles: ["normal"],
+      subsets: ["latin"],
+      formats: ["ttf"],
     },
   ],
   // Images in posts get a srcset, so phones download a size that fits instead of the

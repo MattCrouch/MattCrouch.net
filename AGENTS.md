@@ -23,6 +23,8 @@ Some things are kept in step by hand, and nothing fails when they drift apart. I
 
 **Colours outside the CSS.** `src/lib/palette.ts` reads the share-card and `theme-color` colours from `src/styles/tokens.css`, so those follow by themselves. `public/site.webmanifest` is a static file that copies them by hand: `theme_color` and `background_color`.
 
+**Fonts.** The page fonts come from Google at build time, through `fonts` in `astro.config.mjs`. If Google can't be reached, Astro only warns, so `Base.astro` fails the build rather than publish without them. The share cards have their own fixed-weight entries in the same list (`--font-card-*`), because Satori can't use variable fonts. A change of typeface means changing both.
+
 **The favicon and the app icons.** `public/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` are static copies of the "mc." sticker in `public/favicon.svg`. If the favicon changes, regenerate them. The maskable icon keeps the sticker within the middle 80% on a solid background, because Android crops it.
 
 **Security headers in `vercel.json`.** They fail silently, far from the cause:

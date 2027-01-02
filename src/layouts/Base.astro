@@ -33,11 +33,15 @@ const {
 // Post summaries are whole opening paragraphs; search results and link previews only show the start.
 const description = toDescription(fullDescription);
 
-// Preload only each family's upright Latin file: every page uses those. <Font preload> can't pick
-// by subset for local fonts, but each family lists Latin first (src/lib/fonts.mjs), so take the first.
-const fontPreloads = (["--font-display", "--font-body", "--font-hand"] as const).map(
-  (cssVariable) => fontData[cssVariable][0].src[0].url,
-);
+const FONTS = ["--font-display", "--font-body", "--font-hand"] as const;
+// Every page uses each family's upright Latin file.
+const fontPreload = [{ subset: "latin", style: "normal" }];
+
+// If Google can't be reached, Astro only warns and builds the site without its fonts.
+const missingFont = FONTS.find((cssVariable) => !fontData[cssVariable]?.length);
+if (import.meta.env.PROD && missingFont) {
+  throw new Error(`No font files for ${missingFont}. Could the build reach Google Fonts?`);
+}
 
 // Fetch a page ahead when a link is hovered or pressed, so it (and its view transition) is ready
 // on click. Prefetch only, not prerender: a prerendered homepage would run the hit counter and
@@ -68,10 +72,7 @@ const image = new URL(ogImage, Astro.site);
     <!-- Tells the browser both themes are supported before the CSS arrives, so it can paint the right canvas. -->
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
-    <Font cssVariable="--font-display" />
-    <Font cssVariable="--font-body" />
-    <Font cssVariable="--font-hand" />
-    {fontPreloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    {FONTS.map((cssVariable) => <Font cssVariable={cssVariable} preload={fontPreload} />)}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

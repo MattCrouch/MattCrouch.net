@@ -1,20 +1,29 @@
-import { readFile } from "node:fs/promises";
-import { createRequire } from "node:module";
 import type { ImageMetadata } from "astro";
+import { experimental_getFontFileURL, fontData, type CssVariable } from "astro:assets";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import sharp from "sharp";
 import { COLOURS } from "./palette.ts";
 
-const require = createRequire(import.meta.url);
-const font = (file: string) => readFile(require.resolve(`@fontsource/${file}`));
+const loadFont = async (name: string, cssVariable: CssVariable, weight: 500 | 800, requestUrl: URL) => {
+  const file = fontData[cssVariable]?.find((font) => font.weight === String(weight))?.src[0];
+  if (!file) {
+    throw new Error(`No ${name} ${weight} for the share cards. Could the build reach Google Fonts?`);
+  }
+  const response = await fetch(experimental_getFontFileURL(file.url, requestUrl));
+  if (!response.ok) {
+    throw new Error(`Couldn't load ${name} ${weight} for the share cards (${response.status}).`);
+  }
+  return { name, data: await response.arrayBuffer(), weight };
+};
 
 let fonts: Awaited<ReturnType<typeof loadFonts>> | undefined;
-const loadFonts = async () => [
-  { name: "Bricolage", data: await font("bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff"), weight: 800 as const },
-  { name: "Bricolage", data: await font("bricolage-grotesque/files/bricolage-grotesque-latin-500-normal.woff"), weight: 500 as const },
-  { name: "Caveat", data: await font("caveat/files/caveat-latin-500-normal.woff"), weight: 500 as const },
-];
+const loadFonts = (requestUrl: URL) =>
+  Promise.all([
+    loadFont("Bricolage", "--font-card-display", 800, requestUrl),
+    loadFont("Bricolage", "--font-card-display", 500, requestUrl),
+    loadFont("Caveat", "--font-card-hand", 500, requestUrl),
+  ]);
 
 // Satori takes a React-like element tree; this keeps it readable without JSX.
 type Node = { type: string; props: Record<string, unknown> };
@@ -50,10 +59,11 @@ interface Card {
   title: string;
   eyebrow?: string;
   image?: string | null;
+  requestUrl: URL;
 }
 
-export const renderCard = async ({ title, eyebrow = "mattcrouch.net", image }: Card) => {
-  fonts ??= await loadFonts();
+export const renderCard = async ({ title, eyebrow = "mattcrouch.net", image, requestUrl }: Card) => {
+  fonts ??= await loadFonts(requestUrl);
   const size = title.length > 60 ? 64 : title.length > 34 ? 78 : 96;
 
   const tree = h(
